@@ -25,13 +25,19 @@ const User = new Schema(
 			match: /.+\@.+\..+/,
 			unique: true,
 		},
+		posts: [{ type: Schema.Types.ObjectId, ref: "posts1" }],
 		roles: {
 			type: [String],
 			enum: ["basic", "admin"],
 			default: ["basic"],
 		},
-		password_digest: { type: String, required: true, select: false },
+		password_digest: {
+			type: String,
+			required: true,
+			select: false,
+		},
 	},
-	{ timestamps: true }
+	{ timestamps: true, toJSON: { virtuals: true } }
 );
+
 export default mongoose.model("users", User);

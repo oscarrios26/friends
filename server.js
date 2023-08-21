@@ -13,20 +13,18 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cors());
 app.use(logger("dev"));
-app.use(favicon("./client/public/favicon.ico"));
+// app.use(favicon("./client/public/favicon.ico"));
 
 app.use("/api", routes);
 
 db.on("connected", () => {
-    console.clear();
-    console.log(chalk.blue("Connected to MongoDB!"));
-    app.listen(PORT, () =>
-        process.env.NODE_ENV === "production"
-            ? console.log(
-                  `Express server running in production on port ${PORT}\n\n`
-              )
-            : console.log(
-                  `Express server running in development on: http://localhost:${PORT}`
-              )
-    );
+	console.clear();
+	console.log(chalk.blue("Connected to MongoDB!"));
+	app.listen(PORT, () =>
+		process.env.NODE_ENV === "production"
+			? console.log(`Express server running in production on port ${PORT}\n\n`)
+			: console.log(
+					`Express server running in development on: http://localhost:${PORT}`
+			  )
+	);
 });
