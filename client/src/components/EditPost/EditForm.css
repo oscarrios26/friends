@@ -1,0 +1,28 @@
+.parent-container{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0; 
+}
+
+.edit-form-container{
+  border: 1px solid #101213;
+  background-color: #fff;
+  border-radius: 3px;
+  width: 500px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+
+}
+
+

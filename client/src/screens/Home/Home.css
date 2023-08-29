@@ -1,0 +1,59 @@
+.flex-container-card{
+  display: flex;
+  justify-content: center;
+}
+
+.card-container{
+margin-top: 100px;
+ width: 1000px;
+ height: 100vh;
+ border-radius: 8px;
+}
+.card{
+ border: solid rgb(122, 120, 120);
+ border-radius: 20px;
+  width: 100%;
+  height: 200px;
+  background-color: #fff;
+  margin-bottom: 20px;
+}
+
+img{
+  width: 50px;
+  border-radius: 50px;
+}
+
+img:hover{
+  opacity: 0.5;
+}
+
+.flex-avatar{
+  display: flex;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.flex-username{
+  position: relative;
+  width: 88%;
+  margin-left: 10px;
+}
+.username{
+position: absolute;
+top:-10px
+}
+
+.username:hover{
+  opacity: 0.5;
+}
+
+.timestamp{
+position: absolute;
+top:20px;
+font-size: 10px;
+}
+
+.post-msg{
+  margin-left: 70px;
+}
+
