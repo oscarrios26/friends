@@ -4,7 +4,7 @@ import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import "./Home.css"
-
+import Layout from "../../components/Layout/Layout"
 
 export default function Home({ user}) {
   const [posts, setPosts] = useState([]);
@@ -30,7 +30,7 @@ export default function Home({ user}) {
 
   
   return (
-
+<Layout user={user}>
     <div className="flex-container-card" >
      
       <div className="card-container" >
@@ -64,6 +64,7 @@ export default function Home({ user}) {
       
       
     
+    </Layout>
+      )
     
-  )
 }
