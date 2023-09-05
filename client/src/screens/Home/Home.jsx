@@ -46,7 +46,7 @@ export default function Home({ user}) {
                   <p className="timestamp">{ele.createdAt}</p>
                 </div>
                 <DeleteButton userId={ele.userId._id} postId={ele._id} setTrigger={setTrigger} />
-                <EditButton postId={ele._id} post={ele.post_msg} />
+                <EditButton postId={ele._id} post={ele.post_msg} userId={ele.userId._id} setTrigger={setTrigger}/>
               </div>
               <hr width="95%"/>
               <div className="post-div">

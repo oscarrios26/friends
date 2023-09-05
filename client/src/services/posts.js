@@ -26,3 +26,12 @@ export const deleteUserPost = async (userId, id) => {
 		throw error;
 	}
 };
+
+export const putPost = async (userId, postId, newPost) => {
+	try {
+		const response = await api.put(`/users/${userId}/post/${postId}`, newPost);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
