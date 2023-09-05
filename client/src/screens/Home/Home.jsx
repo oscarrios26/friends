@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { getUserPosts } from "../../services/posts";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
-import EditButton from "../../components/EditPost/EditButton";
+import EditButton from "../../components/EditButton/EditButton";
 import "./Home.css"
-import EditForm from "../../components/EditPost/EditForm";
 
-export default function Home({ user, setStyle, style}) {
+
+export default function Home({ user}) {
   const [posts, setPosts] = useState([]);
-  const [trigger, setTrigger] = useState(false)
+  const [trigger, setTrigger] = useState(false);
   
   const localStorageUser = localStorage.getItem("user")
   const parseUser = JSON.parse(localStorageUser);
@@ -30,11 +30,12 @@ export default function Home({ user, setStyle, style}) {
 
   
   return (
-<>
-    <div className="flex-container-card" style={{filter:style.filter}}>
+
+    <div className="flex-container-card" >
      
-      <div className="card-container">
-        <PostForm usr={parseUser.id} setTrigger={setTrigger} />
+      <div className="card-container" >
+          <PostForm usr={parseUser.id} setTrigger={setTrigger} />
+          </div>
           {posts.map((ele) => (
             <div className="card">
               <div className="flex-avatar">
@@ -44,24 +45,25 @@ export default function Home({ user, setStyle, style}) {
                   <p className="username">{ele.userId.username}</p>
                   <p className="timestamp">{ele.createdAt}</p>
                 </div>
-                <DeleteButton userId={ele.userId._id} postId={ele._id} />
-                <EditButton setStyle={setStyle} style={style}/>
+                <DeleteButton userId={ele.userId._id} postId={ele._id} setTrigger={setTrigger} />
+                <EditButton postId={ele._id} post={ele.post_msg} />
               </div>
               <hr width="95%"/>
-              <div>
+              <div className="post-div">
                 <h4 className="post-msg">{ele.post_msg}</h4>
                    
               </div>
-              
-          
+         
             </div>
       ))}
         
        
-      </div>
+      
       
     </div>
-      <EditForm style={style} />
-    </>
+      
+      
+    
+    
   )
 }

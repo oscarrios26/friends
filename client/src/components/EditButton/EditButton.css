@@ -1,0 +1,41 @@
+.edit-button{
+  border: none;
+  background-color: #fff;
+}
+
+.edit-form-container{
+  border: 1px solid #101213;
+  background-color: white;
+  border-radius: 12px;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%)
+}
+
+.edit-textarea{
+  resize: none;
+  min-height: 370px;
+  min-width: 400px;
+  border: none;
+  outline: none;
+}
+
+.save-edit{
+  margin-top: 20px;
+  width: 400px;
+  background-color: blue;
+  color: #fff;
+}
+
+.edit-post-span{
+  font-size: 30px;
+  font-weight: 600;
+}

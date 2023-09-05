@@ -1,11 +1,14 @@
 import "./PostForm.css"
 import { createPost } from "../../services/posts"
 import { useState } from "react"
-
+import Modal from 'react-modal';
 
 export default function PostForm(props) {
   const [post_msg, setPost_Msg] = useState('');
+  const [openModal, setOpenModal] = useState(false)
 
+
+  Modal.setAppElement('#root');
 
 
   const handleChange = (e) => {
@@ -20,24 +23,47 @@ export default function PostForm(props) {
     }
     await createPost(props.usr, postObject);
     setPost_Msg('');
+    setOpenModal(!openModal)
     props.setTrigger((prev) => !prev);
   }
 
   return (
     <div>
-      <form onSubmit={handleSubmit}>
+      
         <div className="input-post-div">
         <textarea
           className="input-post"
           placeholder="Share..."
-          value={post_msg}
-          name="post_msg"
-          onChange={handleChange}
+          onClick={() => setOpenModal(!openModal)}
         />
-          <button>Post</button>
         </div>
 
-      </form>
+
+
+       
+      <Modal isOpen={openModal} className="parent-container">
+         <div >
+          <div className="edit-form-container">
+            <span className="edit-post-span">Create Post</span>
+            <hr width="95%" />
+            
+              <textarea
+              className="edit-textarea"
+              value={post_msg}
+              name="post_msg"
+              onChange={handleChange}
+              autoFocus
+              rows={3}
+              cols={30}  
+              
+            />
+            <button className="save-edit" onClick={handleSubmit}>Save</button>
+           
+            
+
+          </div>
+          </div>
+       </Modal>
        
     </div>
   )
