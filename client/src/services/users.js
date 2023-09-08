@@ -23,14 +23,14 @@ export const signIn = async (credentials) => {
 	}
 };
 
-// export const signOut = async () => {
-//   try {
-//     localStorage.removeItem("token")
-//     return true
-//   } catch (error) {
-//     throw error
-//   }
-// }
+export const signOut = async () => {
+	try {
+		localStorage.removeItem("token");
+		return true;
+	} catch (error) {
+		throw error;
+	}
+};
 
 // export const changePassword = async (passwords, user) => {
 //   try {
@@ -41,14 +41,14 @@ export const signIn = async (credentials) => {
 //   }
 // }
 
-// export const verifyUser = async () => {
-//   const token = localStorage.getItem('token')
-//   if (token) {
-//     const res = await api.get('/verify')
-//     return res.data
-//   }
-//   return false
-// }
+export const verifyUser = async () => {
+	const token = localStorage.getItem("token");
+	if (token) {
+		const res = await api.get("/verify");
+		return res.data;
+	}
+	return false;
+};
 
 // export const getUserProduct = async (userId, productId) => {
 //   try {
