@@ -30,7 +30,7 @@ export default function Home({ user}) {
 
   
   return (
-<Layout user={user}>
+    <Layout user={user}>
     <div className="flex-container-card" >
      
       <div className="card-container" >
@@ -56,15 +56,7 @@ export default function Home({ user}) {
          
             </div>
       ))}
-        
-       
-      
-      
-    </div>
-      
-      
-    
-    </Layout>
+        </div>
+      </Layout>
       )
-    
-}
+  }

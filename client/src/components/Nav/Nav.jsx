@@ -1,10 +1,10 @@
 import { NavLink} from "react-router-dom"
-
+import "./Nav.css"
 
 
 const authenticatedOptions = (
   <>
-      <NavLink to="/sign-out">Sign Out</NavLink>
+      <NavLink to="/sign-out" className="sign-out">Sign Out</NavLink>
   </>
 )
 
@@ -13,12 +13,11 @@ const authenticatedOptions = (
 export default function Nav(props) {
   return (
     <nav>
-      <div>
-        <NavLink to="/">friends</NavLink>
-        <input type="text" />
-        {props.user && <span>Welcome, {props.user.username}</span>}
+      
+        <NavLink to="/" className="logo">friends</NavLink>
+        <input type="text" className="searchbar"/>
         {props.user ? authenticatedOptions: null}
-      </div>
+  
     </nav>
     
   )
