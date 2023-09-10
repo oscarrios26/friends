@@ -1,6 +1,7 @@
 import "./SignUp.css"
 import { useState } from "react"
 import { signUp } from "../../services/users"
+import { useNavigate } from "react-router-dom"
 
 export default function LogIn({setUser}) {
   const [credentials, setCredentials] = useState({
@@ -24,11 +25,14 @@ export default function LogIn({setUser}) {
    
   }
   
+  const navigate = useNavigate()
+
   const onSignUp = async (event) => {
     event.preventDefault();
     try {
       const user = await signUp(credentials)
       setUser(user)
+      navigate("/home")
    } catch (error) {
       console.error(error)
       setUser({
@@ -47,16 +51,16 @@ export default function LogIn({setUser}) {
      
      <div className="flex-container">
          <div className="flex-form-container">
-        <form className="flex-form" onSubmit={onSignUp}>
+        <form className="flex-form-signup" onSubmit={onSignUp}>
             <input type='text'
-              placeholder='First Name'
+              placeholder='first Name'
               className="text"
               value={first_name}
               name="first_name"
               onChange={handleChange}
             />
             <input type='text'
-              placeholder='Last Name'
+              placeholder='last Name'
               className="text"
               value={last_name}
               name="last_name"
@@ -90,7 +94,7 @@ export default function LogIn({setUser}) {
               name="password"
               onChange={handleChange}
               />
-              <button className="submit-btn">Log In</button>
+              <button className="signup-btn">Sign Up</button>
           </form>
 
        </div>

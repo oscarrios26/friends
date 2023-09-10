@@ -14,7 +14,7 @@ export default function Nav(props) {
   return (
     <nav>
       <div className="nav-flex">
-        <NavLink to="/" className="logo">friends</NavLink>
+        <NavLink to="/home" className="logo">friends</NavLink>
         <input type="text" className="searchbar"/>
       </div>
         

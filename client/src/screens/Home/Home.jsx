@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { getUserPosts } from "../../services/posts";
+import { Link } from "react-router-dom";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import "./Home.css"
 import Layout from "../../components/Layout/Layout"
+import { useParams } from "react-router-dom";
 
 export default function Home({ user}) {
   const [posts, setPosts] = useState([]);
@@ -12,7 +14,8 @@ export default function Home({ user}) {
   
   const localStorageUser = localStorage.getItem("user")
   const parseUser = JSON.parse(localStorageUser);
-
+  const params = useParams()
+  params.userId = user._id
   useEffect(() => {
     const apiCall = async () => {
       let usr;
@@ -27,13 +30,18 @@ export default function Home({ user}) {
     apiCall();
   },[user, parseUser.id, trigger])
 
-
+console.log(user)
   
   return (
     <Layout user={user}>
-    <div className="flex-container-card" >
-     
-      <div className="card-container" >
+      <div className="container-div">
+         <div className="user-data-div">
+          <span className="user-span">
+            <Link to={`/profile/${user.id}`}>{user && user.username}</Link>
+          </span>
+     </div>
+      <div className="flex-container-card" >
+        <div className="card-container" >
           <PostForm usr={parseUser.id} setTrigger={setTrigger} />
           </div>
           {posts.map((ele) => (
@@ -57,6 +65,7 @@ export default function Home({ user}) {
             </div>
       ))}
         </div>
-      </Layout>
+         </div>
+    </Layout>
       )
   }
