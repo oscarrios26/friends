@@ -13,9 +13,11 @@ const authenticatedOptions = (
 export default function Nav(props) {
   return (
     <nav>
-      
+      <div className="nav-flex">
         <NavLink to="/" className="logo">friends</NavLink>
         <input type="text" className="searchbar"/>
+      </div>
+        
         {props.user ? authenticatedOptions: null}
   
     </nav>
