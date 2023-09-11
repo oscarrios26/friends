@@ -35,3 +35,12 @@ export const putPost = async (userId, postId, newPost) => {
 		throw error;
 	}
 };
+
+export const getPosts = async () => {
+	try {
+		const response = await api.get(`/posts`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};

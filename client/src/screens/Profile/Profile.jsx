@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getUserPosts } from "../../services/posts";
+import { Link } from "react-router-dom";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -32,8 +33,8 @@ export default function Home({ user}) {
     <Layout user={user}>
       <div className="container-div">
          <div className="user-data-div">
-          <span className="user-span">
-          {user && user.username}
+         <span className="user-span">
+           {user && <Link to={`/profile/${user.id}`}>{user && user.username}</Link>} 
           </span>
      </div>
       <div className="flex-container-card" >

@@ -6,11 +6,13 @@ import Modal from 'react-modal';
 export default function PostForm(props) {
   const [post_msg, setPost_Msg] = useState('');
   const [openModal, setOpenModal] = useState(false)
-
-
   Modal.setAppElement('#root');
 
-
+  let today = new Date();
+  let date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+  let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  let dateTime = date+' '+time;
+  console.log(dateTime)
   const handleChange = (e) => {
    setPost_Msg(e.target.value)
   }
@@ -19,7 +21,8 @@ export default function PostForm(props) {
     e.preventDefault();
     const postObject = {
       post_msg,
-      userId: props.usr
+      userId: props.usr,
+      date: dateTime
     }
     await createPost(props.usr, postObject);
     setPost_Msg('');
