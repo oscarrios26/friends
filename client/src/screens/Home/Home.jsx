@@ -23,14 +23,6 @@ export default function Home({ user}) {
     apiCall();
   }, [user, parseUser.id, trigger])
   
-  const date = new Date()
-
-let day = date.getDate()
-let month = date.getMonth() 
-let year = date.getFullYear()
-let currentDate = `${year},${month},${day}`
-  console.log(currentDate)
-
   return (
     <Layout user={user}>
       <div className="container-div">
