@@ -1,20 +1,33 @@
 import "./PostForm.css"
 import { createPost } from "../../services/posts"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Modal from 'react-modal';
 
 export default function PostForm(props) {
   const [post_msg, setPost_Msg] = useState('');
   const [openModal, setOpenModal] = useState(false)
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [imageUrl, setImageUrl] = useState(null);
   Modal.setAppElement('#root');
+
+  useEffect(() => {
+    if (selectedImage) {
+      setImageUrl(URL.createObjectURL(selectedImage));
+      console.log('hi')
+    }
+  }, [selectedImage]);
 
   let today = new Date();
   let date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
   let dateTime = date+' '+time;
-  console.log(dateTime)
+
   const handleChange = (e) => {
    setPost_Msg(e.target.value)
+  }
+
+  const handleInputFile = (e) => {
+    setSelectedImage(e.target.files[0])
   }
 
   const handleSubmit = async(e) => {
@@ -46,7 +59,7 @@ export default function PostForm(props) {
        
       <Modal isOpen={openModal} className="parent-container">
          <div >
-          <div className="edit-form-container">
+          <div className="post-form-container">
             <span className="edit-post-span">Create Post</span>
             <hr width="95%" />
             
@@ -58,16 +71,35 @@ export default function PostForm(props) {
               autoFocus
               rows={3}
               cols={30}  
-              
             />
-            <button className="save-edit" onClick={handleSubmit}>Save</button>
-           
+          {imageUrl && selectedImage && 
+<>
+              <div>Image Preview:</div>
+             
+              <img className="preview-image" src={imageUrl} alt={selectedImage.name} />        
             
+</>
+         
+      }
 
-          </div>
+          <div className="btn-container">
+              <label for="file-input">
+                
+                  <i class="gg-image"></i>
+              
+              </label>
+              <input
+                type="file"
+                id="file-input"
+                accept="image/*"
+                onChange={handleInputFile}  
+              />
+            <button className="post-btn" onClick={handleSubmit}>Post</button>
+            </div>
+  
+            </div>
           </div>
        </Modal>
-       
-    </div>
+      </div>
   )
 }

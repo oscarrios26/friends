@@ -2,6 +2,9 @@
   border: none;
   background-color: #fff;
 }
+.edit-button:hover{
+  opacity: 0.5;
+}
 
 .edit-form-container{
   border: 1px solid #101213;
@@ -21,11 +24,12 @@
 }
 
 .edit-textarea{
-  resize: none;
-  min-height: 370px;
-  min-width: 400px;
+  /* min-height: 350px; */
+height: 350px;
+  min-width: 95%;
   border: none;
   outline: none;
+  resize: none;
 }
 
 .save-edit{

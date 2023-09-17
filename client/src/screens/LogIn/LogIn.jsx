@@ -13,7 +13,6 @@ export default function LogIn({ setUser }) {
     errorMsg: '',
   });
   
-
   const handleChange = (e) => {
     setCredentials({
       ...credentials,
@@ -44,11 +43,11 @@ export default function LogIn({ setUser }) {
   const { email, password } = credentials
 
   return (
-    <div>
-     <div className="flex-container">
-         <div className="flex-form-container">
-        <form className="flex-form" onSubmit={onSignIn}>
-            <input type='text'
+        <div className="flex-container">
+          <div className="flex-form-container">
+          <form className="login-form" onSubmit={onSignIn}>
+          <input
+              type='text'
               placeholder='email'
               className="text"
               value={email}
@@ -62,15 +61,12 @@ export default function LogIn({ setUser }) {
               name="password"
               onChange={handleChange}
               />
-              <button className="submit-btn">Log In</button>
+              <button className="login-btn">Log In</button>
           </form>
           <div className="sign-up-div">
             Don't have an account <Link to={`/sign-up`}><button className="sign-up-btn">Sign up</button></Link>
           </div>
-          
-        </div>
-        
           </div>
-    </div>  
-  )
+        </div>
+    )
 }

@@ -6,7 +6,7 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout"
 
-export default function Home({ user}) {
+export default function Profile({ user}) {
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   
