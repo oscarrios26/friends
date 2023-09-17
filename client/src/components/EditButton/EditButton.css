@@ -1,0 +1,44 @@
+.edit-button{
+  border: none;
+  background-color: #fff;
+}
+.edit-button:hover{
+  opacity: 0.5;
+}
+
+.edit-form-container{
+  border: 1px solid #101213;
+  background-color: white;
+  border-radius: 12px;
+  width: 400px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%)
+}
+
+.edit-textarea{
+  height: 350px;
+  min-width: 95%;
+  border: none;
+  outline: none;
+  resize: none;
+}
+
+.edit-btn{
+  margin-top: 20px;
+  width: 90%;
+  background-color: blue;
+  color: #fff;
+}
+
+.edit-post-span{
+  font-size: 30px;
+  font-weight: 600;
+}

@@ -1,50 +1,19 @@
-.flex-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  height: 100vh;
-}
-
-.flex-form-container{
+.flex-form-signup{
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
-  align-items: center;
-  width: 500px;
-  height: 500px;
-  border: none;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
+  width: 300px;
+  margin-top: 40px;
 }
 
-.flex-form{
- display: flex;
- flex-direction: column;
-width: 300px;
-margin-top: 100px;
-}
-
-.text{
-  padding: 10px 25px;
+.su-text{
+  padding: 2px 5px;
   font-size: 20px;
   margin: 10px;
-  border-radius: 10px;
-  border-color: rgb(116, 121, 124);
 }
 
-.submit-btn{
+.signup-btn{
   width: 100px;
   margin: 0 auto;
   border-radius: 5px;
-  
-}
-
-h2{
-  text-align: center;
-  align-items: 200px;
-}
-.span1{
-  font-weight: 100;
-  font-family: 'Times New Roman', Times, serif;
+  margin-top: 10px;
 }

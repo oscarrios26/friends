@@ -6,6 +6,7 @@ export default function DeleteButton(props) {
   const handleClick = async () => {
     try {
       const response = await deleteUserPost(props.userId, props.postId)
+      props.setTrigger((prev)=>!prev)
       return response
     } catch (error) {
       console.log(error)
