@@ -8,6 +8,13 @@ nav{
   top: 0; 
   z-index: 100;
  }
+
+ .nav-container{
+  display: flex;
+  justify-content: space-between;
+  width: 1000px;
+  margin: 0 auto;
+ }
  .logo{
   color: white;
   font-size: 2rem;
@@ -17,16 +24,17 @@ nav{
 
  .searchbar{
   border-radius:5px;
- 
+  height: 15px;
+  align-self: center;
  }
 
  .sign-out{
-margin-top: 30px;
 color: #fff;
 text-decoration: none;
-padding-right: 130px;
+align-self: flex-end;
  }
 
  .nav-flex{
   margin-top: 5px;
+  display: flex;
  }
