@@ -1,4 +1,4 @@
-.container-div{
+.home-container{
   display: flex;
 }
 
@@ -11,13 +11,13 @@
 
 .card-container{
 margin-top: 100px;
- width: 100%;
- height: 100px;
- border-radius: 8px;
+width: 100%;
+height: 100px;
+border-radius: 8px;
 }
 .card{
- border: solid rgb(122, 120, 120);
- border-radius: 20px;
+  border: solid rgb(122, 120, 120);
+  border-radius: 20px;
   width: 100%;
   min-height: 200px;
   background-color: #fff;
@@ -34,7 +34,7 @@ img:hover{
   opacity: 0.5;
 }
 
-.flex-avatar{
+.user-pic{
   display: flex;
   margin-left: 20px;
   margin-top: 10px;

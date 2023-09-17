@@ -10,7 +10,7 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 500px;
+  width: 400px;
   height: 500px;
   display: flex;
   flex-direction: column;
@@ -24,17 +24,16 @@
 }
 
 .edit-textarea{
-  /* min-height: 350px; */
-height: 350px;
+  height: 350px;
   min-width: 95%;
   border: none;
   outline: none;
   resize: none;
 }
 
-.save-edit{
+.edit-btn{
   margin-top: 20px;
-  width: 400px;
+  width: 90%;
   background-color: blue;
   color: #fff;
 }
