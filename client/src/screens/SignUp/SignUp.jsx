@@ -15,14 +15,11 @@ export default function LogIn({setUser}) {
     errorMsg: '',
   });
   
-
   const handleChange = (e) => {
     setCredentials({
       ...credentials,
       [e.target.name]: e.target.value,
     })
-
-   
   }
   
   const navigate = useNavigate()
@@ -41,65 +38,60 @@ export default function LogIn({setUser}) {
         email: '',
         password: '',
       })
-    }
-    
+    }  
   }
   const { email, password, first_name, last_name, birthday, username } = credentials
 
   return (
-    <div>
-     
-     <div className="flex-container">
-         <div className="flex-form-container">
-        <form className="flex-form-signup" onSubmit={onSignUp}>
+      <div className="flex-container">
+        <div className="flex-form-container">
+          <form className="flex-form-signup" onSubmit={onSignUp}>
             <input type='text'
               placeholder='first Name'
-              className="text"
+              className="su-text"
               value={first_name}
               name="first_name"
               onChange={handleChange}
             />
             <input type='text'
               placeholder='last Name'
-              className="text"
+              className="su-text"
               value={last_name}
               name="last_name"
               onChange={handleChange}
               />
             <input type='date'
               placeholder='birthday'
-              className="text"
+              className="su-text"
               value={birthday}
               name="birthday"
               onChange={handleChange}
               />
             <input type='text'
               placeholder='username'
-              className="text"
+              className="su-text"
               value={username}
               name="username"
               onChange={handleChange}
               />
             <input type='text'
               placeholder='email'
-              className="text"
+              className="su-text"
               value={email}
               name="email"
               onChange={handleChange}
               />
             <input type='text'
               placeholder='password'
-              className="text"
+              className="su-text"
               value={password}
               name="password"
               onChange={handleChange}
               />
               <button className="signup-btn">Sign Up</button>
           </form>
-
-       </div>
-          </div>
-    </div>  
+        </div>
+      </div>
   )
 }
 
