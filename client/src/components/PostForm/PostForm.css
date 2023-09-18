@@ -1,3 +1,8 @@
+.input-post-container{
+display: flex;
+height: 50px;
+}
+
 .post-form-container{
   border: 1px solid #101213;
   background-color: white;
@@ -18,15 +23,14 @@
 .input-post-div{
   border: solid black;
   display: flex;
+  flex-direction: column;
   justify-content: start;
-  width: 60%;
-  height: 40px;
+  width: 90%;
   margin: 0 auto;
   margin-bottom: 50px;
   border-radius: 30px;
-  padding: 10px;
+  padding: 20px;
   background-color: #fff;
-  position: relative;
 }
 
 .input-post{
@@ -38,9 +42,9 @@ overflow: scroll;
 height: 30px;
 width: 60%;
 font-size: 20px;
-padding-top: 5px;
 border-radius: 20px;
 padding-left: 20px;
+padding-top: 5px;
 }
 
 .input-post-div button{
@@ -109,4 +113,15 @@ border-radius: 15px;
   width: 95%;
   height: 150px;
   margin-top: 10px;
+}
+
+.main-profile-pic{
+width: 50px;
+height: 50px;
+align-self: center;
+}
+
+.media-btns{
+  display: flex;
+  padding-top: 5px;
 }
