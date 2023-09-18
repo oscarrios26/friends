@@ -8,7 +8,21 @@ export default function PostForm(props) {
 	const [openModal, setOpenModal] = useState(false);
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
+	const [postImage, setPostImage] = useState({});
 	Modal.setAppElement("#root");
+
+	function convertToBase64(file) {
+		return new Promise((resolve, reject) => {
+			const fileReader = new FileReader();
+			fileReader.readAsDataURL(file);
+			fileReader.onload = () => {
+				resolve(fileReader.result);
+			};
+			fileReader.onerror = (error) => {
+				reject(error);
+			};
+		});
+	}
 
 	useEffect(() => {
 		if (selectedImage) {
@@ -27,8 +41,12 @@ export default function PostForm(props) {
 		setPost_Msg(e.target.value);
 	};
 
-	const handleInputFile = (e) => {
+	const handleInputFile = async (e) => {
 		setSelectedImage(e.target.files[0]);
+		const file = e.target.files[0];
+		console.log(file);
+		const base64 = await convertToBase64(file);
+		setPostImage({ myFile: base64 });
 	};
 
 	const handleSubmit = async (e) => {
@@ -37,6 +55,7 @@ export default function PostForm(props) {
 			post_msg,
 			userId: props.usr,
 			date: dateTime,
+			myFile: postImage.myFile,
 		};
 		await createPost(props.usr, postObject);
 		setPost_Msg("");
@@ -54,42 +73,47 @@ export default function PostForm(props) {
 				/>
 			</div>
 			<Modal isOpen={openModal} className="parent-container">
-				<div className="post-form-container">
-					<div className="create-post-title">
-						<span className="edit-post-span">Create Post</span>
-						<hr width="95%" />
-						<textarea
-							className="edit-textarea"
-							value={post_msg}
-							name="post_msg"
-							onChange={handleChange}
-							autoFocus
-						/>
-					</div>
-					<div className="img-container">
-						{imageUrl && selectedImage && (
-							<img
-								className="preview-image"
-								src={imageUrl}
-								alt={selectedImage.name}
+				<form
+					action="post"
+					enctype="multipart/form-data"
+					onSubmit={handleSubmit}
+				>
+					<div className="post-form-container">
+						<div className="create-post-title">
+							<span className="edit-post-span">Create Post</span>
+							<hr width="95%" />
+							<textarea
+								className="edit-textarea"
+								value={post_msg}
+								name="post_msg"
+								onChange={handleChange}
+								autoFocus
 							/>
-						)}
+						</div>
+						<div className="img-container">
+							{imageUrl && selectedImage && (
+								<img
+									className="preview-image"
+									src={imageUrl}
+									alt={selectedImage.name}
+								/>
+							)}
+						</div>
+						<div className="btn-container">
+							<label for="file-input">
+								<i class="gg-image"></i>
+							</label>
+							<input
+								type="file"
+								id="file-input"
+								accept="image/*"
+								name="myFile"
+								onChange={handleInputFile}
+							/>
+							<button className="post-btn">Post</button>
+						</div>
 					</div>
-					<div className="btn-container">
-						<label for="file-input">
-							<i class="gg-image"></i>
-						</label>
-						<input
-							type="file"
-							id="file-input"
-							accept="image/*"
-							onChange={handleInputFile}
-						/>
-						<button className="post-btn" onClick={handleSubmit}>
-							Post
-						</button>
-					</div>
-				</div>
+				</form>
 			</Modal>
 		</>
 	);

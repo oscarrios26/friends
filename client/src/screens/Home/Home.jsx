@@ -63,6 +63,7 @@ export default function Home({ user }) {
 							<hr width="95%" />
 							<div className="post-div">
 								<h4 className="post-msg">{ele.post_msg}</h4>
+								<img src={ele.myFile} alt="avatar" className="post-image" />
 							</div>
 						</div>
 					))}
