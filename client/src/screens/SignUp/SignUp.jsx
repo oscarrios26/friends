@@ -2,6 +2,7 @@ import "./SignUp.css";
 import { useState } from "react";
 import { signUp } from "../../services/users";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function LogIn({ setUser }) {
 	const [credentials, setCredentials] = useState({
@@ -45,7 +46,8 @@ export default function LogIn({ setUser }) {
 
 	return (
 		<div className="flex-container">
-			<div className="flex-form-container">
+			<div className="signup-container">
+				<span className="signup-title">Sign up</span>
 				<form className="flex-form-signup" onSubmit={onSignUp}>
 					<input
 						type="text"
@@ -97,6 +99,9 @@ export default function LogIn({ setUser }) {
 					/>
 					<button className="signup-btn">Sign Up</button>
 				</form>
+				<div className="signin-link">
+					Aready have an account? <Link to={"/"}>Log in</Link>
+				</div>
 			</div>
 		</div>
 	);

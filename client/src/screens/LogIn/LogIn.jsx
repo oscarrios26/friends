@@ -42,6 +42,7 @@ export default function LogIn({ setUser }) {
 	return (
 		<div className="flex-container">
 			<div className="flex-form-container">
+				<span className="login-title">Log in</span>
 				<form className="login-form" onSubmit={onSignIn}>
 					<input
 						type="text"
@@ -62,10 +63,7 @@ export default function LogIn({ setUser }) {
 					<button className="login-btn">Log In</button>
 				</form>
 				<div className="sign-up-div">
-					Don't have an account{" "}
-					<Link to={`/sign-up`}>
-						<button className="sign-up-btn">Sign up</button>
-					</Link>
+					Don't have an account? <Link to={`/sign-up`}> Sign up</Link>
 				</div>
 			</div>
 		</div>
