@@ -3,9 +3,10 @@ const Schema = mongoose.Schema;
 
 const Post = new Schema(
 	{
-		post_msg: { type: String, require: true },
+		post_msg: { type: String },
 		userId: { type: Schema.Types.ObjectId, ref: "users" },
 		date: { type: String, require: true },
+		myFile: { type: String },
 	},
 	{ timestamps: true }
 );

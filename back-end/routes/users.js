@@ -2,7 +2,6 @@ import { Router } from "express";
 import * as controllers from "../controllers/users.js";
 import isLoggedIn from "../helpers/isLoggedIn.js";
 // import isManager from "../helpers/isManager.js";
-
 const router = Router();
 
 router.post("/sign-up", controllers.signUp);
