@@ -18,7 +18,8 @@
 
 .su-text{
   padding: 2px 5px;
-  font-size: 20px;
+  line-height: 20px;
+  font-size:1rem;
   margin: 10px;
 }
 
