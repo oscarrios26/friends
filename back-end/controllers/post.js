@@ -57,3 +57,30 @@ export const deletePost = async (req, res) => {
 		res.status(500).json({ error: error.message });
 	}
 };
+
+// user bio controllers
+export const getUserBio = async (req, res) => {
+	try {
+		const bio = await User.bio.find();
+		res.json(bio);
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const updateUserBio = async (req, res) => {
+	try {
+		if (await User.findById(req.params.id)) {
+			const bio = await Post.findByIdAndUpdate(req.params.postId, req.body, {
+				new: true,
+			});
+			res.status(200).json(bio);
+		} else {
+			throw new Error(`User ${req.params.id} does not exist!`);
+		}
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: error.message });
+	}
+};
