@@ -45,3 +45,11 @@
   .input-profile-pic{
     display: none;
   }
+
+  .default-avatar{
+    cursor: pointer;
+  }
+
+  .default-avatar:hover{
+    opacity: 0.5;
+  }

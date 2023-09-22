@@ -12,7 +12,7 @@ export default function EditButton({ postId, post, userId, setTrigger }) {
 
 	const handleChange = (e) => {
 		setEditPost({
-			...editPost,
+			// ...editPost,
 			[e.target.name]: e.target.value,
 		});
 	};

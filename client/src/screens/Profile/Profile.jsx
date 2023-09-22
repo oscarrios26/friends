@@ -5,8 +5,8 @@ import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
-import Avatar from "@mui/material/Avatar";
 import moment from "moment";
+import ProfilePicture from "../../components/ProfilePicture/ProfilePicture";
 
 export default function Home({ user }) {
 	const [allPosts, setAllPosts] = useState([]);
@@ -31,14 +31,7 @@ export default function Home({ user }) {
 						<span className="profile-user-span">
 							{user && user && user.username}
 						</span>
-						<label for="profile-pic-input">
-							<Avatar src="/broken-image.jpg" />
-						</label>
-						<input
-							type="file"
-							className="input-profile-pic"
-							id="profile-pic-input"
-						/>
+						<ProfilePicture user={user} />
 					</div>
 				</aside>
 				<main className="flex-container-card-profile">
