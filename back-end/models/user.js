@@ -26,6 +26,17 @@ const User = new Schema(
 			unique: true,
 		},
 		posts: [{ type: Schema.Types.ObjectId, ref: "posts1" }],
+		bio: {
+			profile_pic: {
+				type: String,
+			},
+			city: {
+				type: String,
+			},
+			hobbies: {
+				type: [String],
+			},
+		},
 		roles: {
 			type: [String],
 			enum: ["basic", "admin"],

@@ -20,6 +20,7 @@ router.get("/users/:id/post", controllers.getUserPosts);
 router.get("/users/:id/post/:postId", controllers.getUserPost);
 router.post("/users/:id/post", controllers.createUserPost);
 router.put("/users/:id/post/:postId", controllers.updateUserPost);
+router.put("/users/:id", controllers.updateUser);
 router.delete("/users/:id/post/:postId", controllers.deleteUserPost);
 
 export default router;

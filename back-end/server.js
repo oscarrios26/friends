@@ -1,6 +1,7 @@
 import db from "./db/connection.js";
 import routes from "./routes/index.js";
 
+import User from "./models/user.js";
 import express from "express";
 import cors from "cors";
 import logger from "morgan";
@@ -19,6 +20,12 @@ app.use("/api", routes);
 
 db.on("connected", () => {
 	console.clear();
+	const userData = async () => {
+		const found = await User.findById("64e3fc325848943e7f39483e");
+		return found;
+	};
+	console.log(userData());
+
 	console.log(chalk.blue("Connected to MongoDB!"));
 	app.listen(PORT, () =>
 		process.env.NODE_ENV === "production"

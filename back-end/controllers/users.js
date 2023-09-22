@@ -166,6 +166,22 @@ export const updateUserPost = async (req, res) => {
 	}
 };
 
+export const updateUser = async (req, res) => {
+	try {
+		if (await User.findById(req.params.id)) {
+			const post = await User.findByIdAndUpdate(req.params.id, req.body, {
+				new: true,
+			});
+			res.status(200).json(post);
+		} else {
+			throw new Error(`User ${req.params.id} does not exist!`);
+		}
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: error.message });
+	}
+};
+
 export const deleteUserPost = async (req, res) => {
 	try {
 		// const user = await User.findById(req.params.id);
