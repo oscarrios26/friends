@@ -201,3 +201,36 @@ export const deleteUserPost = async (req, res) => {
 		res.status(500).json({ error: error.message });
 	}
 };
+
+// user bio controllers
+
+export const getUserBio = async (req, res) => {
+	try {
+		const user = await User.findById(req.params.id);
+		const bio = user.bio;
+		res.json(bio);
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const updateUserBio = async (req, res) => {
+	try {
+		const user = await User.findById(req.params.id);
+
+		const updatedUser = {
+			...user,
+			...{
+				bio: req.body,
+			},
+		};
+		const bio = await User.findByIdAndUpdate(req.params.id, updatedUser, {
+			new: true,
+		});
+		res.status(200).json(bio);
+	} catch (error) {
+		console.log(error);
+		res.status(500).json({ error: error.message });
+	}
+};

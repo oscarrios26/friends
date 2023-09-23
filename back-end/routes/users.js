@@ -25,5 +25,6 @@ router.delete("/users/:id/post/:postId", controllers.deleteUserPost);
 
 // // user bio routes
 router.get("/users/:id/bio", controllers.getUserBio);
+router.put("/users/:id", controllers.updateUserBio);
 
 export default router;
