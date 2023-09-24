@@ -33,9 +33,6 @@ const User = new Schema(
 			city: {
 				type: String,
 			},
-			hobbies: {
-				type: [String],
-			},
 		},
 		roles: {
 			type: [String],
