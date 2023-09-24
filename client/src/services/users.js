@@ -50,11 +50,12 @@ export const verifyUser = async () => {
 	return false;
 };
 
-// export const getUserProduct = async (userId, productId) => {
-//   try {
-//     const response = await api.get(`/users/${userId}/products/${productId}`)
-//     return response.data
-//   } catch (error) {
-//     throw error
-//   }
-// }
+export const updateUserBio = async (userId, body) => {
+	try {
+		const res = await api.put(`/users/${userId}/`, body);
+		return res.data;
+	} catch (error) {
+		console.log(error);
+		throw error;
+	}
+};

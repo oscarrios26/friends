@@ -1,6 +1,6 @@
 import "./ProfilePicture.css";
-// import { updateUserPost } from "../../services/posts";
 import Avatar from "@mui/material/Avatar";
+import { updateUserBio } from "../../services/users";
 
 export default function ProfilePicture({ user }) {
 	console.log(user);
@@ -20,13 +20,15 @@ export default function ProfilePicture({ user }) {
 		const file = e.target.files[0];
 		const base64 = await convertToBase64(file);
 		const postObject = {
-			profile_pic: base64,
+			bio: {
+				profile_pic: base64,
+			},
 		};
-		// await updateUserPost(user.id, postObject);
+		await updateUserBio(user.id, postObject);
 	};
 	return (
 		<div>
-			<form action="post" enctype="multipart/form-data">
+			<form enctype="multipart/form-data">
 				<label for="profile-pic-input">
 					<Avatar src="/broken-image.jpg" className="default-avatar" />
 				</label>
