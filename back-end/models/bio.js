@@ -4,23 +4,10 @@ const Schema = mongoose.Schema;
 const Bio = new Schema(
 	{
 		profilePic: { type: String },
-		relationshipStatus: {
-			type: [String],
-			enum: [
-				"single",
-				"In a relationship",
-				"Engaged",
-				"Married",
-				"Widowed",
-				"Separated",
-				"Divorced",
-			],
-			default: ["single"],
-		},
+		relationshipStatus: { type: String },
 		city: { type: String },
 		userId: {
-			userId: { type: Schema.Types.ObjectId, ref: "users" },
-			require: true,
+			userId: { type: Schema.Types.ObjectId, ref: "users", require: true },
 		},
 	},
 	{ timestamps: true }
