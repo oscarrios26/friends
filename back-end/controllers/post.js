@@ -2,10 +2,7 @@ import Post from "../models/post.js";
 
 export const getPosts = async (req, res) => {
 	try {
-		const posts = await Post.find().populate({
-			path: "userId",
-			populate: { path: "posts" },
-		});
+		const posts = await Post.find().populate("userId");
 		res.json(posts);
 	} catch (error) {
 		console.log(error.message);
@@ -52,6 +49,20 @@ export const deletePost = async (req, res) => {
 			return res.status(200).send("Post deleted");
 		}
 		throw new Error("Post not found");
+	} catch (error) {
+		console.log(error.message);
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const getUserPosts = async (req, res) => {
+	try {
+		const { userId } = req.params;
+		const posts = await Post.find({ userId: userId }).exec();
+		if (posts) {
+			return res.json(posts);
+		}
+		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
 		console.log(error.message);
 		res.status(500).json({ error: error.message });

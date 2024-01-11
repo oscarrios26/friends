@@ -17,22 +17,13 @@ const User = new Schema(
 		},
 		username: {
 			type: String,
-			require: [true, "can't be blank"],
+			require: true,
 		},
 		email: {
 			type: String,
 			required: true,
 			match: /.+\@.+\..+/,
 			unique: true,
-		},
-		posts: [{ type: Schema.Types.ObjectId, ref: "posts1" }],
-		bio: {
-			profile_pic: {
-				type: String,
-			},
-			city: {
-				type: String,
-			},
 		},
 		roles: {
 			type: [String],
@@ -45,7 +36,7 @@ const User = new Schema(
 			select: false,
 		},
 	},
-	{ timestamps: true, toJSON: { virtuals: true } }
+	{ timestamps: true }
 );
 
 export default mongoose.model("users", User);

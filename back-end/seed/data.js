@@ -23,10 +23,12 @@ const insertData = async () => {
 		{
 			userId: user1,
 			post_msg: "Hello there this is my first post lol.",
+			date: "01/10/2024",
 		},
 		{
 			userId: user1,
 			post_msg: "Hello there this is my second post lol.",
+			date: "01/09/2024",
 		},
 	];
 
