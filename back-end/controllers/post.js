@@ -5,7 +5,6 @@ export const getPosts = async (req, res) => {
 		const posts = await Post.find().populate("userId");
 		res.json(posts);
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -19,7 +18,6 @@ export const getPost = async (req, res) => {
 		}
 		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -30,7 +28,6 @@ export const createPost = async (req, res) => {
 		await post.save();
 		res.status(201).json(post);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -50,7 +47,6 @@ export const deletePost = async (req, res) => {
 		}
 		throw new Error("Post not found");
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -64,7 +60,6 @@ export const getUserPosts = async (req, res) => {
 		}
 		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };

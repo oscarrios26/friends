@@ -6,10 +6,9 @@ const Bio = new Schema(
 		profilePic: { type: String },
 		relationshipStatus: { type: String },
 		city: { type: String },
-		userId: {
-			userId: { type: Schema.Types.ObjectId, ref: "users", require: true },
-		},
+		userId: { type: String, require: true },
 	},
+	{ collection: "bio" },
 	{ timestamps: true }
 );
 

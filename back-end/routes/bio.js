@@ -3,7 +3,7 @@ import * as controllers from "../controllers/bio.js";
 
 const router = Router();
 
-router.get("/bio/:userId", controllers.getUser);
+router.get("/bio/user/:userId", controllers.getUserBio);
 router.get("/bio/:id", controllers.getBio);
 router.post("/bio", controllers.createBio);
 router.put("/bio/:id", controllers.updateBio);

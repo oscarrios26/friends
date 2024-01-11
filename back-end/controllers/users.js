@@ -35,7 +35,6 @@ export const signUp = async (req, res) => {
 		const token = jwt.sign(payload, TOKEN_KEY);
 		res.status(201).json({ token });
 	} catch (error) {
-		console.log(error.message);
 		res.status(400).json({ error: error.message });
 	}
 };
@@ -64,7 +63,6 @@ export const signIn = async (req, res) => {
 			res.status(401).send("Invalid Credentials");
 		}
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -77,7 +75,6 @@ export const verify = async (req, res) => {
 			res.json(payload);
 		}
 	} catch (error) {
-		console.log(error.message);
 		res.status(401).send("Not Authorized");
 	}
 };
@@ -87,7 +84,6 @@ export const getUsers = async (req, res) => {
 		const users = await User.find();
 		res.json(users);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -97,7 +93,6 @@ export const getUser = async (req, res) => {
 		const user = await User.findById(req.params.id);
 		res.json(user);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -113,7 +108,6 @@ export const updateUser = async (req, res) => {
 			throw new Error(`User ${req.params.id} does not exist!`);
 		}
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -127,7 +121,6 @@ export const deleteUser = async (req, res) => {
 		}
 		throw new Error("User not found");
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };

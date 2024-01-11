@@ -1,5 +1,4 @@
 import Bio from "../models/bio.js";
-import User from "../models/user.js";
 
 export const getBio = async (req, res) => {
 	try {
@@ -10,7 +9,6 @@ export const getBio = async (req, res) => {
 		}
 		res.status(404).json({ message: "Bio not found!" });
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -21,7 +19,6 @@ export const createBio = async (req, res) => {
 		await bio.save();
 		res.status(201).json(bio);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -41,21 +38,21 @@ export const deleteBio = async (req, res) => {
 		}
 		throw new Error("Bio not found");
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
 
-export const getUser = async (req, res) => {
+export const getUserBio = async (req, res) => {
 	try {
 		const { userId } = req.params;
-		const user = await User.find({ _id: userId }).exec();
-		if (user) {
-			return res.json(user);
+		const bio = await Bio.find({
+			userId: userId,
+		}).exec();
+		if (bio) {
+			return res.json(bio);
 		}
-		res.status(404).json({ message: "User not found!" });
+		res.status(404).json({ message: "Bio not found!" });
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
