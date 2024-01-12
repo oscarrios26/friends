@@ -54,7 +54,7 @@ export const deletePost = async (req, res) => {
 export const getUserPosts = async (req, res) => {
 	try {
 		const { userId } = req.params;
-		const posts = await Post.find({ userId: userId }).exec();
+		const posts = await Post.find({ userId: userId });
 		if (posts) {
 			return res.json(posts);
 		}

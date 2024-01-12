@@ -24,9 +24,18 @@ export const createBio = async (req, res) => {
 };
 
 export const updateBio = async (req, res) => {
-	const { id } = req.params;
-	const bio = await Bio.findByIdAndUpdate(id, req.body, { new: true });
-	res.status(200).json(bio);
+	try {
+		if (await Bio.findById(req.params.id)) {
+			const bio = await Bio.findByIdAndUpdate(req.params.id, req.body, {
+				new: true,
+			});
+			res.status(200).json(bio);
+		} else {
+			throw new Error(`Bio ${req.params.id} does not exist!`);
+		}
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
 };
 
 export const deleteBio = async (req, res) => {
@@ -47,7 +56,7 @@ export const getUserBio = async (req, res) => {
 		const { userId } = req.params;
 		const bio = await Bio.find({
 			userId: userId,
-		}).exec();
+		});
 		if (bio) {
 			return res.json(bio);
 		}
