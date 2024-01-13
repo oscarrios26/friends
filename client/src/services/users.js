@@ -49,13 +49,3 @@ export const verifyUser = async () => {
 	}
 	return false;
 };
-
-export const updateUserBio = async (userId, body) => {
-	try {
-		const res = await api.put(`/users/${userId}/`, body);
-		return res.data;
-	} catch (error) {
-		console.log(error);
-		throw error;
-	}
-};

@@ -1,6 +1,5 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
 import User from "../models/user.js";
 import { SALT_ROUNDS, TOKEN_KEY } from "../config.js";
 

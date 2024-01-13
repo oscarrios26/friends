@@ -1,54 +1,52 @@
 import "./LogIn.css";
 import { useState } from "react";
 import { signIn } from "../../services/users";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-
-export default function LogIn({ setUser }) {
-	const navigate = useNavigate();
-	const [credentials, setCredentials] = useState({
-		email: "",
-		password: "",
-		isError: false,
-		errorMsg: "",
-	});
-
-	const handleChange = (e) => {
-		setCredentials({
-			...credentials,
-			[e.target.name]: e.target.value,
-		});
-	};
-
+import { Link, useNavigate } from "react-router-dom";
+import jwtDecode from "jwt-decode";
+export default function LogIn({ setUser, setRerender }) {
+  const navigate = useNavigate();
+  
+    const [form, setForm] = useState({
+    email: '',
+    password: '',
+    isError: false,
+    errorMsg: '',
+    })
+  
+  const handleChange = (event) => {
+    setForm({
+      ...form,
+      [event.target.name]: event.target.value,
+    })
+  }
 	const onSignIn = async (event) => {
 		event.preventDefault();
-		try {
-			const user = await signIn(credentials);
-			setUser(user);
-			localStorage.setItem("user", JSON.stringify(user));
+		try { 
+      const token = await signIn(form);
+      setUser(token);
 			navigate("/home");
-		} catch (error) {
-			console.error(error);
-			setUser({
-				isError: true,
-				errorMsg: "Invalid Credentials",
-				email: "",
-				password: "",
-			});
+    } catch (error) {
+			setForm({
+        isError: true,
+        errorMsg: 'Invalid Credentials',
+        email: '',
+        password: '',
+      })
 		}
 	};
-	const { email, password } = credentials;
 
 	return (
 		<div className="flex-container">
 			<div className="flex-form-container">
-				<span className="login-title">Log in</span>
-				<form className="login-form" onSubmit={onSignIn}>
+        <span className="login-title">Log in</span>
+        {form.isError === true ? <span className="errorMsg">{form.errorMsg}</span> : null }
+        
+        <form className="login-form" onSubmit={onSignIn}>
 					<input
 						type="text"
 						placeholder="email"
 						className="text"
-						value={email}
+						value={form.email}
 						name="email"
 						onChange={handleChange}
 					/>
@@ -56,7 +54,7 @@ export default function LogIn({ setUser }) {
 						type="text"
 						placeholder="password"
 						className="text"
-						value={password}
+						value={form.password}
 						name="password"
 						onChange={handleChange}
 					/>
