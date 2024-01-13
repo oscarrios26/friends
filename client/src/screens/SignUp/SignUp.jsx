@@ -11,7 +11,6 @@ export default function LogIn({ setUser }) {
 		first_name: "",
 		last_name: "",
 		birthday: "",
-		username: "",
 		isError: false,
 		errorMsg: "",
 	});
@@ -32,53 +31,48 @@ export default function LogIn({ setUser }) {
 			setUser(user);
 			navigate("/home");
 		} catch (error) {
-			console.error(error);
-			setUser({
+			setCredentials({
 				isError: true,
-				errorMsg: "Invalid Credentials",
+				errorMsg: "This email address has been taken. Do you already have an account?",
 				email: "",
 				password: "",
 			});
 		}
 	};
-	const { email, password, first_name, last_name, birthday, username } =
+	const { email, password, first_name, last_name, birthday } =
 		credentials;
 
 	return (
 		<div className="flex-container">
 			<div className="signup-container">
-				<span className="signup-title">Sign up</span>
+        <span className="signup-title">Sign up</span>
+        {credentials.isError === true ? <span className="emailMsg">{credentials.errorMsg}</span> : <span className="emailMsg"></span>  }
 				<form className="flex-form-signup" onSubmit={onSignUp}>
 					<input
 						type="text"
-						placeholder="first Name"
+						placeholder="First Name"
 						className="su-text"
 						value={first_name}
-						name="first_name"
+            name="first_name"
+            required
 						onChange={handleChange}
 					/>
 					<input
 						type="text"
-						placeholder="last Name"
+						placeholder="Last Name"
 						className="su-text"
 						value={last_name}
-						name="last_name"
+            name="last_name"
+            required
 						onChange={handleChange}
-					/>
-					<input
-						type="date"
-						placeholder="birthday"
-						className="su-text"
-						value={birthday}
-						name="birthday"
-						onChange={handleChange}
-					/>
-					<input
+          />
+          <input
 						type="text"
-						placeholder="username"
+						placeholder="password"
 						className="su-text"
-						value={username}
-						name="username"
+						value={password}
+            name="password"
+            required
 						onChange={handleChange}
 					/>
 					<input
@@ -86,15 +80,18 @@ export default function LogIn({ setUser }) {
 						placeholder="email"
 						className="su-text"
 						value={email}
-						name="email"
+            name="email"
+            required
 						onChange={handleChange}
-					/>
+          />
+          <span className="birthday">Birthday:</span>
 					<input
-						type="text"
-						placeholder="password"
+						type="date"
+						placeholder="birthday"
 						className="su-text"
-						value={password}
-						name="password"
+						value={birthday}
+            name="birthday"
+            required
 						onChange={handleChange}
 					/>
 					<button className="signup-btn">Sign Up</button>

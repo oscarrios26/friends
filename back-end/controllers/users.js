@@ -9,11 +9,9 @@ exp.setDate(today.getDate() + 30);
 
 export const signUp = async (req, res) => {
 	try {
-		const { username, email, password, first_name, last_name, birthday } =
-			req.body;
+		const { email, password, first_name, last_name, birthday } = req.body;
 		const password_digest = await bcrypt.hash(password, SALT_ROUNDS);
 		const user = new User({
-			username,
 			email,
 			password_digest,
 			first_name,
@@ -25,7 +23,9 @@ export const signUp = async (req, res) => {
 
 		const payload = {
 			id: user._id,
-			username: user.username,
+			first_name: user.first_name,
+			last_name: user.last_name,
+			birthday: user.birthday,
 			email: user.email,
 			roles: user.roles,
 			exp: parseInt(exp.getTime() / 1000),
@@ -50,7 +50,6 @@ export const signIn = async (req, res) => {
 				first_name: user.first_name,
 				last_name: user.last_name,
 				birthday: user.birthday,
-				username: user.username,
 				email: user.email,
 				roles: user.roles,
 				exp: parseInt(exp.getTime() / 1000),

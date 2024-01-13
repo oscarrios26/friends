@@ -2,7 +2,6 @@ import "./LogIn.css";
 import { useState } from "react";
 import { signIn } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
-import jwtDecode from "jwt-decode";
 export default function LogIn({ setUser, setRerender }) {
   const navigate = useNavigate();
   
@@ -39,15 +38,15 @@ export default function LogIn({ setUser, setRerender }) {
 		<div className="flex-container">
 			<div className="flex-form-container">
         <span className="login-title">Log in</span>
-        {form.isError === true ? <span className="errorMsg">{form.errorMsg}</span> : null }
-        
+        {form.isError === true ? <span className="errorMsg">{form.errorMsg}</span> : <span className="errorMsg"></span>  }
         <form className="login-form" onSubmit={onSignIn}>
 					<input
 						type="text"
 						placeholder="email"
 						className="text"
 						value={form.email}
-						name="email"
+            name="email"
+            required
 						onChange={handleChange}
 					/>
 					<input
@@ -55,7 +54,8 @@ export default function LogIn({ setUser, setRerender }) {
 						placeholder="password"
 						className="text"
 						value={form.password}
-						name="password"
+            name="password"
+            required
 						onChange={handleChange}
 					/>
 					<button className="login-btn">Log In</button>

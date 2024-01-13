@@ -38,3 +38,13 @@
   font-size: 40px;
   padding-top: 30px;
 }
+
+.birthday{
+  margin: 0 auto;
+}
+
+.emailMsg{
+  color: red;
+  height: 10px;
+  margin-top: 10px;
+}
