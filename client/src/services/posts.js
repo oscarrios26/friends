@@ -9,16 +9,25 @@ export const createPost = async (post) => {
 	}
 };
 
-export const getPost = async (userId) => {
+export const getPosts = async (userId) => {
 	try {
-		const response = await api.get(`/posts/${userId}`);
+		const response = await api.get(`/posts/user/${userId}`);
 		return response.data;
 	} catch (error) {
 		throw error;
 	}
 };
 
-export const deleteUserPost = async (id) => {
+export const getPost = async (id) => {
+	try {
+		const response = await api.get(`/posts/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const deletePost = async (id) => {
 	try {
 		const response = await api.delete(`/posts/${id}`);
 		return response.data;
@@ -30,15 +39,6 @@ export const deleteUserPost = async (id) => {
 export const putPost = async (id, newPost) => {
 	try {
 		const response = await api.put(`/posts/${id}`, newPost);
-		return response.data;
-	} catch (error) {
-		throw error;
-	}
-};
-
-export const getUserPosts = async (userId) => {
-	try {
-		const response = await api.get(`/posts/user/${userId}`);
 		return response.data;
 	} catch (error) {
 		throw error;

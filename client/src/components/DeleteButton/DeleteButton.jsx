@@ -1,15 +1,14 @@
 import "./DeleteButton.css"
-import {deleteUserPost} from "../../services/posts.js"
+import {deletePost} from "../../services/posts.js"
 
-export default function DeleteButton(props) {
+export default function DeleteButton({postId, setTrigger}) {
 
   const handleClick = async () => {
     try {
-      const response = await deleteUserPost(props.userId, props.postId)
-      props.setTrigger((prev)=>!prev)
-      return response
+      const resp = await deletePost(postId)
+      setTrigger((prev)=>!prev)
+      return resp
     } catch (error) {
-      console.log(error)
       return error
     }
   }

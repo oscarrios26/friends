@@ -7,7 +7,7 @@ const authenticatedOptions = (
 	</NavLink>
 );
 
-export default function Nav(props) {
+export default function Nav(user) {
 	return (
 		<nav>
 			<div className="nav-container">
@@ -17,7 +17,7 @@ export default function Nav(props) {
 					</NavLink>
 					<input type="text" className="searchbar" />
 				</div>
-				{props.user ? authenticatedOptions : null}
+				{user ? authenticatedOptions : null}
 			</div>
 		</nav>
 	);

@@ -1,9 +1,16 @@
 import "./LogIn.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signIn } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
-export default function LogIn({ setUser, setRerender }) {
+export default function LogIn({ setUser }) {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const signOut = () => {
+      navigate("/sign-out")
+    }
+    signOut()
+  }, [])
   
     const [form, setForm] = useState({
     email: '',
