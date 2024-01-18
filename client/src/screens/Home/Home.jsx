@@ -35,9 +35,8 @@ export default function Home({ user }) {
 				<main className="flex-container-card">
 					<div className="card-container">
 						<PostForm
-							usr={user.id}
+							userId={user.id}
 							setTrigger={setTrigger}
-							imgUrl={user.first_name}
 						/>
 					</div>
 					{posts.map((post) => (
@@ -59,7 +58,6 @@ export default function Home({ user }) {
 								<EditButton
 									postId={post._id}
 									post={post.post_msg}
-									userId={post.userId._id}
 									setTrigger={setTrigger}
 								/>
 							</div>

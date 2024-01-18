@@ -1,26 +1,26 @@
 import "./EditButton.css";
 import { useState } from "react";
 import Modal from "react-modal";
-import { putPost } from "../../services/posts";
-export default function EditButton({ postId, post, userId, setTrigger }) {
+import { editPost } from "../../services/posts";
+export default function EditButton({ postId, post, setTrigger }) {
+  
 	Modal.setAppElement("#root");
 
 	const [openModal, setOpenModal] = useState(false);
-	const [editPost, setEditPost] = useState({
+  const [newPost, setNewPost] = useState({
 		post_msg: post,
 	});
 
 	const handleChange = (e) => {
-		setEditPost({
-			// ...editPost,
+		setNewPost({
 			[e.target.name]: e.target.value,
 		});
 	};
 
 	const handleClick = async () => {
 		setOpenModal(!openModal);
-		const updatedPost = await putPost(userId, postId, editPost);
-		setEditPost(updatedPost);
+		const updatedPost = await editPost(postId, newPost);
+		setNewPost(updatedPost);
 		setTrigger((prev) => !prev);
 	};
 
@@ -37,7 +37,7 @@ export default function EditButton({ postId, post, userId, setTrigger }) {
 						<textarea
 							className="edit-textarea"
 							autoFocus
-							value={editPost.post_msg}
+							value={newPost.post_msg}
 							name="post_msg"
 							onChange={handleChange}
 						/>

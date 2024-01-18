@@ -3,12 +3,13 @@ import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
 import Modal from "react-modal";
 
-export default function PostForm(props) {
+export default function PostForm({userId, setTrigger}) {
 	const [post_msg, setPost_Msg] = useState("");
 	const [openModal, setOpenModal] = useState(false);
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
-	const [postImage, setPostImage] = useState({});
+  const [postImage, setPostImage] = useState({});
+  
 	Modal.setAppElement("#root");
 
 	function convertToBase64(file) {
@@ -53,16 +54,18 @@ export default function PostForm(props) {
 		e.preventDefault();
 		const postObject = {
 			post_msg,
-			userId: props.usr,
+			userId: userId,
 			date: dateTime,
 			myFile: postImage.myFile,
 		};
-		await createPost(props.usr, postObject);
+		await createPost(postObject);
 		setPost_Msg("");
 		setOpenModal(!openModal);
-		props.setTrigger((prev) => !prev);
+		setTrigger((prev) => !prev);
 	};
 
+  
+  
 	return (
 		<>
 			<div className="input-post-div">

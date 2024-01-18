@@ -34,11 +34,15 @@ export const createPost = async (req, res) => {
 
 export const updatePost = async (req, res) => {
 	try {
-		if (await findById(req.params.id)) {
-			const post = await Post.findByIdAndUpdate(req.params.id, req.body, {
-				new: true,
-			});
-			res.status(200).json(post);
+		if (await Post.findById(req.params.id)) {
+			const updatedPost = await Post.findByIdAndUpdate(
+				req.params.id,
+				req.body,
+				{
+					new: true,
+				}
+			);
+			res.status(200).json(updatedPost);
 		} else {
 			throw new Error(`Post ${req.params.id} does not exist!`);
 		}

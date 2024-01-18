@@ -1,23 +1,26 @@
 import "./LogIn.css";
 import { useState, useEffect } from "react";
-import { signIn } from "../../services/users";
+import { signIn, signOut } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
-export default function LogIn({ setUser }) {
-  const navigate = useNavigate();
 
-  useEffect(() => {
-    const signOut = () => {
-      navigate("/sign-out")
-    }
-    signOut()
-  }, [])
-  
-    const [form, setForm] = useState({
+export default function LogIn({ setUser }) {
+
+  const [form, setForm] = useState({
     email: '',
     password: '',
     isError: false,
     errorMsg: '',
     })
+  
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const signOutt = async() => {
+      await signOut();
+    }
+    signOutt()
+  }, [])
   
   const handleChange = (event) => {
     setForm({
@@ -25,6 +28,7 @@ export default function LogIn({ setUser }) {
       [event.target.name]: event.target.value,
     })
   }
+  
 	const onSignIn = async (event) => {
 		event.preventDefault();
 		try { 
@@ -68,7 +72,7 @@ export default function LogIn({ setUser }) {
 					<button className="login-btn">Log In</button>
 				</form>
 				<div className="sign-up-div">
-					Don't have an account? <Link to={`/sign-up`}> Sign up</Link>
+					Don't have an account? <Link to={`/sign-up`} className="sign-up-btn"> Sign up</Link>
 				</div>
 			</div>
 		</div>

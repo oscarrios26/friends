@@ -6,19 +6,32 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
-import ProfilePicture from "../../components/ProfilePicture/ProfilePicture";
+import { getBio } from "../../services/bio";
 
 export default function Profile({ user }) {
-	const [posts, setPosts] = useState([]);
-	const [trigger, setTrigger] = useState(false);
+  const [posts, setPosts] = useState([]);
+  const [bio, setBio] = useState([])
+  const [trigger, setTrigger] = useState(false);
+  
+  useEffect(() => {
+    const fetchBio = async () => {
+      const bioResp = await getBio(user.id)
+      setBio(bioResp)
+      console.log(bio)
+		};
+		fetchBio();
+	}, []);
 
 	useEffect(() => {
-		const fetchPosts = async () => {
-			const resp = await getPosts(user.id);
-			setPosts(resp.reverse());
+    const fetchPosts = async () => {
+      const resp = await getPosts(user.id);
+      setPosts(resp.reverse());
 		};
 		fetchPosts();
-	}, [user, trigger]);
+  }, [user, trigger]);
+  
+
+	
 
 	return (
 		<Layout user={user}>
@@ -28,13 +41,14 @@ export default function Profile({ user }) {
 						<span className="profile-user-span">
               {user && user && user.first_name}
             </span>
-            Update profile picture
-						{/* <ProfilePicture user={user}  /> */}
+            <span>
+              
+            </span>
 					</div>
 				</aside>
 				<main className="flex-container-card-profile">
 					<div className="card-container">
-						<PostForm usr={user.id} setTrigger={setTrigger} />
+						<PostForm userId={user.id} setTrigger={setTrigger} />
 					</div>
 					{posts.map((post) => (
 						<div className="card">

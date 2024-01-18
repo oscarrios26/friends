@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function SignOut({ setUser }) {
 	const navigate = useNavigate();
+
 	useEffect(() => {
 		const signOutUser = async () => {
 			await signOut();

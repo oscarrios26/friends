@@ -36,7 +36,7 @@ export const deletePost = async (id) => {
 	}
 };
 
-export const putPost = async (id, newPost) => {
+export const editPost = async (id, newPost) => {
 	try {
 		const response = await api.put(`/posts/${id}`, newPost);
 		return response.data;
