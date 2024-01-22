@@ -4,8 +4,8 @@ import { verifyUser } from "./services/users";
 import LogIn from "./screens/LogIn/LogIn";
 import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
-import SignOut from "./components/SignOut/SignOut";
 import Profile from "./screens/Profile/Profile";
+import SignOut from "./components/SignOut/SignOut";
 
 function App() {
 	const [user, setUser] = useState({});

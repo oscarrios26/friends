@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 export default function LogIn({ setUser }) {
 
-  const [form, setForm] = useState({
+  const [credentials, setCredentials] = useState({
     email: '',
     password: '',
     isError: false,
@@ -23,8 +23,8 @@ export default function LogIn({ setUser }) {
   }, [])
   
   const handleChange = (event) => {
-    setForm({
-      ...form,
+    setCredentials({
+      ...credentials,
       [event.target.name]: event.target.value,
     })
   }
@@ -32,11 +32,11 @@ export default function LogIn({ setUser }) {
 	const onSignIn = async (event) => {
 		event.preventDefault();
 		try { 
-      const token = await signIn(form);
-      setUser(token);
+      const payload = await signIn(credentials);
+      setUser(payload);
 			navigate("/home");
     } catch (error) {
-			setForm({
+			setCredentials({
         isError: true,
         errorMsg: 'Invalid Credentials',
         email: '',
@@ -46,33 +46,33 @@ export default function LogIn({ setUser }) {
 	};
 
 	return (
-		<div className="flex-container">
+		<div className="sign-in-flex-container">
 			<div className="flex-form-container">
-        <span className="login-title">Log in</span>
-        {form.isError === true ? <span className="errorMsg">{form.errorMsg}</span> : <span className="errorMsg"></span>  }
-        <form className="login-form" onSubmit={onSignIn}>
+        <span className="log-in-title">Log in</span>
+        {credentials.isError === true ? <span className="error-msg">{credentials.errorMsg}</span> : <span className="error-msg"></span>  }
+        <form className="log-in-form" onSubmit={onSignIn}>
 					<input
-						type="text"
+						type="email"
 						placeholder="email"
-						className="text"
-						value={form.email}
+						className="sign-in-text"
+						value={credentials.email}
             name="email"
             required
 						onChange={handleChange}
 					/>
 					<input
-						type="text"
+						type="password"
 						placeholder="password"
-						className="text"
-						value={form.password}
+						className="sign-in-text"
+						value={credentials.password}
             name="password"
             required
 						onChange={handleChange}
 					/>
-					<button className="login-btn">Log In</button>
+					<button className="log-in-btn">Log In</button>
 				</form>
 				<div className="sign-up-div">
-					Don't have an account? <Link to={`/sign-up`} className="sign-up-btn"> Sign up</Link>
+					Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
 				</div>
 			</div>
 		</div>
