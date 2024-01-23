@@ -3,6 +3,7 @@
   background-color: #fff;
   margin-right: 5px;
 }
+
 .edit-button:hover{
   opacity: 0.5;
 }
@@ -11,7 +12,7 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 400px;
+  width: 500px;
   height: 500px;
   display: flex;
   flex-direction: column;
@@ -24,6 +25,11 @@
   transform: translate(-50%, -50%)
 }
 
+.edit-post-title{
+  font-size: 30px;
+  font-weight: 600;
+}
+
 .edit-textarea{
   height: 350px;
   min-width: 95%;
@@ -33,13 +39,9 @@
 }
 
 .edit-btn{
-  margin-top: 20px;
-  width: 90%;
   background-color: blue;
-  color: #fff;
-}
-
-.edit-post-span{
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  border-radius: 1000px;
+  padding: 5px 20px;
 }

@@ -29,10 +29,9 @@ export default function EditButton({ postId, post, setTrigger }) {
 			<button className="edit-button" onClick={() => setOpenModal(!openModal)}>
 				<i class="fa fa-edit"></i>
 			</button>
-			<Modal isOpen={openModal} className="parent-container">
-				<div>
+			<Modal isOpen={openModal} className="modal-container">
 					<div className="edit-form-container">
-						<span className="edit-post-span">Edit Post</span>
+						<span className="edit-post-title">Edit Post</span>
 						<hr width="95%" />
 						<textarea
 							className="edit-textarea"
@@ -45,7 +44,6 @@ export default function EditButton({ postId, post, setTrigger }) {
 							Save
 						</button>
 					</div>
-				</div>
 			</Modal>
 		</div>
 	);
