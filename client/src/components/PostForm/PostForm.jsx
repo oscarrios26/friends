@@ -5,7 +5,7 @@ import Modal from "react-modal";
 
 export default function PostForm({ userId, setTrigger }) {
   
-	const [post_msg, setPost_Msg] = useState("");
+	const [postMsg, setPostMsg] = useState("");
 	const [openModal, setOpenModal] = useState(false);
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
@@ -38,13 +38,12 @@ export default function PostForm({ userId, setTrigger }) {
 	let dateTime = date + " " + time;
 
 	const handleChange = (e) => {
-		setPost_Msg(e.target.value);
+		setPostMsg(e.target.value);
 	};
 
 	const handleInputFile = async (e) => {
 		setSelectedImage(e.target.files[0]);
 		const file = e.target.files[0];
-		console.log(file);
 		const base64 = await convertToBase64(file);
 		setPostImage({ myFile: base64 });
 	};
@@ -52,13 +51,13 @@ export default function PostForm({ userId, setTrigger }) {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		const postObject = {
-			post_msg,
+			postMsg,
 			userId: userId,
 			date: dateTime,
 			myFile: postImage.myFile,
 		};
 		await createPost(postObject);
-		setPost_Msg("");
+		setPostMsg("");
 		setOpenModal(!openModal);
 		setTrigger((prev) => !prev);
 	};
@@ -86,7 +85,7 @@ export default function PostForm({ userId, setTrigger }) {
               <hr width="95%" />
               <textarea
                 className="post-textarea"
-                value={post_msg}
+                value={postMsg}
                 name="post_msg"
                 onChange={handleChange}
                 autoFocus />
