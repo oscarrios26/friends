@@ -54,7 +54,7 @@ export default function LogIn({ setUser }) {
     }
     } 
 
-	return (
+  return (
 		<div className="sign-up-flex-container">
 			<div className="form-container">
         <span className="sign-up-title">Sign up</span>
@@ -80,7 +80,7 @@ export default function LogIn({ setUser }) {
           />
           <input
 						type="password"
-						placeholder="password"
+						placeholder="Password"
 						className="sign-up-text"
 						value={credentials.password}
             name="password"
@@ -91,7 +91,7 @@ export default function LogIn({ setUser }) {
 					/>
 					<input
 						type="email"
-						placeholder="email"
+						placeholder="Email"
 						className="sign-up-text"
 						value={credentials.email}
             name="email"
@@ -114,6 +114,6 @@ export default function LogIn({ setUser }) {
 					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
 				</div>
 			</div>
-		</div>
+      </div>
 	);
 }

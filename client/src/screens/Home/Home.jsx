@@ -29,7 +29,94 @@ export default function Home({ user }) {
 					<span className="user-span">
 						{user && (
 							<Link to={`/profile/${user.id}`}>{user && user.first_name}</Link>
-						)}
+            )}
+           
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+         
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+         
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+         
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+         
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+         
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+          
+            <br />hsajkfhjksafhkjfhdjkf
+            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+      
 					</span>
 				</aside>
 				<main className="flex-container-card">
@@ -68,7 +155,8 @@ export default function Home({ user }) {
 							</div>
 						</div>
 					))}
-				</main>
+        </main>
+        <span className="hi"></span>
 			</div>
 		</Layout>
 	);

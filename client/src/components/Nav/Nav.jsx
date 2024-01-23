@@ -9,16 +9,14 @@ const authenticatedOptions = (
 
 export default function Nav(user) {
 	return (
-		<nav>
-			<div className="nav-container">
-				<div className="nav-flex">
+		<nav className="nav-container">
+				<div className="home-container">
 					<NavLink to="/home" className="logo">
 						friends
 					</NavLink>
 					<input type="text" className="searchbar" />
 				</div>
 				{user ? authenticatedOptions : null}
-			</div>
 		</nav>
 	);
 }

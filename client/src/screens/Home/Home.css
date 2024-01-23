@@ -1,15 +1,11 @@
 .center-container{
 display: flex;
-max-width: 1200px;
-min-width: 800px;
-margin: 0 auto;
 }
 
 .flex-container-card{
   display: flex;
   flex-direction: column;
-  min-width: 700px;
-  margin: 0 auto;
+  width:35%
 }
 
 .card-container{
@@ -34,8 +30,8 @@ img{
   border-radius: 50px;
 }
 
-.profile-pic:hover{
-  opacity: 0.5;
+.profile-pic{
+  cursor: pointer;
 }
 
 .user-pic{
@@ -55,7 +51,7 @@ top:-10px
 }
 
 .username:hover{
-  opacity: 0.5;
+  text-decoration: underline;
 }
 
 .timestamp{
@@ -77,15 +73,22 @@ font-size: 10px;
 }
 
 .user-data-div{
+  background-color: 	
+  rgb(240, 242, 245);
   display: flex;
   justify-content: center;
-  font-size: 20px;
- padding-top: 100px;
-  justify-content: end;
+  width: 32.5%;
+ overflow-x: scroll;
+  height: 500px;
+  margin-top: 100px;
+  overflow-y: scroll;
+ 
+  border-radius: 30px;
 }
 
 .user-span{
-  margin-top: 100px;
+  /* background-color: red; */
+  width: 300px;
 }
 
 .post-image{
@@ -95,4 +98,8 @@ font-size: 10px;
   object-fit: cover;
   aspect-ratio: auto;
   padding-bottom: 40px;
+}
+
+.hi{
+  width: 32.5
 }
