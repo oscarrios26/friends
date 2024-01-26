@@ -7,6 +7,7 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
+import AWS from 'aws-sdk'
 
 export default function Home({ user }) {
 	const [posts, setPosts] = useState([]);
@@ -21,6 +22,8 @@ export default function Home({ user }) {
 		
 	},[user.id, trigger]);
 
+  
+  
 
 	return (
 		<Layout user={user}>
@@ -30,13 +33,10 @@ export default function Home({ user }) {
 						{user && (
 							<Link to={`/profile/${user.id}`}>{user && user.first_name}</Link>
             )}
-           
             <br />hsajkfhjksafhkjfhdjkf
             <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
             <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
+            <br />hdjkfhdjkfhdjkfhdjkfhdkj
             <br />hsajkfhjksafhkjfhdjkf
             <br />hdjkfhdjkfhdjkfhdjkfhdkjh
             <br />hsajkfhjksafhkjfhdjkf
@@ -44,79 +44,6 @@ export default function Home({ user }) {
             <br />hsajkfhjksafhkjfhdjkf
             <br />hdjkfhdjkfhdjkfhdjkfhdkjh
             <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-      
 					</span>
 				</aside>
 				<main className="main-flex-container">

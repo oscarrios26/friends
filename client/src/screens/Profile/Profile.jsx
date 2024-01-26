@@ -7,124 +7,63 @@ import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import { getBio } from "../../services/bio";
+import AWS from 'aws-sdk'
 
 export default function Profile({ user }) {
   const [posts, setPosts] = useState([]);
   const [bio, setBio] = useState([])
+  const [pictures, setPictures] = useState([])
   const [trigger, setTrigger] = useState(false);
   
-  useEffect(() => {
-    const fetchBio = async () => {
-      const bioResp = await getBio(user.id)
-      setBio(bioResp)
-      console.log(bio)
-		};
-		fetchBio();
-	}, []);
+  // useEffect(() => {
+  //   const fetchBio = async () => {
+  //     const bioResp = await getBio(user.id)
+  //     setBio(bioResp)
+  //     console.log(bio)s
+	// 	};
+	// 	fetchBio();
+	// }, [bio, user.id]);
 
-	useEffect(() => {
-    const fetchPosts = async () => {
-      const resp = await getPosts(user.id);
-      setPosts(resp.reverse());
-		};
-		fetchPosts();
-  }, [user, trigger]);
+	// useEffect(() => {
+  //   const fetchPosts = async () => {
+  //     const resp = await getPosts(user.id);
+  //     setPosts(resp.reverse());
+	// 	};
+	// 	fetchPosts();
+  // }, [user, trigger]);
   
 
-	
+
+  useEffect(() => {
+    const listObject = async () => {
+    const s3 = new AWS.S3({
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+    region: process.env.REACT_APP_REGION
+  });
+      const listParams = {
+        Bucket: 'friends-pictures',
+      }
+      let fileName = []
+      const listedObjects = await s3.listObjectsV2(listParams).promise()
+      listedObjects.Contents.forEach((file) => {
+        fileName.push(file.Key)
+        setPictures(fileName)
+      })
+      }
+      listObject()
+  },[])
 
 	return (
 		<Layout user={user}>
 			<div className="profile-flex-container">
 				<aside className="bio-div">
 					<span className="bio-span">
-           
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-         
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-          
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-      
+            {
+              pictures.map((title) => (
+                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${title}`} alt={title.Key} />
+              ))
+           }
 					</span>
 				</aside>
 				<main className="main-profile-container">

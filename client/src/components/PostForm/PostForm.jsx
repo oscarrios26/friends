@@ -2,68 +2,90 @@ import "./PostForm.css";
 import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
 import Modal from "react-modal";
+import AWS from 'aws-sdk'
+import randomstring from "randomstring";
+Modal.setAppElement("#root");
 
 export default function PostForm({ userId, setTrigger }) {
-  
+
+  const [openModal, setOpenModal] = useState(false);
 	const [postMsg, setPostMsg] = useState("");
-	const [openModal, setOpenModal] = useState(false);
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
-  const [postImage, setPostImage] = useState({});
+  const [s3file, setS3file] = useState({})
+  const [value, setValue] = useState(false);
+  const [disabledStyle, setDisabledStyle] = useState({})
+
+  useEffect(() => {
+    
+  }, [])
   
-	Modal.setAppElement("#root");
-
-	function convertToBase64(file) {
-		return new Promise((resolve, reject) => {
-			const fileReader = new FileReader();
-			fileReader.readAsDataURL(file);
-			fileReader.onload = () => {
-				resolve(fileReader.result);
-			};
-			fileReader.onerror = (error) => {
-				reject(error);
-			};
-		});
-	}
-
-	useEffect(() => {
-		if (selectedImage) {
-			setImageUrl(URL.createObjectURL(selectedImage));
-		}
-	}, [selectedImage]);
+  useEffect(() => {
+  if (selectedImage) {
+    setImageUrl(URL.createObjectURL(selectedImage));
+  }
+  }, [selectedImage]);
 
 	let today = new Date();
 	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
 	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-	let dateTime = date + " " + time;
+  let dateTime = date + " " + time;
+  
+  const hadleClick = () => {
+    setOpenModal(!openModal)
+    if (postMsg === '' && selectedImage === null) {
+      setDisabledStyle({
+      opacity : '.1'
+    })
+    setValue(!value)
+    } 
+  }
 
+  const s3 = new AWS.S3({
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+    region: process.env.REACT_APP_REGION
+  });
+ 
 	const handleChange = (e) => {
 		setPostMsg(e.target.value);
 	};
 
-	const handleInputFile = async (e) => {
-		setSelectedImage(e.target.files[0]);
-		const file = e.target.files[0];
-		const base64 = await convertToBase64(file);
-		setPostImage({ myFile: base64 });
+	const handleInputFile = (e) => {
+    setSelectedImage(e.target.files[0]);
+    const file = e.target.files[0];
+    setS3file(file)
 	};
 
 	const handleSubmit = async (e) => {
-		e.preventDefault();
-		const postObject = {
-			postMsg,
-			userId: userId,
-			date: dateTime,
-			myFile: postImage.myFile,
-		};
+    e.preventDefault();
+
+    let randomStr = randomstring.generate(20);
+    
+    if (postMsg || s3file) {
+      const postObject = {
+        post_msg:postMsg,
+        userId: userId,
+        date: dateTime,
+      };
+      const params = {
+        Bucket: 'friends-pictures',
+        Key: `${randomStr}/${userId}`,
+        Body: s3file
+      };
+    await s3.upload(params, function(error, data) {
+        if (error) {
+            throw error
+          }
+      }).promise()
+	
 		await createPost(postObject);
 		setPostMsg("");
 		setOpenModal(!openModal);
 		setTrigger((prev) => !prev);
+    }
 	};
 
-  
-  
 	return (
     <div>
       <div>
@@ -73,7 +95,7 @@ export default function PostForm({ userId, setTrigger }) {
         <textarea
           className="input-textarea"
           placeholder="Share..."
-          onClick={() => setOpenModal(!openModal)} />
+          onClick={hadleClick} />
       </div>
       <hr width="65%" />
       </div>
@@ -108,7 +130,7 @@ export default function PostForm({ userId, setTrigger }) {
                 accept="image/*"
                 name="myFile"
                 onChange={handleInputFile} />
-              <button className="post-btn">Post</button>
+              <button className="post-btn" style={disabledStyle} disabled={value}>Post</button>
             </div>
           </div>
         </form>
