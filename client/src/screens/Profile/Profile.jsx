@@ -8,6 +8,7 @@ import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import { getBio } from "../../services/bio";
 import AWS from 'aws-sdk'
+import {Buffer} from 'buffer'
 
 export default function Profile({ user }) {
   const [posts, setPosts] = useState([]);

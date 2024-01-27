@@ -7,19 +7,17 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
-import AWS from 'aws-sdk'
 
 export default function Home({ user }) {
 	const [posts, setPosts] = useState([]);
 	const [trigger, setTrigger] = useState(false);
 
 	useEffect(() => {
-			const fetchPosts = async () => {
-				const resp = await getPosts(user.id);
-				setPosts(resp.reverse());
-			};
+    const fetchPosts = async () => {
+      const resp = await getPosts(user.id);
+      setPosts(resp.reverse());
+    }
 			fetchPosts();
-		
 	},[user.id, trigger]);
 
   
@@ -77,7 +75,10 @@ export default function Home({ user }) {
 							</div>
 							<hr width="95%" />
 							<div className="msg-div">
-								<h4 className="post-msg">{post.post_msg}</h4>
+                <h4 className="post-msg">{post.post_msg}</h4>
+                {post.pictureId && 
+                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.pictureId}/${post.userId}`} alt="" />
+                }
 							</div>
 						</div>
 					))}

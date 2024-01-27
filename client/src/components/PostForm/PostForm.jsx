@@ -12,13 +12,9 @@ export default function PostForm({ userId, setTrigger }) {
 	const [postMsg, setPostMsg] = useState("");
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
-  const [s3file, setS3file] = useState({})
-  const [value, setValue] = useState(false);
+  const [s3file, setS3file] = useState("")
+  const [value, setValue] = useState(true);
   const [disabledStyle, setDisabledStyle] = useState({})
-
-  useEffect(() => {
-    
-  }, [])
   
   useEffect(() => {
   if (selectedImage) {
@@ -37,7 +33,6 @@ export default function PostForm({ userId, setTrigger }) {
       setDisabledStyle({
       opacity : '.1'
     })
-    setValue(!value)
     } 
   }
 
@@ -48,10 +43,14 @@ export default function PostForm({ userId, setTrigger }) {
   });
  
 	const handleChange = (e) => {
-		setPostMsg(e.target.value);
+    setPostMsg(e.target.value);
+    setDisabledStyle({})
+    setValue(false)
 	};
 
-	const handleInputFile = (e) => {
+  const handleInputFile = (e) => {
+    setDisabledStyle({})
+    setValue(false)
     setSelectedImage(e.target.files[0]);
     const file = e.target.files[0];
     setS3file(file)
@@ -59,13 +58,12 @@ export default function PostForm({ userId, setTrigger }) {
 
 	const handleSubmit = async (e) => {
     e.preventDefault();
-
     let randomStr = randomstring.generate(20);
-    
-    if (postMsg || s3file) {
+    if (s3file && postMsg) {
       const postObject = {
         post_msg:postMsg,
         userId: userId,
+        pictureId: randomStr,
         date: dateTime,
       };
       const params = {
@@ -73,16 +71,40 @@ export default function PostForm({ userId, setTrigger }) {
         Key: `${randomStr}/${userId}`,
         Body: s3file
       };
-    await s3.upload(params, function(error, data) {
+      await s3.upload(params, function(error, data) {
         if (error) {
-            throw error
-          }
+          throw error
+        }
       }).promise()
-	
-		await createPost(postObject);
-		setPostMsg("");
-		setOpenModal(!openModal);
-		setTrigger((prev) => !prev);
+      await createPost(postObject);
+      setPostMsg("");
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
+    }
+    if (s3file && postMsg === '') {
+      const params = {
+        Bucket: 'friends-pictures',
+        Key: `${randomStr}/${userId}`,
+        Body: s3file
+      };
+      await s3.upload(params, function(error, data) {
+        if (error) {
+          throw error
+        }
+      }).promise()
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
+    }
+    if (!s3file && postMsg) {
+      const postObject = {
+        post_msg:postMsg,
+        userId: userId,
+        date: dateTime,
+      };
+      await createPost(postObject);
+      setPostMsg("");
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
     }
 	};
 
