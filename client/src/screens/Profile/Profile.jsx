@@ -47,6 +47,7 @@ export default function Profile({ user }) {
       }
       let fileName = []
       const listedObjects = await s3.listObjectsV2(listParams).promise()
+      console.log(listedObjects)
       listedObjects.Contents.forEach((file) => {
         fileName.push(file.Key)
         setPictures(fileName)
