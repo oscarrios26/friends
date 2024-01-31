@@ -7,21 +7,66 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
+import AWS from 'aws-sdk'
 
 export default function Home({ user }) {
-	const [posts, setPosts] = useState([]);
-	const [trigger, setTrigger] = useState(false);
+  const [posts, setPosts] = useState([]);
+  const [trigger, setTrigger] = useState(false);
 
-	useEffect(() => {
+  useEffect(() => {
+
     const fetchPosts = async () => {
-      const resp = await getPosts(user.id);
-      setPosts(resp.reverse());
-    }
-			fetchPosts();
-	},[user.id, trigger]);
+        const s3 = new AWS.S3({
+        accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+        secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+        region: process.env.REACT_APP_REGION
+      });
+      const listParams = {
+        Bucket: 'friends-pictures',
+      }
+      const listedObjects = await s3.listObjectsV2(listParams).promise()
+      const resp = await getPosts(user.id);  
+      
+    let userPost = []
+    let picturePrefix = []
+    let updateUserPost = []
+    
+    resp.forEach((post) => {
+      userPost.push(post)
+    })
 
-  
-  
+    listedObjects.Contents.forEach((ele) => {
+      let firstIndex = ele.Key.indexOf('/')
+      let lastIndex = ele.Key.indexOf('/', 21)
+      ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
+    })
+
+    userPost.push(...listedObjects.Contents)
+
+    userPost.forEach((post) => {
+      if (post.pictureId) {
+        picturePrefix.push(post.pictureId)
+      }
+    })
+
+    userPost.forEach((post) => {
+      if (post.Key) {
+        let copy = post.Key.slice(0, 20)
+        if (picturePrefix.includes(copy) === false) {
+        updateUserPost.push(post)
+      }
+      }
+        else if  (!post.Key){
+          updateUserPost.push(post)
+      }
+    })
+
+    updateUserPost.sort((a, b) => a.date - b.date)
+    setPosts(updateUserPost.reverse())
+
+    }
+     fetchPosts();
+	},[user.id, trigger]);
 
 	return (
 		<Layout user={user}>
@@ -51,7 +96,8 @@ export default function Home({ user }) {
 							setTrigger={setTrigger}
 						/>
 					</div>
-					{posts.map((post) => (
+          {
+            posts.map((post) => (
 						<div className="card">
               <div className="user-card">
               
@@ -61,7 +107,8 @@ export default function Home({ user }) {
 									className="profile-pic"
 								/>
                 <div className="flex-username">
-                  <p className="username">{user.first_name}</p>
+                    <p className="username">{user.first_name}</p>
+                    {}
 									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
                 
@@ -80,20 +127,18 @@ export default function Home({ user }) {
                 <div className="post-msg-div">
                   {post.post_msg}
                 </div>
-                
-                
-                   {post.pictureId && 
+                {post.pictureId  &&
                   <div className="picture-div">
-                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.pictureId}/${post.userId}`} alt="" className="image-post"/>
+                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.pictureId}/${post.date}/${post.userId}`} alt="" className="image-post"/>
+                  </div>
+                }
+                {
+                  post.Key &&       
+                    <div className="picture-div">
+                      <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.Key}`} alt="" className="image-post"/>
                     </div>
                 }
-                
-                
-                
               </div>
-           
-                 
-              
               {post.pictureId ?
                 <><hr width="95%" />
                   <div className="comments-div">

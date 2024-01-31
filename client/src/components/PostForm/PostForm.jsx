@@ -23,9 +23,10 @@ export default function PostForm({ userId, setTrigger }) {
   }, [selectedImage]);
 
 	let today = new Date();
-	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-  let dateTime = date + " " + time;
+	let date = today.getFullYear() + "" + (today.getMonth() + 1) + "" + today.getDate();
+	let time = today.getHours() + "" + today.getMinutes() + "" + today.getSeconds();
+  let dateTime = date + "" + time;
+  
   
   const hadleClick = () => {
     setOpenModal(!openModal)
@@ -64,11 +65,11 @@ export default function PostForm({ userId, setTrigger }) {
         post_msg:postMsg,
         userId: userId,
         pictureId: randomStr,
-        date: dateTime,
+        date: dateTime.padEnd(15, '0'),
       };
       const params = {
         Bucket: 'friends-pictures',
-        Key: `${randomStr}/${userId}`,
+        Key: `${randomStr}/${dateTime.padEnd(15, '0')}/${userId}`,
         Body: s3file
       };
       await s3.upload(params, function(error, data) {
@@ -84,7 +85,7 @@ export default function PostForm({ userId, setTrigger }) {
     if (s3file && postMsg === '') {
       const params = {
         Bucket: 'friends-pictures',
-        Key: `${randomStr}/${userId}`,
+        Key: `${randomStr}/${dateTime.padEnd(15, '0')}/${userId}`,
         Body: s3file
       };
       await s3.upload(params, function(error, data) {
@@ -99,7 +100,7 @@ export default function PostForm({ userId, setTrigger }) {
       const postObject = {
         post_msg:postMsg,
         userId: userId,
-        date: dateTime,
+        date: dateTime.padEnd(15, '0'),
       };
       await createPost(postObject);
       setPostMsg("");
