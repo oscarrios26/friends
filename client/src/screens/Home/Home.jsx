@@ -14,8 +14,8 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
 
   useEffect(() => {
-
-    const fetchPosts = async () => {
+    if (user.id) {
+       const fetchPosts = async () => {
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
         secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
@@ -26,16 +26,12 @@ export default function Home({ user }) {
       }
       const listedObjects = await s3.listObjectsV2(listParams).promise()
       const resp = await getPosts(user.id);  
-      
-    let userPost = []
+
+    let userPost = [...resp]
     let picturePrefix = []
     let updateUserPost = []
     
-    resp.forEach((post) => {
-      userPost.push(post)
-    })
-
-    listedObjects.Contents.forEach((ele) => {
+      listedObjects.Contents.forEach((ele) => {
       let firstIndex = ele.Key.indexOf('/')
       let lastIndex = ele.Key.indexOf('/', 21)
       ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
@@ -49,7 +45,7 @@ export default function Home({ user }) {
       }
     })
 
-    userPost.forEach((post) => {
+      userPost.forEach((post) => {
       if (post.Key) {
         let copy = post.Key.slice(0, 20)
         if (picturePrefix.includes(copy) === false) {
@@ -59,13 +55,15 @@ export default function Home({ user }) {
         else if  (!post.Key){
           updateUserPost.push(post)
       }
-    })
-
-    updateUserPost.sort((a, b) => a.date - b.date)
-    setPosts(updateUserPost.reverse())
-
+      })
+         updateUserPost.sort((a,b)=>{
+          return new Date(b.date) - new Date(a.date);
+      });
+          setPosts(updateUserPost)
     }
      fetchPosts();
+    }
+   
 	},[user.id, trigger]);
 
 	return (
@@ -96,7 +94,7 @@ export default function Home({ user }) {
 							setTrigger={setTrigger}
 						/>
 					</div>
-          {
+          {   
             posts.map((post) => (
 						<div className="card">
               <div className="user-card">
@@ -108,12 +106,12 @@ export default function Home({ user }) {
 								/>
                 <div className="flex-username">
                     <p className="username">{user.first_name}</p>
-                    {}
 									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
                 
 								<DeleteButton
-									postId={post._id}
+                  postId={post._id}
+                  postKey={post.Key}  
 									setTrigger={setTrigger}
 								/>
 								<EditButton

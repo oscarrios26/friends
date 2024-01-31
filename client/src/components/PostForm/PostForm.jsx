@@ -23,10 +23,9 @@ export default function PostForm({ userId, setTrigger }) {
   }, [selectedImage]);
 
 	let today = new Date();
-	let date = today.getFullYear() + "" + (today.getMonth() + 1) + "" + today.getDate();
-	let time = today.getHours() + "" + today.getMinutes() + "" + today.getSeconds();
-  let dateTime = date + "" + time;
-  
+	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  let dateTime = date + "-" + time;
   
   const hadleClick = () => {
     setOpenModal(!openModal)
@@ -59,17 +58,18 @@ export default function PostForm({ userId, setTrigger }) {
 
 	const handleSubmit = async (e) => {
     e.preventDefault();
+    setValue(true)
     let randomStr = randomstring.generate(20);
     if (s3file && postMsg) {
       const postObject = {
         post_msg:postMsg,
         userId: userId,
         pictureId: randomStr,
-        date: dateTime.padEnd(15, '0'),
+        date: dateTime,
       };
       const params = {
         Bucket: 'friends-pictures',
-        Key: `${randomStr}/${dateTime.padEnd(15, '0')}/${userId}`,
+        Key: `${randomStr}/${dateTime}/${userId}`,
         Body: s3file
       };
       await s3.upload(params, function(error, data) {
@@ -85,7 +85,7 @@ export default function PostForm({ userId, setTrigger }) {
     if (s3file && postMsg === '') {
       const params = {
         Bucket: 'friends-pictures',
-        Key: `${randomStr}/${dateTime.padEnd(15, '0')}/${userId}`,
+        Key: `${randomStr}/${dateTime}/${userId}`,
         Body: s3file
       };
       await s3.upload(params, function(error, data) {
@@ -100,13 +100,16 @@ export default function PostForm({ userId, setTrigger }) {
       const postObject = {
         post_msg:postMsg,
         userId: userId,
-        date: dateTime.padEnd(15, '0'),
+        date: dateTime
       };
       await createPost(postObject);
       setPostMsg("");
       setOpenModal(!openModal);
       setTrigger((prev) => !prev);
     }
+    setSelectedImage(null)
+    setImageUrl(null)
+    setS3file('')
 	};
 
 	return (
