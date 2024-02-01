@@ -66,6 +66,7 @@ export default function PostForm({ userId, setTrigger }) {
         userId: userId,
         pictureId: randomStr,
         date: dateTime,
+        s3Img: `${randomStr}/${dateTime}/${userId}`
       };
       const params = {
         Bucket: 'friends-pictures',

@@ -30,11 +30,11 @@ export default function Home({ user }) {
     let userPost = [...resp]
     let picturePrefix = []
     let updateUserPost = []
-    
+
       listedObjects.Contents.forEach((ele) => {
       let firstIndex = ele.Key.indexOf('/')
       let lastIndex = ele.Key.indexOf('/', 21)
-      ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
+        ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
     })
 
     userPost.push(...listedObjects.Contents)
@@ -111,8 +111,10 @@ export default function Home({ user }) {
                 
 								<DeleteButton
                   postId={post._id}
-                  postKey={post.Key}  
-									setTrigger={setTrigger}
+                  setTrigger={setTrigger}
+                  image={post.Key}  
+                  pictureId={post.pictureId}
+                  s3Img={post.s3Img}  
 								/>
 								<EditButton
 									postId={post._id}
