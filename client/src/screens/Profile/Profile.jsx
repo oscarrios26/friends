@@ -15,6 +15,7 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [pictures, setPictures] = useState([])
   const [openModal, setOpenModal] = useState(false);
+  const [openBioModal, setOpenBioModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
 
@@ -96,10 +97,44 @@ export default function Home({ user }) {
 		<Layout user={user}>
 			<div className="profile-flex-container">
 				<aside className="profile-pics-aside">
-					<span className="pictures-span">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dignissimos, culpa quisquam dolores incidunt reiciendis quaerat ea ipsam tenetur quas commodi cumque necessitatibus aut unde facilis, saepe consequatur fuga inventore velit.
+          <span className="pictures-span">
+            <div className="about-me">About Me</div>
+            <button className="bioBtn" onClick={()=>setOpenBioModal(!openBioModal)}>add bio</button>
 					</span>
-				</aside>
+        </aside>
+        <Modal isOpen={openBioModal} className="modal-container">
+          <div className="bio-modal-container">
+            <div className="close-modal-div">
+              <button className="close-pic-btn" onClick={()=>setOpenBioModal(!openBioModal)}>X</button>
+            </div>
+            <form>
+              <div className="form-div">
+                Bio
+              <input type="text" className="input-bio" placeholder="Full Name"/>
+              <select id="gender-select">
+                <option value="">--Gender--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+              <select id="relationshipStatus-select">
+                <option value="">--Relationship Status--</option>
+                <option value="single">Single</option>
+                <option value="married">Married</option>
+                <option value="divorced">Divorced</option>
+                <option value="separated">Separated</option>
+                <option value="widowed">Widowed</option>
+                </select>
+                <input type="text" className="Country" placeholder="Country"/>
+                <input type="text" className="State" placeholder="State"/>
+                <input type="text" className="City" placeholder="City"/>
+                <label for="files" class="btn">Profile Picture</label>
+                <input id="files" type="file" accept="image/*">
+                </input>
+              </div>
+            </form>
+          </div>
+      </Modal>
 				<main className="main-flex-container">
 					<div className="post-form-div">
 						<PostForm

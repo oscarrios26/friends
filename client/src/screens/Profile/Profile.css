@@ -193,3 +193,38 @@ color: red;
   text-decoration: underline;
 }
 
+.about-me{
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.bio-modal-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
+  width: 300px;
+  height: 400px;
+}
+
+.form-div{
+  display: flex;
+  flex-direction: column;
+  width: 160px;
+  height: 300px;
+  gap: 10px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.bioBtn{
+  display: block;
+  margin: 0 auto;
+  margin-top: 20px;
+}
