@@ -88,6 +88,10 @@ export default function Home({ user }) {
     setText(e.target.name)
   }
 
+  const handleCloseModal = () => {
+    setOpenModal(!openModal)
+  }
+
 	return (
 		<Layout user={user}>
 			<div className="profile-flex-container">
@@ -186,10 +190,9 @@ export default function Home({ user }) {
         </aside>
       </div>
       <Modal isOpen={openModal} className="modal-container">
-
         <div className="pic-modal-div">
           <div className="close-modal-div">
-           <button className="close-pic-btn">X</button>
+           <button className="close-pic-btn" onClick={handleCloseModal}>X</button>
         </div>
           {text}
         <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${modalPic}`} className="picture-modal" alt="" />
