@@ -1,9 +1,9 @@
 import "./PostForm.css";
 import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
-import Modal from "react-modal";
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
+import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 export default function PostForm({ userId, setTrigger }) {
