@@ -1,16 +1,18 @@
 import "./Profile.css";
 import { useEffect, useState } from "react";
 import { getPosts } from "../../services/posts";
+import { createBio } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import Modal from "react-modal";
 import moment from "moment";
+import jwtDecode from "jwt-decode";
 import AWS from 'aws-sdk'
 Modal.setAppElement("#root");
 
-export default function Home({ user }) {
+export default function Profile({ user }) {
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [pictures, setPictures] = useState([])
@@ -18,6 +20,16 @@ export default function Home({ user }) {
   const [openBioModal, setOpenBioModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
+  const [bio, setBio] = useState({
+    fullName: '',
+    gender: '',
+    relationshipStatus: '',
+    country: '',
+    state: '',
+    city: '',
+    profilePic: '',
+    userId: jwtDecode(localStorage.getItem("token")).id
+  })
 
   useEffect(() => {
     if (user.id) {
@@ -77,7 +89,9 @@ export default function Home({ user }) {
          updateUserPost.sort((a,b)=>{
           return new Date(b.date) - new Date(a.date);
       });
-         setPosts(updateUserPost)
+        setPosts(updateUserPost)
+        
+
     }
       fetchPosts();
     }
@@ -91,6 +105,32 @@ export default function Home({ user }) {
 
   const handleCloseModal = () => {
     setOpenModal(!openModal)
+  }
+
+  const handleFileChange = (e) => {
+    let file = e.target.files[0]
+    function getBase64(file) {
+      let reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = function () {
+        setBio({...bio, profilePic: reader.result})
+      };
+      reader.onerror = function (error) {
+        return error
+      };
+    }
+    getBase64(file)
+  }
+
+    const handleSubmit = async(e) => {
+      e.preventDefault();
+    try {
+      const responce = await createBio(bio)
+      setOpenBioModal(!openBioModal)
+      return responce
+    } catch (error) {
+      throw error
+    }
   }
 
 	return (
@@ -107,30 +147,33 @@ export default function Home({ user }) {
             <div className="close-modal-div">
               <button className="close-pic-btn" onClick={()=>setOpenBioModal(!openBioModal)}>X</button>
             </div>
-            <form>
+            <form onSubmit={handleSubmit}>
               <div className="form-div">
                 Bio
-              <input type="text" className="input-bio" placeholder="Full Name"/>
-              <select id="gender-select">
+              <input type="text" className="input-bio" placeholder="Full Name" onChange={(e)=> setBio({...bio, fullName: e.target.value})} required/>
+              <select id="gender-select" onChange={(e)=> setBio({...bio, gender: e.target.value})} required>
                 <option value="">--Gender--</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
+                <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-              <select id="relationshipStatus-select">
+              <select id="relationshipStatus-select" onChange={(e)=> setBio({...bio, relationshipStatus: e.target.value})} required>
                 <option value="">--Relationship Status--</option>
                 <option value="single">Single</option>
+                <option value="In a relationship">In a relationship</option>
                 <option value="married">Married</option>
                 <option value="divorced">Divorced</option>
                 <option value="separated">Separated</option>
                 <option value="widowed">Widowed</option>
-                </select>
-                <input type="text" className="Country" placeholder="Country"/>
-                <input type="text" className="State" placeholder="State"/>
-                <input type="text" className="City" placeholder="City"/>
-                <label for="files" class="btn">Profile Picture</label>
-                <input id="files" type="file" accept="image/*">
+              </select>
+                <input type="text" className="Country" placeholder="Country" onChange={(e)=> setBio({...bio, country: e.target.value})} required/>
+                <input type="text" className="State" placeholder="State" onChange={(e)=> setBio({...bio, state: e.target.value})} required/>
+                <input type="text" className="City" placeholder="City" onChange={(e)=> setBio({...bio, city: e.target.value})} required/>
+                <label for="files" className="profile-title">Profile Picture</label>
+                <input id="files" type="file" accept="image/*" required onChange={handleFileChange}>
                 </input>
+                <button>Submit</button>
               </div>
             </form>
           </div>

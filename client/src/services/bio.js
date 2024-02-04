@@ -8,3 +8,12 @@ export const getBio = async (userId) => {
 		throw error;
 	}
 };
+
+export const createBio = async (bio) => {
+	try {
+		const response = await api.post(`/bio`, bio);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};

@@ -221,10 +221,19 @@ color: red;
   gap: 10px;
   text-align: center;
   font-size: 1.2rem;
+  margin-bottom: 30px;
 }
 
 .bioBtn{
   display: block;
   margin: 0 auto;
   margin-top: 20px;
+}
+
+#files{
+  font-size: 10px;
+}
+
+.profile-title{
+  font-size: 15px;
 }
