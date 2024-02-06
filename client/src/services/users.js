@@ -31,6 +31,14 @@ export const signOut = async () => {
 		throw error;
 	}
 };
+export const getUsers = async () => {
+	try {
+		const responce = await api.get("/users");
+		return responce.data;
+	} catch (error) {
+		throw error;
+	}
+};
 
 // export const changePassword = async (passwords, user) => {
 //   try {

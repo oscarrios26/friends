@@ -9,7 +9,9 @@ export default function EditBio({bioData, setTrigger}) {
   const [modal, setModal] = useState(false)
   
   useEffect(() => {
-    setBio(bioData)
+    if (bioData) {
+        setBio(bioData)
+    }
   }, [bioData])
   
     const handleEdit = async() => {
@@ -49,7 +51,9 @@ export default function EditBio({bioData, setTrigger}) {
 
   return (
     <div>
-      <button onClick={handleEdit}><i class="fa fa-edit"></i></button>
+      {bio && 
+       <button onClick={handleEdit}><i class="fa fa-edit"></i></button>
+      }
        <Modal isOpen={modal} className="modal-container">
           <div className="bio-modal-container">
             <div className="close-modal-div">

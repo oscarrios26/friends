@@ -45,7 +45,7 @@ export default function Profile({ user }) {
         Bucket: 'friends-pictures',
       }
       const listedObjects = await s3.listObjectsV2(listParams).promise()
-         
+         console.log(listedObjects)
       let sidePic = [...listedObjects.Contents]
          
     for (let i = 0; i < sidePic.length; i++){
@@ -55,9 +55,9 @@ export default function Profile({ user }) {
           sidePic[i]['text'] = resp[y].post_msg
         }
       }
-     
-    }  
-     setPictures(sidePic)
+        }  
+        console.log(sidePic)
+    setPictures(sidePic)
     let userPost = [...resp]
     let picturePrefix = []
     let updateUserPost = []
