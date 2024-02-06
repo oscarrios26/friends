@@ -17,3 +17,12 @@ export const createBio = async (bio) => {
 		throw error;
 	}
 };
+
+export const updateBio = async (id, bio) => {
+	try {
+		const response = await api.put(`/bio/${id}`, bio);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
