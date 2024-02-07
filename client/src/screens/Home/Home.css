@@ -4,7 +4,9 @@
 
 .friend-suggestion-div{
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
   background-color:rgb(240, 242, 245);
   width: 32.5%;
   height: 500px;
@@ -133,4 +135,10 @@ color: red;
   display: flex;
   justify-content: space-around;
   padding-bottom: 5px;
+}
+
+.users-pics{
+  border-radius: 0%;
+  width: 100px;
+  height: 100px;
 }

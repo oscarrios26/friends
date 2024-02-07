@@ -1,7 +1,7 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getPosts } from "../../services/posts";
+import { getAllPosts } from "../../services/posts";
 import { getUsers} from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
@@ -42,7 +42,8 @@ export default function Home({ user }) {
         Bucket: 'friends-pictures',
       }
       const listedObjects = await s3.listObjectsV2(listParams).promise()
-      const resp = await getPosts(user.id);  
+        const resp = await getAllPosts();  
+        
 
     let userPost = [...resp]
     let picturePrefix = []
@@ -52,10 +53,23 @@ export default function Home({ user }) {
       let firstIndex = ele.Key.indexOf('/')
       let lastIndex = ele.Key.indexOf('/', 21)
         ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
+        let a = ele.Key.indexOf('/', 30)
+        let b = ele.Key.length
+        ele.userId = ele.Key.slice(a + 1, b)
     })
 
     userPost.push(...listedObjects.Contents)
-
+        
+        
+        for(let i = 0; i < allUsersCopy.length; i++){
+          for(let k = 0; k < userPost.length; k++){
+            if (allUsersCopy[i]._id === userPost[k].userId) {
+              userPost[k].name = allUsersCopy[i].first_name
+              userPost[k].profilePic = allUsersCopy[i].bio.profilePic
+            }
+        }
+      }
+      console.log(userPost)
     userPost.forEach((post) => {
       if (post.pictureId) {
         picturePrefix.push(post.pictureId)
@@ -73,6 +87,7 @@ export default function Home({ user }) {
           updateUserPost.push(post)
       }
       })
+        
          updateUserPost.sort((a,b)=>{
           return new Date(b.date) - new Date(a.date);
       });
@@ -87,16 +102,16 @@ export default function Home({ user }) {
     <Layout user={user}>
       <div className="home-flex-container">
         <aside className="friend-suggestion-div">
-          <span className="suggestion-span">
-            {user && (
+              {user && (
               <Link to={`/profile/${user.id}`}>{user && user.first_name}</Link>
             )}
+          <span className="suggestion-span">
             { 
               userList.map(user => (
                 user.bio ?
-                  <img src={user.bio.profilePic} alt={user.first_name} />
+                  <img src={user.bio.profilePic} alt={user.first_name} className="users-pics"/>
                   :
-                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} />
+                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics"/>
               ))
             
             }
@@ -115,17 +130,18 @@ export default function Home({ user }) {
             <div className="card">
               <div className="user-card">
                   {
-                    user ? 
+                    post.profilePic ? 
                     <img
-                    src={ user.profilePic}
+                    src={ post.profilePic}
                     alt="avatar"
                     className="profile-pic"
                       />
                       :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
+                    
                     }
                 <div className="flex-username">
-                    <p className="username">{user.first_name}</p>
+                    <p className="username">{post.name}</p>
                   <p className="timestamp">{moment(post.date).fromNow()}</p>
                 </div>
                 
