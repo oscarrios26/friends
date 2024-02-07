@@ -1,19 +1,19 @@
 import "./Profile.css";
 import { useEffect, useState } from "react";
 import { getPosts } from "../../services/posts";
-import { createBio, getBio } from "../../services/bio";
+import { getUser, editUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import Modal from "react-modal";
 import moment from "moment";
-import jwtDecode from "jwt-decode";
 import AWS from 'aws-sdk'
 import EditBio from "../../components/EditBio/EditBio";
 Modal.setAppElement("#root");
 
 export default function Profile({ user }) {
+  const [userData, setUserData] = useState([])
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [pictures, setPictures] = useState([])
@@ -21,20 +21,13 @@ export default function Profile({ user }) {
   const [openBioModal, setOpenBioModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
-  const [bioData, setBioData] = useState({})
-  const [bio, setBio] = useState({
-    gender: '',
-    relationshipStatus: '',
-    country: '',
-    state: '',
-    city: '',
-    profilePic: '',
-    userId: jwtDecode(localStorage.getItem("token")).id
-  })
+  const [userBio, setUserBio] = useState({})
 
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
+        const hi = await getUser(user.id)
+        setUserData(hi)
         const resp = await getPosts(user.id);  
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
@@ -56,7 +49,6 @@ export default function Profile({ user }) {
         }
       }
         }  
-        console.log(sidePic)
     setPictures(sidePic)
     let userPost = [...resp]
     let picturePrefix = []
@@ -91,14 +83,15 @@ export default function Profile({ user }) {
           return new Date(b.date) - new Date(a.date);
       });
         setPosts(updateUserPost)
+     
         
-    const bioRes = await getBio(bio.userId);
-        setBioData(...bioRes)
     } 
       fetchPosts();
-    
+     
+      setUserBio({ ...user })
+      
     }
-  }, [user.id, trigger, bio.userId]);
+  }, [user.id, trigger, user]);
 
   const handleClick = (e) => {
     setOpenModal(!openModal)
@@ -116,7 +109,7 @@ export default function Profile({ user }) {
       let reader = new FileReader();
       reader.readAsDataURL(file);
       reader.onload = function () {
-        setBio({...bio, profilePic: reader.result})
+        setUserBio({ ...userBio, bio: { ...userBio.bio, profilePic: reader.result } })
       };
       reader.onerror = function (error) {
         return error
@@ -128,7 +121,7 @@ export default function Profile({ user }) {
     const handleSubmit = async(e) => {
       e.preventDefault();
     try {
-      const responce = await createBio(bio)
+      const responce = await editUser(userBio.id, userBio)
       setOpenBioModal(!openBioModal)
       setTrigger(!trigger)
       return responce
@@ -143,16 +136,16 @@ export default function Profile({ user }) {
 				<aside className="profile-pics-aside">
           <span className="pictures-span">
             <div className="about-me">About Me</div>
-            <EditBio bioData={bioData} setTrigger={setTrigger} />
             <h3>{`${user.first_name} ${user.last_name}`}</h3>
-            {bioData &&
-              bioData ?
-              <>
-                <h3>{bioData.fullName}</h3>
-                <h3>{bioData.gender}</h3>
-                <h3>{bioData.relationshipStatus}</h3>
-                <h3>{bioData.city}</h3>
-              </> 
+            {userData && userData.bio &&
+              userData.bio.gender !== '' ?
+              <><EditBio bioData={userData} setTrigger={setTrigger} /><>
+                <h3>{userData.bio.gender}</h3>
+                <h3>{userData.bio.relationshipStatus}</h3>
+                <h3>{userData.bio.country}</h3>
+                <h3>{userData.bio.state}</h3>
+                <h3>{userData.bio.city}</h3>
+              </></> 
               :
                <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button>
             }
@@ -166,14 +159,14 @@ export default function Profile({ user }) {
             <form onSubmit={handleSubmit}>
               <div className="form-div">
                 Bio
-              <select id="gender-select" onChange={(e)=> setBio({...bio, gender: e.target.value})} required>
+                <select id="gender-select" onChange={(e) => setUserBio({...userBio, bio:{...userBio.bio, gender: e.target.value}})} required>
                 <option value="">--Gender--</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-              <select id="relationshipStatus-select" onChange={(e)=> setBio({...bio, relationshipStatus: e.target.value})} required>
+                <select id="relationshipStatus-select" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, relationshipStatus: e.target.value } })} required>
                 <option value="">--Relationship Status--</option>
                 <option value="single">Single</option>
                 <option value="In a relationship">In a relationship</option>
@@ -182,9 +175,9 @@ export default function Profile({ user }) {
                 <option value="separated">Separated</option>
                 <option value="widowed">Widowed</option>
               </select>
-                <input type="text" className="Country" placeholder="Country" onChange={(e)=> setBio({...bio, country: e.target.value})} required/>
-                <input type="text" className="State" placeholder="State" onChange={(e)=> setBio({...bio, state: e.target.value})} required/>
-                <input type="text" className="City" placeholder="City" onChange={(e)=> setBio({...bio, city: e.target.value})} required/>
+                <input type="text" className="Country" placeholder="Country" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, country: e.target.value } })} required/>
+                <input type="text" className="State" placeholder="State" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, state: e.target.value } })} required/>
+                <input type="text" className="City" placeholder="City" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, city: e.target.value } })} required/>
                 <label for="files" className="profile-title">Profile Picture</label>
                 <input id="files" type="file" accept="image/*" required onChange={handleFileChange}>
                 </input>
@@ -198,25 +191,25 @@ export default function Profile({ user }) {
 						<PostForm
 							userId={user.id}
               setTrigger={setTrigger}
-              profilePic = { bioData && bioData.profilePic}  
+              profilePic = { userData.bio && userData.bio.profilePic}  
 						/>
 					</div>
           {   
             posts.map((post) => (
 						<div className="card">
               <div className="user-card">
-                  {!bioData
+                  { userData && userData.bio && userData.bio.profilePic
                     ? 
-                   <img
-									src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-									alt="avatar"
-									className="profile-pic"
-                    /> :
                   <img
-									src={bioData.profilePic}
+									src={userData.bio.profilePic}
 									alt="avatar"
 									className="profile-pic"/>
-                    }
+                    :
+                  <img
+									src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+									alt="avatar"
+									className="profile-pic"/>
+                  }
 
                 <div className="flex-username">
                     <p className="username">{user.first_name}</p>

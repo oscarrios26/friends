@@ -2,7 +2,7 @@ import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPosts } from "../../services/posts";
-import { getBio } from "../../services/bio";
+import { getUsers} from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -12,12 +12,14 @@ import AWS from 'aws-sdk'
 
 export default function Home({ user }) {
   const [posts, setPosts] = useState([]);
-  const [aboutMe, setAboutMe] = useState({});
+  const [userList, setUserList] = useState([]);
   const [trigger, setTrigger] = useState(false);
 
   useEffect(() => {
     if (user.id) {
-       const fetchPosts = async () => {
+      const fetchPosts = async () => {
+        const allUsers = await getUsers()
+        setUserList(allUsers)
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
         secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
@@ -62,9 +64,6 @@ export default function Home({ user }) {
           return new Date(b.date) - new Date(a.date);
       });
          setPosts(updateUserPost)
-         
-         const aboutMeResponce = await getBio(user.id);
-          setAboutMe(...aboutMeResponce)
     }
      fetchPosts();
     }
@@ -79,16 +78,15 @@ export default function Home({ user }) {
             {user && (
               <Link to={`/profile/${user.id}`}>{user && user.first_name}</Link>
             )}
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkj
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
-            <br />hsajkfhjksafhkjfhdjkf
-            <br />hdjkfhdjkfhdjkfhdjkfhdkjh
+            { 
+              userList.map(user => (
+                user.bio ?
+                  <img src={user.bio.profilePic} alt={user.first_name} />
+                  :
+                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} />
+              ))
+            
+            }
           </span>
         </aside>
         <main className="main-flex-container">
@@ -96,7 +94,7 @@ export default function Home({ user }) {
             <PostForm
               userId={user.id}
               setTrigger={setTrigger}
-              profilePic={ aboutMe && aboutMe.profilePic}
+              profilePic={ user && user.profilePic}
             />
           </div>
           {   
@@ -104,9 +102,9 @@ export default function Home({ user }) {
             <div className="card">
               <div className="user-card">
                   {
-                    aboutMe ? 
+                    user ? 
                     <img
-                    src={ aboutMe.profilePic}
+                    src={ user.profilePic}
                     alt="avatar"
                     className="profile-pic"
                       />

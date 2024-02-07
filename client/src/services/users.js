@@ -40,6 +40,24 @@ export const getUsers = async () => {
 	}
 };
 
+export const getUser = async (id) => {
+	try {
+		const response = await api.get(`/users/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const editUser = async (id, body) => {
+	try {
+		const responce = await api.put(`users/${id}`, body);
+		return responce.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
 // export const changePassword = async (passwords, user) => {
 //   try {
 //     const resp = await api.post('/')
