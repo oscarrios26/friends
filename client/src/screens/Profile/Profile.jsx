@@ -28,7 +28,9 @@ export default function Profile({ user }) {
       const fetchPosts = async () => {
         const hi = await getUser(user.id)
         setUserData(hi)
+
         const resp = await getPosts(user.id);  
+
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
         secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
@@ -37,8 +39,8 @@ export default function Profile({ user }) {
       const listParams = {
         Bucket: 'friends-pictures',
       }
-      const listedObjects = await s3.listObjectsV2(listParams).promise()
-         console.log(listedObjects)
+        const listedObjects = await s3.listObjectsV2(listParams).promise()
+ 
       let sidePic = [...listedObjects.Contents]
          
     for (let i = 0; i < sidePic.length; i++){
@@ -49,7 +51,13 @@ export default function Profile({ user }) {
         }
       }
         }  
-    setPictures(sidePic)
+        let myPictures = []
+        sidePic.forEach((pic) => {
+          if (pic.Key.includes(user.id)) {
+            myPictures.push(pic)
+          }
+      })
+    setPictures(myPictures)
     let userPost = [...resp]
     let picturePrefix = []
     let updateUserPost = []
@@ -82,7 +90,19 @@ export default function Profile({ user }) {
          updateUserPost.sort((a,b)=>{
           return new Date(b.date) - new Date(a.date);
       });
-        setPosts(updateUserPost)
+
+        let myPosts = []
+        for (let i = 0; i < updateUserPost.length; i++){
+          if (!updateUserPost[i].Key) {
+            myPosts.push(updateUserPost[i])
+          }
+          if (updateUserPost[i].Key) {
+            if (updateUserPost[i].Key.includes(user.id)) {
+              myPosts.push(updateUserPost[i])
+            }
+          }
+        }
+        setPosts(myPosts)
      
         
     } 

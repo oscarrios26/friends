@@ -13,13 +13,26 @@ import AWS from 'aws-sdk'
 export default function Home({ user }) {
   const [posts, setPosts] = useState([]);
   const [userList, setUserList] = useState([]);
+  const [thumbnailPic, setThumbnailPic] = useState('');
   const [trigger, setTrigger] = useState(false);
 
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
         const allUsers = await getUsers()
+        const allUsersCopy = allUsers.slice()
+        let userIndex = allUsers.findIndex((e) => e._id === user.id)
+        allUsers.splice(userIndex, 1)
         setUserList(allUsers)
+        let img = allUsersCopy.find((usr) => {
+          return usr._id === user.id
+        })
+        if (img.bio) {
+          setThumbnailPic(img.bio.profilePic)
+        } else {
+          setThumbnailPic('https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png')
+        }
+        
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
         secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
@@ -68,7 +81,7 @@ export default function Home({ user }) {
      fetchPosts();
     }
    
-  },[user.id, trigger, ]);
+  },[user.id, trigger]);
 
   return (
     <Layout user={user}>
@@ -94,7 +107,7 @@ export default function Home({ user }) {
             <PostForm
               userId={user.id}
               setTrigger={setTrigger}
-              profilePic={ user && user.profilePic}
+              profilePic={ thumbnailPic}
             />
           </div>
           {   
