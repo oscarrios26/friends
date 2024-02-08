@@ -94,6 +94,14 @@ export default function PostForm({ userId, setTrigger, profilePic }) {
           throw error
         }
       }).promise()
+
+      const postObject = {
+        userId: userId,
+        date: dateTime,
+        s3Img: `${randomStr}/${dateTime}/${userId}`
+      };
+      await createPost(postObject);
+      setPostMsg("");
       setOpenModal(!openModal);
       setTrigger((prev) => !prev);
     }
