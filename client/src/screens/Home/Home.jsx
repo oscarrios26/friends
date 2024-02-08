@@ -2,7 +2,7 @@ import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllPosts } from "../../services/posts";
-import { getUsers} from "../../services/users";
+import { getUsers } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -109,9 +109,19 @@ export default function Home({ user }) {
             { 
               userList.map(user => (
                 user.bio ?
-                  <img src={user.bio.profilePic} alt={user.first_name} className="users-pics"/>
+                  <Link to={`/profile/${user._id}`}>
+                    <div>
+                      <img src={user.bio.profilePic} alt={user.first_name} className="users-pics" />
+                      {user.first_name}
+                    </div>
+                  </Link>
                   :
-                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics"/>
+                  <Link to={`/profile/${user._id}`}>
+                    <div>
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />
+                      {user.first_name}
+                    </div>
+                  </Link>
               ))
             
             }
@@ -141,7 +151,7 @@ export default function Home({ user }) {
                     
                     }
                 <div className="flex-username">
-                    <p className="username">{post.name}</p>
+                  <Link to={`/profile/${post.userId}`}><p className="username">{post.name}</p></Link>
                   <p className="timestamp">{moment(post.date).fromNow()}</p>
                 </div>
                 

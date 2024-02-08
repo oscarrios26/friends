@@ -25,7 +25,7 @@ function App() {
 				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
 				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
 				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
-				<Route path="/profile/:userId" element={<Profile user={user} />} />
+				<Route path="/profile/:userId" element={<Profile mainUser={user} />} />
 			</Routes>
 		</div>
 	);

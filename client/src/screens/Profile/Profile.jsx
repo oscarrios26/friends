@@ -1,4 +1,5 @@
 import "./Profile.css";
+import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts } from "../../services/posts";
 import { getUser, editUser } from "../../services/users";
@@ -12,7 +13,7 @@ import AWS from 'aws-sdk'
 import EditBio from "../../components/EditBio/EditBio";
 Modal.setAppElement("#root");
 
-export default function Profile({ user }) {
+export default function Profile({ mainUser }) {
   const [userData, setUserData] = useState([])
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
@@ -23,13 +24,15 @@ export default function Profile({ user }) {
   const [text, setText] = useState('')
   const [userBio, setUserBio] = useState({})
 
+  const routerParams = useParams();
+  
   useEffect(() => {
-    if (user.id) {
+    if (routerParams.userId) {
       const fetchPosts = async () => {
-        const hi = await getUser(user.id)
+        const hi = await getUser(routerParams.userId)
         setUserData(hi)
 
-        const resp = await getPosts(user.id);  
+        const resp = await getPosts(routerParams.userId);  
 
         const s3 = new AWS.S3({
         accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
@@ -53,7 +56,7 @@ export default function Profile({ user }) {
         }  
         let myPictures = []
         sidePic.forEach((pic) => {
-          if (pic.Key.includes(user.id)) {
+          if (pic.Key.includes(routerParams.userId)) {
             myPictures.push(pic)
           }
       })
@@ -97,7 +100,7 @@ export default function Profile({ user }) {
             myPosts.push(updateUserPost[i])
           }
           if (updateUserPost[i].Key) {
-            if (updateUserPost[i].Key.includes(user.id)) {
+            if (updateUserPost[i].Key.includes(routerParams.userId)) {
               myPosts.push(updateUserPost[i])
             }
           }
@@ -108,10 +111,10 @@ export default function Profile({ user }) {
     } 
       fetchPosts();
      
-      setUserBio({ ...user })
+      setUserBio({ ...userData })
       
     }
-  }, [user.id, trigger, user]);
+  }, [routerParams.userId, trigger]);
 
   const handleClick = (e) => {
     setOpenModal(!openModal)
@@ -151,15 +154,23 @@ export default function Profile({ user }) {
   }
 
 	return (
-		<Layout user={user}>
+		<Layout user={mainUser}>
 			<div className="profile-flex-container">
 				<aside className="profile-pics-aside">
           <span className="pictures-span">
             <div className="about-me">About Me</div>
-            <h3>{`${user.first_name} ${user.last_name}`}</h3>
+            <h3>{`${userData.first_name} ${userData.last_name}`}</h3>
             {userData && userData.bio &&
               userData.bio.gender !== '' ?
-              <><EditBio bioData={userData} setTrigger={setTrigger} /><>
+              <>
+                {mainUser.id === routerParams.userId
+                ?
+                  <EditBio bioData={userData} setTrigger={setTrigger} />
+                  :
+                  null
+                }
+                
+                <>
                 <h3>{userData.bio.gender}</h3>
                 <h3>{userData.bio.relationshipStatus}</h3>
                 <h3>{userData.bio.country}</h3>
@@ -167,7 +178,11 @@ export default function Profile({ user }) {
                 <h3>{userData.bio.city}</h3>
               </></> 
               :
-               <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button>
+                mainUser.id === routerParams.userId
+                ?
+                  <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button>  
+                  :
+                  null
             }
 					</span>
         </aside>
@@ -206,13 +221,19 @@ export default function Profile({ user }) {
             </form>
           </div>
       </Modal>
-				<main className="main-flex-container">
-					<div className="post-form-div">
-						<PostForm
-							userId={user.id}
+        <main className="main-flex-container">
+          <div className="post-form-div">
+            {mainUser.id === routerParams.userId
+              ?
+          		<PostForm
+							userId={routerParams.userId}
               setTrigger={setTrigger}
               profilePic = { userData.bio && userData.bio.profilePic}  
-						/>
+              />
+              :
+              null
+          }
+
 					</div>
           {   
             posts.map((post) => (
@@ -232,22 +253,27 @@ export default function Profile({ user }) {
                   }
 
                 <div className="flex-username">
-                    <p className="username">{user.first_name}</p>
+                    <p className="username">{userData.first_name}</p>
 									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
-                
-								<DeleteButton
-                  postId={post._id}
-                  setTrigger={setTrigger}
-                  image={post.Key}  
-                  pictureId={post.pictureId}
-                  s3Img={post.s3Img}  
-								/>
-								<EditButton
-									postId={post._id}
-									post={post.post_msg}
-									setTrigger={setTrigger}
-								/>
+                  {
+                    mainUser.id === routerParams.userId
+                      ?
+                      <>
+                        <DeleteButton
+                        postId={post._id}
+                        setTrigger={setTrigger}
+                        image={post.Key}
+                        pictureId={post.pictureId}
+                        s3Img={post.s3Img} />
+                        <EditButton
+                        postId={post._id}
+                        post={post.post_msg}
+                        setTrigger={setTrigger} />
+                      </>
+                :
+                null
+                }
 							</div>
 							<hr width="95%" />
               <div className="msg-div">
