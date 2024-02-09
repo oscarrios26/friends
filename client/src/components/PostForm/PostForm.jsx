@@ -6,7 +6,7 @@ import randomstring from "randomstring";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function PostForm({ userId, setTrigger, profilePic }) {
+export default function PostForm({ userId, setTrigger, profilePic, userName }) {
 
   const [openModal, setOpenModal] = useState(false);
 	const [postMsg, setPostMsg] = useState("");
@@ -17,10 +17,12 @@ export default function PostForm({ userId, setTrigger, profilePic }) {
   const [disabledStyle, setDisabledStyle] = useState({})
   
   useEffect(() => {
-  if (selectedImage) {
+        if (selectedImage) {
     setImageUrl(URL.createObjectURL(selectedImage));
   }
-  }, [selectedImage]);
+    
+
+  }, [selectedImage, userId]);
 
 	let today = new Date();
 	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
@@ -63,10 +65,10 @@ export default function PostForm({ userId, setTrigger, profilePic }) {
     if (s3file && postMsg) {
       const postObject = {
         post_msg:postMsg,
-        userId: userId,
-        pictureId: randomStr,
         date: dateTime,
-        s3Img: `${randomStr}/${dateTime}/${userId}`
+        first_name: userName,
+        userId: userId,
+        s3Img: `${randomStr}/${dateTime}/${userId}`,
       };
       const params = {
         Bucket: 'friends-pictures',
@@ -96,8 +98,9 @@ export default function PostForm({ userId, setTrigger, profilePic }) {
       }).promise()
 
       const postObject = {
-        userId: userId,
         date: dateTime,
+        first_name: userName,
+        userId: userId,
         s3Img: `${randomStr}/${dateTime}/${userId}`
       };
       await createPost(postObject);
@@ -108,8 +111,9 @@ export default function PostForm({ userId, setTrigger, profilePic }) {
     if (!s3file && postMsg) {
       const postObject = {
         post_msg:postMsg,
-        userId: userId,
-        date: dateTime
+        date: dateTime,
+        first_name: userName,
+        userId: userId
       };
       await createPost(postObject);
       setPostMsg("");

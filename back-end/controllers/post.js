@@ -2,7 +2,7 @@ import Post from "../models/post.js";
 
 export const getPosts = async (req, res) => {
 	try {
-		const posts = await Post.find().populate("userId");
+		const posts = await Post.find();
 		res.json(posts);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
@@ -12,7 +12,7 @@ export const getPosts = async (req, res) => {
 export const getPost = async (req, res) => {
 	try {
 		const { id } = req.params;
-		const post = await Post.findById(id).populate("userId");
+		const post = await Post.findById(id);
 		if (post) {
 			return res.json(post);
 		}

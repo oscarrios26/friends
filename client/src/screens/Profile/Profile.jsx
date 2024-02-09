@@ -2,117 +2,46 @@ import "./Profile.css";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts } from "../../services/posts";
-import { getUser, editUser } from "../../services/users";
+import { getUser } from "../../services/users";
+import { createBio, getBio } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import Modal from "react-modal";
 import moment from "moment";
-import AWS from 'aws-sdk'
 import EditBio from "../../components/EditBio/EditBio";
 Modal.setAppElement("#root");
 
 export default function Profile({ mainUser }) {
+   const routerParams = useParams();
   const [userData, setUserData] = useState([])
   const [posts, setPosts] = useState([]);
+  const [bio, setBios] = useState({});
   const [trigger, setTrigger] = useState(false);
-  const [pictures, setPictures] = useState([])
   const [openModal, setOpenModal] = useState(false);
   const [openBioModal, setOpenBioModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
-  const [userBio, setUserBio] = useState({})
-
-  const routerParams = useParams();
+  const [userBio, setUserBio] = useState({
+    userId: routerParams.userId
+  })
   
   useEffect(() => {
     if (routerParams.userId) {
       const fetchPosts = async () => {
-        const hi = await getUser(routerParams.userId)
-        setUserData(hi)
 
-        const resp = await getPosts(routerParams.userId);  
+        const user = await getUser(routerParams.userId)
+        setUserData(user)
 
-        const s3 = new AWS.S3({
-        accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
-        secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
-        region: process.env.REACT_APP_REGION
-      });
-      const listParams = {
-        Bucket: 'friends-pictures',
-      }
-        const listedObjects = await s3.listObjectsV2(listParams).promise()
- 
-      let sidePic = [...listedObjects.Contents]
-         
-    for (let i = 0; i < sidePic.length; i++){
-      for (let y = 0; y < resp.length; y++){
-        let copy = sidePic[i].Key.slice(0, 20)
-        if (copy === resp[y].pictureId) {
-          sidePic[i]['text'] = resp[y].post_msg
-        }
-      }
-        }  
-        let myPictures = []
-        sidePic.forEach((pic) => {
-          if (pic.Key.includes(routerParams.userId)) {
-            myPictures.push(pic)
-          }
-      })
-    setPictures(myPictures)
-    let userPost = [...resp]
-    let picturePrefix = []
-    let updateUserPost = []
+        const postResp = await getPosts(routerParams.userId);  
+        setPosts(postResp.reverse())
 
-      listedObjects.Contents.forEach((ele) => {
-      let firstIndex = ele.Key.indexOf('/')
-      let lastIndex = ele.Key.indexOf('/', 21)
-        ele.date = ele.Key.slice(firstIndex + 1, lastIndex)
-    })
-
-    userPost.push(...listedObjects.Contents)
-
-    userPost.forEach((post) => {
-      if (post.pictureId) {
-        picturePrefix.push(post.pictureId)
-      }
-    })
-
-      userPost.forEach((post) => {
-      if (post.Key) {
-        let copy = post.Key.slice(0, 20)
-        if (picturePrefix.includes(copy) === false) {
-        updateUserPost.push(post)
-      }
-      }
-        else if  (!post.Key){
-          updateUserPost.push(post)
-      }
-      })
-         updateUserPost.sort((a,b)=>{
-          return new Date(b.date) - new Date(a.date);
-      });
-
-        let myPosts = []
-        for (let i = 0; i < updateUserPost.length; i++){
-          if (!updateUserPost[i].Key) {
-            myPosts.push(updateUserPost[i])
-          }
-          if (updateUserPost[i].Key) {
-            if (updateUserPost[i].Key.includes(routerParams.userId)) {
-              myPosts.push(updateUserPost[i])
-            }
-          }
-        }
-        setPosts(myPosts)
-     
-        
+        const bioResp = await getBio(routerParams.userId);  
+        console.log(bioResp)
+        setBios(...bioResp)
     } 
       fetchPosts();
-     
-      setUserBio({ ...userData })
-      
     }
   }, [routerParams.userId, trigger]);
 
@@ -132,7 +61,7 @@ export default function Profile({ mainUser }) {
       let reader = new FileReader();
       reader.readAsDataURL(file);
       reader.onload = function () {
-        setUserBio({ ...userBio, bio: { ...userBio.bio, profilePic: reader.result } })
+        setUserBio({ ...userBio, profilePic: reader.result })
       };
       reader.onerror = function (error) {
         return error
@@ -144,7 +73,7 @@ export default function Profile({ mainUser }) {
     const handleSubmit = async(e) => {
       e.preventDefault();
     try {
-      const responce = await editUser(userBio.id, userBio)
+      const responce = await createBio(userBio)
       setOpenBioModal(!openBioModal)
       setTrigger(!trigger)
       return responce
@@ -160,29 +89,23 @@ export default function Profile({ mainUser }) {
           <span className="pictures-span">
             <div className="about-me">About Me</div>
             <h3>{`${userData.first_name} ${userData.last_name}`}</h3>
-            {userData && userData.bio &&
-              userData.bio.gender !== '' ?
-              <>
-                {mainUser.id === routerParams.userId
-                ?
-                  <EditBio bioData={userData} setTrigger={setTrigger} />
-                  :
-                  null
-                }
-                
-                <>
-                <h3>{userData.bio.gender}</h3>
-                <h3>{userData.bio.relationshipStatus}</h3>
-                <h3>{userData.bio.country}</h3>
-                <h3>{userData.bio.state}</h3>
-                <h3>{userData.bio.city}</h3>
-              </></> 
+            {mainUser.id === routerParams.userId
+              ?
+              <EditBio bioData={bio} setTrigger={setTrigger} />
               :
-                mainUser.id === routerParams.userId
-                ?
-                  <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button>  
-                  :
-                  null
+              null
+            }
+            {
+              bio ?
+                <>
+                <h3>{bio.gender}</h3>
+                <h3>{bio.relationshipStatus}</h3>
+                <h3>{bio.country}</h3>
+                <h3>{bio.state}</h3>
+                <h3>{bio.city}</h3>
+                </>
+                :
+                <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button> 
             }
 					</span>
         </aside>
@@ -194,14 +117,14 @@ export default function Profile({ mainUser }) {
             <form onSubmit={handleSubmit}>
               <div className="form-div">
                 Bio
-                <select id="gender-select" onChange={(e) => setUserBio({...userBio, bio:{...userBio.bio, gender: e.target.value}})} required>
+                <select id="gender-select" onChange={(e) => setUserBio({...userBio, gender: e.target.value})} required>
                 <option value="">--Gender--</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-                <select id="relationshipStatus-select" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, relationshipStatus: e.target.value } })} required>
+                <select id="relationshipStatus-select" onChange={(e) => setUserBio({ ...userBio, relationshipStatus: e.target.value })} required>
                 <option value="">--Relationship Status--</option>
                 <option value="single">Single</option>
                 <option value="In a relationship">In a relationship</option>
@@ -210,9 +133,9 @@ export default function Profile({ mainUser }) {
                 <option value="separated">Separated</option>
                 <option value="widowed">Widowed</option>
               </select>
-                <input type="text" className="Country" placeholder="Country" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, country: e.target.value } })} required/>
-                <input type="text" className="State" placeholder="State" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, state: e.target.value } })} required/>
-                <input type="text" className="City" placeholder="City" onChange={(e) => setUserBio({ ...userBio, bio: { ...userBio.bio, city: e.target.value } })} required/>
+                <input type="text" className="Country" placeholder="Country" onChange={(e) => setUserBio({ ...userBio, country: e.target.value })} required/>
+                <input type="text" className="State" placeholder="State" onChange={(e) => setUserBio({ ...userBio, state: e.target.value })} required/>
+                <input type="text" className="City" placeholder="City" onChange={(e) => setUserBio({ ...userBio,city: e.target.value  })} required/>
                 <label for="files" className="profile-title">Profile Picture</label>
                 <input id="files" type="file" accept="image/*" required onChange={handleFileChange}>
                 </input>
@@ -228,7 +151,7 @@ export default function Profile({ mainUser }) {
           		<PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
-              profilePic = { userData.bio && userData.bio.profilePic}  
+              profilePic = {bio && bio.profilePic && bio.profilePic}  
               />
               :
               null
@@ -239,10 +162,10 @@ export default function Profile({ mainUser }) {
             posts.map((post) => (
 						<div className="card">
               <div className="user-card">
-                  { userData && userData.bio && userData.bio.profilePic
+                  {  bio && bio.profilePic
                     ? 
                   <img
-									src={userData.bio.profilePic}
+									src={bio.profilePic}
 									alt="avatar"
 									className="profile-pic"/>
                     :
@@ -257,22 +180,22 @@ export default function Profile({ mainUser }) {
 									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
                   {
-                    mainUser.id === routerParams.userId
-                      ?
-                      <>
-                        <DeleteButton
-                        postId={post._id}
-                        setTrigger={setTrigger}
-                        image={post.Key}
-                        pictureId={post.pictureId}
-                        s3Img={post.s3Img} />
-                        <EditButton
-                        postId={post._id}
-                        post={post.post_msg}
-                        setTrigger={setTrigger} />
+                    mainUser.id === post.userId
+                    ?
+                  <>
+                    <DeleteButton
+                    postId={post._id}
+                    setTrigger={setTrigger}
+                    image={post.Key}
+                    pictureId={post.pictureId}
+                    s3Img={post.s3Img} />
+                    <EditButton
+                    postId={post._id}
+                    post={post.post_msg}
+                    setTrigger={setTrigger} />
                       </>
-                :
-                null
+                      : 
+                      null
                 }
 							</div>
 							<hr width="95%" />
@@ -280,16 +203,10 @@ export default function Profile({ mainUser }) {
                 <div className="post-msg-div">
                   {post.post_msg}
                 </div>
-                {post.pictureId  &&
+                {post.s3Img  &&
                   <div className="picture-div">
-                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.pictureId}/${post.date}/${post.userId}`} alt="" className="image-post"/>
+                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.s3Img}`} alt="" className="image-post"/>
                   </div>
-                }
-                {
-                  post.Key &&       
-                    <div className="picture-div">
-                      <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.Key}`} alt="" className="image-post"/>
-                    </div>
                 }
               </div>
               {post.pictureId ?
@@ -321,9 +238,10 @@ export default function Profile({ mainUser }) {
         </main>
 			<aside className="profile-pics-aside">
 					<span className="pictures-span">
-                {
-              pictures.map((title) => (
-                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${title.Key}`} alt={title.Key} name={title.text} className="user-pictures" onClick={handleClick} />
+            {
+              posts.map((img) => (
+                img.s3Img && 
+                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${img.s3Img}`} alt={img.s3Img} name={img.post_msg} className="user-pictures" onClick={handleClick} />
               ))
            }
 					</span>

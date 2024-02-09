@@ -1,13 +1,9 @@
 import Bio from "../models/bio.js";
 
-export const getBio = async (req, res) => {
+export const getAllBio = async (req, res) => {
 	try {
-		const { id } = req.params;
-		const bio = await Bio.findById(id);
-		if (bio) {
-			return res.json(bio);
-		}
-		res.status(404).json({ message: "Bio not found!" });
+		const bio = await Bio.find();
+		return res.json(bio);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}

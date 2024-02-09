@@ -5,8 +5,10 @@ const Post = new Schema(
 	{
 		post_msg: { type: String },
 		date: { type: String, require: true },
-		picture: { type: String },
-		userId: { type: String, require: true },
+		first_name: { type: String, require: true },
+		userId: { type: String },
+		s3Img: { type: String },
+		comments: [{ type: String }],
 	},
 	{ timestamps: true }
 );
