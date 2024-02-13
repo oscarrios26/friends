@@ -136,6 +136,23 @@ export default function Home({ user }) {
     }
   }
 
+  const handleLikes = async (e) => {
+    try {
+      const postResponse = await getPost(e.target.attributes[1].value)
+      console.log(postResponse)
+      if (!postResponse.likes.includes(user.id)) {
+        let updatedPost = {
+        ...postResponse,
+        likes: [...postResponse.likes, user.id]
+        }
+        await editPost(postResponse._id, updatedPost)
+        setTrigger(!trigger)
+      }
+    } catch (error) {
+      throw error
+    }
+  }
+
   return (
     <Layout user={user}>
       <div className="home-flex-container">
@@ -211,7 +228,6 @@ export default function Home({ user }) {
                       :
                       null
                 }
-
               </div>
               <hr width="95%" />
               <div className="msg-div">
@@ -227,13 +243,13 @@ export default function Home({ user }) {
               {post.pictureId ?
                   <>
                   <hr width="95%" />
-                  <div className="comments-div">
+                  <div className="comments-div" >
                       <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.s3Img ? post.s3Img : ''} userId={post.userId} postId={post._id}  comments={post.comments} onClick={handleComments}>
                   Commets
                   </span>
-                  <div className="like-div">
-                    <i class="fa fa-thumbs-up"></i>
-                    <span>0</span>
+                      <div className="like-div">
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
+                    {post.likes.length}
                   </div>
                     </div>
                   </> :
@@ -245,8 +261,8 @@ export default function Home({ user }) {
                   Commets
                   </span>
                   <div className="like-div">
-                    <i class="fa fa-thumbs-up"></i>
-                    <span>0</span>
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
+                    {post.likes.length}
                   </div>
                   </div>
                     </div>

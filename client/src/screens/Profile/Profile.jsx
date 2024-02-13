@@ -151,6 +151,7 @@ export default function Profile({ mainUser }) {
           		<PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
+              userName={mainUser.first_name}
               profilePic = {bio && bio.profilePic && bio.profilePic}  
               />
               :
@@ -217,7 +218,7 @@ export default function Profile({ mainUser }) {
                   </span>
                   <div className="like-div">
                     <i class="fa fa-thumbs-up"></i>
-                    <span>0</span>
+                    <span>{post.likes.length}</span>
                   </div>
                   </div></> :
                 <>
@@ -229,7 +230,7 @@ export default function Profile({ mainUser }) {
                   </span>
                   <div className="like-div">
                     <i class="fa fa-thumbs-up"></i>
-                    <span>0</span>
+                    <span>{post.likes.length}</span>
                   </div>
                   </div>
                 </div></>}

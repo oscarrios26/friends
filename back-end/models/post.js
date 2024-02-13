@@ -17,7 +17,9 @@ const Post = new Schema(
 				profilePic: { type: String },
 			},
 		],
+		likes: [String],
 	},
 	{ timestamps: true }
 );
+
 export default mongoose.model("posts", Post);
