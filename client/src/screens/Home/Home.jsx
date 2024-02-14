@@ -59,13 +59,6 @@ export default function Home({ user }) {
           }
         }
 
-        // for (let i = 0; i < resp.length; i++){
-        //   for (let k = 0; k < allBios.length; k++){
-        //     if (!resp[i].hasOwnProperty('post_msg')) {
-        //       resp.splice(i, 1)
-        //     } 
-        //   }
-        // }
         setPosts(resp)
       setComment({
       first_name: user.first_name,
@@ -77,15 +70,26 @@ export default function Home({ user }) {
     }
   },[user.id, trigger, user.first_name, user.last_name]);
 //////////////////////////////////////////////////
-  const handleComments = (e) => {
+  const handleComments = async(e) => {
      setModal(!modal)
     let copy = Object.entries(e.target)
     setPostComments(copy[1][1].comments)
 
-   
-    const postUser = userList.find((user) => {
+    const allUsers = await getUsers()
+    const allBios = await getBios()
+    
+       for (let i = 0; i < allUsers.length; i++){
+          for (let k = 0; k < allBios.length; k++){
+            if (allUsers[i]._id === allBios[k].userId) {
+              allUsers[i].profilePic = allBios[k].profilePic
+            }
+          }
+        }
+        
+    const postUser = allUsers.find((user) => {
       return user._id === e.target.attributes[5].value
     })
+    console.log(e)
     setModalPost({
       first_name: e.target.attributes[1].value,
       post_msg: e.target.attributes[2].value,
@@ -93,7 +97,7 @@ export default function Home({ user }) {
       s3Img: e.target.attributes[4].value,
       userId: e.target.attributes[5].value,
       postId: e.target.attributes[6].value,
-      profilePic: postUser.profilePic,
+      profilePic: postUser.profilePic
     })
   }
 

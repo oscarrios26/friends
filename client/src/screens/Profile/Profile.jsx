@@ -1,7 +1,7 @@
 import "./Profile.css";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts } from "../../services/posts";
+import { getPosts, getPost, editPost } from "../../services/posts";
 import { getUser } from "../../services/users";
 import { createBio, getBio } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
@@ -23,6 +23,7 @@ export default function Profile({ mainUser }) {
   const [openBioModal, setOpenBioModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
+  const [postComments, setPostComments] = useState([])
   const [userBio, setUserBio] = useState({
     userId: routerParams.userId
   })
@@ -46,6 +47,9 @@ export default function Profile({ mainUser }) {
   }, [routerParams.userId, trigger]);
 
   const handleClick = (e) => {
+    console.log(e)
+    let copy = Object.entries(e.target)
+    setPostComments(copy[1][1].comments)
     setOpenModal(!openModal)
     setModalPic(e.target.alt)
     setText(e.target.name)
@@ -77,6 +81,23 @@ export default function Profile({ mainUser }) {
       setOpenBioModal(!openBioModal)
       setTrigger(!trigger)
       return responce
+    } catch (error) {
+      throw error
+    }
+  }
+
+    const handleLikes = async (e) => {
+    try {
+      const postResponse = await getPost(e.target.attributes[1].value)
+      console.log(postResponse)
+      if (!postResponse.likes.includes(mainUser.id)) {
+        let updatedPost = {
+        ...postResponse,
+        likes: [...postResponse.likes, mainUser.id]
+        }
+        await editPost(postResponse._id, updatedPost)
+        setTrigger(!trigger)
+      }
     } catch (error) {
       throw error
     }
@@ -217,7 +238,7 @@ export default function Profile({ mainUser }) {
                     Commets
                   </span>
                   <div className="like-div">
-                    <i class="fa fa-thumbs-up"></i>
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
                     <span>{post.likes.length}</span>
                   </div>
                   </div></> :
@@ -229,7 +250,7 @@ export default function Profile({ mainUser }) {
                     Commets
                   </span>
                   <div className="like-div">
-                    <i class="fa fa-thumbs-up"></i>
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
                     <span>{post.likes.length}</span>
                   </div>
                   </div>
@@ -240,9 +261,9 @@ export default function Profile({ mainUser }) {
 			<aside className="profile-pics-aside">
 					<span className="pictures-span">
             {
-              posts.map((img) => (
-                img.s3Img && 
-                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${img.s3Img}`} alt={img.s3Img} name={img.post_msg} className="user-pictures" onClick={handleClick} />
+              posts.map((post) => (
+                post.s3Img && 
+                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.s3Img}`} alt={post.s3Img} name={post.post_msg} className="user-pictures" comments={post.comments} onClick={handleClick} />
               ))
            }
 					</span>
@@ -255,7 +276,15 @@ export default function Profile({ mainUser }) {
         </div>
           {text}
         <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${modalPic}`} className="picture-modal" alt="" />
-        <div className="modal-comments">Comments</div>
+          <div className="modal-comments">
+            {postComments.map((post) => (
+              <>
+                <img src={post.profilePic} alt={post.first_name} />
+                <p>{post.first_name}</p>
+                <p>{post.comment}</p>
+              </>
+            ))}
+        </div>
           </div>
       </Modal>
 		</Layout>
