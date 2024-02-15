@@ -3,7 +3,6 @@ const Schema = mongoose.Schema;
 
 const Bio = new Schema(
 	{
-		profilePic: { type: String },
 		gender: { type: String },
 		relationshipStatus: { type: String },
 		country: { type: String },

@@ -9,6 +9,7 @@ export default function LogIn({ setUser }) {
 	const [credentials, setCredentials] = useState({
 		email: "",
 		password: "",
+		confirmPassword: "",
 		first_name: "",
 		last_name: "",
 		birthday: "",
@@ -28,28 +29,63 @@ export default function LogIn({ setUser }) {
 
 	const onSignUp = async (event) => {
     event.preventDefault();
-    let minimumBirthYear = year - 13
+    let minimumYear = year - 13
     let birthdayYear = credentials.birthday.slice(0, 4)
     try {
-      if (+birthdayYear <= minimumBirthYear) {
-        const payload = await signUp(credentials);
-        setUser(payload);
-        navigate("/home");
+      if (credentials.password === credentials.confirmPassword) {
+        if (+birthdayYear <= minimumYear) {
+          if (credentials.email.includes('@') && credentials.email.includes('.',credentials.email.length - 4)) {
+            const payload = await signUp(credentials);
+            setUser(payload);
+            navigate("/home");
+          } else {
+            setCredentials({
+            isError: true,
+            errorMsg: "Please enter a valid email address.",
+            first_name: "",
+            last_name: "",
+            birthday: "",
+            email: "",
+            password: "",
+            confirmPassword: "",
+            });
+            }
+        }
+        else {
+          setCredentials({
+          isError: true,
+          errorMsg: "You need to be at least 13 years old to create an account. ",
+          first_name: "",
+		      last_name: "",
+		      birthday: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+          });
+        }
+      } else {
+          setCredentials({
+          isError: true,
+          errorMsg: "Password don't match. ",
+          first_name: "",
+          last_name: "",
+          birthday: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+          });
       }
-      else {
-        setCredentials({
-        isError: true,
-        errorMsg: "You need to be at least 13 years old to create an account. ",
-        email: "",
-        password: "",
-      });
-      }  
-      } catch (error) {
+    } catch (error) {
+      console.log(error)
       setCredentials({
         isError: true,
         errorMsg: "This email address has been taken. Do you already have an account?",
+        first_name: "",
+        last_name: "",
+        birthday: "",
         email: "",
         password: "",
+        confirmPassword: "",
       });
     }
     } 
@@ -89,6 +125,17 @@ export default function LogIn({ setUser }) {
             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
 						onChange={handleChange}
 					/>
+          <input
+						type="password"
+						placeholder="Confirm Password"
+						className="sign-up-text"
+						value={credentials.confirmPassword}
+            name="confirmPassword"
+            required
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+            title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+						onChange={handleChange}
+					/>
 					<input
 						type="email"
 						placeholder="Email"
@@ -96,6 +143,7 @@ export default function LogIn({ setUser }) {
 						value={credentials.email}
             name="email"
             required
+            size="30"
 						onChange={handleChange}
           />
           <span className="birthday">Birthday:</span>

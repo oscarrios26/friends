@@ -4,7 +4,8 @@ import { signIn, signOut } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function LogIn({ setUser }) {
-
+  const navigate = useNavigate();
+  
   const [credentials, setCredentials] = useState({
     email: '',
     password: '',
@@ -12,9 +13,6 @@ export default function LogIn({ setUser }) {
     errorMsg: '',
     })
   
-
-  const navigate = useNavigate();
-
   useEffect(() => {
     const signOutt = async() => {
       await signOut();
