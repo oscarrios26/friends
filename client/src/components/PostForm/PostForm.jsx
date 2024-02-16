@@ -131,7 +131,7 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
         <div className="input-post-container">
           {
             profilePic && profilePic ?
-              <img src={profilePic} alt="avatar" className="profile-picture"/>
+              <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${profilePic}`} alt="avatar" className="profile-picture"/>
               : 
               <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
           }

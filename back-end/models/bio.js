@@ -8,6 +8,7 @@ const Bio = new Schema(
 		country: { type: String },
 		state: { type: String },
 		city: { type: String },
+		key: { type: String },
 		userId: { type: String, require: true },
 	},
 	{ collection: "bio" },

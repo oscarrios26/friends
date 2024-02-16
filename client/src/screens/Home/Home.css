@@ -13,16 +13,42 @@
   width: 32.5%;
 }
 
+.profile-link{
+  font-size: 1.2rem;
+  padding-bottom: 20px;
+  text-decoration: none;
+  color: black;
+}
+
+.profile-link:hover{
+  text-decoration: underline;
+}
+
 .suggestion-span{
   display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
   gap: 5px;
-  width: 300px;
   overflow-y: scroll;
-   width: 400px;
+  max-width: 400px;
   height: 600px;
-  padding: 15px;
+  padding: 5px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
+
+.users-div{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.users-pics{
+  border-radius: 0%;
+  width: 130px;
+  height: 130px;
+}
+
 
 .main-flex-container{
   display: flex;
@@ -141,12 +167,6 @@ color: red;
   display: flex;
   justify-content: space-around;
   padding-bottom: 5px;
-}
-
-.users-pics{
-  border-radius: 0%;
-  width: 100px;
-  height: 100px;
 }
 
 .comments-modal-div{

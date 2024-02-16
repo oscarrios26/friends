@@ -26,14 +26,13 @@ export default function Home({ user }) {
     if (user.id) {
       const fetchPosts = async () => {
         const allUsers = await getUsers()
-        const resp = await getAllPosts(); 
-        
+        const allPosts = await getAllPosts(); 
         const allBios = await getBios()
 
         for (let i = 0; i < allUsers.length; i++){
           for (let k = 0; k < allBios.length; k++){
             if (allUsers[i]._id === allBios[k].userId) {
-              allUsers[i].profilePic = allBios[k].profilePic
+              allUsers[i].profilePic = allBios[k].key
             }
           }
         }
@@ -47,19 +46,20 @@ export default function Home({ user }) {
         allUsers.splice(userIndex, 1)
       setUserList(allUsers)
  
-      resp.sort((a,b)=>{
+      allPosts.sort((a,b)=>{
         return new Date(b.date) - new Date(a.date);
       });
         
-        for (let i = 0; i < resp.length; i++){
+        for (let i = 0; i < allPosts.length; i++){
           for (let k = 0; k < allBios.length; k++){
-            if (resp[i].userId === allBios[k].userId) {
-              resp[i].profilePic = allBios[k].profilePic
+            if (allPosts[i].userId === allBios[k].userId) {
+              allPosts[i].profilePic = allBios[k].key
             }
           }
         }
 
-        setPosts(resp)
+        setPosts(allPosts)
+        
       setComment({
       first_name: user.first_name,
       last_name: user.last_name,
@@ -70,6 +70,15 @@ export default function Home({ user }) {
     }
   }, [user.id, trigger, user.first_name, user.last_name]);
   
+
+
+
+
+
+
+
+
+
   const handleComments = async(e) => {
      setModal(!modal)
     let copy = Object.entries(e.target)
@@ -77,19 +86,18 @@ export default function Home({ user }) {
 
     const allUsers = await getUsers()
     const allBios = await getBios()
-    
+    console.log(allBios)
        for (let i = 0; i < allUsers.length; i++){
           for (let k = 0; k < allBios.length; k++){
             if (allUsers[i]._id === allBios[k].userId) {
-              allUsers[i].profilePic = allBios[k].profilePic
+              allUsers[i].profilePic = allBios[k].key
             }
           }
         }
-        
+    console.log(allUsers)
     const postUser = allUsers.find((user) => {
       return user._id === e.target.attributes[5].value
     })
-    console.log(e)
     setModalPost({
       first_name: e.target.attributes[1].value,
       post_msg: e.target.attributes[2].value,
@@ -157,32 +165,33 @@ export default function Home({ user }) {
     }
   }
 
+
+
   return (
     <Layout user={user}>
       <div className="home-flex-container">
         <aside className="friend-suggestion-div">
               {user && (
-              <Link to={`/profile/${user.id}`}>{user && user.first_name}</Link>
+              <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
             )}
           <span className="suggestion-span">
             { 
               userList.map(user => (
                 user.profilePic ?
                   <Link to={`/profile/${user._id}`}>
-                    <div>
-                      <img src={user.profilePic} alt={user.first_name} className="users-pics" />
+                    <div className="users-div">
+                      <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${user.profilePic}`} alt={user.first_name} className="users-pics" />
                       {user.first_name}
                     </div>
                   </Link>
                   :
                   <Link to={`/profile/${user._id}`}>
-                    <div>
+                    <div className="users-div">
                       <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />
                       {user.first_name}
                     </div>
                   </Link>
               ))
-            
             }
           </span>
         </aside>
@@ -202,7 +211,7 @@ export default function Home({ user }) {
                   {
                     post.profilePic ? 
                     <img
-                    src={ post.profilePic}
+                    src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.profilePic}`}
                     alt="avatar"
                     className="profile-pic"
                       />
@@ -248,7 +257,7 @@ export default function Home({ user }) {
                   <>
                   <hr width="95%" />
                   <div className="comments-div" >
-                      <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.s3Img ? post.s3Img : ''} userId={post.userId} postId={post._id}  comments={post.comments} onClick={handleComments}>
+                      <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.profilePic ? post.profilePic : ''} userId={post.userId} postId={post._id}  comments={post.comments} onClick={handleComments}>
                   Commets
                   </span>
                       <div className="like-div">
@@ -261,7 +270,7 @@ export default function Home({ user }) {
                   <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
                     <div className="comments-sub-div">
-                        <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.s3Img ? post.s3Img : ''} userId={post.userId} postId={post._id} comments={post.comments} onClick={handleComments}>
+                        <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.profilePic ? post.profilePic : ''} userId={post.userId} postId={post._id} comments={post.comments} onClick={handleComments}>
                   Commets
                   </span>
                   <div className="like-div">
@@ -273,12 +282,12 @@ export default function Home({ user }) {
                   </>}
             </div>
             ))}
-              <Modal isOpen={modal} className="modal-container">
+            <Modal isOpen={modal} className="modal-container">
             <form action="" onSubmit={handleSubmit}>
               <div className="comments-modal-div">
                 <div className="comments-div">
                   <div className="postInfo">
-                    <img src={`${modalPost.profilePic}`} alt="" className="userPicModal"/>
+                    <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${modalPost.profilePic}`} alt="" className="userPicModal"/>
                     <h3>{modalPost.first_name}</h3>
                     <p>{moment(modalPost.date).fromNow()}</p>
                   </div>
@@ -299,7 +308,8 @@ export default function Home({ user }) {
                     {postComments  &&
                       postComments.map((e) => (
                         <>
-                          <p>{e.first_name}</p>
+                          <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${e.profilePic}`} alt="" />
+                          <p>{e.first_name}</p><p>{e.last_name}</p>
                           <p>{e.comment}</p>
                         </>
                       ))

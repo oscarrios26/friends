@@ -11,6 +11,7 @@ import Layout from "../../components/Layout/Layout";
 import Modal from "react-modal";
 import moment from "moment";
 import EditBio from "../../components/EditBio/EditBio";
+import AWS from 'aws-sdk'
 Modal.setAppElement("#root");
 
 export default function Profile({ mainUser }) {
@@ -24,14 +25,20 @@ export default function Profile({ mainUser }) {
   const [modalPic, setModalPic] = useState('');
   const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
+  const [profilePic, setProfilePic] = useState('')
   const [userBio, setUserBio] = useState({
     userId: routerParams.userId
   })
   
+            const s3 = new AWS.S3({
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+    region: process.env.REACT_APP_REGION
+          });
+  
   useEffect(() => {
     if (routerParams.userId) {
       const fetchPosts = async () => {
-
         const user = await getUser(routerParams.userId)
         setUserData(user)
 
@@ -39,8 +46,9 @@ export default function Profile({ mainUser }) {
         setPosts(postResp.reverse())
 
         const bioResp = await getBio(routerParams.userId);  
-        console.log(bioResp)
         setBios(...bioResp)
+
+        console.log(bioResp)
     } 
       fetchPosts();
     }
@@ -61,23 +69,23 @@ export default function Profile({ mainUser }) {
 
   const handleFileChange = (e) => {
     let file = e.target.files[0]
-    function getBase64(file) {
-      let reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = function () {
-        setUserBio({ ...userBio, profilePic: reader.result })
-      };
-      reader.onerror = function (error) {
-        return error
-      };
-    }
-    getBase64(file)
+    setProfilePic(file)
   }
 
     const handleSubmit = async(e) => {
       e.preventDefault();
-    try {
-      const responce = await createBio(userBio)
+      try {
+        const params = {
+        Bucket: 'friends-pictures',
+        Key: `${profilePic.name}`,
+        Body: profilePic
+      };
+      await s3.upload(params, function(error, data) {
+        if (error) {
+          throw error
+        }
+      }).promise()
+      const responce = await createBio({...userBio, key:profilePic.name})
       setOpenBioModal(!openBioModal)
       setTrigger(!trigger)
       return responce
@@ -89,7 +97,6 @@ export default function Profile({ mainUser }) {
     const handleLikes = async (e) => {
     try {
       const postResponse = await getPost(e.target.attributes[1].value)
-      console.log(postResponse)
       if (!postResponse.likes.includes(mainUser.id)) {
         let updatedPost = {
         ...postResponse,
@@ -110,11 +117,12 @@ export default function Profile({ mainUser }) {
           <span className="pictures-span">
             <div className="about-me">About Me</div>
             <h3>{`${userData.first_name} ${userData.last_name}`}</h3>
-            {mainUser.id === routerParams.userId
+            {
+              bio && bio.userId === mainUser.id
               ?
+              
               <EditBio bioData={bio} setTrigger={setTrigger} />
-              :
-              null
+             :null
             }
             {
               bio ?
@@ -173,7 +181,7 @@ export default function Profile({ mainUser }) {
 							userId={routerParams.userId}
               setTrigger={setTrigger}
               userName={mainUser.first_name}
-              profilePic = {bio && bio.profilePic && bio.profilePic}  
+              profilePic = {bio && bio.key ? bio.key : null}  
               />
               :
               null
@@ -184,10 +192,10 @@ export default function Profile({ mainUser }) {
             posts.map((post) => (
 						<div className="card">
               <div className="user-card">
-                  {  bio && bio.profilePic
-                    ? 
+                  { bio &&
+                bio.key ?
                   <img
-									src={bio.profilePic}
+									src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${bio.key}`}
 									alt="avatar"
 									className="profile-pic"/>
                     :
@@ -279,7 +287,7 @@ export default function Profile({ mainUser }) {
           <div className="modal-comments">
             {postComments.map((post) => (
               <>
-                <img src={post.profilePic} alt={post.first_name} />
+                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.profilePic}`} alt={post.first_name} />
                 <p>{post.first_name}</p>
                 <p>{post.comment}</p>
               </>

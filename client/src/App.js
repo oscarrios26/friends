@@ -21,11 +21,11 @@ function App() {
 	return (
 		<div className="App">
 			<Routes>
+				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
 				<Route path="/" element={<LogIn setUser={setUser} />} />
 				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
-				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
-				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
 				<Route path="/profile/:userId" element={<Profile mainUser={user} />} />
+				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
 			</Routes>
 		</div>
 	);
