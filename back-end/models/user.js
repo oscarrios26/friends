@@ -32,6 +32,7 @@ const User = new Schema(
 			unique: true,
 			select: false,
 		},
+		following: [String],
 	},
 	{ timestamps: true }
 );
