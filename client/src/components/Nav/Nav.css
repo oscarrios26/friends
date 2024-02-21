@@ -7,9 +7,12 @@
   align-items: flex-end;
   position: fixed;
   z-index: 4;
+
 }
 
 .home-container{
+    z-index: 0;
+  position: relative; 
   display: flex;
   align-items: center;
   gap: 30px;
@@ -22,6 +25,7 @@ text-decoration: none;
 }
 
 .searchbar{
+width: 200px;
 border-radius:5px;
 height: 15px;
 align-self: center;
@@ -37,7 +41,12 @@ font-size: 1.2rem;
   text-decoration: underline;
 }
 
-.searchbar{
-  width: 200px;
+.search-bar-div{
+  background-color: white;
+  border-radius: 0px 0px 10px  10px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  width: 206px;
+  height: 400px;
+   z-index: 1; 
+  position: absolute; 
 }
-

@@ -13,8 +13,8 @@ const authenticatedOptions = (
 export default function Nav(user) {
   const [users, setUsers] = useState([])
   const [searchUser, setSearchUser] = useState([])
-  const [suggestionCss, setSuggestionCss] = useState({})
-  const [title, setTitle] = useState({})
+  const [text, setText] = useState('')
+  const [visibility, setVisibility] = useState(false)
 
     useEffect(() => {
     const fetchUsers = async () => {
@@ -29,42 +29,44 @@ export default function Nav(user) {
   }, [])
   
   const handleChange = (e) => {
-    let userInput = e.target.value.toLowerCase()
-    let filteredUsers = users.filter(user => user.first_name.toLowerCase().startsWith(userInput))
+      let userInput = e.target.value.toLowerCase()
+    setText(userInput)
+        if (userInput === '') {
+          setVisibility(false)
+          setSearchUser([])
+        } else {
+      let filteredUsers = users.filter(user => user.first_name.toLowerCase().startsWith(userInput))
     setSearchUser(filteredUsers)
+    setVisibility(true)
+    }
+
   }
 
-   const handleClick = () => {
-    setSuggestionCss({
-      backgroundColor: 'white',
-      boxShadow: 'rgba(0, 0, 0, 0.35) 0px 5px 15px',
-      height: '350px',
-      width: '209px',
-      position: 'absolute',
-      marginTop: '340px',
-      marginLeft: '35px',
-      borderRadius: '5px 5px 10px 10px',
-      display: 'flex',
-      flexDirection: 'column',
-      
-    })
-     setTitle({
-      marginLeft: '-90px'
-    })
-   }
+  let searchDiv = document.querySelector('.parent-search-div')
+
+  document.addEventListener('click', (e) => {
+    if (e.target.nodeName !== searchDiv) {
+      setVisibility(false)
+      setSearchUser([])
+      setText('')
+    }
+  })
 
 	return (
 		<nav className="nav-container">
 				<div className="home-container">
-					<NavLink to="/home" className="logo" style={title}>
+					<NavLink to="/home" className="logo">
 						friends
-					</NavLink>
-					<div className="suggestions" onClick={handleClick} style={suggestionCss}>
-          <input type="text" className="searchbar" onChange={handleChange} />
-          {searchUser.map((user) => (
+        </NavLink>
+        <div className="parent-search-div">
+          <input type="text" className="searchbar" value={text} onChange={handleChange} />
+          <div className={visibility ? "search-bar-div": ''}>
+            { searchUser && searchUser.map((user) => (
             <Link to={`/search/${user.first_name}/${user._id}`}><p>{`${user.first_name} ${user.last_name}`}</p></Link>
-        ))}
-      </div>
+          ))
+        }
+          </div>
+          </div>
 				</div>
 				{user ? authenticatedOptions : null}
 		</nav>
