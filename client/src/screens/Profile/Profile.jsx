@@ -15,7 +15,7 @@ import AWS from 'aws-sdk'
 Modal.setAppElement("#root");
 
 export default function Profile({ mainUser }) {
-   const routerParams = useParams();
+  const routerParams = useParams();
   const [userData, setUserData] = useState([])
   const [posts, setPosts] = useState([]);
   const [bio, setBios] = useState({});
@@ -40,6 +40,12 @@ export default function Profile({ mainUser }) {
     if (routerParams.userId) {
       const fetchPosts = async () => {
         const user = await getUser(routerParams.userId)
+        console.log(user.birthday)
+        let birthdayMonth = user.birthday.substring(5, 7)
+        let birthDay = user.birthday.substring(8, 10)
+        let birthYear = user.birthday.substring(0, 4)
+        let birthdayFormat = `${birthdayMonth}-${birthDay}-${birthYear}`
+        user.birthday = birthdayFormat
         setUserData(user)
 
         const postResp = await getPosts(routerParams.userId);  
@@ -112,29 +118,34 @@ export default function Profile({ mainUser }) {
 
 	return (
 		<Layout user={mainUser}>
-			<div className="profile-flex-container">
-				<aside className="profile-pics-aside">
+      <div className="profile-flex-container">
+        <aside className="profile-pics-aside">
           <span className="pictures-span">
-            <div className="about-me">About Me</div>
-            <h3>{`${userData.first_name} ${userData.last_name}`}</h3>
-            {
+            <div className="edit-profile-btn">
+              {
               bio && bio.userId === mainUser.id
               ?
-              
               <EditBio bioData={bio} setTrigger={setTrigger} />
              :null
             }
+            </div>
+            <h3 className="about-me">About Me</h3>
+              <p>{`${userData.first_name} ${userData.last_name}`}</p>
+
+            <p>Birthday: {userData.birthday}</p>
             {
               bio ?
                 <>
-                <h3>{bio.gender}</h3>
-                <h3>{bio.relationshipStatus}</h3>
-                <h3>{bio.country}</h3>
-                <h3>{bio.state}</h3>
-                <h3>{bio.city}</h3>
+                <p>Gender: {bio.gender}</p>
+                  <p>Relationship Status: {bio.relationshipStatus}</p>
+                  <p>From: {bio.city},{bio.state} {bio.country}</p>
                 </>
                 :
-                <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button> 
+                routerParams.userId === mainUser.id 
+                ?
+                  <button className="bioBtn" onClick={() => setOpenBioModal(!openBioModal)}>add bio</button> 
+                  :
+                  null
             }
 					</span>
         </aside>
@@ -174,6 +185,14 @@ export default function Profile({ mainUser }) {
           </div>
       </Modal>
         <main className="main-flex-container">
+          {routerParams.userId === mainUser.id
+            ?
+            null
+            :
+            <div className="add-btn">
+            <button>Add Friend</button>
+          </div>
+          }
           <div className="post-form-div">
             {mainUser.id === routerParams.userId
               ?

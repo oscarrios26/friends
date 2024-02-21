@@ -1,0 +1,36 @@
+.parent-search{
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+.search-container{
+  display: flex;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  width: 500px;
+  height: 700px;
+}
+
+.search-users-div{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 65px;
+  padding: 5px 5px;
+}
+
+.user-picture{
+  height: 65px;
+  width: 65px;
+}
+
+.add-friend-btn{
+  height: 20px;
+  align-self: center;
+}
+
+.user-avatar{
+  display: flex;
+}

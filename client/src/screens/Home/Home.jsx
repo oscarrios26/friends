@@ -70,17 +70,8 @@ export default function Home({ user }) {
     }
   }, [user.id, trigger, user.first_name, user.last_name]);
   
-
-
-
-
-
-
-
-
-
   const handleComments = async(e) => {
-     setModal(!modal)
+    setModal(!modal)
     let copy = Object.entries(e.target)
     setPostComments(copy[1][1].comments)
 
@@ -181,14 +172,14 @@ export default function Home({ user }) {
                   <Link to={`/profile/${user._id}`}>
                     <div className="users-div">
                       <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${user.profilePic}`} alt={user.first_name} className="users-pics" />
-                      {user.first_name}
+                      {`${user.first_name} ${user.last_name}`}
                     </div>
                   </Link>
                   :
                   <Link to={`/profile/${user._id}`}>
                     <div className="users-div">
                       <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />
-                      {user.first_name}
+                      {`${user.first_name} ${user.last_name}`}
                     </div>
                   </Link>
               ))

@@ -6,11 +6,12 @@
   justify-content: space-around;
   align-items: flex-end;
   position: fixed;
-  z-index: 2;
+  z-index: 4;
 }
 
 .home-container{
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
@@ -35,3 +36,8 @@ font-size: 1.2rem;
 .sign-out:hover{
   text-decoration: underline;
 }
+
+.searchbar{
+  width: 200px;
+}
+
