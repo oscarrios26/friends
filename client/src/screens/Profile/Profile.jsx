@@ -2,7 +2,7 @@ import "./Profile.css";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, getPost, editPost } from "../../services/posts";
-import { getUser } from "../../services/users";
+import { getUser, editUser } from "../../services/users";
 import { createBio, getBio } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
@@ -17,6 +17,7 @@ Modal.setAppElement("#root");
 export default function Profile({ mainUser }) {
   const routerParams = useParams();
   const [userData, setUserData] = useState([])
+  const [mainUserData, setMainUserData] = useState()
   const [posts, setPosts] = useState([]);
   const [bio, setBios] = useState({});
   const [trigger, setTrigger] = useState(false);
@@ -26,6 +27,7 @@ export default function Profile({ mainUser }) {
   const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
   const [profilePic, setProfilePic] = useState('')
+  const [btn, setBtn] = useState(false)
   const [userBio, setUserBio] = useState({
     userId: routerParams.userId
   })
@@ -37,10 +39,9 @@ export default function Profile({ mainUser }) {
           });
   
   useEffect(() => {
-    if (routerParams.userId) {
+    if (mainUser.id) {
       const fetchPosts = async () => {
         const user = await getUser(routerParams.userId)
-        console.log(user.birthday)
         let birthdayMonth = user.birthday.substring(5, 7)
         let birthDay = user.birthday.substring(8, 10)
         let birthYear = user.birthday.substring(0, 4)
@@ -52,13 +53,20 @@ export default function Profile({ mainUser }) {
         setPosts(postResp.reverse())
 
         const bioResp = await getBio(routerParams.userId);  
+      
+        const currentUsr = await getUser(mainUser.id)
+        setMainUserData(currentUsr)
+        console.log(currentUsr, user)
+        for (let i = 0; i < currentUsr.following.length; i++) {
+          if (currentUsr.following[i].userId === user._id) {
+            setBtn(true)
+        }
+        }
         setBios(...bioResp)
-
-        console.log(bioResp)
     } 
       fetchPosts();
     }
-  }, [routerParams.userId, trigger]);
+  }, [routerParams.userId, trigger, mainUser.id]);
 
   const handleClick = (e) => {
     console.log(e)
@@ -111,6 +119,29 @@ export default function Profile({ mainUser }) {
         await editPost(postResponse._id, updatedPost)
         setTrigger(!trigger)
       }
+    } catch (error) {
+      throw error
+    }
+    }
+  
+  const handleAddFriend = async (e) => {
+    console.log(e)
+    try {
+        const followedUser = {
+        following:[{
+          first_name: userData.first_name,
+          last_name: userData.last_name,
+          profile_pic: userData.picture,
+          userId: userData._id
+        },
+        ...mainUserData.following
+        ],
+        }
+        const resp = await editUser(mainUser.id, followedUser)
+          if (resp) {
+            e.target.disabled = true
+            e.target.hidden = true
+        }
     } catch (error) {
       throw error
     }
@@ -189,9 +220,12 @@ export default function Profile({ mainUser }) {
             ?
             null
             :
+            btn ?
+            null
+              :
             <div className="add-btn">
-            <button>Add Friend</button>
-          </div>
+            <button onClick={(e)=>handleAddFriend(e)}>Add Friend</button>
+            </div>
           }
           <div className="post-form-div">
             {mainUser.id === routerParams.userId

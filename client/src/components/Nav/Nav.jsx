@@ -93,7 +93,7 @@ export default function Nav(user) {
 		<nav className="nav-container">
 				<div className="home-container">
 					<NavLink to="/home" className="logo">
-						friends
+						myFriends
         </NavLink>
         <div className="parent-search-div" style={parentSearchDiv}>
           <input type="text" className="searchbar" value={text} onChange={handleChange} />

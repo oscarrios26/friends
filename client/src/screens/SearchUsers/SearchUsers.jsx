@@ -9,38 +9,50 @@ import Layout from '../../components/Layout/Layout'
 
 export default function SearchUsers({mainUser}) {
   const [users, setUsers] = useState([])
-  const [disabledBtn, setDisabledBtn] = useState({})
+  const [usr, setUsr] = useState({})
   const routerParams = useParams();
 
   useEffect(() => {
+    if (mainUser.id) {
       const fetchUsers = async () => {
         try {
           const users = await getUsers()
+          const currentUser = await getUser(mainUser.id)
+          setUsr(currentUser)
+
           let searchResults = users.filter(user => user.first_name === routerParams.name)
           let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
           let targetUser = searchResults.splice(userIndex, 1)
           searchResults.unshift(...targetUser)
           const allBios = await getBios()
           for (let i = 0; i < searchResults.length; i++) {
-             for (let k = 0; k < allBios.length; k++) {
-               if (searchResults[i]._id === allBios[k].userId) {
+            for (let k = 0; k < allBios.length; k++) {
+              if (searchResults[i]._id === allBios[k].userId) {
                 searchResults[i].picture = allBios[k].key
               }
             }
           }
+          console.log(currentUser)
+          console.log(searchResults)
+          for (let i = 0; i < currentUser.following.length; i++) {
+            for (let k = 0; k < searchResults.length; k++) {
+              if (currentUser.following[i].userId === searchResults[k]._id) {
+                searchResults[k].followingStatus = true
+              } 
+            }
+          }
           setUsers(searchResults)
+        
         } catch (error) {
           throw error
         }
       }
       fetchUsers()
-    
-  }, [routerParams.name, routerParams.userId])
+    }
+  }, [routerParams.name, routerParams.userId, mainUser.id])
 
-  const handleClick = async(user, e) => {
+  const handleClick = async (user, e) => {
     try {
-      const currentUser = await getUser(mainUser.id)
-      console.log(currentUser)
       const followedUser = {
         following:[{
           first_name: user.first_name,
@@ -48,19 +60,13 @@ export default function SearchUsers({mainUser}) {
           profile_pic: user.picture,
           userId: user._id
         },
-        ...currentUser.following
+        ...usr.following
         ],
-          
-          
       }
-      console.log(followedUser)
       const resp = await editUser(mainUser.id, followedUser)
       if (resp) {
         e.target.innerText = 'Following'
-        setDisabledBtn({
-          cursor: 'not-allowed',
-          pointerEvents: 'none'
-        })
+        e.target.disabled = true
       }
     } catch (error) {
       throw error
@@ -84,7 +90,12 @@ export default function SearchUsers({mainUser}) {
               
               </div>
               <div className="btn-div">
-                <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)} style={disabledBtn}>Add Friend</button>
+                {
+                  user.followingStatus ? 
+                    <button className="add-friend-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
+                    :
+                    <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)}>Add Friend</button>
+                }
               </div>
             </>
           :
@@ -96,7 +107,12 @@ export default function SearchUsers({mainUser}) {
                 </Link>
               </div>
               <div className="btn-div">
-                <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)} style={disabledBtn}>Add Friend</button>
+                 {
+                  user.followingStatus ? 
+                    <button className="add-friend-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
+                    :
+                    <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)}>Add Friend</button>
+                }
               </div>
             </>
           }
