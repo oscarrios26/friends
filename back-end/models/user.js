@@ -32,7 +32,14 @@ const User = new Schema(
 			unique: true,
 			select: false,
 		},
-		following: [String],
+		following: [
+			{
+				first_name: String,
+				last_name: String,
+				profile_pic: String,
+				userId: String,
+			},
+		],
 	},
 	{ timestamps: true }
 );

@@ -50,8 +50,16 @@ font-size: 1.2rem;
   z-index: 1; 
   position: absolute; 
   right: 0px;
+  padding-top: 5px;
+  overflow-y: scroll;
 }
 
-.parent-search-div{
-  /* border: 5px solid white; */
+.search-thumbnail{
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 5px;
+}
+.user-search-pic{
+  width: 40px;
+  height: 40px;
 }
