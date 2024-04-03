@@ -5,7 +5,7 @@
 .profile-pics-aside{
   display: flex;
   justify-content: center;
-  background-color:rgb(240, 242, 245); 
+  background-color:white;
   width: 33%;
   height: 100%;
   margin-top: 150px;

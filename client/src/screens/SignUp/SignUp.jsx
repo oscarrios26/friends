@@ -7,12 +7,12 @@ export default function LogIn({ setUser }) {
   const navigate = useNavigate();
   
 	const [credentials, setCredentials] = useState({
-		email: "",
-		password: "",
-		confirmPassword: "",
 		first_name: "",
 		last_name: "",
-		birthday: "",
+    birthday: "",
+    email: "",
+		password: "",
+		confirmPassword: "",
 		isError: false,
 		errorMsg: "",
 	});
@@ -76,7 +76,6 @@ export default function LogIn({ setUser }) {
           });
       }
     } catch (error) {
-      console.log(error)
       setCredentials({
         isError: true,
         errorMsg: "This email address has been taken. Do you already have an account?",
@@ -91,11 +90,11 @@ export default function LogIn({ setUser }) {
     } 
 
   return (
-		<div className="sign-up-flex-container">
+		<div className="sign-up-container">
 			<div className="form-container">
         <span className="sign-up-title">Sign up</span>
-        {credentials.isError === true ? <span className="credential-error">{credentials.errorMsg}</span> : <span className="credential-error"></span>  }
-				<form className="flex-form-signup" onSubmit={onSignUp}>
+        {credentials.isError === true ? <span className="credentials-error">{credentials.errorMsg}</span> : <span className="credential-error"></span>  }
+				<form className="form-sign-up" onSubmit={onSignUp}>
 					<input
 						type="text"
 						placeholder="First Name"
@@ -159,7 +158,7 @@ export default function LogIn({ setUser }) {
 					<button className="sign-up-btn">Sign Up</button>
 				</form>
 				<div className="sign-in-div">
-					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
+					Aready have an account? <Link to={"/log-in"} className="log-in-link">Log in</Link>
 				</div>
 			</div>
       </div>

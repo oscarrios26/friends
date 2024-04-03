@@ -1,7 +1,7 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAllPosts, editPost, getPost } from "../../services/posts";
+import { getAllPosts, editPost, getPost, getUserPosts } from "../../services/posts";
 import { getUsers } from "../../services/users";
 import { getBios } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
@@ -21,6 +21,7 @@ export default function Home({ user }) {
   const [modalPost, setModalPost] = useState({});
   const [comment, setComment] = useState({});
   const [postComments, setPostComments] = useState([]);
+  const [likeCss, setLikeCss] = useState({});
 
   useEffect(() => {
     if (user.id) {
@@ -28,11 +29,20 @@ export default function Home({ user }) {
         const allUsers = await getUsers()
         const allPosts = await getAllPosts(); 
         const allBios = await getBios()
+        const myPosts = await getUserPosts(user.id)
 
         for (let i = 0; i < allUsers.length; i++){
           for (let k = 0; k < allBios.length; k++){
             if (allUsers[i]._id === allBios[k].userId) {
               allUsers[i].profilePic = allBios[k].key
+            }
+          }
+        }
+
+          for (let i = 0; i < myPosts.length; i++){
+          for (let k = 0; k < allBios.length; k++){
+            if (myPosts[i].userId === allBios[k].userId) {
+              myPosts[i].profilePic = allBios[k].key
             }
           }
         }
@@ -45,11 +55,7 @@ export default function Home({ user }) {
         let userIndex = allUsers.findIndex((e) => e._id === user.id)
         allUsers.splice(userIndex, 1)
       setUserList(allUsers)
- 
-      allPosts.sort((a,b)=>{
-        return new Date(b.date) - new Date(a.date);
-      });
-        
+       
         for (let i = 0; i < allPosts.length; i++){
           for (let k = 0; k < allBios.length; k++){
             if (allPosts[i].userId === allBios[k].userId) {
@@ -57,8 +63,20 @@ export default function Home({ user }) {
             }
           }
         }
+        let userFriendsPosts = [...myPosts]
+        for (let i = 0; i < me.following.length; i++) {
+          for (let k = 0; k < allPosts.length; k++) {
+            if (me.following[i].userId === allPosts[k].userId) {
+              userFriendsPosts.push(allPosts[k])
+            }
+          }
+        }
 
-        setPosts(allPosts)
+      userFriendsPosts.sort((a,b)=>{
+        return new Date(b.date) - new Date(a.date);
+      });
+        
+        setPosts(userFriendsPosts)
         
       setComment({
       first_name: user.first_name,
@@ -141,8 +159,11 @@ export default function Home({ user }) {
 
   const handleLikes = async (e) => {
     try {
+      setLikeCss({
+        pointerEvents: 'none'
+      })
+      console.log('come on')
       const postResponse = await getPost(e.target.attributes[1].value)
-      console.log(postResponse)
       if (!postResponse.likes.includes(user.id)) {
         let updatedPost = {
         ...postResponse,
@@ -196,6 +217,10 @@ export default function Home({ user }) {
             />
           </div>
           {   
+            !posts.length
+              ?
+              <h4> No followers to show. Please add.</h4>
+          :
             posts.map((post) => (
             <div className="card">
               <div className="user-card">
@@ -252,7 +277,7 @@ export default function Home({ user }) {
                   Commets
                   </span>
                       <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={(e)=>handleLikes(e)} style={likeCss}></i>
                     {post.likes.length}
                   </div>
                     </div>
@@ -265,7 +290,7 @@ export default function Home({ user }) {
                   Commets
                   </span>
                   <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
+                    <i class="fa fa-thumbs-up" id={post._id} onClick={(e)=>handleLikes(e)} style={likeCss}></i>
                     {post.likes.length}
                   </div>
                   </div>
