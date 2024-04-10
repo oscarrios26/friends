@@ -2,7 +2,7 @@ import "./SearchUsers.css"
 import { getUsers } from "../../services/users"
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom";
-import { getBios } from "../../services/bio";
+// import { getBios } from "../../services/bio";
 import { editUser, getUser } from "../../services/users";
 import { Link } from "react-router-dom";
 import Layout from '../../components/Layout/Layout'
@@ -24,16 +24,15 @@ export default function SearchUsers({mainUser}) {
           let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
           let targetUser = searchResults.splice(userIndex, 1)
           searchResults.unshift(...targetUser)
-          const allBios = await getBios()
-          for (let i = 0; i < searchResults.length; i++) {
-            for (let k = 0; k < allBios.length; k++) {
-              if (searchResults[i]._id === allBios[k].userId) {
-                searchResults[i].picture = allBios[k].key
-              }
-            }
-          }
-          console.log(currentUser)
-          console.log(searchResults)
+          // const allBios = await getBios()
+          // for (let i = 0; i < searchResults.length; i++) {
+          //   for (let k = 0; k < allBios.length; k++) {
+          //     if (searchResults[i]._id === allBios[k].userId) {
+          //       searchResults[i].picture = allBios[k].key
+          //     }
+          //   }
+          // }
+
           for (let i = 0; i < currentUser.following.length; i++) {
             for (let k = 0; k < searchResults.length; k++) {
               if (currentUser.following[i].userId === searchResults[k]._id) {

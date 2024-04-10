@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import "./Nav.css";
 import { getUsers } from "../../services/users"
-import { getBios } from "../../services/bio"
+// import { getBios } from "../../services/bio"
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 
@@ -25,7 +25,7 @@ export default function Nav(user) {
       try {
         const users = await getUsers()
         setUsers(users)
-        const bios = await getBios()
+        // const bios = await getBios()
         setBios(bios)
       } catch (error) {
         throw error

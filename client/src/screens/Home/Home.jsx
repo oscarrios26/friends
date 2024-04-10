@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllPosts, editPost, getPost, getUserPosts } from "../../services/posts";
 import { getUsers } from "../../services/users";
-import { getBios } from "../../services/bio";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -23,66 +22,41 @@ export default function Home({ user }) {
   const [postComments, setPostComments] = useState([]);
   const [likeCss, setLikeCss] = useState({});
 
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
         const allUsers = await getUsers()
         const allPosts = await getAllPosts(); 
-        const allBios = await getBios()
         const myPosts = await getUserPosts(user.id)
 
-        for (let i = 0; i < allUsers.length; i++){
-          for (let k = 0; k < allBios.length; k++){
-            if (allUsers[i]._id === allBios[k].userId) {
-              allUsers[i].profilePic = allBios[k].key
-            }
-          }
-        }
-
-          for (let i = 0; i < myPosts.length; i++){
-          for (let k = 0; k < allBios.length; k++){
-            if (myPosts[i].userId === allBios[k].userId) {
-              myPosts[i].profilePic = allBios[k].key
-            }
-          }
-        }
-        
-        const me = allUsers.find((e) => {
-        return e._id === user.id
+        const currentUser = allUsers.find((usr) => {
+        return usr._id === user.id
         })
-        setUserPicture(me.profilePic)
-
         let userIndex = allUsers.findIndex((e) => e._id === user.id)
         allUsers.splice(userIndex, 1)
-      setUserList(allUsers)
-       
-        for (let i = 0; i < allPosts.length; i++){
-          for (let k = 0; k < allBios.length; k++){
-            if (allPosts[i].userId === allBios[k].userId) {
-              allPosts[i].profilePic = allBios[k].key
-            }
-          }
-        }
-        let userFriendsPosts = [...myPosts]
-        for (let i = 0; i < me.following.length; i++) {
+        setUserList(allUsers)
+
+        let userPosts = [...myPosts]
+        for (let i = 0; i < currentUser.following.length; i++) {
           for (let k = 0; k < allPosts.length; k++) {
-            if (me.following[i].userId === allPosts[k].userId) {
-              userFriendsPosts.push(allPosts[k])
+            if (currentUser.following[i].userId === allPosts[k].userId) {
+              userPosts.push(allPosts[k])
             }
           }
         }
 
-      userFriendsPosts.sort((a,b)=>{
+      userPosts.sort((a,b)=>{
         return new Date(b.date) - new Date(a.date);
       });
-        
-        setPosts(userFriendsPosts)
+      setPosts(userPosts)
         
       setComment({
       first_name: user.first_name,
       last_name: user.last_name,
       id: user.id
-        })
+      })
     }
      fetchPosts();
     }
@@ -94,16 +68,7 @@ export default function Home({ user }) {
     setPostComments(copy[1][1].comments)
 
     const allUsers = await getUsers()
-    const allBios = await getBios()
-    console.log(allBios)
-       for (let i = 0; i < allUsers.length; i++){
-          for (let k = 0; k < allBios.length; k++){
-            if (allUsers[i]._id === allBios[k].userId) {
-              allUsers[i].profilePic = allBios[k].key
-            }
-          }
-        }
-    console.log(allUsers)
+
     const postUser = allUsers.find((user) => {
       return user._id === e.target.attributes[5].value
     })
@@ -130,9 +95,7 @@ export default function Home({ user }) {
       userId: modalPost.userId,
       s3Img: modalPost.s3Img,
       comments: [
-           
           ...findPost.comments,
-        
         {
         comment: e.target.value,
         profilePic: userPicture,
@@ -150,7 +113,6 @@ export default function Home({ user }) {
     e.preventDefault()
     await editPost(modalPost.postId, comment)
       const postResponse = await getPost(modalPost.postId)
-      console.log(postResponse.comments)
     setPostComments(postResponse.comments)
     } catch (error) {
       throw error
@@ -162,7 +124,6 @@ export default function Home({ user }) {
       setLikeCss({
         pointerEvents: 'none'
       })
-      console.log('come on')
       const postResponse = await getPost(e.target.attributes[1].value)
       if (!postResponse.likes.includes(user.id)) {
         let updatedPost = {
@@ -177,22 +138,20 @@ export default function Home({ user }) {
     }
   }
 
-
-
   return (
     <Layout user={user}>
       <div className="home-flex-container">
-        <aside className="friend-suggestion-div">
+        <aside className="friend-suggestions-div">
               {user && (
               <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
             )}
           <span className="suggestion-span">
             { 
               userList.map(user => (
-                user.profilePic ?
+                user.bio && user.bio.key ?
                   <Link to={`/profile/${user._id}`}>
                     <div className="users-div">
-                      <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${user.profilePic}`} alt={user.first_name} className="users-pics" />
+                      <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" />
                       {`${user.first_name} ${user.last_name}`}
                     </div>
                   </Link>
@@ -227,7 +186,7 @@ export default function Home({ user }) {
                   {
                     post.profilePic ? 
                     <img
-                    src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.profilePic}`}
+                    src={`${s3Url}/${post.profilePic}`}
                     alt="avatar"
                     className="profile-pic"
                       />
@@ -265,7 +224,7 @@ export default function Home({ user }) {
                 </div>
                 {post.s3Img  &&
                   <div className="picture-div">
-                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.s3Img}`} alt="" className="image-post"/>
+                  <img src={`${s3Url}/${post.s3Img}`} alt="" className="image-post"/>
                   </div>
                 }
               </div>
@@ -303,7 +262,7 @@ export default function Home({ user }) {
               <div className="comments-modal-div">
                 <div className="comments-div">
                   <div className="postInfo">
-                    <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${modalPost.profilePic}`} alt="" className="userPicModal"/>
+                    <img src={`${s3Url}/${modalPost.profilePic}`} alt="" className="userPicModal"/>
                     <h3>{modalPost.first_name}</h3>
                     <p>{moment(modalPost.date).fromNow()}</p>
                   </div>
@@ -324,7 +283,7 @@ export default function Home({ user }) {
                     {postComments  &&
                       postComments.map((e) => (
                         <>
-                          <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${e.profilePic}`} alt="" />
+                          <img src={`${s3Url}/${e.profilePic}`} alt="" />
                           <p>{e.first_name}</p><p>{e.last_name}</p>
                           <p>{e.comment}</p>
                         </>

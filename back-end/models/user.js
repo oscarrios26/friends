@@ -40,6 +40,14 @@ const User = new Schema(
 				userId: String,
 			},
 		],
+		bio: {
+			gender: { type: String },
+			relationshipStatus: { type: String },
+			country: { type: String },
+			state: { type: String },
+			city: { type: String },
+			key: { type: String },
+		},
 	},
 	{ timestamps: true }
 );
