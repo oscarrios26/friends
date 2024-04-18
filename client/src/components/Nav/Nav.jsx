@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import "./Nav.css";
 import { getUsers } from "../../services/users"
-// import { getBios } from "../../services/bio"
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 
@@ -13,20 +12,19 @@ const authenticatedOptions = (
 
 export default function Nav(user) {
   const [users, setUsers] = useState([])
-  const [bios, setBios] = useState([])
   const [searchUser, setSearchUser] = useState([])
   const [text, setText] = useState('')
   const [visibility, setVisibility] = useState(false)
   const [notFound, setNotFound] = useState('')
   const [parentSearchDiv, setParentSearchDiv] = useState({})
 
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+  
     useEffect(() => {
     const fetchUsers = async () => {
       try {
         const users = await getUsers()
         setUsers(users)
-        // const bios = await getBios()
-        setBios(bios)
       } catch (error) {
         throw error
       }
@@ -35,7 +33,7 @@ export default function Nav(user) {
   }, [])
   
   const handleChange = (e) => {
-      let userInput = e.target.value.toLowerCase()
+    let userInput = e.target.value.toLowerCase()
     setText(userInput)
         if (userInput === '') {
           setVisibility(false)
@@ -46,16 +44,7 @@ export default function Nav(user) {
           let filteredUsers = users.filter(user => (
             `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
           ))
-
-          for (let i = 0; i < filteredUsers.length; i++){
-            for (let k = 0; k < bios.length; k++){
-              if (filteredUsers[i]._id === bios[k].userId) {
-                filteredUsers[i].picture = bios[k].key
-              }
-          }
-          }
-
-          if (filteredUsers.length >=1) {
+          if (filteredUsers.length) {
             setSearchUser(filteredUsers)
             setVisibility(true)
             setParentSearchDiv({
@@ -74,7 +63,6 @@ export default function Nav(user) {
             })
           }
     }
-
   }
 
   let searchDiv = document.querySelector('.parent-search-div')
@@ -100,17 +88,12 @@ export default function Nav(user) {
           <div className={visibility ? "search-bar-div": ''}>
             {
               searchUser && searchUser.map((user) => (
-                user.picture 
-                ?
+                <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`}>
                 <div className="search-thumbnail">
-                <Link to={`/search/${user.first_name}/${user._id}`}><p>{`${user.first_name} ${user.last_name}`}</p></Link>
-                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${user.picture}`} alt={user.first_name} className="user-search-pic" />
-                  </div>
-                  :
-                  <div className="search-thumbnail">
-                <Link to={`/search/${user.first_name}/${user._id}`}><p>{`${user.first_name} ${user.last_name}`}</p></Link>
-                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="user-search-pic" />
-                  </div>
+                <p>{`${user.first_name} ${user.last_name}`}</p>
+                  <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}`:"https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
+                </div>
+                </Link>
               ))
             }
             {notFound} 

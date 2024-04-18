@@ -6,7 +6,7 @@ import randomstring from "randomstring";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function PostForm({ userId, setTrigger, profilePic, userName }) {
+export default function PostForm({ userId, setTrigger, profilePic, firstName,  lastName }) {
 
   const [openModal, setOpenModal] = useState(false);
 	const [postMsg, setPostMsg] = useState("");
@@ -15,13 +15,13 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
   const [s3file, setS3file] = useState("")
   const [value, setValue] = useState(true);
   const [disabledStyle, setDisabledStyle] = useState({})
+
+  const s3Url = process.env.REACT_APP_WS_PREFIX
   
   useEffect(() => {
-        if (selectedImage) {
+    if (selectedImage) {
     setImageUrl(URL.createObjectURL(selectedImage));
   }
-    
-
   }, [selectedImage, userId]);
 
 	let today = new Date();
@@ -44,10 +44,17 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
     region: process.env.REACT_APP_REGION
   });
  
-	const handleChange = (e) => {
+  const handleChange = (e) => {
     setPostMsg(e.target.value);
-    setDisabledStyle({})
-    setValue(false)
+    if (e.target.value === '') {
+      setDisabledStyle({
+      opacity : '.1'
+    })
+      setValue(true)
+    } else {
+      setDisabledStyle({})
+      setValue(false)
+    }
 	};
 
   const handleInputFile = (e) => {
@@ -66,7 +73,8 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
       const postObject = {
         post_msg:postMsg,
         date: dateTime,
-        first_name: userName,
+        first_name: firstName,
+        last_name: lastName,
         userId: userId,
         s3Img: `${randomStr}/${dateTime}/${userId}`,
       };
@@ -99,7 +107,8 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
 
       const postObject = {
         date: dateTime,
-        first_name: userName,
+        first_name: firstName,
+        last_name: lastName,
         userId: userId,
         s3Img: `${randomStr}/${dateTime}/${userId}`
       };
@@ -112,7 +121,8 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
       const postObject = {
         post_msg:postMsg,
         date: dateTime,
-        first_name: userName,
+        first_name: firstName,
+        last_name: lastName,
         userId: userId
       };
       await createPost(postObject);
@@ -131,7 +141,7 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
         <div className="input-post-container">
           {
             profilePic && profilePic ?
-              <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${profilePic}`} alt="avatar" className="profile-picture"/>
+              <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
               : 
               <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
           }
@@ -146,6 +156,9 @@ export default function PostForm({ userId, setTrigger, profilePic, userName }) {
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
             <div className="post-div">
+              <div className="close-modal">
+                <button className="close-pic-btn" onClick={()=>setOpenModal(!openModal)}>X</button>
+              </div>
               <span className="post-title">Create Post</span>
               <hr width="95%" />
               <textarea

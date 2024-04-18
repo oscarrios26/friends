@@ -2,7 +2,7 @@ import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllPosts, editPost, getPost, getUserPosts } from "../../services/posts";
-import { getUsers } from "../../services/users";
+import { getUsers, getUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -12,15 +12,16 @@ import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 export default function Home({ user }) {
+  const [userData, setUserData] = useState([])
   const [posts, setPosts] = useState([]);
   const [userList, setUserList] = useState([]);
   const [userPicture, setUserPicture] = useState('');
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
-  const [comment, setComment] = useState({});
-  const [postComments, setPostComments] = useState([]);
-  const [likeCss, setLikeCss] = useState({});
+  const [comments, setComments] = useState([])
+  const [commentText, setCommentText] = useState('')
+  const [btn, setBtn] = useState(false)
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -34,14 +35,20 @@ export default function Home({ user }) {
         const currentUser = allUsers.find((usr) => {
         return usr._id === user.id
         })
+        setUserData(currentUser)
+        setUserPicture(currentUser.bio && currentUser.bio.key)
         let userIndex = allUsers.findIndex((e) => e._id === user.id)
         allUsers.splice(userIndex, 1)
         setUserList(allUsers)
 
+        for (let i = 0; i < myPosts.length; i++) {
+          myPosts[i].profile_pic = currentUser.bio.key
+        }
         let userPosts = [...myPosts]
         for (let i = 0; i < currentUser.following.length; i++) {
           for (let k = 0; k < allPosts.length; k++) {
             if (currentUser.following[i].userId === allPosts[k].userId) {
+              allPosts[k].profile_pic = currentUser.following[i].profile_pic
               userPosts.push(allPosts[k])
             }
           }
@@ -51,86 +58,86 @@ export default function Home({ user }) {
         return new Date(b.date) - new Date(a.date);
       });
       setPosts(userPosts)
-        
-      setComment({
-      first_name: user.first_name,
-      last_name: user.last_name,
-      id: user.id
-      })
     }
      fetchPosts();
     }
   }, [user.id, trigger, user.first_name, user.last_name]);
   
-  const handleComments = async(e) => {
-    setModal(!modal)
-    let copy = Object.entries(e.target)
-    setPostComments(copy[1][1].comments)
-
-    const allUsers = await getUsers()
-
-    const postUser = allUsers.find((user) => {
-      return user._id === e.target.attributes[5].value
-    })
-    setModalPost({
-      first_name: e.target.attributes[1].value,
-      post_msg: e.target.attributes[2].value,
-      date: e.target.attributes[3].value,
-      s3Img: e.target.attributes[4].value,
-      userId: e.target.attributes[5].value,
-      postId: e.target.attributes[6].value,
-      profilePic: postUser.profilePic
-    })
-  }
-
-  const handleChange = (e) => {
-    let findPost = posts.find((post) => {
-      return post._id === modalPost.postId
-    })
-    console.log(findPost.comments)
-    setComment({
-      post_msg: modalPost.post_msg,
-      date: modalPost.date,
-      first_name: modalPost.first_name,
-      userId: modalPost.userId,
-      s3Img: modalPost.s3Img,
-      comments: [
-          ...findPost.comments,
-        {
-        comment: e.target.value,
-        profilePic: userPicture,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        id: user.id
-      }
-      
-      ]
-    })
-  }
-
-  const handleSubmit = async(e) => {
+  const handleComments = async (first_name, last_name, msg, date, userId, postId, comments) => {
     try {
-    e.preventDefault()
-    await editPost(modalPost.postId, comment)
-      const postResponse = await getPost(modalPost.postId)
-    setPostComments(postResponse.comments)
+    const postUser = await getUser(userId)
+    setModal(!modal)
+    setComments(comments)
+    setModalPost({
+      first_name: first_name,
+      last_name: last_name,
+      post_msg: msg,
+      date: date,
+      userId: userId,
+      profilePic: postUser.bio.key,
+      comments: comments,
+      postId: postId
+    })
     } catch (error) {
       throw error
     }
   }
 
-  const handleLikes = async (e) => {
-    try {
-      setLikeCss({
-        pointerEvents: 'none'
-      })
-      const postResponse = await getPost(e.target.attributes[1].value)
-      if (!postResponse.likes.includes(user.id)) {
-        let updatedPost = {
-        ...postResponse,
-        likes: [...postResponse.likes, user.id]
+const handleChange = (e) => {
+    setCommentText(e.target.value)
+    if (e.target.value === '') {
+      setBtn(true)
+    } else {
+      setBtn(false)
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setTrigger(!trigger)
+    setBtn(false)
+      let today = new Date();
+      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    let dateTime = date + "-" + time;
+    if (commentText !== '') {
+      try {
+        const postResp = await getPost(modalPost.postId)
+        const updatePost = {
+          ...postResp,
+          comments: [
+            ...postResp.comments,
+            {
+              comment: commentText,
+              profilePic: userData.bio.key,
+              first_name: user.first_name,
+              last_name: user.last_name,
+              date: dateTime,
+              id: user.id
+            }
+          ]
         }
-        await editPost(postResponse._id, updatedPost)
+        await editPost(modalPost.postId, updatePost)
+        setCommentText('')
+        const postResponse = await getPost(modalPost.postId)
+        setComments(postResponse.comments)
+      } catch (error) {
+        throw error
+      }
+    } else {
+      setBtn(true)
+    }
+  }
+
+
+  const handleLikes = async (post) => {
+    try {
+      if (!post.likes.includes(user.id)) {
+        let updatedPost = {
+        ...post,
+        likes: [...post.likes, user.id]
+        }
+        await editPost(post._id, updatedPost)
         setTrigger(!trigger)
       }
     } catch (error) {
@@ -170,13 +177,14 @@ export default function Home({ user }) {
           <div className="post-form-div">
             <PostForm
               userId={user.id}
-              userName={user.first_name}
+              firstName={user.first_name}
+              lastName={user.last_name}
               setTrigger={setTrigger}
               profilePic={ userPicture}
             />
           </div>
           {   
-            !posts.length
+            user.following && !user.following.length
               ?
               <h4> No followers to show. Please add.</h4>
           :
@@ -184,18 +192,16 @@ export default function Home({ user }) {
             <div className="card">
               <div className="user-card">
                   {
-                    post.profilePic ? 
+                    post.profile_pic ? 
                     <img
-                    src={`${s3Url}/${post.profilePic}`}
+                    src={`${s3Url}/${post.profile_pic}`}
                     alt="avatar"
-                    className="profile-pic"
-                      />
-                      :
+                    className="profile-pic"/>
+                    :
                       <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
-                    
                     }
                 <div className="flex-username">
-                  <Link to={`/profile/${post.userId}`}><p className="username">{post.first_name}</p></Link>
+                    <Link to={`/profile/${post.userId}`}><p className="username">{post.first_name} {post.last_name}</p></Link>
                   <p className="timestamp">{moment(post.date).fromNow()}</p>
                 </div>
                 {
@@ -207,11 +213,11 @@ export default function Home({ user }) {
                         setTrigger={setTrigger}
                         image={post.Key}
                         pictureId={post.pictureId}
-                          s3Img={post.s3Img} />
+                        s3Img={post.s3Img} />
                         <EditButton
-                          postId={post._id}
-                          post={post.post_msg}
-                          setTrigger={setTrigger} />
+                        postId={post._id}
+                        post={post.post_msg}
+                        setTrigger={setTrigger} />
                       </>  
                       :
                       null
@@ -228,30 +234,18 @@ export default function Home({ user }) {
                   </div>
                 }
               </div>
-              {post.pictureId ?
-                  <>
-                  <hr width="95%" />
-                  <div className="comments-div" >
-                      <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.profilePic ? post.profilePic : ''} userId={post.userId} postId={post._id}  comments={post.comments} onClick={handleComments}>
-                  Commets
-                  </span>
-                      <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={(e)=>handleLikes(e)} style={likeCss}></i>
-                    {post.likes.length}
-                  </div>
-                    </div>
-                  </> :
+              {
                 <>
                   <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
                     <div className="comments-sub-div">
-                        <span className="comments-link" name={post.first_name} post={post.post_msg ? post.post_msg : ''} date={post.date} picture={post.profilePic ? post.profilePic : ''} userId={post.userId} postId={post._id} comments={post.comments} onClick={handleComments}>
+                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
                   Commets
-                  </span>
-                  <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={(e)=>handleLikes(e)} style={likeCss}></i>
+                    </span>
+                    <button className="like-div" onClick={()=>handleLikes(post)} >
+                    <i class="fa fa-thumbs-up"></i>
                     {post.likes.length}
-                  </div>
+                  </button>
                   </div>
                     </div>
                   </>}
@@ -263,7 +257,7 @@ export default function Home({ user }) {
                 <div className="comments-div">
                   <div className="postInfo">
                     <img src={`${s3Url}/${modalPost.profilePic}`} alt="" className="userPicModal"/>
-                    <h3>{modalPost.first_name}</h3>
+                    <h3>{modalPost.first_name} {modalPost.last_name}</h3>
                     <p>{moment(modalPost.date).fromNow()}</p>
                   </div>
                   <div className="postValue">
@@ -274,18 +268,20 @@ export default function Home({ user }) {
                     className="comment-textarea"
                     placeholder="Comment"
                     autoFocus
-                      onChange={handleChange} />
-                    <button>Submit</button>
+                    value={commentText}
+                    onChange={handleChange} />
+                    <button disabled={btn}>Submit</button>
                   </div>
                   
                   <div className="all-comments-div">
                     <hr width="95%" />
-                    {postComments  &&
-                      postComments.map((e) => (
+                    {comments  &&
+                      comments.map((e) => (
                         <>
                           <img src={`${s3Url}/${e.profilePic}`} alt="" />
                           <p>{e.first_name}</p><p>{e.last_name}</p>
                           <p>{e.comment}</p>
+                          <p>{moment(e.date).fromNow()}</p>
                         </>
                       ))
                     }

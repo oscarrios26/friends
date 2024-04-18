@@ -103,3 +103,16 @@ border-radius: 0px;
   height: 50px;
   border-radius: 50%;
 }
+
+.modalExit{
+  background-color: red;
+}
+
+.close-modal{
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  position: absolute;
+  top: 3px;
+  right: 5px;
+}

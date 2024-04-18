@@ -2,29 +2,35 @@ import "./Profile.css";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, getPost, editPost } from "../../services/posts";
-import { getUser, editUser } from "../../services/users";
+import { getUser, editUser, getUsers } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
+import EditBio from "../../components/EditBio/EditBio";
 import Modal from "react-modal";
 import moment from "moment";
-import EditBio from "../../components/EditBio/EditBio";
-import AWS from 'aws-sdk'
 Modal.setAppElement("#root");
 
-export default function Profile({ mainUser }) {
-  const routerParams = useParams();
+export default function Profile({ mainUser, setRerender}) {
+  
   const [userData, setUserData] = useState([])
-  const [mainUserData, setMainUserData] = useState({})
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
+  const [modalComment, setModalComment] = useState(false);
   const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
+  const [addBtn, setAddBtn] = useState(false)
+  const [commentModal, setCommentModal] = useState({})
+  const [comments, setComments] = useState([])
+  const [commentText, setCommentText] = useState('')
   const [btn, setBtn] = useState(false)
-  
+
+  const routerParams = useParams();
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+
   useEffect(() => {
     if (mainUser.id) {
       const fetchPosts = async () => {
@@ -38,41 +44,41 @@ export default function Profile({ mainUser }) {
 
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
-      
-        const currentUsr = await getUser(mainUser.id)
-        setMainUserData(currentUsr)
- 
-        for (let i = 0; i < currentUsr.following.length; i++) {
-          if (currentUsr.following[i].userId === user._id) {
-            setBtn(true)
+  
+        for (let i = 0; i < mainUser.following.length; i++) {
+          if (mainUser.following[i].userId === user._id) {
+            setAddBtn(true)
         }
         }
     } 
       fetchPosts();
     }
-  }, [routerParams.userId, trigger, mainUser.id]);
+  }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
 
-  const handleClick = (e) => {
-    let copy = Object.entries(e.target)
-    setPostComments(copy[1][1].comments)
-    setOpenModal(!openModal)
-    setModalPic(e.target.alt)
-    setText(e.target.name)
+  const handleChange = (e) => {
+    setCommentText(e.target.value)
+    if (e.target.value === '') {
+      setBtn(true)
+    } else {
+      setBtn(false)
+    }
   }
 
-  const handleCloseModal = () => {
+  const handleClick = (pic, msg, comments) => {
     setOpenModal(!openModal)
+    setModalPic(pic)
+    setText(msg)
+    setPostComments(comments)
   }
 
-    const handleLikes = async (e) => {
-    try {
-      const postResponse = await getPost(e.target.attributes[1].value)
-      if (!postResponse.likes.includes(mainUser.id)) {
+    const handleLikes = async (post) => {
+      try {
+      if (!post.likes.includes(mainUser.id)) {
         let updatedPost = {
-        ...postResponse,
-        likes: [...postResponse.likes, mainUser.id]
+        ...post,
+        likes: [...post.likes, mainUser.id]
         }
-        await editPost(postResponse._id, updatedPost)
+        await editPost(post._id, updatedPost)
         setTrigger(!trigger)
       }
     } catch (error) {
@@ -86,19 +92,73 @@ export default function Profile({ mainUser }) {
         following:[{
           first_name: userData.first_name,
           last_name: userData.last_name,
-          profile_pic: userData.picture,
+          profile_pic: userData.bio.key,
           userId: userData._id
         },
-        ...mainUserData.following
+        ...mainUser.following
         ],
         }
         const resp = await editUser(mainUser.id, followedUser)
-          if (resp) {
-            e.target.disabled = true
-            e.target.hidden = true
+      if (resp) {
+        setAddBtn(true)
+        e.target.disabled = true
+        e.target.hidden = true
+        setRerender((prev)=> !prev)
         }
     } catch (error) {
       throw error
+    }
+  }
+
+  const handleComments = async(first_name, last_name, msg, date, userId, postId, comments) => {
+    setModalComment(!modalComment)
+    setComments(comments)
+    setCommentModal({
+      first_name: first_name,
+      last_name: last_name,
+      post_msg: msg,
+      date: date,
+      userId: userId,
+      profilePic: userData.bio.key,
+      comments: comments,
+      postId: postId
+    })
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setTrigger(!trigger)
+    setBtn(false)
+      let today = new Date();
+      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    let dateTime = date + "-" + time;
+    if (commentText !== '') {
+      try {
+        const postResp = await getPost(commentModal.postId)
+        const updatePost = {
+          ...postResp,
+          comments: [
+            ...postResp.comments,
+            {
+              comment: commentText,
+              profilePic: userData.bio.key,
+              first_name: mainUser.first_name,
+              last_name: mainUser.last_name,
+              date: dateTime,
+              id: mainUser.id
+            }
+          ]
+        }
+        await editPost(commentModal.postId, updatePost)
+        setCommentText('')
+        const postResponse = await getPost(commentModal.postId)
+        setComments(postResponse.comments)
+      } catch (error) {
+        throw error
+      }
+    } else {
+      setBtn(true)
     }
   }
 
@@ -111,7 +171,7 @@ export default function Profile({ mainUser }) {
               {
                 routerParams.userId === mainUser.id 
                   ?
-                  <EditBio mainUserData={mainUserData} setTrigger={setTrigger} />
+                  <EditBio mainUserData={userData} setTrigger={setTrigger} />
                   :
                 null
               }
@@ -136,7 +196,7 @@ export default function Profile({ mainUser }) {
             ?
             null
             :
-            btn ?
+            addBtn ?
             null
               :
             <div className="add-btn">
@@ -149,13 +209,13 @@ export default function Profile({ mainUser }) {
           		<PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
-              userName={mainUser.first_name}
-              profilePic = {mainUserData.bio && mainUserData.bio.key ? mainUserData.bio.key : null}  
+              firstName={mainUser.first_name}
+              lastName={mainUser.last_name}
+              profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
               />
               :
               null
           }
-
 					</div>
           {   
             posts.map((post) => (
@@ -164,7 +224,7 @@ export default function Profile({ mainUser }) {
                   { userData.bio &&
                 userData.bio.key ?
                   <img
-									src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${userData.bio.key}`}
+									src={`${s3Url}/${userData.bio.key}`}
 									alt="avatar"
 									className="profile-pic"/>
                     :
@@ -175,25 +235,23 @@ export default function Profile({ mainUser }) {
                   }
 
                 <div className="flex-username">
-                    <p className="username">{userData.first_name}</p>
+                    <p className="username">{userData.first_name} {userData.last_name}</p>
 									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
                   {
-                    mainUser.id === post.userId
+                    routerParams.userId === mainUser.id
                     ?
                   <>
                     <DeleteButton
                     postId={post._id}
                     setTrigger={setTrigger}
-                    image={post.Key}
-                    pictureId={post.pictureId}
                     s3Img={post.s3Img} />
                     <EditButton
                     postId={post._id}
                     post={post.post_msg}
                     setTrigger={setTrigger} />
                       </>
-                      : 
+                      :
                       null
                 }
 							</div>
@@ -204,61 +262,95 @@ export default function Profile({ mainUser }) {
                 </div>
                 {post.s3Img  &&
                   <div className="picture-div">
-                  <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.s3Img}`} alt="" className="image-post"/>
+                  <img src={`${s3Url}/${post.s3Img}`} alt="" className="image-post"/>
                   </div>
                 }
               </div>
-              {post.pictureId ?
-                <><hr width="95%" />
-                  <div className="comments-div">
-                  <span className="comments-link">
-                    Commets
-                  </span>
-                  <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
-                    <span>{post.likes.length}</span>
-                  </div>
-                  </div></> :
+              {
                 <>
                   <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
                     <div className="comments-sub-div">
-                    <span className="comments-link">
+                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
                     Commets
                   </span>
-                  <div className="like-div">
-                    <i class="fa fa-thumbs-up" id={post._id} onClick={handleLikes}></i>
+                  <button className="like-div" onClick={()=>handleLikes(post)}>
+                    <i class="fa fa-thumbs-up" ></i>
                     <span>{post.likes.length}</span>
-                  </div>
+                  </button>
                   </div>
                 </div></>}
 						</div>
 					))}
         </main>
+        <Modal isOpen={modalComment} className="modal-container">
+            <form action="" onSubmit={handleSubmit}>
+              <div className="comments-modal-div">
+                <div className="comments-div">
+                  <div className="postInfo">
+                    <img src={`${s3Url}/${commentModal.profilePic}`} alt="" className="userPicModal"/>
+                    <h3>{commentModal.first_name}</h3>
+                    <p>{moment(commentModal.date).fromNow()}</p>
+                  </div>
+                  <div className="postValue">
+                    <p>{commentModal.post_msg}</p>
+                  </div>
+                  <div className="comment-text">
+                    <textarea
+                    className="comment-textarea"
+                    placeholder="Comment"
+                    autoFocus
+                    value={commentText}
+                    onChange={handleChange}
+                  />
+                  <button disabled={btn}>Submit</button>
+                  </div>
+                  <hr width="95%" />
+                  <div className="all-comments-div">
+                    {comments  &&
+                      comments.map((comment) => (
+                        <>
+                          <img src={`${s3Url}/${comment.profilePic}`} alt="" />
+                          <p>{comment.first_name}</p><p>{comment.last_name}</p>
+                          <p>{comment.comment}</p>
+                          <p>{moment(comment.date).fromNow()}</p>
+                        </>
+                      ))
+                    }
+                  </div>
+                </div>
+              </div>
+            </form>
+              </Modal>
+
+
+
+
 			<aside className="profile-pics-aside">
 					<span className="pictures-span">
             {
               posts.map((post) => (
                 post.s3Img && 
-                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.s3Img}`} alt={post.s3Img} name={post.post_msg} className="user-pictures" comments={post.comments} onClick={handleClick} />
+                <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.comments, post.date)} />
               ))
-           }
+          }
 					</span>
         </aside>
       </div>
       <Modal isOpen={openModal} className="modal-container">
         <div className="pic-modal-div">
           <div className="close-modal-div">
-           <button className="close-pic-btn" onClick={handleCloseModal}>X</button>
+          <button className="close-pic-btn" onClick={()=> setOpenModal(!openModal)}>X</button>
         </div>
           {text}
-        <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${modalPic}`} className="picture-modal" alt="" />
+        <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
           <div className="modal-comments">
             {postComments.map((post) => (
               <>
-                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${post.profilePic}`} alt={post.first_name} />
+                <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} />
                 <p>{post.first_name}</p>
                 <p>{post.comment}</p>
+                <p>{moment(post.date).fromNow()}</p>
               </>
             ))}
         </div>

@@ -1,11 +1,9 @@
 import "./EditButton.css";
 import { useState } from "react";
-import Modal from "react-modal";
 import { editPost } from "../../services/posts";
-export default function EditButton({ postId, post, setTrigger }) {
-  
+import Modal from "react-modal";
 	Modal.setAppElement("#root");
-
+export default function EditButton({ postId, post, setTrigger }) {
 	const [openModal, setOpenModal] = useState(false);
   const [newPost, setNewPost] = useState({
 		post_msg: post,
@@ -18,10 +16,15 @@ export default function EditButton({ postId, post, setTrigger }) {
 	};
 
 	const handleClick = async () => {
-		setOpenModal(!openModal);
-		const updatedPost = await editPost(postId, newPost);
+    setOpenModal(!openModal);
+    try {
+    const updatedPost = await editPost(postId, newPost);
 		setNewPost(updatedPost);
 		setTrigger((prev) => !prev);
+    } catch (error) {
+      throw error
+    }
+
 	};
 
 	return (

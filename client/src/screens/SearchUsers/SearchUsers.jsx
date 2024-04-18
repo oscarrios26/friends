@@ -2,8 +2,7 @@ import "./SearchUsers.css"
 import { getUsers } from "../../services/users"
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom";
-// import { getBios } from "../../services/bio";
-import { editUser, getUser } from "../../services/users";
+import { editUser } from "../../services/users";
 import { Link } from "react-router-dom";
 import Layout from '../../components/Layout/Layout'
 
@@ -12,30 +11,21 @@ export default function SearchUsers({mainUser}) {
   const [usr, setUsr] = useState({})
   const routerParams = useParams();
 
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+  
   useEffect(() => {
     if (mainUser.id) {
       const fetchUsers = async () => {
         try {
           const users = await getUsers()
-          const currentUser = await getUser(mainUser.id)
-          setUsr(currentUser)
-
-          let searchResults = users.filter(user => user.first_name === routerParams.name)
+          setUsr(mainUser)
+          let searchResults = users.filter(user => `${user.first_name}${user.last_name}` === routerParams.name)
           let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
           let targetUser = searchResults.splice(userIndex, 1)
           searchResults.unshift(...targetUser)
-          // const allBios = await getBios()
-          // for (let i = 0; i < searchResults.length; i++) {
-          //   for (let k = 0; k < allBios.length; k++) {
-          //     if (searchResults[i]._id === allBios[k].userId) {
-          //       searchResults[i].picture = allBios[k].key
-          //     }
-          //   }
-          // }
-
-          for (let i = 0; i < currentUser.following.length; i++) {
+          for (let i = 0; i < mainUser.following.length; i++) {
             for (let k = 0; k < searchResults.length; k++) {
-              if (currentUser.following[i].userId === searchResults[k]._id) {
+              if (mainUser.following[i].userId === searchResults[k]._id) {
                 searchResults[k].followingStatus = true
               } 
             }
@@ -48,7 +38,7 @@ export default function SearchUsers({mainUser}) {
       }
       fetchUsers()
     }
-  }, [routerParams.name, routerParams.userId, mainUser.id])
+  }, [routerParams.name, routerParams.userId, mainUser])
 
   const handleClick = async (user, e) => {
     try {
@@ -78,15 +68,19 @@ export default function SearchUsers({mainUser}) {
     <div className="search-container">
       {users.map(user => (
         <div className="search-users-div">
-        {user.picture
-          ?
+        {
+          
             <>
               <div className="user-avatar">
-                <img src={`https://friends-pictures.s3.us-east-2.amazonaws.com/${user.picture}`} alt="" className="user-picture"/>
+                {
+                  user.bio && user.bio.key ?
+                    <img src={`${s3Url}/${user.bio.key}`} alt="" className="user-picture" />
+                    :
+                    <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="" className="user-picture" />
+                }
                 <Link to={`/profile/${user._id}`}>
                   <p>{`${user.first_name} ${user.last_name}`}</p>
                 </Link>
-              
               </div>
               <div className="btn-div">
                 {
@@ -97,23 +91,7 @@ export default function SearchUsers({mainUser}) {
                 }
               </div>
             </>
-          :
-            <>
-              <div className="user-avatar">
-                <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="" className="user-picture" />
-                <Link to={`/profile/${user._id}`}>
-                <p>{`${user.first_name} ${user.last_name}`}</p>
-                </Link>
-              </div>
-              <div className="btn-div">
-                 {
-                  user.followingStatus ? 
-                    <button className="add-friend-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
-                    :
-                    <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)}>Add Friend</button>
-                }
-              </div>
-            </>
+    
           }
         </div>
       ))}

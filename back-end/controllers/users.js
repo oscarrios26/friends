@@ -28,6 +28,7 @@ export const signUp = async (req, res) => {
 			birthday: user.birthday,
 			email: user.email,
 			roles: user.roles,
+			following: user.following,
 			exp: parseInt(exp.getTime() / 1000),
 		};
 
@@ -42,7 +43,7 @@ export const signIn = async (req, res) => {
 	try {
 		const { email, password } = req.body;
 		const user = await User.findOne({ email: email }).select(
-			"username email roles password_digest first_name last_name birthday"
+			"username email roles password_digest first_name last_name birthday following"
 		);
 		if (await bcrypt.compare(password, user.password_digest)) {
 			const payload = {
@@ -52,6 +53,7 @@ export const signIn = async (req, res) => {
 				birthday: user.birthday,
 				email: user.email,
 				roles: user.roles,
+				following: user.following,
 				exp: parseInt(exp.getTime() / 1000),
 			};
 
@@ -70,7 +72,20 @@ export const verify = async (req, res) => {
 		const token = req.headers.authorization.split(" ")[1];
 		const payload = jwt.verify(token, TOKEN_KEY);
 		if (payload) {
-			res.json(payload);
+			const user = await User.findOne({ email: payload.email }).select(
+				"username email roles password_digest first_name last_name birthday following"
+			);
+			const payload2 = {
+				id: user._id,
+				first_name: user.first_name,
+				last_name: user.last_name,
+				birthday: user.birthday,
+				email: user.email,
+				roles: user.roles,
+				following: user.following,
+				exp: parseInt(exp.getTime() / 1000),
+			};
+			res.json(payload2);
 		}
 	} catch (error) {
 		res.status(401).send("Not Authorized");

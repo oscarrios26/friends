@@ -9,7 +9,7 @@ export default function SignOut({ setUser }) {
 		const signOutUser = async () => {
 			await signOut();
 			setUser(null);
-			navigate("/log-in");
+			navigate("/");
 		};
 		signOutUser();
 	}, [setUser, navigate]);

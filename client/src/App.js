@@ -10,21 +10,25 @@ import SignOut from "./components/SignOut/SignOut";
 
 function App() {
 	const [user, setUser] = useState({});
+	const [rerender, setRerender] = useState(false);
 	useEffect(() => {
 		const fetchUser = async () => {
-			const user = await verifyUser();
-			user ? setUser(user) : setUser(null);
+			const payload = await verifyUser();
+			payload ? setUser(payload) : setUser(null);
 		};
 		fetchUser();
-	}, []);
+	}, [rerender]);
 
 	return (
 		<div className="App">
 			<Routes>
 				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
-				<Route path="/log-in" element={<LogIn setUser={setUser} />} />
+				<Route path="/" element={<LogIn setUser={setUser} />} />
 				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
-				<Route path="/profile/:userId" element={<Profile mainUser={user} />} />
+				<Route
+					path="/profile/:userId"
+					element={<Profile mainUser={user} setRerender={setRerender} />}
+				/>
 				<Route
 					path="/search/:name/:userId"
 					element={<SearchUsers mainUser={user} />}

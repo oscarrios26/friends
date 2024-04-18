@@ -158,7 +158,7 @@ export default function LogIn({ setUser }) {
 					<button className="sign-up-btn">Sign Up</button>
 				</form>
 				<div className="sign-in-div">
-					Aready have an account? <Link to={"/log-in"} className="log-in-link">Log in</Link>
+					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
 				</div>
 			</div>
       </div>
