@@ -45,7 +45,7 @@ export default function LogIn({ setUser }) {
 
   return (
     <div className="log-in-container">
-      <div className="app-title">myFriends</div>
+      <div className="app-title">friends</div>
 			<div className="flex-form-container">
         <span className="log-in-title">Log in</span>
         {credentials.isError === true ? <span className="error-msg">{credentials.errorMsg}</span> : <span className="error-msg"></span>  }

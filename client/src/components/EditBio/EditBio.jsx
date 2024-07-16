@@ -72,7 +72,7 @@ export default function EditBio({mainUserData, setTrigger}) {
 
   return (
     <div>
-       <button onClick={handleEdit}><i class="fa fa-edit"></i></button>
+       <button onClick={handleEdit} className='bio-btn'><i class="fa fa-edit"></i></button>
        <Modal isOpen={modal} className="modal-container">
           <div className="bio-modal-container">
             <div className="close-modal-div">
@@ -103,7 +103,7 @@ export default function EditBio({mainUserData, setTrigger}) {
                 <label for="files" className="profile-title">Profile Picture</label>
                 <input id="files" type="file" accept="image/*" name={userData.bio && userData.bio.key} onChange={handleFileChange}>
                 </input>
-                <button>Submit</button>
+                <button className='btn-submit'>Submit</button>
               </div>
             </form>
           </div>

@@ -69,6 +69,7 @@
   color: white;
   border-radius: 1000px;
   padding: 5px 20px;
+  cursor: pointer;
 }
 
 .post-btn:hover{
@@ -100,7 +101,7 @@ border-radius: 0px;
 
 .profile-picture{
   width: 60px;
-  height: 50px;
+  height: 60px;
   border-radius: 50%;
 }
 
@@ -115,4 +116,8 @@ border-radius: 0px;
   position: absolute;
   top: 3px;
   right: 5px;
+}
+
+i.gg-image{
+  cursor: pointer;
 }

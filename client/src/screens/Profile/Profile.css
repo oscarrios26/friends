@@ -2,16 +2,16 @@
   display: flex;
 }
 
-.profile-pics-aside{
+.profile-aside{
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   background-color:white;
   width: 33%;
   height: 100%;
   margin-top: 150px;
 }
 
-.pictures-span{
+.profile-span{
   width: 400px;
   height: 600px;
   padding: 15px;
@@ -25,11 +25,13 @@
   padding: 0px 2px;
   border-radius: 5px;
   object-fit:cover;
+  cursor: pointer;
 }
 
 .main-flex-container{
   display: flex;
   flex-direction: column;
+  margin-right: 3px;
   width:33%;
 }
 
@@ -70,11 +72,11 @@ img{
   width: 88%;
   margin-left: 10px;
   line-height: 0px;
- 
 }
 
 .username:hover{
-  text-decoration: underline;
+text-decoration: underline;
+cursor: pointer;
 }
 
 .timestamp{
@@ -113,21 +115,6 @@ flex-direction: column;
   justify-content:space-around;
   align-items: center;
   padding-bottom: 5px;
-}
-
-.like-div{
-  background-color: rgba(121, 119, 119, 0.2);
-  border-radius: 20px;
-  padding: 0px 15px;
-}
-
-.like-div:hover{
-  background-color: rgba(121, 119, 119, 0.3);
-}
-
-.fa-thumbs-up{
-margin-right: 5px;
-color: red;
 }
 
 .comments-link:hover{
@@ -252,7 +239,6 @@ display: flex;
 }
 
 .bio-data{
- font-style: italic;
  font-weight: bold;
  font-size: 1.2rem;
 }

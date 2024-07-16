@@ -1,11 +1,12 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAllPosts, editPost, getPost, getUserPosts } from "../../services/posts";
+import { getAllPosts, editPost, getUserPosts } from "../../services/posts";
 import { getUsers, getUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
+import Comments from "../../components/Comments/Comments";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
@@ -20,8 +21,6 @@ export default function Home({ user }) {
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
   const [comments, setComments] = useState([])
-  const [commentText, setCommentText] = useState('')
-  const [btn, setBtn] = useState(false)
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -42,6 +41,7 @@ export default function Home({ user }) {
         setUserList(allUsers)
 
         for (let i = 0; i < myPosts.length; i++) {
+          if(myPosts[i].profile_pic)
           myPosts[i].profile_pic = currentUser.bio.key
         }
         let userPosts = [...myPosts]
@@ -59,7 +59,7 @@ export default function Home({ user }) {
       });
       setPosts(userPosts)
     }
-     fetchPosts();
+    fetchPosts();
     }
   }, [user.id, trigger, user.first_name, user.last_name]);
   
@@ -80,52 +80,6 @@ export default function Home({ user }) {
     })
     } catch (error) {
       throw error
-    }
-  }
-
-const handleChange = (e) => {
-    setCommentText(e.target.value)
-    if (e.target.value === '') {
-      setBtn(true)
-    } else {
-      setBtn(false)
-    }
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setTrigger(!trigger)
-    setBtn(false)
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
-    if (commentText !== '') {
-      try {
-        const postResp = await getPost(modalPost.postId)
-        const updatePost = {
-          ...postResp,
-          comments: [
-            ...postResp.comments,
-            {
-              comment: commentText,
-              profilePic: userData.bio.key,
-              first_name: user.first_name,
-              last_name: user.last_name,
-              date: dateTime,
-              id: user.id
-            }
-          ]
-        }
-        await editPost(modalPost.postId, updatePost)
-        setCommentText('')
-        const postResponse = await getPost(modalPost.postId)
-        setComments(postResponse.comments)
-      } catch (error) {
-        throw error
-      }
-    } else {
-      setBtn(true)
     }
   }
 
@@ -156,14 +110,14 @@ const handleChange = (e) => {
             { 
               userList.map(user => (
                 user.bio && user.bio.key ?
-                  <Link to={`/profile/${user._id}`}>
+                  <Link to={`/profile/${user._id}`} className="users-links">
                     <div className="users-div">
                       <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" />
                       {`${user.first_name} ${user.last_name}`}
                     </div>
                   </Link>
                   :
-                  <Link to={`/profile/${user._id}`}>
+                  <Link to={`/profile/${user._id}`} className="users-links">
                     <div className="users-div">
                       <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />
                       {`${user.first_name} ${user.last_name}`}
@@ -192,6 +146,13 @@ const handleChange = (e) => {
             <div className="card">
               <div className="user-card">
                   {
+                    post.userId === user.id ? 
+                    <img
+                    src={`${s3Url}/${userPicture}`}
+                    alt="avatar"
+                    className="profile-pic" />  
+
+                    :   
                     post.profile_pic ? 
                     <img
                     src={`${s3Url}/${post.profile_pic}`}
@@ -201,7 +162,7 @@ const handleChange = (e) => {
                       <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
                     }
                 <div className="flex-username">
-                    <Link to={`/profile/${post.userId}`}><p className="username">{post.first_name} {post.last_name}</p></Link>
+                    <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
                   <p className="timestamp">{moment(post.date).fromNow()}</p>
                 </div>
                 {
@@ -251,45 +212,7 @@ const handleChange = (e) => {
                   </>}
             </div>
             ))}
-            <Modal isOpen={modal} className="modal-container">
-            <form action="" onSubmit={handleSubmit}>
-              <div className="comments-modal-div">
-                <div className="comments-div">
-                  <div className="postInfo">
-                    <img src={`${s3Url}/${modalPost.profilePic}`} alt="" className="userPicModal"/>
-                    <h3>{modalPost.first_name} {modalPost.last_name}</h3>
-                    <p>{moment(modalPost.date).fromNow()}</p>
-                  </div>
-                  <div className="postValue">
-                    <p>{modalPost.post_msg}</p>
-                  </div>
-                  <div className="comment-text">
-                    <textarea
-                    className="comment-textarea"
-                    placeholder="Comment"
-                    autoFocus
-                    value={commentText}
-                    onChange={handleChange} />
-                    <button disabled={btn}>Submit</button>
-                  </div>
-                  
-                  <div className="all-comments-div">
-                    <hr width="95%" />
-                    {comments  &&
-                      comments.map((e) => (
-                        <>
-                          <img src={`${s3Url}/${e.profilePic}`} alt="" />
-                          <p>{e.first_name}</p><p>{e.last_name}</p>
-                          <p>{e.comment}</p>
-                          <p>{moment(e.date).fromNow()}</p>
-                        </>
-                      ))
-                    }
-                  </div>
-                </div>
-              </div>
-            </form>
-              </Modal>
+          <Comments modal={modal} comments={comments} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} setComments={setComments} user={user} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>

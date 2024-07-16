@@ -138,7 +138,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	return (
     <div>
       <div>
-        <div className="input-post-container">
+        <div className="input-post-container" onClick={hadleClick}>
           {
             profilePic && profilePic ?
               <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>

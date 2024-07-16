@@ -1,0 +1,25 @@
+.post-comments{
+  display: flex;
+}
+
+.user-pic{
+  margin-right: 5px;
+}
+
+.moment{
+  font-size: x-small;
+}
+
+.exit{
+ display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  position: absolute;
+  top: -10px;
+  right: 15px;
+}
+
+.exit p{
+  font-size: x-large;
+  cursor: pointer;
+}

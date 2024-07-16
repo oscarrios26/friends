@@ -11,6 +11,7 @@ height: 100vh;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   width: 500px;
   height: 700px;
+  padding: 10px;
 }
 
 .search-users-div{
@@ -28,14 +29,22 @@ height: 100vh;
 }
 
 .add-friend-btn{
+  width: 100px;
   height: 20px;
+  margin: 10px;
   align-self: center;
+  cursor: pointer;
 }
 
 .user-avatar{
   display: flex;
 }
 
-.add-friend-btn{
+.folowing-btn{
   margin: 10px;
+  width: 100px;
+}
+
+.search-username{
+  padding-left: 10px;
 }

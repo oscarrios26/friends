@@ -63,7 +63,7 @@ export default function SearchUsers({mainUser}) {
   }
   
   return (
-    <Layout>
+    <Layout user={mainUser}>
     <div className="parent-search">
     <div className="search-container">
       {users.map(user => (
@@ -79,13 +79,13 @@ export default function SearchUsers({mainUser}) {
                     <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="" className="user-picture" />
                 }
                 <Link to={`/profile/${user._id}`}>
-                  <p>{`${user.first_name} ${user.last_name}`}</p>
+                  <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
                 </Link>
               </div>
               <div className="btn-div">
                 {
                   user.followingStatus ? 
-                    <button className="add-friend-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
+                    <button className="folowing-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
                     :
                     <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)}>Add Friend</button>
                 }

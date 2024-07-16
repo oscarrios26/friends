@@ -2,7 +2,7 @@ import "./Profile.css";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, getPost, editPost } from "../../services/posts";
-import { getUser, editUser, getUsers } from "../../services/users";
+import { getUser, editUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -165,8 +165,8 @@ export default function Profile({ mainUser, setRerender}) {
 	return (
 		<Layout user={mainUser}>
       <div className="profile-flex-container">
-        <aside className="profile-pics-aside">
-          <span className="pictures-span">
+        <aside className="profile-aside">
+          <span className="profile-span">
             <div className="edit-profile-btn">
               {
                 routerParams.userId === mainUser.id 
@@ -206,7 +206,7 @@ export default function Profile({ mainUser, setRerender}) {
           <div className="post-form-div">
             {mainUser.id === routerParams.userId
               ?
-          		<PostForm
+          	  <PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
               firstName={mainUser.first_name}
@@ -284,7 +284,7 @@ export default function Profile({ mainUser, setRerender}) {
 					))}
         </main>
         <Modal isOpen={modalComment} className="modal-container">
-            <form action="" onSubmit={handleSubmit}>
+            <form action="POST" onSubmit={handleSubmit}>
               <div className="comments-modal-div">
                 <div className="comments-div">
                   <div className="postInfo">
@@ -321,13 +321,9 @@ export default function Profile({ mainUser, setRerender}) {
                 </div>
               </div>
             </form>
-              </Modal>
-
-
-
-
-			<aside className="profile-pics-aside">
-					<span className="pictures-span">
+      </Modal>
+			<aside className="profile-aside">
+					<span className="profile-span">
             {
               posts.map((post) => (
                 post.s3Img && 

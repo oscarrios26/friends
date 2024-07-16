@@ -10,7 +10,7 @@ const authenticatedOptions = (
 	</NavLink>
 );
 
-export default function Nav(user) {
+export default function Nav({user}) {
   const [users, setUsers] = useState([])
   const [searchUser, setSearchUser] = useState([])
   const [text, setText] = useState('')
@@ -44,6 +44,12 @@ export default function Nav(user) {
           let filteredUsers = users.filter(user => (
             `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
           ))
+          filteredUsers.forEach((user) => {
+            console.log(user)
+            if (user._id === user.id) {
+              console.log('yes')
+            }
+          })
           if (filteredUsers.length) {
             setSearchUser(filteredUsers)
             setVisibility(true)
@@ -54,7 +60,7 @@ export default function Nav(user) {
             setNotFound('')
           }
           else {
-             setSearchUser([])
+            setSearchUser([])
             setNotFound('No results found.')
             setVisibility(true)
             setParentSearchDiv({
@@ -100,7 +106,7 @@ export default function Nav(user) {
           </div>
           </div>
 				</div>
-				{user ? authenticatedOptions : null}
+				{user && user ? authenticatedOptions : null}
 		</nav>
 	);
 }
