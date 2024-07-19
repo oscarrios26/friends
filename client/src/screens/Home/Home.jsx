@@ -37,27 +37,31 @@ export default function Home({ user }) {
         setUserData(currentUser)
         setUserPicture(currentUser.bio && currentUser.bio.key)
         let userIndex = allUsers.findIndex((e) => e._id === user.id)
-        allUsers.splice(userIndex, 1)
-        setUserList(allUsers)
+        let copyUsers = allUsers.slice()
+        copyUsers.splice(userIndex, 1)
+        setUserList(copyUsers)
 
-        for (let i = 0; i < myPosts.length; i++) {
-          if(myPosts[i].profile_pic)
-          myPosts[i].profile_pic = currentUser.bio.key
-        }
-        let userPosts = [...myPosts]
+
+        let friendsPost = [...myPosts]
         for (let i = 0; i < currentUser.following.length; i++) {
           for (let k = 0; k < allPosts.length; k++) {
             if (currentUser.following[i].userId === allPosts[k].userId) {
-              allPosts[k].profile_pic = currentUser.following[i].profile_pic
-              userPosts.push(allPosts[k])
+              friendsPost.push(allPosts[k])
             }
           }
         }
-
-      userPosts.sort((a,b)=>{
+  
+        for (let i = 0; i < allUsers.length; i++) {
+          for (let k = 0; k < friendsPost.length; k++) {
+            if (friendsPost[k].userId === allUsers[i]._id) {
+              friendsPost[k].profile_pic = allUsers[i].bio.key
+            }
+          }
+        }
+      friendsPost.sort((a,b)=>{
         return new Date(b.date) - new Date(a.date);
       });
-      setPosts(userPosts)
+      setPosts(friendsPost)
     }
     fetchPosts();
     }
@@ -109,17 +113,10 @@ export default function Home({ user }) {
           <span className="suggestion-span">
             { 
               userList.map(user => (
-                user.bio && user.bio.key ?
                   <Link to={`/profile/${user._id}`} className="users-links">
                     <div className="users-div">
-                      <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" />
-                      {`${user.first_name} ${user.last_name}`}
-                    </div>
-                  </Link>
-                  :
-                  <Link to={`/profile/${user._id}`} className="users-links">
-                    <div className="users-div">
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />
+                    {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}
                       {`${user.first_name} ${user.last_name}`}
                     </div>
                   </Link>
@@ -144,22 +141,15 @@ export default function Home({ user }) {
           :
             posts.map((post) => (
             <div className="card">
-              <div className="user-card">
+                <div className="user-card">
                   {
-                    post.userId === user.id ? 
-                    <img
-                    src={`${s3Url}/${userPicture}`}
-                    alt="avatar"
-                    className="profile-pic" />  
-
-                    :   
                     post.profile_pic ? 
                     <img
                     src={`${s3Url}/${post.profile_pic}`}
                     alt="avatar"
                     className="profile-pic"/>
                     :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
+                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
                     }
                 <div className="flex-username">
                     <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>

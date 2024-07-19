@@ -1,7 +1,7 @@
 import "./Profile.css";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts, getPost, editPost } from "../../services/posts";
+import { getPosts, editPost } from "../../services/posts";
 import { getUser, editUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
@@ -10,6 +10,7 @@ import Layout from "../../components/Layout/Layout";
 import EditBio from "../../components/EditBio/EditBio";
 import Modal from "react-modal";
 import moment from "moment";
+import Comments from "../../components/Comments/Comments";
 Modal.setAppElement("#root");
 
 export default function Profile({ mainUser, setRerender}) {
@@ -25,8 +26,6 @@ export default function Profile({ mainUser, setRerender}) {
   const [addBtn, setAddBtn] = useState(false)
   const [commentModal, setCommentModal] = useState({})
   const [comments, setComments] = useState([])
-  const [commentText, setCommentText] = useState('')
-  const [btn, setBtn] = useState(false)
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -55,14 +54,6 @@ export default function Profile({ mainUser, setRerender}) {
     }
   }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
 
-  const handleChange = (e) => {
-    setCommentText(e.target.value)
-    if (e.target.value === '') {
-      setBtn(true)
-    } else {
-      setBtn(false)
-    }
-  }
 
   const handleClick = (pic, msg, comments) => {
     setOpenModal(!openModal)
@@ -125,42 +116,6 @@ export default function Profile({ mainUser, setRerender}) {
     })
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setTrigger(!trigger)
-    setBtn(false)
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
-    if (commentText !== '') {
-      try {
-        const postResp = await getPost(commentModal.postId)
-        const updatePost = {
-          ...postResp,
-          comments: [
-            ...postResp.comments,
-            {
-              comment: commentText,
-              profilePic: userData.bio.key,
-              first_name: mainUser.first_name,
-              last_name: mainUser.last_name,
-              date: dateTime,
-              id: mainUser.id
-            }
-          ]
-        }
-        await editPost(commentModal.postId, updatePost)
-        setCommentText('')
-        const postResponse = await getPost(commentModal.postId)
-        setComments(postResponse.comments)
-      } catch (error) {
-        throw error
-      }
-    } else {
-      setBtn(true)
-    }
-  }
 
 	return (
 		<Layout user={mainUser}>
@@ -283,45 +238,7 @@ export default function Profile({ mainUser, setRerender}) {
 						</div>
 					))}
         </main>
-        <Modal isOpen={modalComment} className="modal-container">
-            <form action="POST" onSubmit={handleSubmit}>
-              <div className="comments-modal-div">
-                <div className="comments-div">
-                  <div className="postInfo">
-                    <img src={`${s3Url}/${commentModal.profilePic}`} alt="" className="userPicModal"/>
-                    <h3>{commentModal.first_name}</h3>
-                    <p>{moment(commentModal.date).fromNow()}</p>
-                  </div>
-                  <div className="postValue">
-                    <p>{commentModal.post_msg}</p>
-                  </div>
-                  <div className="comment-text">
-                    <textarea
-                    className="comment-textarea"
-                    placeholder="Comment"
-                    autoFocus
-                    value={commentText}
-                    onChange={handleChange}
-                  />
-                  <button disabled={btn}>Submit</button>
-                  </div>
-                  <hr width="95%" />
-                  <div className="all-comments-div">
-                    {comments  &&
-                      comments.map((comment) => (
-                        <>
-                          <img src={`${s3Url}/${comment.profilePic}`} alt="" />
-                          <p>{comment.first_name}</p><p>{comment.last_name}</p>
-                          <p>{comment.comment}</p>
-                          <p>{moment(comment.date).fromNow()}</p>
-                        </>
-                      ))
-                    }
-                  </div>
-                </div>
-              </div>
-            </form>
-      </Modal>
+        <Comments modal={modalComment} comments={comments} modalPost={commentModal} setModal={setModalComment} setTrigger={setTrigger} userData={userData} user={mainUser} setComments={setComments}/>
 			<aside className="profile-aside">
 					<span className="profile-span">
             {
@@ -337,19 +254,26 @@ export default function Profile({ mainUser, setRerender}) {
         <div className="pic-modal-div">
           <div className="close-modal-div">
           <button className="close-pic-btn" onClick={()=> setOpenModal(!openModal)}>X</button>
-        </div>
-          {text}
-        <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+          </div>
+          <div className="picture-modal-div">
+          <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+          </div>    
+          <div className="parent-comment-div">
+            <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
           <div className="modal-comments">
-            {postComments.map((post) => (
-              <>
-                <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} />
-                <p>{post.first_name}</p>
-                <p>{post.comment}</p>
-                <p>{moment(post.date).fromNow()}</p>
-              </>
+              {postComments.map((post) => (
+                <>
+                  <div className="picture-comment-container">
+                    <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
+                  <Link to={`/profile/${post.id}`} className="profile-link-pic" onClick={(prev)=>setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
+                  <p className="moment">{moment(post.date).fromNow()}</p>
+                </div><div>
+                    <p className="post-comment-pic">{post.comment}</p>
+                  </div>
+                </>  
             ))}
-        </div>
+            </div>
+            </div>
           </div>
       </Modal>
 		</Layout>
