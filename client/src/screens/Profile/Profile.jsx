@@ -2,7 +2,7 @@ import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, editPost } from "../../services/posts";
-import { getUser, editUser } from "../../services/users";
+import { getUser, editUser, getUsers } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -26,6 +26,7 @@ export default function Profile({ mainUser, setRerender}) {
   const [addBtn, setAddBtn] = useState(false)
   const [commentModal, setCommentModal] = useState({})
   const [comments, setComments] = useState([])
+  const [friends, setFriends] = useState([])
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -34,6 +35,9 @@ export default function Profile({ mainUser, setRerender}) {
     if (mainUser.id) {
       const fetchPosts = async () => {
         const user = await getUser(routerParams.userId)
+        console.log(user)
+        const allUsers = await getUsers()
+        console.log(allUsers)
         let birthdayMonth = user.birthday.substring(5, 7)
         let birthDay = user.birthday.substring(8, 10)
         let birthYear = user.birthday.substring(0, 4)
@@ -49,6 +53,16 @@ export default function Profile({ mainUser, setRerender}) {
             setAddBtn(true)
         }
         }
+
+        const userFriends = []
+        for (let i = 0; i < user.following.length; i++){
+            for (let k = 0; k < allUsers.length; k++) {
+              if (user.following[i].userId === allUsers[k]._id) {
+               userFriends.push(allUsers[k])
+             }
+            } 
+        }
+        setFriends(userFriends)
     } 
       fetchPosts();
     }
@@ -83,7 +97,7 @@ export default function Profile({ mainUser, setRerender}) {
         following:[{
           first_name: userData.first_name,
           last_name: userData.last_name,
-          profile_pic: userData.bio.key,
+          profile_pic: userData.bio && userData.bio.key,
           userId: userData._id
         },
         ...mainUser.following
@@ -121,7 +135,7 @@ export default function Profile({ mainUser, setRerender}) {
 		<Layout user={mainUser}>
       <div className="profile-flex-container">
         <aside className="profile-aside">
-          <span className="profile-span">
+          <div className="profile-span">
             <div className="edit-profile-btn">
               {
                 routerParams.userId === mainUser.id 
@@ -144,7 +158,21 @@ export default function Profile({ mainUser, setRerender}) {
                 :
                 null
             }
-					</span>
+            <div>
+            <p>Friends</p>
+            <div>
+                {friends.map((friend) => (
+                <Link to={`/profile/${friend._id}`} className="users-links">
+                    <div className="users-div">
+                    {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics" /> :
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={friend.first_name} className="users-pics" />}
+                      {`${friend.first_name} ${friend.last_name}`}
+                    </div>
+                  </Link>
+              ))}
+            </div>
+          </div>
+          </div>
         </aside>
         <main className="main-flex-container">
           {routerParams.userId === mainUser.id
@@ -273,6 +301,7 @@ export default function Profile({ mainUser, setRerender}) {
                 </>  
             ))}
             </div>
+            <div><input type="text" /></div>
             </div>
           </div>
       </Modal>

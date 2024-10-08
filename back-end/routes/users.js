@@ -1,7 +1,6 @@
 import { Router } from "express";
 import * as controllers from "../controllers/users.js";
-import isLoggedIn from "../helpers/isLoggedIn.js";
-// import isManager from "../helpers/isManager.js";
+import { TOKEN_KEY } from "../config.js";
 
 const router = Router();
 
@@ -11,7 +10,36 @@ router.get("/verify", controllers.verify);
 // router.post("/change-password", controllers.changePassword);
 router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
-router.put("/users/:id", controllers.updateUser);
-router.delete("/users/:id", controllers.deleteUser);
+router.put(
+	"/users/:id",
+	function (req, res) {
+		try {
+			const token = req.headers.authorization.split(" ")[1];
+			const user = jwt.verify(token, TOKEN_KEY);
+			if (user._id === req.params.id) {
+				next();
+			}
+		} catch (error) {
+			res.status(403).send("Unauthorized");
+		}
+	},
+	controllers.updateUser
+);
+
+router.delete(
+	"/users/:id",
+	function (req, res) {
+		try {
+			const token = req.headers.authorization.split(" ")[1];
+			const user = jwt.verify(token, TOKEN_KEY);
+			if (user._id === req.params.id) {
+				next();
+			}
+		} catch (error) {
+			res.status(403).send("Unauthorized");
+		}
+	},
+	controllers.deleteUser
+);
 
 export default router;
