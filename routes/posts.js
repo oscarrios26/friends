@@ -51,5 +51,4 @@ router.delete(
 router.get("/comments/:postId", controllers.getComments);
 router.get("/comments/:id", controllers.getComment);
 router.post("/comments", controllers.createComment);
-
 export default router;
