@@ -14,9 +14,9 @@ Modal.setAppElement("#root");
 
 export default function Home({ user }) {
   const [userData, setUserData] = useState([])
+  const [userPicture, setUserPicture] = useState('')
   const [posts, setPosts] = useState([]);
   const [userList, setUserList] = useState([]);
-  const [userPicture, setUserPicture] = useState('');
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
@@ -202,7 +202,7 @@ export default function Home({ user }) {
                   </>}
             </div>
             ))}
-          <Comments modal={modal} comments={comments} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} setComments={setComments} user={user} />
+          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} setComments={setComments} user={user} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>

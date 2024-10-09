@@ -1,6 +1,7 @@
 import { Router } from "express";
 import * as controllers from "../controllers/users.js";
 import { TOKEN_KEY } from "../config.js";
+import jwt from "jsonwebtoken";
 
 const router = Router();
 
@@ -12,11 +13,11 @@ router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
 router.put(
 	"/users/:id",
-	function (req, res) {
+	function (req, res, next) {
 		try {
 			const token = req.headers.authorization.split(" ")[1];
 			const user = jwt.verify(token, TOKEN_KEY);
-			if (user._id === req.params.id) {
+			if (user.id === req.params.id) {
 				next();
 			}
 		} catch (error) {
@@ -28,11 +29,11 @@ router.put(
 
 router.delete(
 	"/users/:id",
-	function (req, res) {
+	function (req, res, next) {
 		try {
 			const token = req.headers.authorization.split(" ")[1];
 			const user = jwt.verify(token, TOKEN_KEY);
-			if (user._id === req.params.id) {
+			if (user.id === req.params.id) {
 				next();
 			}
 		} catch (error) {

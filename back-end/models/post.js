@@ -9,16 +9,6 @@ const Post = new Schema(
 		last_name: { type: String, require: true },
 		userId: { type: String },
 		s3Img: { type: String },
-		comments: [
-			{
-				first_name: { type: String },
-				last_name: { type: String },
-				id: { type: String },
-				comment: { type: String },
-				profilePic: { type: String },
-				date: { type: String },
-			},
-		],
 		likes: [String],
 	},
 	{ timestamps: true }

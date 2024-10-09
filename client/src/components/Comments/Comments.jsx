@@ -1,16 +1,35 @@
 import "./Comments.css"
-import { useState } from "react";
-import { getPost, editPost } from "../../services/posts";
+import { useState, useEffect } from "react";
+import { getComments, createComment } from "../../services/posts";
+import { getUser } from "../../services/users"
 import { Link } from "react-router-dom";
 import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Comments({ modal, comments, modalPost, userData, setTrigger, setModal, setComments, user }) {
+export default function Comments({ modal, modalPost, userData, setTrigger, setModal, setComments, user }) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   const [commentText, setCommentText] = useState('')
   const [btn, setBtn] = useState(false)
+  const [allComments, setAllCommetns] = useState([])
+  const [reload, setReload] = useState(false)
+ 
+  useEffect(() => {
+    if (modalPost.postId) {
+      const fetchComments = async () => {
+        const comments = await getComments(modalPost.postId)
+        const commentArray = []
+        for (let i = 0; i < comments.length; i++) {
+          const profilePic = await getUser(comments[i].userId)
+          comments[i].profilePic = profilePic.bio.key
+          commentArray.push(comments[i])
+        }
+        setAllCommetns([...commentArray])
+      }
+      fetchComments()
+    }
+  }, [modalPost, reload])
 
   const handleChange = (e) => {
     setCommentText(e.target.value)
@@ -31,25 +50,17 @@ export default function Comments({ modal, comments, modalPost, userData, setTrig
     let dateTime = date + "-" + time;
     if (commentText !== '') {
       try {
-        const postResp = await getPost(modalPost.postId)
-        const updatePost = {
-          ...postResp,
-          comments: [
-            ...postResp.comments,
-            {
-              comment: commentText,
-              profilePic: userData.bio.key,
-              first_name: user.first_name,
-              last_name: user.last_name,
-              date: dateTime,
-              id: user.id
-            }
-          ]
+        const comment = {
+          userId: userData._id,
+          postId: modalPost.postId,
+          first_name: modalPost.first_name,
+          last_name: modalPost.last_name,
+          comment: commentText,
+          date: dateTime
         }
-        await editPost(modalPost.postId, updatePost)
         setCommentText('')
-        const postResponse = await getPost(modalPost.postId)
-        setComments(postResponse.comments)
+        await createComment(comment)
+        setReload((prev)=>!prev)
       } catch (error) {
         throw error
       }
@@ -85,8 +96,8 @@ export default function Comments({ modal, comments, modalPost, userData, setTrig
                   
                   <div className="all-comments-div">
                     <hr width="95%" />
-                    {comments  &&
-                      comments.map((e) => (
+                    {allComments  &&
+                      allComments.map((e) => (
                         <>
                           <div className="post-comments">
                             <img className="user-pic" src={`${s3Url}/${e.profilePic}`} alt="profile-pic" />

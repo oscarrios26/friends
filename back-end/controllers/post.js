@@ -1,4 +1,5 @@
 import Post from "../models/post.js";
+import Comment from "../models/comments.js";
 
 export const getPosts = async (req, res) => {
 	try {
@@ -72,6 +73,38 @@ export const getUserPosts = async (req, res) => {
 			return res.json(posts);
 		}
 		res.status(404).json({ message: "Post not found!" });
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const getComments = async (req, res) => {
+	try {
+		const comments = await Comment.find({ postId: `${req.params.postId}` });
+		res.json(comments);
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const getComment = async (req, res) => {
+	try {
+		const { id } = req.params;
+		const comment = await Comment.findById(id);
+		if (comment) {
+			return res.json(comment);
+		}
+		res.status(404).json({ message: "Post not found!" });
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const createComment = async (req, res) => {
+	try {
+		const comment = new Comment(req.body);
+		await comment.save();
+		res.status(201).json(comment);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}

@@ -47,3 +47,20 @@
   padding: 5px 20px;
   cursor: pointer;
 }
+
+.edit-modal-div{
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 20px;
+}
+
+.close-edit-modal{
+ font-size: 20px;
+ border: none;
+ background-color: #fff;
+}
+
+.close-edit-modal:hover{
+  cursor: pointer;
+}

@@ -1,7 +1,7 @@
 import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts, editPost } from "../../services/posts";
+import { getPosts, editPost, getComments, createComment} from "../../services/posts";
 import { getUser, editUser, getUsers } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
@@ -27,6 +27,8 @@ export default function Profile({ mainUser, setRerender}) {
   const [commentModal, setCommentModal] = useState({})
   const [comments, setComments] = useState([])
   const [friends, setFriends] = useState([])
+  const [commentText, setCommentText] = useState('')
+  const [postId, setPostId] = useState('')
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -35,9 +37,7 @@ export default function Profile({ mainUser, setRerender}) {
     if (mainUser.id) {
       const fetchPosts = async () => {
         const user = await getUser(routerParams.userId)
-        console.log(user)
         const allUsers = await getUsers()
-        console.log(allUsers)
         let birthdayMonth = user.birthday.substring(5, 7)
         let birthDay = user.birthday.substring(8, 10)
         let birthYear = user.birthday.substring(0, 4)
@@ -58,9 +58,9 @@ export default function Profile({ mainUser, setRerender}) {
         for (let i = 0; i < user.following.length; i++){
             for (let k = 0; k < allUsers.length; k++) {
               if (user.following[i].userId === allUsers[k]._id) {
-               userFriends.push(allUsers[k])
-             }
-            } 
+              userFriends.push(allUsers[k])
+            }
+          } 
         }
         setFriends(userFriends)
     } 
@@ -69,11 +69,19 @@ export default function Profile({ mainUser, setRerender}) {
   }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
 
 
-  const handleClick = (pic, msg, comments) => {
+  const handleClick = async (pic, msg, date, postId) => {
+    setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
     setText(msg)
-    setPostComments(comments)
+    const comments = await getComments(postId)
+        const commentArray = []
+        for (let i = 0; i < comments.length; i++) {
+          const profilePic = await getUser(comments[i].userId)
+          comments[i].profilePic = profilePic.bio.key
+          commentArray.push(comments[i])
+        }
+        setPostComments([...commentArray])
   }
 
     const handleLikes = async (post) => {
@@ -130,7 +138,35 @@ export default function Profile({ mainUser, setRerender}) {
     })
   }
 
-
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+      let today = new Date();
+      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    let dateTime = date + "-" + time;
+      try {
+        const comment = {
+          userId: mainUser.id,
+          postId: postId,
+          first_name: mainUser.first_name,
+          last_name: mainUser.last_name,
+          comment: commentText,
+          date: dateTime
+        }
+        await createComment(comment)
+        setCommentText('')
+        const comments = await getComments(postId)
+        const commentArray = []
+        for (let i = 0; i < comments.length; i++) {
+          const profilePic = await getUser(comments[i].userId)
+          comments[i].profilePic = profilePic.bio.key
+          commentArray.push(comments[i])
+        }
+        setPostComments([...commentArray])
+      } catch (error) {
+        throw error
+      }
+  }
 	return (
 		<Layout user={mainUser}>
       <div className="profile-flex-container">
@@ -159,8 +195,8 @@ export default function Profile({ mainUser, setRerender}) {
                 null
             }
             <div>
-            <p>Friends</p>
-            <div>
+            <p>Friends:</p>
+            <div className="friends-div">
                 {friends.map((friend) => (
                 <Link to={`/profile/${friend._id}`} className="users-links">
                     <div className="users-div">
@@ -189,7 +225,7 @@ export default function Profile({ mainUser, setRerender}) {
           <div className="post-form-div">
             {mainUser.id === routerParams.userId
               ?
-          	  <PostForm
+          <PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
               firstName={mainUser.first_name}
@@ -272,7 +308,7 @@ export default function Profile({ mainUser, setRerender}) {
             {
               posts.map((post) => (
                 post.s3Img && 
-                <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.comments, post.date)} />
+                <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
               ))
           }
 					</span>
@@ -281,7 +317,7 @@ export default function Profile({ mainUser, setRerender}) {
       <Modal isOpen={openModal} className="modal-container">
         <div className="pic-modal-div">
           <div className="close-modal-div">
-          <button className="close-pic-btn" onClick={()=> setOpenModal(!openModal)}>X</button>
+          <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
           </div>
           <div className="picture-modal-div">
           <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
@@ -299,9 +335,14 @@ export default function Profile({ mainUser, setRerender}) {
                     <p className="post-comment-pic">{post.comment}</p>
                   </div>
                 </>  
-            ))}
+              ))}
             </div>
-            <div><input type="text" /></div>
+            <form action="POST" onSubmit={handleSubmit}>
+            <div className="comment-text-div">
+              <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
+              <button>Submit</button>
+          </div>
+          </form>
             </div>
           </div>
       </Modal>

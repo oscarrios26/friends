@@ -51,7 +51,7 @@ export const getUser = async (id) => {
 
 export const editUser = async (id, body) => {
 	try {
-		const responce = await api.put(`users/${id}`, body);
+		const responce = await api.put(`/users/${id}`, body);
 		return responce.data;
 	} catch (error) {
 		throw error;

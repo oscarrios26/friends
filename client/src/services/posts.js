@@ -62,3 +62,30 @@ export const getUserPosts = async (userId) => {
 		throw error;
 	}
 };
+
+export const createComment = async (post) => {
+	try {
+		const response = await api.post(`/comments`, post);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const getComments = async (postId) => {
+	try {
+		const response = await api.get(`/comments/${postId}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const getComment = async (id) => {
+	try {
+		const response = await api.get(`/comments/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
