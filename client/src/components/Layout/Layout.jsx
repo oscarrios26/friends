@@ -1,10 +1,12 @@
 import Nav from "../Nav/Nav";
-import "./Layout.css";
-export default function Layout(props) {
+
+export default function Layout({user, children}) {
 	return (
 		<div>
-			<Nav user={props.user} classnam />
-			<div>{props.children}</div>
+      <Nav user={user} />
+			<div>{children}</div>
 		</div>
 	);
 }
+
+//  When i get to query selectors remember i can use them here and change to display flex and flex-direction columb.

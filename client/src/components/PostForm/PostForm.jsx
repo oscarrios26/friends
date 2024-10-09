@@ -1,96 +1,196 @@
 import "./PostForm.css";
 import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
+import AWS from 'aws-sdk'
+import randomstring from "randomstring";
 import Modal from "react-modal";
+Modal.setAppElement("#root");
 
-export default function PostForm(props) {
-	const [post_msg, setPost_Msg] = useState("");
-	const [openModal, setOpenModal] = useState(false);
+export default function PostForm({ userId, setTrigger, profilePic, firstName,  lastName }) {
+
+  const [openModal, setOpenModal] = useState(false);
+	const [postMsg, setPostMsg] = useState("");
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [imageUrl, setImageUrl] = useState(null);
-	Modal.setAppElement("#root");
+  const [s3file, setS3file] = useState("")
+  const [value, setValue] = useState(true);
+  const [disabledStyle, setDisabledStyle] = useState({})
 
-	useEffect(() => {
-		if (selectedImage) {
-			setImageUrl(URL.createObjectURL(selectedImage));
-		}
-	}, [selectedImage]);
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+  
+  useEffect(() => {
+    if (selectedImage) {
+    setImageUrl(URL.createObjectURL(selectedImage));
+  }
+  }, [selectedImage, userId]);
 
 	let today = new Date();
-	let date =
-		today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-	let time =
-		today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-	let dateTime = date + " " + time;
+	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  let dateTime = date + "-" + time;
+  
+  const hadleClick = () => {
+    setOpenModal(!openModal)
+    if (postMsg === '' && selectedImage === null) {
+      setDisabledStyle({
+      opacity : '.1'
+    })
+    } 
+  }
 
-	const handleChange = (e) => {
-		setPost_Msg(e.target.value);
+  const s3 = new AWS.S3({
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+    region: process.env.REACT_APP_REGION
+  });
+ 
+  const handleChange = (e) => {
+    setPostMsg(e.target.value);
+    if (e.target.value === '') {
+      setDisabledStyle({
+      opacity : '.1'
+    })
+      setValue(true)
+    } else {
+      setDisabledStyle({})
+      setValue(false)
+    }
 	};
 
-	const handleInputFile = (e) => {
-		setSelectedImage(e.target.files[0]);
+  const handleInputFile = (e) => {
+    setDisabledStyle({})
+    setValue(false)
+    setSelectedImage(e.target.files[0]);
+    const file = e.target.files[0];
+    setS3file(file)
 	};
 
 	const handleSubmit = async (e) => {
-		e.preventDefault();
-		const postObject = {
-			post_msg,
-			userId: props.usr,
-			date: dateTime,
-		};
-		await createPost(props.usr, postObject);
-		setPost_Msg("");
-		setOpenModal(!openModal);
-		props.setTrigger((prev) => !prev);
+    e.preventDefault();
+    setValue(true)
+    let randomStr = randomstring.generate(20);
+    if (s3file && postMsg) {
+      const postObject = {
+        post_msg:postMsg,
+        date: dateTime,
+        first_name: firstName,
+        last_name: lastName,
+        userId: userId,
+        s3Img: `${randomStr}/${dateTime}/${userId}`,
+      };
+      const params = {
+        Bucket: 'friends-pictures',
+        Key: `${randomStr}/${dateTime}/${userId}`,
+        Body: s3file
+      };
+      await s3.upload(params, function(error, data) {
+        if (error) {
+          throw error
+        }
+      }).promise()
+      await createPost(postObject);
+      setPostMsg("");
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
+    }
+    if (s3file && postMsg === '') {
+      const params = {
+        Bucket: 'friends-pictures',
+        Key: `${randomStr}/${dateTime}/${userId}`,
+        Body: s3file
+      };
+      await s3.upload(params, function(error, data) {
+        if (error) {
+          throw error
+        }
+      }).promise()
+
+      const postObject = {
+        date: dateTime,
+        first_name: firstName,
+        last_name: lastName,
+        userId: userId,
+        s3Img: `${randomStr}/${dateTime}/${userId}`
+      };
+      await createPost(postObject);
+      setPostMsg("");
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
+    }
+    if (!s3file && postMsg) {
+      const postObject = {
+        post_msg:postMsg,
+        date: dateTime,
+        first_name: firstName,
+        last_name: lastName,
+        userId: userId
+      };
+      await createPost(postObject);
+      setPostMsg("");
+      setOpenModal(!openModal);
+      setTrigger((prev) => !prev);
+    }
+    setSelectedImage(null)
+    setImageUrl(null)
+    setS3file('')
 	};
 
 	return (
-		<>
-			<div className="input-post-div">
-				<textarea
-					className="input-post"
-					placeholder="Share..."
-					onClick={() => setOpenModal(!openModal)}
-				/>
-			</div>
-			<Modal isOpen={openModal} className="parent-container">
-				<div className="post-form-container">
-					<div className="create-post-title">
-						<span className="edit-post-span">Create Post</span>
-						<hr width="95%" />
-						<textarea
-							className="edit-textarea"
-							value={post_msg}
-							name="post_msg"
-							onChange={handleChange}
-							autoFocus
-						/>
-					</div>
-					<div className="img-container">
-						{imageUrl && selectedImage && (
-							<img
-								className="preview-image"
-								src={imageUrl}
-								alt={selectedImage.name}
-							/>
-						)}
-					</div>
-					<div className="btn-container">
-						<label for="file-input">
-							<i class="gg-image"></i>
-						</label>
-						<input
-							type="file"
-							id="file-input"
-							accept="image/*"
-							onChange={handleInputFile}
-						/>
-						<button className="post-btn" onClick={handleSubmit}>
-							Post
-						</button>
-					</div>
-				</div>
-			</Modal>
-		</>
+    <div>
+      <div>
+        <div className="input-post-container" onClick={hadleClick}>
+          {
+            profilePic && profilePic ?
+              <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
+              : 
+              <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
+          }
+        <textarea
+          className="input-textarea"
+          placeholder="Share..."
+          onClick={hadleClick} />
+      </div>
+      <hr width="65%" />
+      </div>
+      <Modal isOpen={openModal} className="modal-container">
+        <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
+          <div className="post-form-container">
+            <div className="post-div">
+              <div className="close-modal">
+                <button className="close-pic-btn" onClick={()=>setOpenModal(!openModal)}>X</button>
+              </div>
+              <span className="post-title">Create Post</span>
+              <hr width="95%" />
+              <textarea
+                className="post-textarea"
+                value={postMsg}
+                name="post_msg"
+                onChange={handleChange}
+                autoFocus />
+            </div>
+            <div className="img-container">
+              {imageUrl && selectedImage && (
+                <img
+                  className="preview-image"
+                  src={imageUrl}
+                  alt={selectedImage.name} />
+              )}
+            </div>
+            <div className="btn-container">
+              <label for="file-input">
+                <i class="gg-image"></i>
+              </label>
+              <input
+                type="file"
+                id="file-input"
+                accept="image/*"
+                name="myFile"
+                onChange={handleInputFile} />
+              <button className="post-btn" style={disabledStyle} disabled={value}>Post</button>
+            </div>
+          </div>
+        </form>
+      </Modal>
+    </div>
 	);
 }

@@ -15,17 +15,12 @@ const User = new Schema(
 			type: String,
 			require: true,
 		},
-		username: {
-			type: String,
-			require: [true, "can't be blank"],
-		},
 		email: {
 			type: String,
 			required: true,
 			match: /.+\@.+\..+/,
 			unique: true,
 		},
-		posts: [{ type: Schema.Types.ObjectId, ref: "posts1" }],
 		roles: {
 			type: [String],
 			enum: ["basic", "admin"],
@@ -34,10 +29,27 @@ const User = new Schema(
 		password_digest: {
 			type: String,
 			required: true,
+			unique: true,
 			select: false,
 		},
+		following: [
+			{
+				first_name: String,
+				last_name: String,
+				profile_pic: String,
+				userId: String,
+			},
+		],
+		bio: {
+			gender: { type: String },
+			relationshipStatus: { type: String },
+			country: { type: String },
+			state: { type: String },
+			city: { type: String },
+			key: { type: String },
+		},
 	},
-	{ timestamps: true, toJSON: { virtuals: true } }
+	{ timestamps: true }
 );
 
 export default mongoose.model("users", User);

@@ -1,0 +1,50 @@
+.parent-search{
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+.search-container{
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  width: 500px;
+  height: 700px;
+  padding: 10px;
+}
+
+.search-users-div{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 65px;
+  padding: 10px 5px;
+}
+
+.user-picture{
+  height: 65px;
+  width: 65px;
+}
+
+.add-friend-btn{
+  width: 100px;
+  height: 20px;
+  margin: 10px;
+  align-self: center;
+  cursor: pointer;
+}
+
+.user-avatar{
+  display: flex;
+}
+
+.folowing-btn{
+  margin: 10px;
+  width: 100px;
+}
+
+.search-username{
+  padding-left: 10px;
+}

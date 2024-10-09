@@ -1,27 +1,30 @@
 import "./EditButton.css";
 import { useState } from "react";
+import { editPost } from "../../services/posts";
 import Modal from "react-modal";
-import { putPost } from "../../services/posts";
-export default function EditButton({ postId, post, userId, setTrigger }) {
 	Modal.setAppElement("#root");
-
+export default function EditButton({ postId, post, setTrigger }) {
 	const [openModal, setOpenModal] = useState(false);
-	const [editPost, setEditPost] = useState({
+  const [newPost, setNewPost] = useState({
 		post_msg: post,
 	});
 
 	const handleChange = (e) => {
-		setEditPost({
-			...editPost,
+		setNewPost({
 			[e.target.name]: e.target.value,
 		});
 	};
 
 	const handleClick = async () => {
-		setOpenModal(!openModal);
-		const updatedPost = await putPost(userId, postId, editPost);
-		setEditPost(updatedPost);
+    setOpenModal(!openModal);
+    try {
+    const updatedPost = await editPost(postId, newPost);
+		setNewPost(updatedPost);
 		setTrigger((prev) => !prev);
+    } catch (error) {
+      throw error
+    }
+
 	};
 
 	return (
@@ -29,15 +32,17 @@ export default function EditButton({ postId, post, userId, setTrigger }) {
 			<button className="edit-button" onClick={() => setOpenModal(!openModal)}>
 				<i class="fa fa-edit"></i>
 			</button>
-			<Modal isOpen={openModal} className="parent-container">
-				<div>
-					<div className="edit-form-container">
-						<span className="edit-post-span">Edit Post</span>
+      <Modal isOpen={openModal} className="modal-container">
+        <div className="edit-form-container">
+          <div className="edit-modal-div">
+            <button className="close-edit-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
+          </div>
+						<span className="edit-post-title">Edit Post</span>
 						<hr width="95%" />
 						<textarea
 							className="edit-textarea"
 							autoFocus
-							value={editPost.post_msg}
+							value={newPost.post_msg}
 							name="post_msg"
 							onChange={handleChange}
 						/>
@@ -45,7 +50,6 @@ export default function EditButton({ postId, post, userId, setTrigger }) {
 							Save
 						</button>
 					</div>
-				</div>
 			</Modal>
 		</div>
 	);

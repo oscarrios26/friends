@@ -1,0 +1,306 @@
+.profile-flex-container{
+  display: flex;
+}
+
+.profile-aside{
+  display: flex;
+  justify-content: space-around;
+  background-color:white;
+  width: 33%;
+  height: 100%;
+  margin-top: 150px;
+}
+
+.profile-span{
+  width: 400px;
+  height: 600px;
+  padding: 15px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  overflow-y: scroll;
+}
+
+.user-pictures{
+  width: 196px;
+  height: 200px;
+  padding: 0px 2px;
+  border-radius: 5px;
+  object-fit:cover;
+  cursor: pointer;
+}
+
+.main-flex-container{
+  display: flex;
+  flex-direction: column;
+  margin-right: 3px;
+  width:33%;
+}
+
+.post-form-div{
+  margin-top: 100px;
+  margin-bottom: 30px;
+}
+
+.card{
+  border: 1px solid rgb(122, 120, 120);
+  border-radius: 10px;
+  min-height: 200px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  margin-top: 40px;
+  overflow-wrap: break-word;
+}
+
+img{
+  width: 50px;
+  border-radius: 50px;
+}
+
+.profile-pic{
+  width: 50px;
+  height: 50px;
+  border-radius: 60%;
+}
+
+.user-card{
+  display: flex;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.flex-username{
+  margin-top: 5px;
+  width: 88%;
+  margin-left: 10px;
+  line-height: 0px;
+}
+
+.username:hover{
+text-decoration: underline;
+cursor: pointer;
+}
+
+.timestamp{
+font-size: 10px;
+}
+
+.bio-aside{
+  width: 32.5
+}
+
+.msg-div{
+display: flex;
+flex-direction: column;
+
+}
+
+.image-post{
+  display: block;
+  width: 100%;
+  height: 400px;
+  border-radius: 0px;
+  object-fit: contain;
+}
+
+.picture-div{
+  background-color: rgba(121, 119, 119, 0.425);
+}
+
+.post-msg-div{
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 0px 15px 10px 20px;
+}
+
+.comments-div{
+  display: flex;
+  justify-content:space-around;
+  align-items: center;
+  padding-bottom: 5px;
+}
+
+.comments-link:hover{
+  text-decoration: underline;
+}
+
+.comments-div-no-pic{
+  display: flex;
+  flex-direction: column;
+}
+
+.comments-sub-div{
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: 5px;
+}
+
+.pic-modal-div{
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
+  width: 810px;
+  height: 700px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%)
+}
+
+.picture-modal-div{
+  height: 100%;
+}
+
+.close-modal-div{
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  position: absolute;
+  top: 0px;
+}
+
+
+.picture-modal{
+  border-radius: 0px;
+  object-fit: fit;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-comments{
+  overflow-y: scroll;
+  width: 300px;
+  height: 84%;
+  padding-left: 10px;
+}
+
+.close-pic-btn{
+  font-size: 1.5rem;
+  background-color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.close-pic-btn:hover{
+  text-decoration: underline;
+}
+
+.about-me{
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.bio-modal-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
+  width: 300px;
+  height: 400px;
+}
+
+.form-div{
+  display: flex;
+  flex-direction: column;
+  width: 160px;
+  height: 300px;
+  gap: 10px;
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.bioBtn{
+  display: block;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+#files{
+  font-size: 10px;
+}
+
+.profile-title{
+  font-size: 15px;
+}
+
+.edit-profile-btn{
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add-btn{
+display: flex;
+ position: absolute;
+ top: 100px;
+ align-self: center;
+}
+
+.bio-data{
+ font-weight: bold;
+ font-size: 1.2rem;
+}
+
+
+.profile-link-pic{
+text-decoration: none;
+color: black;
+}
+
+.parent-comment-div{
+  height: 100%;
+}
+
+.picture-comment-user{
+  height: 50px;
+  width: 50px;
+  margin-right: 5px;
+}
+
+.post-comment-pic{
+  margin-left: 10px;
+}
+
+.picture-comment-container{
+  display: flex;
+  flex-direction: row;
+}
+
+.picture-comment-div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10%
+}
+
+.picture-comment{
+  padding-left: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  padding-top: 10px;
+}
+
+.friends-div{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center
+}
+
+.comment-text-div{
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.comment-text{
+  padding: 10px;
+}
+
+.comment-text::placeholder{
+  font-size: 20px;
+}

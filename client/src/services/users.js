@@ -31,6 +31,32 @@ export const signOut = async () => {
 		throw error;
 	}
 };
+export const getUsers = async () => {
+	try {
+		const responce = await api.get("/users");
+		return responce.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const getUser = async (id) => {
+	try {
+		const response = await api.get(`/users/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const editUser = async (id, body) => {
+	try {
+		const responce = await api.put(`/users/${id}`, body);
+		return responce.data;
+	} catch (error) {
+		throw error;
+	}
+};
 
 // export const changePassword = async (passwords, user) => {
 //   try {
@@ -49,12 +75,3 @@ export const verifyUser = async () => {
 	}
 	return false;
 };
-
-// export const getUserProduct = async (userId, productId) => {
-//   try {
-//     const response = await api.get(`/users/${userId}/products/${productId}`)
-//     return response.data
-//   } catch (error) {
-//     throw error
-//   }
-// }

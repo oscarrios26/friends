@@ -3,10 +3,15 @@ const Schema = mongoose.Schema;
 
 const Post = new Schema(
 	{
-		post_msg: { type: String, require: true },
-		userId: { type: Schema.Types.ObjectId, ref: "users" },
+		post_msg: { type: String },
 		date: { type: String, require: true },
+		first_name: { type: String, require: true },
+		last_name: { type: String, require: true },
+		userId: { type: String },
+		s3Img: { type: String },
+		likes: [String],
 	},
 	{ timestamps: true }
 );
-export default mongoose.model("posts1", Post);
+
+export default mongoose.model("posts", Post);

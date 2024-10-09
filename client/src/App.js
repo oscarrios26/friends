@@ -1,32 +1,40 @@
-import "./App.css";
 import { Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { verifyUser } from "./services/users";
 import LogIn from "./screens/LogIn/LogIn";
 import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
-import SignOut from "./components/SignOut/SignOut";
 import Profile from "./screens/Profile/Profile";
+import SearchUsers from "./screens/SearchUsers/SearchUsers";
+import SignOut from "./components/SignOut/SignOut";
 
 function App() {
-	const [user, setUser] = useState(null);
+	const [user, setUser] = useState({});
+	const [rerender, setRerender] = useState(false);
 
 	useEffect(() => {
 		const fetchUser = async () => {
-			const user = await verifyUser();
-			user ? setUser(user) : setUser(null);
+			const payload = await verifyUser();
+			payload ? setUser(payload) : setUser(null);
 		};
 		fetchUser();
-	}, []);
+	}, [rerender]);
 
 	return (
 		<div className="App">
 			<Routes>
 				<Route path="/" element={<LogIn setUser={setUser} />} />
-				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
 				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
+				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
+				<Route
+					path="/profile/:userId"
+					element={<Profile mainUser={user} setRerender={setRerender} />}
+				/>
+				<Route
+					path="/search/:name/:userId"
+					element={<SearchUsers mainUser={user} />}
+				/>
 				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
-				<Route path="/profile/:userId" element={<Profile user={user} />} />
 			</Routes>
 		</div>
 	);

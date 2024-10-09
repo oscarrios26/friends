@@ -1,77 +1,351 @@
+import "./Profile.css";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getUserPosts } from "../../services/posts";
-import { Link } from "react-router-dom";
+import { getPosts, editPost, getComments, createComment} from "../../services/posts";
+import { getUser, editUser, getUsers } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
+import EditBio from "../../components/EditBio/EditBio";
+import Modal from "react-modal";
+import moment from "moment";
+import Comments from "../../components/Comments/Comments";
+Modal.setAppElement("#root");
 
-export default function Profile({ user }) {
-	const [posts, setPosts] = useState([]);
-	const [trigger, setTrigger] = useState(false);
+export default function Profile({ mainUser, setRerender}) {
+  
+  const [userData, setUserData] = useState([])
+  const [posts, setPosts] = useState([]);
+  const [trigger, setTrigger] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
+  const [modalPic, setModalPic] = useState('');
+  const [modalComment, setModalComment] = useState(false);
+  const [text, setText] = useState('')
+  const [postComments, setPostComments] = useState([])
+  const [addBtn, setAddBtn] = useState(false)
+  const [commentModal, setCommentModal] = useState({})
+  const [comments, setComments] = useState([])
+  const [friends, setFriends] = useState([])
+  const [commentText, setCommentText] = useState('')
+  const [postId, setPostId] = useState('')
 
-	const localStorageUser = localStorage.getItem("user");
-	const parseUser = JSON.parse(localStorageUser);
+  const routerParams = useParams();
+  const s3Url = process.env.REACT_APP_WS_PREFIX
 
-	useEffect(() => {
-		const apiCall = async () => {
-			let usr;
-			if (user) {
-				usr = user.id;
-			} else {
-				usr = parseUser.id;
-			}
-			const resp = await getUserPosts(usr);
-			setPosts(resp.reverse());
-		};
-		apiCall();
-	}, [user, parseUser.id, trigger]);
+  useEffect(() => {
+    if (mainUser.id) {
+      const fetchPosts = async () => {
+        const user = await getUser(routerParams.userId)
+        const allUsers = await getUsers()
+        let birthdayMonth = user.birthday.substring(5, 7)
+        let birthDay = user.birthday.substring(8, 10)
+        let birthYear = user.birthday.substring(0, 4)
+        let birthdayFormat = `${birthdayMonth}-${birthDay}-${birthYear}`
+        user.birthday = birthdayFormat
+        setUserData(user)
 
+        const postResp = await getPosts(routerParams.userId);  
+        setPosts(postResp.reverse())
+  
+        for (let i = 0; i < mainUser.following.length; i++) {
+          if (mainUser.following[i].userId === user._id) {
+            setAddBtn(true)
+        }
+        }
+
+        const userFriends = []
+        for (let i = 0; i < user.following.length; i++){
+            for (let k = 0; k < allUsers.length; k++) {
+              if (user.following[i].userId === allUsers[k]._id) {
+              userFriends.push(allUsers[k])
+            }
+          } 
+        }
+        setFriends(userFriends)
+    } 
+      fetchPosts();
+    }
+  }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
+
+
+  const handleClick = async (pic, msg, date, postId) => {
+    setPostId(postId)
+    setOpenModal(!openModal)
+    setModalPic(pic)
+    setText(msg)
+    const comments = await getComments(postId)
+        const commentArray = []
+        for (let i = 0; i < comments.length; i++) {
+          const profilePic = await getUser(comments[i].userId)
+          comments[i].profilePic = profilePic.bio.key
+          commentArray.push(comments[i])
+        }
+        setPostComments([...commentArray])
+  }
+
+    const handleLikes = async (post) => {
+      try {
+      if (!post.likes.includes(mainUser.id)) {
+        let updatedPost = {
+        ...post,
+        likes: [...post.likes, mainUser.id]
+        }
+        await editPost(post._id, updatedPost)
+        setTrigger(!trigger)
+      }
+    } catch (error) {
+      throw error
+    }
+    }
+  
+  const handleAddFriend = async (e) => {
+    try {
+        const followedUser = {
+        following:[{
+          first_name: userData.first_name,
+          last_name: userData.last_name,
+          profile_pic: userData.bio && userData.bio.key,
+          userId: userData._id
+        },
+        ...mainUser.following
+        ],
+        }
+        const resp = await editUser(mainUser.id, followedUser)
+      if (resp) {
+        setAddBtn(true)
+        e.target.disabled = true
+        e.target.hidden = true
+        setRerender((prev)=> !prev)
+        }
+    } catch (error) {
+      throw error
+    }
+  }
+
+  const handleComments = async(first_name, last_name, msg, date, userId, postId, comments) => {
+    setModalComment(!modalComment)
+    setComments(comments)
+    setCommentModal({
+      first_name: first_name,
+      last_name: last_name,
+      post_msg: msg,
+      date: date,
+      userId: userId,
+      profilePic: userData.bio.key,
+      comments: comments,
+      postId: postId
+    })
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+      let today = new Date();
+      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    let dateTime = date + "-" + time;
+      try {
+        const comment = {
+          userId: mainUser.id,
+          postId: postId,
+          first_name: mainUser.first_name,
+          last_name: mainUser.last_name,
+          comment: commentText,
+          date: dateTime
+        }
+        await createComment(comment)
+        setCommentText('')
+        const comments = await getComments(postId)
+        const commentArray = []
+        for (let i = 0; i < comments.length; i++) {
+          const profilePic = await getUser(comments[i].userId)
+          comments[i].profilePic = profilePic.bio.key
+          commentArray.push(comments[i])
+        }
+        setPostComments([...commentArray])
+      } catch (error) {
+        throw error
+      }
+  }
 	return (
-		<Layout user={user}>
-			<div className="home-container">
-				<div className="user-data-div">
-					<span className="user-span">
-						{user && (
-							<Link to={`/profile/${user.id}`}>{user && user.username}</Link>
-						)}
-					</span>
-				</div>
-				<div className="flex-container-card">
-					<div className="card-container">
-						<PostForm usr={parseUser.id} setTrigger={setTrigger} />
+		<Layout user={mainUser}>
+      <div className="profile-flex-container">
+        <aside className="profile-aside">
+          <div className="profile-span">
+            <div className="edit-profile-btn">
+              {
+                routerParams.userId === mainUser.id 
+                  ?
+                  <EditBio mainUserData={userData} setTrigger={setTrigger} />
+                  :
+                null
+              }
+            </div>
+            <h3 className="about-me">About Me</h3>
+            <p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p>
+            <p>Birthday: <span className="bio-data">{userData.birthday}</span></p>
+            {
+              userData.bio ?
+                <>
+                  <p>Gender: <span className="bio-data">{userData.bio.gender}</span></p>
+                  <p>Relationship Status: <span className="bio-data">{userData.bio.relationshipStatus}</span></p>
+                  <p>From: <span className="bio-data">{userData.bio.city}, {userData.bio.state} {userData.bio.country}</span></p>
+                </>
+                :
+                null
+            }
+            <div>
+            <p>Friends:</p>
+            <div className="friends-div">
+                {friends.map((friend) => (
+                <Link to={`/profile/${friend._id}`} className="users-links">
+                    <div className="users-div">
+                    {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics" /> :
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={friend.first_name} className="users-pics" />}
+                      {`${friend.first_name} ${friend.last_name}`}
+                    </div>
+                  </Link>
+              ))}
+            </div>
+          </div>
+          </div>
+        </aside>
+        <main className="main-flex-container">
+          {routerParams.userId === mainUser.id
+            ?
+            null
+            :
+            addBtn ?
+            null
+              :
+            <div className="add-btn">
+            <button onClick={(e)=>handleAddFriend(e)}>Add Friend</button>
+            </div>
+          }
+          <div className="post-form-div">
+            {mainUser.id === routerParams.userId
+              ?
+          <PostForm
+							userId={routerParams.userId}
+              setTrigger={setTrigger}
+              firstName={mainUser.first_name}
+              lastName={mainUser.last_name}
+              profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
+              />
+              :
+              null
+          }
 					</div>
-					{posts.map((ele) => (
+          {   
+            posts.map((post) => (
 						<div className="card">
-							<div className="user-pic">
-								<img
-									src="data:image/jpeg;base64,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"
+              <div className="user-card">
+                  { userData.bio &&
+                userData.bio.key ?
+                  <img
+									src={`${s3Url}/${userData.bio.key}`}
 									alt="avatar"
-								/>
-								<div className="flex-username">
-									<p className="username">{ele.userId.username}</p>
-									<p className="timestamp">{ele.createdAt}</p>
+									className="profile-pic"/>
+                    :
+                  <img
+									src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+									alt="avatar"
+									className="profile-pic"/>
+                  }
+
+                <div className="flex-username">
+                    <p className="username">{userData.first_name} {userData.last_name}</p>
+									<p className="timestamp">{moment(post.date).fromNow()}</p>
 								</div>
-								<DeleteButton
-									userId={ele.userId._id}
-									postId={ele._id}
-									setTrigger={setTrigger}
-								/>
-								<EditButton
-									postId={ele._id}
-									post={ele.post_msg}
-									userId={ele.userId._id}
-									setTrigger={setTrigger}
-								/>
+                  {
+                    routerParams.userId === mainUser.id
+                    ?
+                  <>
+                    <DeleteButton
+                    postId={post._id}
+                    setTrigger={setTrigger}
+                    s3Img={post.s3Img} />
+                    <EditButton
+                    postId={post._id}
+                    post={post.post_msg}
+                    setTrigger={setTrigger} />
+                      </>
+                      :
+                      null
+                }
 							</div>
 							<hr width="95%" />
-							<div className="post-div">
-								<h4 className="post-msg">{ele.post_msg}</h4>
-							</div>
+              <div className="msg-div">
+                <div className="post-msg-div">
+                  {post.post_msg}
+                </div>
+                {post.s3Img  &&
+                  <div className="picture-div">
+                  <img src={`${s3Url}/${post.s3Img}`} alt="" className="image-post"/>
+                  </div>
+                }
+              </div>
+              {
+                <>
+                  <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
+                    <hr width="95%" />
+                    <div className="comments-sub-div">
+                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
+                    Commets
+                  </span>
+                  <button className="like-div" onClick={()=>handleLikes(post)}>
+                    <i class="fa fa-thumbs-up" ></i>
+                    <span>{post.likes.length}</span>
+                  </button>
+                  </div>
+                </div></>}
 						</div>
 					))}
-				</div>
-			</div>
+        </main>
+        <Comments modal={modalComment} comments={comments} modalPost={commentModal} setModal={setModalComment} setTrigger={setTrigger} userData={userData} user={mainUser} setComments={setComments}/>
+			<aside className="profile-aside">
+					<span className="profile-span">
+            {
+              posts.map((post) => (
+                post.s3Img && 
+                <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
+              ))
+          }
+					</span>
+        </aside>
+      </div>
+      <Modal isOpen={openModal} className="modal-container">
+        <div className="pic-modal-div">
+          <div className="close-modal-div">
+          <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
+          </div>
+          <div className="picture-modal-div">
+          <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+          </div>    
+          <div className="parent-comment-div">
+            <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
+          <div className="modal-comments">
+              {postComments.map((post) => (
+                <>
+                  <div className="picture-comment-container">
+                    <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
+                  <Link to={`/profile/${post.id}`} className="profile-link-pic" onClick={(prev)=>setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
+                  <p className="moment">{moment(post.date).fromNow()}</p>
+                </div><div>
+                    <p className="post-comment-pic">{post.comment}</p>
+                  </div>
+                </>  
+              ))}
+            </div>
+            <form action="POST" onSubmit={handleSubmit}>
+            <div className="comment-text-div">
+              <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
+              <button>Submit</button>
+          </div>
+          </form>
+            </div>
+          </div>
+      </Modal>
 		</Layout>
 	);
 }

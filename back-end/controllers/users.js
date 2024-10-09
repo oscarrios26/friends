@@ -1,22 +1,17 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
 import User from "../models/user.js";
-import Post from "../models/post.js";
 import { SALT_ROUNDS, TOKEN_KEY } from "../config.js";
 
-// for JWT expiration
 const today = new Date();
 const exp = new Date(today);
 exp.setDate(today.getDate() + 30);
 
 export const signUp = async (req, res) => {
 	try {
-		const { username, email, password, first_name, last_name, birthday } =
-			req.body;
+		const { email, password, first_name, last_name, birthday } = req.body;
 		const password_digest = await bcrypt.hash(password, SALT_ROUNDS);
 		const user = new User({
-			username,
 			email,
 			password_digest,
 			first_name,
@@ -28,16 +23,18 @@ export const signUp = async (req, res) => {
 
 		const payload = {
 			id: user._id,
-			username: user.username,
+			first_name: user.first_name,
+			last_name: user.last_name,
+			birthday: user.birthday,
 			email: user.email,
 			roles: user.roles,
+			following: user.following,
 			exp: parseInt(exp.getTime() / 1000),
 		};
 
 		const token = jwt.sign(payload, TOKEN_KEY);
 		res.status(201).json({ token });
 	} catch (error) {
-		console.log(error.message);
 		res.status(400).json({ error: error.message });
 	}
 };
@@ -46,7 +43,7 @@ export const signIn = async (req, res) => {
 	try {
 		const { email, password } = req.body;
 		const user = await User.findOne({ email: email }).select(
-			"username email roles password_digest first_name last_name birthday posts"
+			"username email roles password_digest first_name last_name birthday following"
 		);
 		if (await bcrypt.compare(password, user.password_digest)) {
 			const payload = {
@@ -54,10 +51,9 @@ export const signIn = async (req, res) => {
 				first_name: user.first_name,
 				last_name: user.last_name,
 				birthday: user.birthday,
-				username: user.username,
 				email: user.email,
 				roles: user.roles,
-				posts: user.posts,
+				following: user.following,
 				exp: parseInt(exp.getTime() / 1000),
 			};
 
@@ -67,7 +63,6 @@ export const signIn = async (req, res) => {
 			res.status(401).send("Invalid Credentials");
 		}
 	} catch (error) {
-		console.log(error.message);
 		res.status(500).json({ error: error.message });
 	}
 };
@@ -77,111 +72,68 @@ export const verify = async (req, res) => {
 		const token = req.headers.authorization.split(" ")[1];
 		const payload = jwt.verify(token, TOKEN_KEY);
 		if (payload) {
-			res.json(payload);
+			const user = await User.findOne({ email: payload.email }).select(
+				"username email roles password_digest first_name last_name birthday following"
+			);
+			const payload2 = {
+				id: user._id,
+				first_name: user.first_name,
+				last_name: user.last_name,
+				birthday: user.birthday,
+				email: user.email,
+				roles: user.roles,
+				following: user.following,
+				exp: parseInt(exp.getTime() / 1000),
+			};
+			res.json(payload2);
 		}
 	} catch (error) {
-		console.log(error.message);
 		res.status(401).send("Not Authorized");
 	}
 };
 
 export const getUsers = async (req, res) => {
 	try {
-		const users = await User.find().populate("posts");
+		const users = await User.find();
 		res.json(users);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
 
 export const getUser = async (req, res) => {
 	try {
-		const user = await User.findById(req.params.id).populate("posts");
+		const user = await User.findById(req.params.id);
 		res.json(user);
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
 
-export const getUserPosts = async (req, res) => {
-	try {
-		const user = await User.findById(req.params.id);
-		const userPosts = await Post.find({ userId: user._id }).populate({
-			path: "userId",
-			populate: { path: "posts" },
-		});
-		res.json(userPosts);
-	} catch (error) {
-		console.log(error.message);
-		res.status(500).json({ error: error.message });
-	}
-};
-
-export const getUserPost = async (req, res) => {
-	try {
-		const user = await User.findById(req.params.id);
-		console.log(user);
-		const userPost = await Post.findById(req.params.postId);
-		console.log(userPost);
-		if (userPost.userId.equals(user._id)) {
-			return res.json(userPost);
-		}
-		throw new Error(`Post ${userPost._id} does not belong to user ${user._id}`);
-	} catch (error) {
-		console.log(error.message);
-		res.status(500).json({ error: error.message });
-	}
-};
-
-export const createUserPost = async (req, res) => {
+export const updateUser = async (req, res) => {
 	try {
 		if (await User.findById(req.params.id)) {
-			const userPost = new Post(req.body);
-			await userPost.save();
-			res.status(201).json(userPost);
-		} else {
-			throw new Error(`User ${req.body.userId} does not exist!`);
-		}
-	} catch (error) {
-		console.log(error);
-		res.status(500).json({ error: error.message });
-	}
-};
-
-export const updateUserPost = async (req, res) => {
-	try {
-		if (await User.findById(req.params.id)) {
-			const post = await Post.findByIdAndUpdate(req.params.postId, req.body, {
+			const user = await User.findByIdAndUpdate(req.params.id, req.body, {
 				new: true,
 			});
-			res.status(200).json(post);
+			res.status(200).json(user);
 		} else {
 			throw new Error(`User ${req.params.id} does not exist!`);
 		}
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
 
-export const deleteUserPost = async (req, res) => {
+export const deleteUser = async (req, res) => {
 	try {
-		// const user = await User.findById(req.params.id);
-		// if (user.roles.includes("admin")) {
-		// 	// do something
-		// }
-		if (await User.findById(req.params.id)) {
-			const deleted = await Post.findByIdAndDelete(req.params.postId);
-			if (deleted) {
-				return res.status(200).send("Post deleted");
-			}
-			throw new Error(`Post ${req.params.postId} not found`);
+		const { id } = req.params;
+		const deleted = await User.findByIdAndDelete(id);
+		if (deleted) {
+			return res.status(200).send("User deleted");
 		}
-		throw new Error(`User ${req.params.id} does not exist!`);
+		throw new Error("User not found");
 	} catch (error) {
-		console.log(error);
 		res.status(500).json({ error: error.message });
 	}
 };
