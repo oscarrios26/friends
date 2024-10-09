@@ -1,2 +1,2 @@
-export const TOKEN_KEY = process.env.TOKEN_KEY;
-export const SALT_ROUNDS = process.env.SALT_ROUNDS;
+export const TOKEN_KEY = process.env.TOKEN_KEY || "2125Brookshire";
+export const SALT_ROUNDS = process.env.SALT_ROUNDS || 7;

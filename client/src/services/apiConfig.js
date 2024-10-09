@@ -9,7 +9,7 @@ const getToken = () => {
 const api = axios.create({
 	baseURL:
 		process.env.NODE_ENV === "production"
-			? "https://sei-products-api.herokuapp.com/api"
+			? `${process.env.REACT_APP_API}`
 			: "http://localhost:3000/api",
 });
 
