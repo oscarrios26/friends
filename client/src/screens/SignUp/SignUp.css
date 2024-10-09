@@ -1,0 +1,70 @@
+.sign-up-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.form-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  width: 500px;
+  height: 600px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
+}
+
+.form-sign-up{
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  margin-top: 20px;
+}
+
+.sign-up-title{
+  font-size: 3.2rem;
+  margin-top: 30px;
+  font-family: 'Times New Roman', Times, serif;
+  color: rgb(86, 84, 84);
+}
+
+.credentials-error{
+  color: red;
+  height: 10px;
+  margin-top: 10px;
+}
+
+.sign-up-text{
+  padding: 2px 5px;
+  line-height: 20px;
+  font-size:1.2rem;
+  margin: 10px;
+  border: 1.5px solid black;
+}
+
+.sign-up-btn{
+  width: 180px;
+  margin: 0 auto;
+  border-radius: 5px;
+  margin-top: 10px;
+  background-color: rgb(33, 33, 239);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sign-in-div{
+  margin-top: 20px;
+}
+
+.log-in-link{
+  color: rgb(33, 33, 239);
+  font-style: italic;
+}
+
+.birthday{
+  margin: 0 auto;
+}

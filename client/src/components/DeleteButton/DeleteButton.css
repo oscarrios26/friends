@@ -1,0 +1,9 @@
+.delete-post-btn{
+  border: none;
+  background-color: #fff;
+}
+
+.delete-post-btn:hover{
+  opacity: 0.5;
+  cursor: pointer;
+}

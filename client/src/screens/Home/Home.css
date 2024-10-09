@@ -1,0 +1,284 @@
+.home-flex-container{
+  display: flex;
+  justify-content: space-around;
+}
+
+.friend-suggestions-div{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  height: 100%;
+  margin-top: 100px;
+  width: 32.5%;
+}
+
+.profile-link{
+  font-size: 1.2rem;
+  padding-bottom: 20px;
+  color: black;
+}
+
+.profile-link:hover{
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.suggestion-span{
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-y: scroll;
+  width: 100%;
+  max-width: 418px;
+  height: 600px;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.users-div{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.users-pics{
+  border-radius: 0%;
+  width: 133px;
+  padding: 3px;
+  height: 130px;
+}
+
+
+.main-flex-container{
+  display: flex;
+  flex-direction: column;
+  width:35%;
+}
+
+.post-form-div{
+  margin-top: 100px;
+  margin-bottom: 30px;
+}
+
+.card{
+  border: 1px solid rgb(122, 120, 120);
+  border-radius: 10px;
+  width: 100%;
+  min-height: 200px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  margin-top: 40px;
+  overflow-wrap: break-word;
+}
+
+img{
+  width: 50px;
+  border-radius: 50px;
+}
+
+.profile-pic{
+  width: 50px;
+  height: 50px;
+  border-radius: 60%;
+}
+
+.user-card{
+  display: flex;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.flex-username{
+  margin-top: 5px;
+  width: 88%;
+  margin-left: 10px;
+  line-height: 0px;
+}
+
+.username{
+  text-decoration: none;
+  color: black;
+}
+
+.username:hover{
+  text-decoration: underline;
+}
+
+.timestamp{
+font-size: 10px;
+}
+
+.rigth-aside{
+  width: 32.5%;
+}
+
+.msg-div{
+display: flex;
+flex-direction: column;
+
+}
+
+.image-post{
+  display: block;
+  width: 100%;
+  height: 400px;
+  border-radius: 0px;
+  object-fit: contain;
+}
+
+.picture-div{
+  background-color: rgba(121, 119, 119, 0.425);
+}
+
+.post-msg-div{
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 0px 15px 10px 20px;
+}
+
+.comments-div{
+  display: flex;
+  justify-content:space-around;
+  align-items: center;
+  padding-bottom: 5px;
+}
+
+.like-div{
+  background-color: rgba(121, 119, 119, 0.2);
+  border: solid 1px black;
+  border-radius: 10px;
+  padding: 0px 15px;
+  cursor: pointer;
+}
+
+.like-div:hover{
+  background-color: rgba(121, 119, 119, 0.3);
+}
+
+.fa-thumbs-up{
+margin-right: 5px;
+color: red;
+}
+
+.comments-link:hover{
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.comments-div-no-pic{
+  display: flex;
+  flex-direction: column;
+}
+
+.comments-sub-div{
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: 5px;
+}
+
+.comments-modal-div{
+  border: 1px solid #101213;
+  background-color: white;
+  border-radius: 12px;
+  width: 600px;
+  height: 500px;
+  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 20px;
+  transform: translate(-50%, -50%)
+}
+
+.comments-div{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.postInfo{
+  display: flex;
+  width: 100%;
+}
+
+.userPicModal{
+  width: 60px;
+  height: 60px;
+  margin-right: 10px;
+}
+
+.postValue{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-y: scroll;
+  width: 100%;
+}
+
+.comment-text{
+ width: 100%;
+ display: flex;
+}
+
+.all-comments-div{
+  width: 100%;
+  height: 50%;
+  overflow-y: scroll;
+}
+
+.comment-textarea{
+  width: 100%;
+  border: none;
+  resize: none;
+}
+
+.comment-textarea:focus, input:focus{
+  outline: 0;
+}
+
+.comment-textarea::placeholder {
+  font-size: 20px;
+}
+
+
+.comment-moment{
+  font-size: x-small;
+}
+
+.comment-btn{
+  margin-right: 15px;
+  padding: 5px 30px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  border: 1px solid black;
+  cursor: pointer;
+  background-color: blue;
+  color: white;
+}
+
+.exit-modal{
+  display: flex;
+  justify-content: flex-end;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.exit-modal:hover{
+  text-decoration: underline;
+}
+
+.user-pic{
+  width: 50px;
+  height: 50px;
+}
+
+.users-links{
+  text-decoration: none;
+}
+
+.users-links:hover{
+  text-decoration: underline;
+}
