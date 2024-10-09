@@ -7,7 +7,7 @@ import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Comments({ modal, modalPost, userData, setTrigger, setModal, setComments, user }) {
+export default function Comments({ modal, modalPost, userData, setTrigger, setModal}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   const [commentText, setCommentText] = useState('')

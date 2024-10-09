@@ -20,7 +20,6 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
-  const [comments, setComments] = useState([])
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -71,7 +70,7 @@ export default function Home({ user }) {
     try {
     const postUser = await getUser(userId)
     setModal(!modal)
-    setComments(comments)
+    // setComments(comments)
     setModalPost({
       first_name: first_name,
       last_name: last_name,
@@ -202,7 +201,7 @@ export default function Home({ user }) {
                   </>}
             </div>
             ))}
-          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} setComments={setComments} user={user} />
+          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} user={user} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>
