@@ -7,10 +7,7 @@ const getToken = () => {
 };
 
 const api = axios.create({
-	baseURL:
-		process.env.NODE_ENV === "production"
-			? `${process.env.REACT_APP_API}`
-			: "http://localhost:3000/api",
+	baseURL: `${process.env.REACT_APP_API}`,
 });
 
 api.interceptors.request.use(
