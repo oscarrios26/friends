@@ -53,7 +53,10 @@ export default function Home({ user }) {
         for (let i = 0; i < allUsers.length; i++) {
           for (let k = 0; k < friendsPost.length; k++) {
             if (friendsPost[k].userId === allUsers[i]._id) {
-              friendsPost[k].profile_pic = allUsers[i].bio.key
+              if (allUsers[i].bio.key) {
+                friendsPost[k].profile_pic = allUsers[i].bio.key
+              }
+              
             }
           }
         }
@@ -70,7 +73,6 @@ export default function Home({ user }) {
     try {
     const postUser = await getUser(userId)
     setModal(!modal)
-    // setComments(comments)
     setModalPost({
       first_name: first_name,
       last_name: last_name,

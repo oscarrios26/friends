@@ -7,7 +7,8 @@ const getToken = () => {
 };
 
 const api = axios.create({
-	baseURL: `${process.env.REACT_APP_API}`,
+	// baseURL: `${process.env.REACT_APP_API}`,
+	baseURL: "http://localhost:3000/api",
 });
 
 api.interceptors.request.use(
