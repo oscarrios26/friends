@@ -46,8 +46,10 @@ export default function Home({ user }) {
         
         for (let i = 0; i < allUsers.length; i++) {
           for (let k = 0; k < friendsPost.length; k++) {
-            if (friendsPost[k].userId === allUsers[i]._id) { 
-              friendsPost[k].profile_pic = allUsers[i].bio.key
+            if (allUsers[i].bio.key) {
+              if (friendsPost[k].userId === allUsers[i]._id) {
+                friendsPost[k].profile_pic = allUsers[i].bio.key
+              }
             }
           }
         }
