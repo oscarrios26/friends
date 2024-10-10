@@ -44,17 +44,15 @@ export default function Home({ user }) {
           friendsPost.push(...post)
         }
 
-        const usersKey = allUsers.find((user) => {
-          return user.bio.key === true
+        const usersKey = allUsers.filter((user) => {
+          return user.bio
         })
-        
+        console.log(usersKey)
         for (let i = 0; i < usersKey.length; i++) {
           for (let k = 0; k < friendsPost.length; k++) {
-            if (usersKey[i].bio.key) {
               if (friendsPost[k].userId === usersKey[i]._id) {
                 friendsPost[k].profile_pic = usersKey[i].bio.key
               }
-            }
           }
         }
         
