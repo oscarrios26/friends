@@ -12,5 +12,4 @@ const Comment = new Schema(
 	},
 	{ timestamps: true }
 );
-
 export default mongoose.model("comment", Comment);
