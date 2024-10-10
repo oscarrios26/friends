@@ -27,44 +27,42 @@ export default function Home({ user }) {
     if (user.id) {
       const fetchPosts = async () => {
         const allUsers = await getUsers()
-        const allPosts = await getAllPosts(); 
         const myPosts = await getUserPosts(user.id)
 
-        const currentUser = allUsers.find((usr) => {
-        return usr._id === user.id
-        })
+        const currentUser = await getUser(user.id)
         setUserData(currentUser)
         setUserPicture(currentUser.bio && currentUser.bio.key)
-        let userIndex = allUsers.findIndex((e) => e._id === user.id)
-        let copyUsers = allUsers.slice()
-        copyUsers.splice(userIndex, 1)
-        setUserList(copyUsers)
 
+        const userSuggestions = allUsers.slice()
+        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
+        userSuggestions.splice(userIndex, 1)
+        setUserList(userSuggestions)
 
         let friendsPost = [...myPosts]
         for (let i = 0; i < currentUser.following.length; i++) {
-          for (let k = 0; k < allPosts.length; k++) {
-            if (currentUser.following[i].userId === allPosts[k].userId) {
-              friendsPost.push(allPosts[k])
+          let post = await getUserPosts(currentUser.following[i].userId)
+          friendsPost.push(...post)
+        }
+        
+        for (let i = 0; i < allUsers.length; i++) {
+          for (let k = 0; k < friendsPost.length; k++) {
+            if (friendsPost[k].userId === allUsers[i]._id) { 
+              friendsPost[k].profile_pic = allUsers[i].bio.key
             }
           }
         }
-  
-        // for (let i = 0; i < allUsers.length; i++) {
-        //   for (let k = 0; k < friendsPost.length; k++) {
-        //     if (friendsPost[k].userId === allUsers[i]._id) { 
-        //         friendsPost[k].profile_pic = allUsers[i].bio.key
-        //     }
-        //   }
-        // }
-      friendsPost.sort((a,b)=>{
-        return new Date(b.date) - new Date(a.date);
-      });
-      setPosts(friendsPost)
+        
+        friendsPost.sort((a,b)=>{
+        return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+        
+      setPosts([...friendsPost])
     }
     fetchPosts();
     }
   }, [user.id, trigger, user.first_name, user.last_name]);
+
+  
   
   const handleComments = async (first_name, last_name, msg, date, userId, postId, comments) => {
     try {
@@ -151,7 +149,7 @@ export default function Home({ user }) {
                     }
                 <div className="flex-username">
                     <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
-                  <p className="timestamp">{moment(post.date).fromNow()}</p>
+                  <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                 </div>
                 {
                     user.id === post.userId

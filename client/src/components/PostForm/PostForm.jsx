@@ -24,10 +24,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
   }
   }, [selectedImage, userId]);
 
-	let today = new Date();
-	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-  let dateTime = date + "-" + time;
   
   const hadleClick = () => {
     setOpenModal(!openModal)
@@ -68,6 +64,10 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	const handleSubmit = async (e) => {
     e.preventDefault();
     setValue(true)
+    let today = new Date();
+	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  let dateTime = date + "-" + time;
     let randomStr = randomstring.generate(20);
     if (s3file && postMsg) {
       const postObject = {
