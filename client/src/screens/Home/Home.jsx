@@ -43,12 +43,16 @@ export default function Home({ user }) {
           let post = await getUserPosts(currentUser.following[i].userId)
           friendsPost.push(...post)
         }
+
+        const usersKey = allUsers.find((user) => {
+          return user.bio.key
+        })
         
-        for (let i = 0; i < allUsers.length; i++) {
+        for (let i = 0; i < usersKey.length; i++) {
           for (let k = 0; k < friendsPost.length; k++) {
-            if (allUsers[i].bio.key) {
-              if (friendsPost[k].userId === allUsers[i]._id) {
-                friendsPost[k].profile_pic = allUsers[i].bio.key
+            if (usersKey[i].bio.key) {
+              if (friendsPost[k].userId === usersKey[i]._id) {
+                friendsPost[k].profile_pic = usersKey[i].bio.key
               }
             }
           }
