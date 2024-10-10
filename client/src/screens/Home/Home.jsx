@@ -1,7 +1,7 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAllPosts, editPost, getUserPosts } from "../../services/posts";
+import { editPost, getUserPosts } from "../../services/posts";
 import { getUsers, getUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
