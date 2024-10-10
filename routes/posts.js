@@ -9,7 +9,25 @@ const router = Router();
 router.get("/posts/user/:userId", controllers.getUserPosts);
 router.get("/posts", controllers.getPosts);
 router.get("/posts/:id", controllers.getPost);
-router.post("/posts", controllers.createPost);
+router.post(
+	"/posts",
+	async function (req, res, next) {
+		try {
+			const token = req.headers.authorization.split(" ")[1];
+			const user = jwt.verify(token, TOKEN_KEY);
+			const userId = req.body.userId;
+			if (user.id === userId) {
+				next();
+			} else {
+				res.status(403).send("Unauthorized");
+			}
+		} catch (error) {
+			res.status(403).send("Unauthorized");
+		}
+	},
+	controllers.createPost
+);
+
 router.put(
 	"/posts/:id",
 	async function (req, res, next) {
