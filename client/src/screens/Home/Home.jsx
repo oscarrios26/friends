@@ -45,7 +45,7 @@ export default function Home({ user }) {
         }
 
         const usersKey = allUsers.find((user) => {
-          return user.bio.key
+          return user.bio.key === true
         })
         
         for (let i = 0; i < usersKey.length; i++) {
