@@ -26,10 +26,11 @@ export default function Home({ user }) {
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
+      try {
         const allUsers = await getUsers()
         const myPosts = await getUserPosts(user.id)
-
         const currentUser = await getUser(user.id)
+
         setUserData(currentUser)
         setUserPicture(currentUser.bio && currentUser.bio.key)
 
@@ -47,7 +48,7 @@ export default function Home({ user }) {
         const usersKey = allUsers.filter((user) => {
           return user.bio
         })
-        console.log(usersKey)
+ 
         for (let i = 0; i < usersKey.length; i++) {
           for (let k = 0; k < friendsPost.length; k++) {
               if (friendsPost[k].userId === usersKey[i]._id) {
@@ -61,7 +62,11 @@ export default function Home({ user }) {
         });
         
       setPosts([...friendsPost])
-    }
+        }
+      catch (error) {
+        throw error
+      }
+      }
     fetchPosts();
     }
   }, [user.id, trigger, user.first_name, user.last_name]);

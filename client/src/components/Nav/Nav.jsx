@@ -45,7 +45,6 @@ export default function Nav({user}) {
             `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
           ))
           filteredUsers.forEach((user) => {
-            console.log(user)
             if (user._id === user.id) {
               console.log('yes')
             }

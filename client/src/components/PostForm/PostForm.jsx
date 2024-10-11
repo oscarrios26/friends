@@ -69,7 +69,8 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
   let dateTime = date + "-" + time;
     let randomStr = randomstring.generate(20);
-    if (s3file && postMsg) {
+    try{
+      if (s3file && postMsg) {
       const postObject = {
         post_msg:postMsg,
         date: dateTime,
@@ -133,6 +134,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
     setSelectedImage(null)
     setImageUrl(null)
     setS3file('')
+    } catch (error) {
+      throw error
+    }
 	};
 
 	return (

@@ -9,7 +9,8 @@ export default function DeleteButton({postId, setTrigger, s3Img}) {
   region: process.env.REACT_APP_REGION
   });
   const handleClick = async () => {
-    if (s3Img) {
+    try {
+      if (s3Img) {
       await deletePost(postId)
       let params = {
       Bucket: "friends-pictures", 
@@ -25,6 +26,9 @@ export default function DeleteButton({postId, setTrigger, s3Img}) {
       await deletePost(postId)
       setTrigger((prev)=>!prev)
     }   
+    } catch (error) {
+      throw error
+    }
   }
 
   return (

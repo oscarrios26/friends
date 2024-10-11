@@ -114,7 +114,7 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
           />
           <input
-						type="password"
+						type="text"
 						placeholder="Password"
 						className="sign-up-text"
 						value={credentials.password}
@@ -125,7 +125,7 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
 					/>
           <input
-						type="password"
+						type="text"
 						placeholder="Confirm Password"
 						className="sign-up-text"
 						value={credentials.confirmPassword}

@@ -7,9 +7,13 @@ export default function SignOut({ setUser }) {
 
 	useEffect(() => {
 		const signOutUser = async () => {
-			await signOut();
-			setUser(null);
-			navigate("/");
+			try {
+				await signOut();
+				setUser(null);
+				navigate("/");
+			} catch (error) {
+				throw error;
+			}
 		};
 		signOutUser();
 	}, [setUser, navigate]);

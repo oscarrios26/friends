@@ -36,15 +36,10 @@ export default function Profile({ mainUser, setRerender}) {
   useEffect(() => {
     if (mainUser.id) {
       const fetchPosts = async () => {
+        try {
         const user = await getUser(routerParams.userId)
         const allUsers = await getUsers()
-        let birthdayMonth = user.birthday.substring(5, 7)
-        let birthDay = user.birthday.substring(8, 10)
-        let birthYear = user.birthday.substring(0, 4)
-        let birthdayFormat = `${birthdayMonth}-${birthDay}-${birthYear}`
-        user.birthday = birthdayFormat
         setUserData(user)
-
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
   
@@ -63,6 +58,9 @@ export default function Profile({ mainUser, setRerender}) {
           } 
         }
         setFriends(userFriends)
+        } catch (error) {
+          throw error
+        }
     } 
       fetchPosts();
     }
@@ -74,7 +72,8 @@ export default function Profile({ mainUser, setRerender}) {
     setOpenModal(!openModal)
     setModalPic(pic)
     setText(msg)
-    const comments = await getComments(postId)
+    try {
+      const comments = await getComments(postId)
         const commentArray = []
         for (let i = 0; i < comments.length; i++) {
           const profilePic = await getUser(comments[i].userId)
@@ -82,6 +81,9 @@ export default function Profile({ mainUser, setRerender}) {
           commentArray.push(comments[i])
         }
         setPostComments([...commentArray])
+    } catch (error) {
+      throw error
+    }
   }
 
     const handleLikes = async (post) => {
@@ -255,7 +257,7 @@ export default function Profile({ mainUser, setRerender}) {
 
                 <div className="flex-username">
                     <p className="username">{userData.first_name} {userData.last_name}</p>
-									<p className="timestamp">{moment(post.date).fromNow()}</p>
+									<p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
 								</div>
                   {
                     routerParams.userId === mainUser.id
@@ -330,7 +332,7 @@ export default function Profile({ mainUser, setRerender}) {
                   <div className="picture-comment-container">
                     <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
                   <Link to={`/profile/${post.id}`} className="profile-link-pic" onClick={(prev)=>setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
-                  <p className="moment">{moment(post.date).fromNow()}</p>
+                  <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                 </div><div>
                     <p className="post-comment-pic">{post.comment}</p>
                   </div>

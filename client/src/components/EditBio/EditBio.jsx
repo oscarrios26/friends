@@ -62,7 +62,6 @@ export default function EditBio({mainUserData, setTrigger}) {
       else {
         await editUser(mainUserData._id, {...userData, bio:{...userData.bio}})
       }
-
       setModal(!modal)
       setTrigger((prev) => !prev)
     } catch (error) {

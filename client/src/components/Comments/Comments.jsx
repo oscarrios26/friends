@@ -18,6 +18,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
   useEffect(() => {
     if (modalPost.postId) {
       const fetchComments = async () => {
+        try {
         const comments = await getComments(modalPost.postId)
         const commentArray = []
         for (let i = 0; i < comments.length; i++) {
@@ -26,6 +27,9 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
           commentArray.push(comments[i])
         }
         setAllCommetns([...commentArray])
+        } catch (error) {
+          throw error
+        }
       }
       fetchComments()
     }
@@ -79,7 +83,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
                   <div className="postInfo">
                     <img src={`${s3Url}/${modalPost.profilePic}`} alt="" className="userPicModal"/>
                     <h3>{modalPost.first_name} {modalPost.last_name}</h3>
-                    <p className="comment-moment">{moment(modalPost.date).fromNow()}</p>
+                    <p className="comment-moment">{moment(modalPost.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                   </div>
                   <div className="postValue">
                     <p>{modalPost.post_msg}</p>

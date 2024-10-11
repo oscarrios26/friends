@@ -14,8 +14,12 @@ export default function LogIn({ setUser }) {
     })
   
   useEffect(() => {
-    const logOut = async() => {
-      await signOut();
+    const logOut = async () => {
+      try {
+        await signOut();
+      } catch (error) {
+        throw error
+      }
     }
     logOut()
   }, [])
@@ -45,7 +49,6 @@ export default function LogIn({ setUser }) {
 
   return (
     <div className="log-in-container">
-      <div className="app-title">friends</div>
 			<div className="flex-form-container">
         <span className="log-in-title">Log in</span>
         {credentials.isError === true ? <span className="error-msg">{credentials.errorMsg}</span> : <span className="error-msg"></span>  }
@@ -60,7 +63,7 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
 					/>
 					<input
-						type="password"
+						type="text"
 						placeholder="Password"
 						className="sign-in-text"
 						value={credentials.password}
