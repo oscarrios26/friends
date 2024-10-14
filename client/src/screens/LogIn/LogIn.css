@@ -67,6 +67,14 @@
 }
 
 @media screen and (max-width: 430px) {
+  .log-in-container{
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  min-width: 100vw;
+  align-items: center;
+  gap: 150px;
+}
   .flex-form-container{
   display: flex;
   flex-direction: column;
