@@ -149,7 +149,7 @@ export default function LogIn({ setUser }) {
 					<input
 						type="date"
 						placeholder="birthday"
-						className="sign-up-text"
+						className="input-date"
 						value={credentials.birthday}
             name="birthday"
             required
