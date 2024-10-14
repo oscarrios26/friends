@@ -98,8 +98,11 @@
 }
 
 .input-date{
- 
-  
+ padding: 2px 5px;
+  line-height: 20px;
+  font-size:1.2rem;
+  margin: 10px;
+  border: 1.5px solid black;
 }
 
 input[type="date"]::before{
