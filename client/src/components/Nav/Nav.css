@@ -63,3 +63,9 @@ font-size: 1.2rem;
   width: 40px;
   height: 40px;
 }
+
+@media screen and (max-width: 430px) {
+  .nav-container{
+    min-width: 430px;
+  }
+}
