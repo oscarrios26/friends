@@ -74,6 +74,7 @@
   min-width: 100vw;
   align-items: center;
   gap: 150px;
+  vertical-align: middle;
 }
   .flex-form-container{
   display: flex;
