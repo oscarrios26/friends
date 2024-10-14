@@ -77,6 +77,19 @@
   margin: 0 auto;
 }
 
+.input-date:before {
+  content: attr(placeholder);
+  color: gray;
+}
+
+.input-date:focus[value]:not([value=""]):before {
+  display: none;
+}
+
+input[type="hidden"][value]:not([value=""]) + .input-date:before {
+  display: none;
+}
+
 @media screen and (max-width: 430px) {
   .sign-up-container{
   display: flex;
