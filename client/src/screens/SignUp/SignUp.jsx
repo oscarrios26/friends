@@ -146,14 +146,16 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
           />
           <span className="birthday">Birthday:</span>
-					<input
+					{/* <input
 						type="date"
 						className="input-date"
 						value={credentials.birthday}
             name="birthday"
             required
 						onChange={handleChange}
-					/>
+					/> */}
+          <input placeholder = "Date" class = "textbox-n" type = "date" onfocus = "(this.type = 'date')"  id = "date"/>
+
 					<button className="sign-up-btn">Sign Up</button>
 				</form>
 				<div className="sign-in-div">
