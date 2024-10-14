@@ -152,8 +152,6 @@ export default function LogIn({ setUser }) {
 						className="input-date"
 						value={credentials.birthday}
             name="birthday"
-            onfocus="(type = 'date')"
-            onblur="(type='text')"
             required
 						onChange={handleChange}
 					/>

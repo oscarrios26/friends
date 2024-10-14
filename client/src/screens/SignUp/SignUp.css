@@ -54,7 +54,7 @@
 }
 
 .sign-up-btn{
-  width: 180px;
+  width: 120px;
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
@@ -97,33 +97,15 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
 }
 
-.input-date{
- /* padding: 2px 5px; */
-  /* line-height: 20px; */
-  font-size:1.2rem;
-  /* margin: 10px; */
-  /* border: 1.5px solid black; */
-  width: 100%;
-}
-
-input[type="date"]::before{
-   color: #ffffff;
-   content: attr(placeholder) ": ";
-}
-input[type="date"]:focus::before {
-  width: 100%;
-   content: "" !important;
-}
 
 .sign-up-btn{
-  width: 180px;
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
   background-color: rgb(33, 33, 239);
   color: white;
-  font-size:20px;
+  font-size:1rem;
   cursor: pointer;
-  padding: 6px;
+  padding: 5px;
 }
 }
