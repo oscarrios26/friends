@@ -154,7 +154,7 @@ export default function LogIn({ setUser }) {
             required
 						onChange={handleChange}
 					/> */}
-          <input placeholder = "Date" class = "textbox-n" type = "date" onfocus = "(this.type = 'date')"  id = "date"/>
+          <input placeholder = "Date" type = "date" onfocus = "(this.type = 'date')"/>
 
 					<button className="sign-up-btn">Sign Up</button>
 				</form>

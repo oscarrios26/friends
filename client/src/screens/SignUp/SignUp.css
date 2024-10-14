@@ -77,13 +77,13 @@
   margin: 0 auto;
 }
 
-input[type="date"]::before{
+/* input[type="date"]::before{
    color: #ffffff;
    content: attr(placeholder) ": ";
 }
 input[type="date"]:focus::before {
    content: "" !important;
-}
+} */
 
 @media screen and (max-width: 430px) {
   .sign-up-container{
