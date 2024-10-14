@@ -110,9 +110,10 @@ input[type="date"]::before{
    color: #ffffff;
    content: attr(placeholder) ": ";
 }
-/* input[type="date"]:focus::before {
+input[type="date"]:focus::before {
+  width: 100%;
    content: "" !important;
-} */
+}
 
 .sign-up-btn{
   width: 180px;
