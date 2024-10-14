@@ -77,17 +77,12 @@
   margin: 0 auto;
 }
 
-.input-date:before {
-  content: attr(placeholder);
-  color: gray;
+input[type="date"]::before{
+   color: #ffffff;
+   content: attr(placeholder) ": ";
 }
-
-.input-date:focus[value]:not([value=""]):before {
-  display: none;
-}
-
-input[type="hidden"][value]:not([value=""]) + .input-date:before {
-  display: none;
+input[type="date"]:focus::before {
+   content: "" !important;
 }
 
 @media screen and (max-width: 430px) {
