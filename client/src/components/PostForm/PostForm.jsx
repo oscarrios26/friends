@@ -149,10 +149,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
               : 
               <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
           }
-        <textarea
-          className="input-textarea"
-          placeholder="Share..."
-          onClick={hadleClick} />
+        <button
+          className="share-button"
+          onClick={hadleClick} >Share...</button>
       </div>
       <hr width="65%" />
       </div>
