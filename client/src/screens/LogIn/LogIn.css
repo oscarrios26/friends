@@ -102,7 +102,7 @@
  .log-in-container{
   display: flex;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
   min-width: 100vw;
   align-items: center;
   gap: 150px;
@@ -113,7 +113,6 @@
   align-items: center;
   background-color: #fff;
   min-width: 350px;
-  height: 500px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
 }
