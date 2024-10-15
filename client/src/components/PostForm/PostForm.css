@@ -122,16 +122,15 @@ i.gg-image{
 .img-container{
   width: 150px;
   height: 150px;
-  margin-top: 30px;
+
 }
 
 .post-div{
-  height: 20px;
-  margin-top: 30px;
+  height: 70px;
 }
 
 .post-textarea{
-  height: 350px;
+  height: 40px;
   min-width: 95%;
   border: none;
   outline: none;
@@ -146,6 +145,6 @@ i.gg-image{
   border-radius: 1000px;
   padding: 2px 20px;
   cursor: pointer;
-  margin-bottom: 4px;
+
 }
 }
