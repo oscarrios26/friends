@@ -35,7 +35,7 @@ export default function EditButton({ postId, post, setTrigger }) {
       <Modal isOpen={openModal} className="modal-container">
         <div className="edit-form-container">
           <div className="edit-modal-div">
-            <button className="close-edit-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
+            <button className="exit-edit-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
           </div>
 						<span className="edit-post-title">Edit Post</span>
 						<hr width="95%" />

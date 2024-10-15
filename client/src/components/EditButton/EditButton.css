@@ -76,10 +76,22 @@
   margin-bottom: 5px;
 }
 
-
   .edit-form-container{
     width: 250px;
     height: 300px;
   }
 
+  .edit-button{
+  font-size: 15px;
+  border: none;
+  background-color: #fff;
+  margin-right: 5px;
+}
+
+.exit-edit-modal{
+ font-size: 20px;
+ margin-left: 15px;
+ border: none;
+ background-color: #fff;
+}
 }
