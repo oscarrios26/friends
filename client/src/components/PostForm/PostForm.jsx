@@ -158,10 +158,13 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
       <Modal isOpen={openModal} className="modal-container">
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
-            <div className="post-div">
-              <div className="close-modal">
+            <div className="close-modal">
                 <button className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
               </div>
+            <div className="post-div">
+              {/* <div className="close-modal">
+                <button className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
+              </div> */}
               <span className="post-title">Create Post</span>
               <hr width="95%" />
               <textarea
