@@ -116,17 +116,24 @@ i.gg-image{
 @media screen and (max-width: 430px) {
 .post-form-container{
   width: 250px;
-  height: 300px;
+  height: 500px;
 }
 
 .img-container{
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 250px;
 
 }
 
 .post-div{
-  height: 70px;
+  /* height: 70px; */
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center; */
+  /* align-items: center; */
+  width: 95%;
+  /* height: 150px; */
+  /* margin-bottom: 10px; */
 }
 
 .post-textarea{
