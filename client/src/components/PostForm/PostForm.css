@@ -121,10 +121,31 @@ i.gg-image{
 
 .img-container{
   width: 170px;
-  height: 150px;
+  height: 200px;
+  margin-top: 30px;
 }
 
 .post-div{
   height: 20px;
+  margin-top: 20px;
+}
+
+.post-textarea{
+  height: 350px;
+  min-width: 95%;
+  border: none;
+  outline: none;
+  resize: none;
+}
+
+
+.post-btn{
+  background-color: blue;
+  font-size: 1rem;
+  color: white;
+  border-radius: 1000px;
+  padding: 2px 20px;
+  cursor: pointer;
+  margin-bottom: 4px;
 }
 }
