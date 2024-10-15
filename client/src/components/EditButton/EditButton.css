@@ -48,14 +48,9 @@
   cursor: pointer;
 }
 
-.edit-modal-div{
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  margin-right: 20px;
-}
-
 .exit-edit-modal{
+  align-self: flex-end;
+  margin-right: 10px;
  font-size: 25px;
  border: none;
  background-color: #fff;
@@ -92,5 +87,6 @@
  font-size: 15px;
  border: none;
  background-color: #fff;
+ align-self: flex-end;
 }
 }
