@@ -156,4 +156,10 @@ i.gg-image{
   margin-right: 10px;
 }
 
+.input-post-container{
+  display: flex;
+  gap: 0px;
+  margin: 0 auto;
+  width: 400px;
+}
 }
