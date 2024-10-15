@@ -160,7 +160,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
           <div className="post-form-container">
             <div className="post-div">
               <div className="close-modal">
-                <button className="exit-post-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
+                <button className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
               </div>
               <span className="post-title">Create Post</span>
               <hr width="95%" />

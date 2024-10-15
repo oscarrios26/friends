@@ -55,13 +55,13 @@
   margin-right: 20px;
 }
 
-.close-edit-modal{
- font-size: 20px;
+.exit-edit-modal{
+ font-size: 15px;
  border: none;
  background-color: #fff;
 }
 
-.close-edit-modal:hover{
+.exit-edit-modal:hover{
   cursor: pointer;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .exit-edit-modal{
- font-size: 20px;
+ font-size: 15px;
  margin-left: 15px;
  border: none;
  background-color: #fff;

@@ -113,10 +113,11 @@ i.gg-image{
   cursor: pointer;
 }
 
-.exit-post-modal{
-  font-size: 25px;
+.exit-create-modal{
+  font-size: 5;
   border: none;
   background-color: white;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 430px) {
@@ -143,7 +144,6 @@ i.gg-image{
   resize: none;
 }
 
-
 .post-btn{
   background-color: blue;
   font-size: 1rem;
@@ -154,8 +154,8 @@ i.gg-image{
 
 }
 
-.exit-post-modal{
-  font-size: 10;
+.exit-create-modal{
+  font-size: 5;
   border: none;
   background-color: white;
 }
