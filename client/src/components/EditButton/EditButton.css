@@ -84,9 +84,11 @@
 }
 
 .exit-edit-modal{
- font-size: 15px;
+ font-size: 20px;
  border: none;
  background-color: #fff;
  align-self: flex-end;
+ padding: 0px;
+ margin-right: 5px;
 }
 }
