@@ -29,4 +29,9 @@
     width: 300px;
     height: 300px;
   }
+
+  .comment-btn{
+    font-size: 15px;
+    padding: 0px 15px;
+  }
 }
