@@ -153,7 +153,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
           className="share-button"
           onClick={hadleClick} >Share...</button>
       </div>
-      <hr width="65%" />
+      <hr width="100%" />
       </div>
       <Modal isOpen={openModal} className="modal-container">
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>

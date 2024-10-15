@@ -64,3 +64,10 @@
 .close-edit-modal:hover{
   cursor: pointer;
 }
+
+@media screen and (max-width: 430px) {
+  .edit-button{
+    font-size: 15px;
+  }
+
+}
