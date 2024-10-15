@@ -6,12 +6,16 @@
 }
 
 .share-button{
-  font-size: 25px;
+  font-size: 35px;
   display: flex;
   align-items: flex-end;
   background-color: white;
   border: none;
   color: grey
+}
+
+.share-button:hover{
+  cursor: pointer;
 }
 
 .post-form-container{
@@ -125,17 +129,6 @@ i.gg-image{
 
 }
 
-.post-div{
-  /* height: 70px; */
-  /* display: flex;
-  flex-direction: column;
-  justify-content: center; */
-  /* align-items: center; */
-  width: 95%;
-  /* height: 150px; */
-  /* margin-bottom: 10px; */
-}
-
 .post-textarea{
   height: 40px;
   min-width: 95%;
@@ -155,12 +148,12 @@ i.gg-image{
 }
 
 .exit-create-modal{
-  font-size: 20px;
+  font-size: 25px;
   border: none;
   background-color: white;
   padding: 0px;
   align-self: flex-end;
-  margin-right: 5px;
+  margin-right: 10px;
 }
 
 }

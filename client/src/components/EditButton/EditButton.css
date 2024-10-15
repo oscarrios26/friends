@@ -74,8 +74,8 @@
 }
 
   .edit-form-container{
-    width: 250px;
-    height: 300px;
+  width: 350px;
+  height: 500px;
   }
 
   .edit-button{
@@ -86,12 +86,12 @@
 }
 
 .exit-edit-modal{
- font-size: 20px;
+ font-size: 25px;
  border: none;
  background-color: #fff;
  align-self: flex-end;
  padding: 0px;
- margin-right: 5px;
+ margin-right: 10px;
  margin-top: 3px;
  color: black;
 }
