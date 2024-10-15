@@ -74,10 +74,10 @@
   overflow-wrap: break-word;
 }
 
-img{
+/* img{
   width: 50px;
   border-radius: 50px;
-}
+} */
 
 .profile-pic{
   width: 50px;
@@ -311,4 +311,9 @@ color: red;
     flex-direction: column;
     width: 95%;
   }
+
+.profile-pic{
+  border-radius: 60%;
+}
+
 }
