@@ -2,6 +2,7 @@
   border: none;
   background-color: #fff;
   margin-right: 5px;
+  color: black;
 }
 
 .edit-button:hover{
@@ -54,6 +55,7 @@
  font-size: 25px;
  border: none;
  background-color: #fff;
+ color: black;
 }
 
 .exit-edit-modal:hover{
@@ -66,7 +68,7 @@
   font-size: 1rem;
   color: white;
   border-radius: 1000px;
-  padding: 0px 20px;
+  padding: 3px 20px;
   cursor: pointer;
   margin-bottom: 5px;
 }
@@ -90,5 +92,7 @@
  align-self: flex-end;
  padding: 0px;
  margin-right: 5px;
+ margin-top: 3px;
+ color: black;
 }
 }
