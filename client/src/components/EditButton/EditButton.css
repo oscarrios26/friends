@@ -66,8 +66,20 @@
 }
 
 @media screen and (max-width: 430px) {
-  .edit-button{
-    font-size: 15px;
+  .edit-btn{
+  background-color: blue;
+  font-size: 1rem;
+  color: white;
+  border-radius: 1000px;
+  padding: 0px 20px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+
+  .edit-form-container{
+    width: 250px;
+    height: 300px;
   }
 
 }
