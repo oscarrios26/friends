@@ -35,7 +35,8 @@
   }
 
   .comment-btn{
-    font-size: 15px;
-    padding: 0px 15px;
+    font-size: 20px;
+    padding: 0px 20px;
+    height: 35px;
   }
 }
