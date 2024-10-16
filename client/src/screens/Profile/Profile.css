@@ -252,9 +252,13 @@ flex-direction: column;
 }
 
 .add-btn{
- position: absolute;
- top: 60px;
-right: -40px;
+  display: flex;
+  justify-content: center;
+}
+
+.add-friend-btn{
+  background-color: blue;
+  color: white;
 }
 
 .bio-data{

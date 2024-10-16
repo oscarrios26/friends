@@ -183,6 +183,17 @@ export default function Profile({ mainUser, setRerender}) {
                 null
               }
             </div>
+            {routerParams.userId === mainUser.id
+            ?
+            null
+            :
+            addBtn ?
+            null
+              :
+            <div className="add-btn">
+            <button onClick={(e)=>handleAddFriend(e)} className="add-friend-btn">Add Friend</button>
+            </div>
+          }
             <h3 className="about-me">About Me</h3>
             <p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p>
             <p>Birthday: <span className="bio-data">{userData.birthday}</span></p>
@@ -213,17 +224,6 @@ export default function Profile({ mainUser, setRerender}) {
           </div>
         </aside>
         <main className="main-flex-container-profile">
-          {routerParams.userId === mainUser.id
-            ?
-            null
-            :
-            addBtn ?
-            null
-              :
-            <div className="add-btn">
-            <button onClick={(e)=>handleAddFriend(e)}>Add Friend</button>
-            </div>
-          }
           <div className="post-form-div">
             {mainUser.id === routerParams.userId
               ?
