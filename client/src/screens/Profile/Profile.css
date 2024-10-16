@@ -354,16 +354,24 @@ color: black;
 .profile-aside-pics{
   order: 2;
   width: 100%;
+  height: 300px;
   overflow-x: scroll;
   margin-top: -100px;
+  overflow-y: hidden;
+  align-items: center;
 }
 
 .main-flex-container{
   order: 3;
-  margin-top: -50px;
+  margin-top: -150px;
 }
 
 .profile-span-pics{
 display: flex;
+height: 300px
+}
+
+.user-pictures{
+  width: 200px;
 }
 }
