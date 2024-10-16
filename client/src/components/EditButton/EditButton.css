@@ -65,7 +65,7 @@
 @media screen and (max-width: 430px) {
   .edit-btn{
   background-color: blue;
-  font-size: 1rem;
+  font-size: 20px;
   color: white;
   border-radius: 1000px;
   padding: 3px 20px;

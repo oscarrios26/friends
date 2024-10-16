@@ -139,10 +139,10 @@ i.gg-image{
 
 .post-btn{
   background-color: blue;
-  font-size: 1rem;
+  font-size: 15px;
   color: white;
   border-radius: 1000px;
-  padding: 2px 20px;
+  padding: 2px 30px;
   cursor: pointer;
 
 }
@@ -161,5 +161,14 @@ i.gg-image{
   gap: 0px;
   margin: 0 auto;
   width: 400px;
+}
+
+.btn-container{
+  margin-bottom: 10px;
+}
+
+.gg-image{
+  height: 20px;
+  width: 20px;
 }
 }
