@@ -92,7 +92,6 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
                     <textarea
                     className="comment-textarea"
                     placeholder="Comment"
-                    autoFocus
                     value={commentText}
                     onChange={handleChange} />
                     <button disabled={btn} className="comment-btn">Submit</button>

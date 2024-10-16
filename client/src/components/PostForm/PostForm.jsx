@@ -153,7 +153,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
           className="share-button"
           onClick={hadleClick} >Share...</button>
       </div>
-      <hr width="80%" />
       </div>
       <Modal isOpen={openModal} className="modal-container">
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
@@ -168,7 +167,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
                 value={postMsg}
                 name="post_msg"
                 onChange={handleChange}
-                autoFocus />
+                />
             </div>
             <div className="img-container">
               {imageUrl && selectedImage && (

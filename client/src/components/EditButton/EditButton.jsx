@@ -39,7 +39,6 @@ export default function EditButton({ postId, post, setTrigger }) {
 						<hr width="95%" />
 						<textarea
 							className="edit-textarea"
-							autoFocus
 							value={newPost.post_msg}
 							name="post_msg"
 							onChange={handleChange}
