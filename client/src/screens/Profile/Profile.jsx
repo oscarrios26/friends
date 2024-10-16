@@ -178,7 +178,7 @@ export default function Profile({ mainUser, setRerender}) {
               {
                 routerParams.userId === mainUser.id 
                   ?
-                  <EditBio mainUserData={userData} setTrigger={setTrigger} />
+                  <><p className="photos-p">Photos</p><EditBio mainUserData={userData} setTrigger={setTrigger} /></>
                   :
                 null
               }
@@ -212,7 +212,7 @@ export default function Profile({ mainUser, setRerender}) {
           </div>
           </div>
         </aside>
-        <main className="main-flex-container">
+        <main className="main-flex-container-profile">
           {routerParams.userId === mainUser.id
             ?
             null
