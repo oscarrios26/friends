@@ -39,7 +39,6 @@
   outline: none;
   resize: none;
   font-size: 20px;
-  background-color: red;
 }
 
 .edit-btn{
@@ -103,7 +102,4 @@
   height: 50px;
 }
 
-.edit-button{
-  height: 50px;
-}
 }
