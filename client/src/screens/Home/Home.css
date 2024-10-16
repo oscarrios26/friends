@@ -308,7 +308,13 @@ color: red;
     width: 95%;
   }
 
-
-
+  .profile-pic{
+    width: 200px;
+  }
+ 
+  .user-card{
+    margin: 0px 0px;
+    padding: 0px 0px;
+  }
 
 }

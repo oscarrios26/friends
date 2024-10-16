@@ -147,6 +147,7 @@ export default function Home({ user }) {
             posts.map((post) => (
             <div className="card">
                 <div className="user-card">
+                  <div className="profile-pic-div">
                   {
                     post.profile_pic ? 
                     <img
@@ -156,6 +157,7 @@ export default function Home({ user }) {
                     :
                     <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
                     }
+                    </div>
                 <div className="flex-username">
                     <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
                   <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
