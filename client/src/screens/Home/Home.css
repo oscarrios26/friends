@@ -27,6 +27,7 @@
 
 .suggestion-span{
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   align-content: flex-start;
   overflow-y: scroll;
@@ -35,6 +36,17 @@
   height: 600px;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.suggeston-p{
+  display: flex;
+  justify-content: center;
+  color: grey;
+  margin-bottom: 10px;
+}
+
+.suggestion-users{
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .users-div{
@@ -317,4 +329,29 @@ color: red;
     padding: 0px 0px;
   }
 
+  .suggestion-users{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.suggestion-span{
+  display: flex;
+  flex-direction: row;
+  align-content: flex-start;
+  overflow-x: scroll;
+  width: 100%;
+  max-width: 418px;
+  height: 600px;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.suggeston-p{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 30px;
+  margin-bottom: 0px;
+}
 }

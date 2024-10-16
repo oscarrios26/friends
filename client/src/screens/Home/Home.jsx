@@ -116,6 +116,8 @@ export default function Home({ user }) {
               <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
             )}
           <span className="suggestion-span">
+            <div className="suggeston-p">Friend Suggestions</div>
+            <div className="suggestion-users">
             { 
               userList.map(user => (
                   <Link to={`/profile/${user._id}`} className="users-links">
@@ -126,7 +128,8 @@ export default function Home({ user }) {
                     </div>
                   </Link>
               ))
-            }
+              }
+              </div>
           </span>
         </aside>
         <main className="main-flex-container">
