@@ -114,6 +114,16 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
           />
           <input
+						type="email"
+						placeholder="Email"
+						className="sign-up-text"
+						value={credentials.email}
+            name="email"
+            required
+            size="30"
+						onChange={handleChange}
+          />
+          <input
 						type="text"
 						placeholder="Password"
 						className="sign-up-text"
@@ -135,16 +145,6 @@ export default function LogIn({ setUser }) {
             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
 						onChange={handleChange}
 					/>
-					<input
-						type="email"
-						placeholder="Email"
-						className="sign-up-text"
-						value={credentials.email}
-            name="email"
-            required
-            size="30"
-						onChange={handleChange}
-          />
           <span className="birthday">Birthday:</span>
 					<input
             type="date"
