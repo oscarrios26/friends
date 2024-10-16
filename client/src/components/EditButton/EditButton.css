@@ -38,6 +38,7 @@
   border: none;
   outline: none;
   resize: none;
+  font-size: 20px;
 }
 
 .edit-btn{
@@ -51,6 +52,7 @@
 
 .exit-edit-modal{
   align-self: flex-end;
+  font-family: 'Times New Roman', Times, serif;
   margin-right: 10px;
  font-size: 25px;
  border: none;

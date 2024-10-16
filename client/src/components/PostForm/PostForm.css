@@ -52,6 +52,7 @@
 
 .post-textarea{
   height: 350px;
+  font-size: 20px;
   min-width: 95%;
   border: none;
   outline: none;
@@ -110,6 +111,7 @@ i.gg-image{
 
 .exit-create-modal{
   font-size: 25px;
+  font-family: 'Times New Roman', Times, serif;
   border: none;
   background-color: white;
   cursor: pointer;

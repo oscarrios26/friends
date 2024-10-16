@@ -11,7 +11,7 @@
 }
 
 .exit{
- display: flex;
+  display: flex;
   justify-content: flex-end;
   width: 100%;
   position: absolute;
@@ -22,6 +22,10 @@
 .exit p{
   font-size: x-large;
   cursor: pointer;
+}
+
+.comment-textarea{
+  font-size: 20px;
 }
 
 @media screen and (max-width: 430px) {
