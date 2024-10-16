@@ -305,8 +305,8 @@ export default function Profile({ mainUser, setRerender}) {
 					))}
         </main>
         <Comments modal={modalComment} comments={comments} modalPost={commentModal} setModal={setModalComment} setTrigger={setTrigger} userData={userData} user={mainUser} setComments={setComments}/>
-			<aside className="profile-aside">
-					<span className="profile-span">
+			<aside className="profile-aside-pics">
+					<span className="profile-span-pics">
             {
               posts.map((post) => (
                 post.s3Img && 

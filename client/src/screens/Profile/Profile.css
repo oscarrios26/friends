@@ -11,7 +11,24 @@
   margin-top: 150px;
 }
 
+.profile-aside-pics{
+  display: flex;
+  justify-content: space-around;
+  background-color:white;
+  width: 33%;
+  height: 100%;
+  margin-top: 150px;
+}
+
 .profile-span{
+  width: 400px;
+  height: 600px;
+  padding: 15px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  overflow-y: scroll;
+}
+
+.profile-span-pics{
   width: 400px;
   height: 600px;
   padding: 15px;
@@ -303,4 +320,50 @@ color: black;
 
 .comment-text::placeholder{
   font-size: 20px;
+}
+
+@media screen and (max-width: 430px) {
+  .profile-flex-container{
+  display: flex;
+  flex-direction: column;
+
+}
+
+.profile-aside{
+  display: flex;
+  flex-direction: column;
+  order: 1;
+}
+
+.friends-div{
+  display: flex;
+  flex-wrap:nowrap;
+  justify-content: center;
+  overflow-x: scroll;
+}
+
+.profile-span{
+  width: 400px;
+  height: 600px;
+  padding: 15px;
+  border: none;
+  box-shadow: none;
+  margin-top: -100px;
+}
+
+.profile-aside-pics{
+  order: 2;
+  width: 100%;
+  overflow-x: scroll;
+  margin-top: -100px;
+}
+
+.main-flex-container{
+  order: 3;
+  margin-top: -50px;
+}
+
+.profile-span-pics{
+display: flex;
+}
 }
