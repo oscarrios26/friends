@@ -334,13 +334,14 @@ color: red;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
+   overflow-x: scroll;
 }
 
 .suggestion-span{
   display: flex;
   flex-direction: row;
   align-content: flex-start;
-  overflow-x: scroll;
+  overflow-x: hidden;
   width: 100%;
   max-width: 418px;
   height: 600px;

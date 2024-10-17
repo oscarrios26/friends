@@ -21,7 +21,7 @@
 }
 
 .profile-span{
-  width: 400px;
+  max-width: 418px;
   height: 600px;
   padding: 15px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
@@ -307,8 +307,13 @@ color: black;
 
 .friends-div{
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.users-div{
+  display: flex;
   flex-wrap: wrap;
-  justify-content: center
 }
 
 .comment-text-div{

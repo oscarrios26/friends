@@ -29,6 +29,7 @@ export default function Profile({ mainUser, setRerender}) {
   const [friends, setFriends] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
+  const [userList, setUserList] = useState([])
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -57,7 +58,12 @@ export default function Profile({ mainUser, setRerender}) {
             }
           } 
         }
-        setFriends(userFriends)
+          setFriends(userFriends)
+          
+        const userSuggestions = allUsers.slice()
+        let userIndex = userSuggestions.findIndex((e) => e._id === mainUser.id)
+        userSuggestions.splice(userIndex, 1)
+        setUserList(userSuggestions)
         } catch (error) {
           throw error
         }
@@ -208,9 +214,10 @@ export default function Profile({ mainUser, setRerender}) {
                 null
             }
             <div>
-            <p>Friends:</p>
-            <div className="friends-div">
-                {friends.map((friend) => (
+              <div className="friends-div">
+                <div className="suggeston-p">Friend Suggestions</div>
+                <div className="suggestion-users">
+                {userList.map((friend) => (
                 <Link to={`/profile/${friend._id}`} className="users-links">
                     <div className="users-div">
                     {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics" /> :
@@ -218,7 +225,8 @@ export default function Profile({ mainUser, setRerender}) {
                       {`${friend.first_name} ${friend.last_name}`}
                     </div>
                   </Link>
-              ))}
+                ))}
+                </div>
             </div>
           </div>
           </div>
