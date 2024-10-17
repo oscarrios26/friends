@@ -16,6 +16,7 @@
 .all-friends-div{
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   width: 90%;
   height: 100%;
   margin: 0 auto;
