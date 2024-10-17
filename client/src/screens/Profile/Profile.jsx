@@ -30,6 +30,7 @@ export default function Profile({ mainUser, setRerender}) {
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
   const [userList, setUserList] = useState([])
+  const [style, setStyle] = useState({})
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -175,6 +176,10 @@ export default function Profile({ mainUser, setRerender}) {
         throw error
       }
   }
+
+  function hello() {
+    setStyle({ marginTop: "-250px"})
+  }
 	return (
 		<Layout user={mainUser}>
       <div className="profile-flex-container">
@@ -184,9 +189,16 @@ export default function Profile({ mainUser, setRerender}) {
               {
                 routerParams.userId === mainUser.id 
                   ?
-                  <><p className="photos-p">Photos</p><p className="photos-p">Friends</p><EditBio mainUserData={userData} setTrigger={setTrigger} /></>
+                  <><p className="photos-p">Photos</p>
+                    <Link to={`/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
+                      <p className="photos-p">Friends</p>
+                    </Link>
+                    <EditBio mainUserData={userData} setTrigger={setTrigger} /></>
                   :
-                null
+                  <><p className="photos-p">Photos</p>
+                  <Link to={`/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
+                    <p className="photos-p">Friends</p>
+                  </Link></>
               }
             </div>
             {routerParams.userId === mainUser.id
@@ -231,7 +243,7 @@ export default function Profile({ mainUser, setRerender}) {
           </div>
           </div>
         </aside>
-        <main className="main-flex-container-profile">
+        <main className="main-flex-container-profile" style={style}>
           <div className="post-form-div">
             {mainUser.id === routerParams.userId
               ?
@@ -243,7 +255,7 @@ export default function Profile({ mainUser, setRerender}) {
               profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
               />
               :
-              null
+              ()=> hello
           }
 					</div>
           {   
@@ -313,7 +325,8 @@ export default function Profile({ mainUser, setRerender}) {
 					))}
         </main>
         <Comments modal={modalComment} comments={comments} modalPost={commentModal} setModal={setModalComment} setTrigger={setTrigger} userData={userData} user={mainUser} setComments={setComments}/>
-			<aside className="profile-aside-pics">
+        <aside className="profile-aside-pics">
+          
 					<span className="profile-span-pics">
             {
               posts.map((post) => (

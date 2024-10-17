@@ -113,7 +113,7 @@ export default function Home({ user }) {
       <div className="home-flex-container">
         <aside className="friend-suggestions-div">
               {user && (
-              <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
+              <Link to={`/profile/${user.id}`} className="profile-link" style={{ textDecoration: 'none' }}><p className="home-profile-p">{user && `${user.first_name} ${user.last_name}`}</p></Link>
             )}
           <span className="suggestion-span">
             <div className="suggeston-p">Friend Suggestions</div>
