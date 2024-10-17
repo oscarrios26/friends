@@ -314,14 +314,8 @@ color: red;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 250px;
+    height: 275px;
     width: 100%;
-  }
-
-  .suggestion-span{
-    display: flex;
-    flex-direction: column;
-    width: 95%;
   }
 
   .profile-pic{
@@ -337,7 +331,7 @@ color: red;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-   overflow-x: scroll;
+  overflow-x: scroll;
 }
 
 .suggestion-span{
@@ -350,6 +344,7 @@ color: red;
   height: 600px;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  overflow-y: hidden;
 }
 
 .suggeston-p{

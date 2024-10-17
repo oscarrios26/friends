@@ -37,7 +37,7 @@ export default function Friends() {
   return (
     <Layout user={user}>
       <div className='friends-container'>
-        <div className='user-friends-div'>
+        <div className='all-friends-div'>
       {
         friends.map((friend) => (
           friend && friend.bio && friend.bio.key ?

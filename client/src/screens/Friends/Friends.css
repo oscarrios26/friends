@@ -13,7 +13,9 @@
   padding: 10px;
 }
 
-.user-friends-div{
+.all-friends-div{
+  display: flex;
+  flex-wrap: wrap;
   width: 90%;
   height: 100%;
   margin: 0 auto;
