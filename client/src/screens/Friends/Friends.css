@@ -4,15 +4,6 @@
   margin: 0 auto;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
-
-.user-friends{
-  width: 100px;
-  height: 100px;
-  margin-top: 100px;
-  border-radius: 0px;
-  padding: 10px;
-}
-
 .all-friends-div{
   display: flex;
   flex-wrap: wrap;
@@ -20,23 +11,31 @@
   width: 90%;
   height: 100%;
   margin: 0 auto;
-  display: flex;
   overflow-y: scroll;
 }
+.friend-div{
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  align-items: center;
+  text-decoration: none;
+  margin: 10px;
+  margin-top: 100px;
+}
+.user-friends{
+  width: 150px;
+  height: 150px;
+  border-radius: 0px;
+}
+
+
 
 .friend-name{
   text-decoration: none;
   color: black;
-  margin-top: -5px;
 }
 
 .friend-name:hover{
   text-decoration: underline;
 }
 
-.friend-div{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-}
