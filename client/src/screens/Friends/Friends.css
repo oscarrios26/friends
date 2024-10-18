@@ -1,6 +1,7 @@
 .friends-container{
+  display: flex;
   max-width: 900px;
-  height: 100vh;
+  min-height: 100vh;
   margin: 0 auto;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
@@ -12,6 +13,7 @@
   height: 100%;
   margin: 0 auto;
   overflow-y: scroll;
+  margin-top: 100px;
 }
 .friend-div{
   display: flex;
@@ -20,7 +22,6 @@
   align-items: center;
   text-decoration: none;
   margin: 10px;
-  margin-top: 100px;
 }
 .user-friends{
   width: 150px;
