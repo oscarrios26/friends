@@ -1,5 +1,6 @@
 .friends-container{
   display: flex;
+  flex-direction: column;
   max-width: 900px;
   min-height: 100vh;
   margin: 0 auto;
@@ -8,12 +9,13 @@
 .all-friends-div{
   display: flex;
   flex-wrap: wrap;
-  align-content: flex-start;
+  align-content: center;
   width: 90%;
   height: 100%;
   margin: 0 auto;
   overflow-y: scroll;
-  margin-top: 100px;
+  margin-top: 70px;
+  justify-content: center;
 }
 .friend-div{
   display: flex;
@@ -40,3 +42,18 @@
   text-decoration: underline;
 }
 
+.bi-arrow-left-circle{
+  color: blue;
+  margin-top: 80px;
+  margin-left: 50px;
+
+}
+
+
+@media screen and (max-width: 430px) {
+ .all-friends-div{
+  display: flex;
+  justify-content: center;
+ }
+
+}

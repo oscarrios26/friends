@@ -228,12 +228,12 @@ export default function Profile({ mainUser, setRerender}) {
             <div>
               <div className="friends-div">
                 <div className="suggeston-p">Friend Suggestions</div>
-                <div className="suggestion-users">
+                <div className="suggestion-users-profile">
                 {userList.map((friend) => (
                 <Link to={`/profile/${friend._id}`} className="users-links">
-                    <div className="users-div">
-                    {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics" /> :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={friend.first_name} className="users-pics" />}
+                    <div className="users-div-profile">
+                    {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics-profile" /> :
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={friend.first_name} className="users-pics-profile" />}
                       {`${friend.first_name} ${friend.last_name}`}
                     </div>
                   </Link>

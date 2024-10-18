@@ -294,6 +294,12 @@ color: red;
   text-decoration: underline;
 }
 
+.p-friends{
+  font-family:'Times New Roman', Times, serif;
+  color: gray;
+  margin: 0 auto;
+}
+
 @media screen and (max-width: 430px) {
    .home-flex-container{
     min-width: 400PX;
@@ -331,7 +337,7 @@ color: red;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  overflow-x: scroll;
+  overflow-y: scroll;
   height: 100%;
 }
 
@@ -344,7 +350,7 @@ color: red;
   max-width: 418px;
   height: 600px;
   padding: 10px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 0px 0px;
   overflow-y: hidden;
 }
 
