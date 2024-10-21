@@ -107,7 +107,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
                             <Link to={`/profile/${e.id}`} className="username">
                             <p>{e.first_name} {e.last_name}</p>
                             </Link>
-                          <p className="moment">{moment(e.date).fromNow()}</p>
+                          <p className="moment">{moment(e.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                         </div>
                           <p>{e.comment}</p>
                         </>
