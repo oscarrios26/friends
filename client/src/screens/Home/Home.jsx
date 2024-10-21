@@ -112,13 +112,16 @@ export default function Home({ user }) {
     <Layout user={user}>
       <div className="home-flex-container">
         <aside className="friend-suggestions-div">
+          <div className="postform-component-phone">
           <PostForm
-              userId={user.id}
-              firstName={user.first_name}
-              lastName={user.last_name}
-              setTrigger={setTrigger}
-              profilePic={ userPicture}
-            />
+            userId={user.id}
+            firstName={user.first_name}
+            lastName={user.last_name}
+            setTrigger={setTrigger}
+            profilePic={userPicture}
+          />
+          </div>
+          
           <span className="suggestion-span">
             <div className="suggeston-p">Friend Suggestions</div>
             <div className="suggestion-users">
@@ -138,6 +141,13 @@ export default function Home({ user }) {
         </aside>
         <main className="main-flex-container">
           <div className="post-form-div">
+            <PostForm
+            userId={user.id}
+            firstName={user.first_name}
+            lastName={user.last_name}
+            setTrigger={setTrigger}
+            profilePic={userPicture}
+          />
           </div>
           {   
             user.following && !user.following.length

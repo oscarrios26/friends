@@ -26,7 +26,6 @@ export default function Profile({ mainUser, setRerender}) {
   const [addBtn, setAddBtn] = useState(false)
   const [commentModal, setCommentModal] = useState({})
   const [comments, setComments] = useState([])
-  // const [friends, setFriends] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
   const [userList, setUserList] = useState([])
@@ -50,17 +49,6 @@ export default function Profile({ mainUser, setRerender}) {
             setAddBtn(true)
         }
         }
-
-        // const userFriends = []
-        // for (let i = 0; i < user.following.length; i++){
-        //     for (let k = 0; k < allUsers.length; k++) {
-        //       if (user.following[i].userId === allUsers[k]._id) {
-        //       userFriends.push(allUsers[k])
-        //     }
-        //   } 
-        // }
-        //   setFriends(userFriends)
-          
         const userSuggestions = allUsers.slice()
         let userIndex = userSuggestions.findIndex((e) => e._id === mainUser.id)
         userSuggestions.splice(userIndex, 1)

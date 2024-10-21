@@ -1,5 +1,7 @@
 .bio-btn{
   cursor: pointer;
+  background-color:white;
+  border: none;
 }
 
 .bio-btn-submit{

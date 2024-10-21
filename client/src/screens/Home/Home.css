@@ -299,6 +299,9 @@ color: red;
   margin: 0 auto;
 }
 
+.postform-component-phone{
+  display: none;
+}
 @media screen and (max-width: 430px) {
    .home-flex-container{
     min-width: 400px;
