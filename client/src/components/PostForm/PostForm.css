@@ -8,7 +8,7 @@
 .share-button{
   font-size: 35px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   background-color: white;
   border: none;
   color: grey

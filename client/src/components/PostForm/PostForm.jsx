@@ -1,4 +1,5 @@
 import "./PostForm.css";
+import { Link } from "react-router-dom";
 import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
 import AWS from 'aws-sdk'
@@ -145,9 +146,13 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
         <div className="input-post-container" onClick={hadleClick}>
           {
             profilePic && profilePic ?
-              <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
+              <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
+                <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
+              </Link>
               : 
-              <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
+              <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
+              </Link>
           }
         <button
           className="share-button"
