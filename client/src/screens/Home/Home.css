@@ -33,7 +33,6 @@
   width: 100%;
   max-width: 418px;
   height: 600px;
-  padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 .suggeston-p{
@@ -349,7 +348,6 @@ color: red;
   width: 100%;
   max-width: 418px;
   height: 600px;
-  padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 0px 0px;
   overflow-y: hidden;
 }
