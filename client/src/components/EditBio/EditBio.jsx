@@ -71,7 +71,7 @@ export default function EditBio({mainUserData, setTrigger}) {
 
   return (
     <div>
-       <button onClick={handleEdit} className='bio-btn'><i class="fa fa-edit"></i></button>
+       <button onClick={handleEdit} className='bio-btn'><i class="fa fa-edit edit-profile-bio"></i></button>
        <Modal isOpen={modal} className="modal-container">
           <div className="bio-modal-container">
             <div className="close-modal-div">

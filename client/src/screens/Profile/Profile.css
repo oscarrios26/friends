@@ -52,19 +52,9 @@
 }
 
 .post-form-div-profile{
-  margin-top: 130px;
+  margin-top: 140px;
   margin-bottom: 30px;
   margin-left: 30px;
-}
-
-.card{
-  /* border: 1px solid rgb(122, 120, 120);
-  border-radius: 10px;
-  min-height: 200px;
-  background-color: #fff;
-  margin-bottom: 20px;
-  margin-top: 40px;
-  overflow-wrap: break-word; */
 }
 
 img{
@@ -383,7 +373,6 @@ color: black;
   display: flex;
   flex-wrap:nowrap;
   justify-content: center;
-  overflow-x: scroll;
 }
 
 .profile-span{
@@ -421,5 +410,12 @@ color: black;
   padding-right: 20px;
 }
 
+.no-post-p{
+  margin-top: -200px;
+  font-size: 20px;
+}
 
+.suggestion-users-profile{
+  overflow-x: scroll;
+}
 }
