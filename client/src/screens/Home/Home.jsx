@@ -140,7 +140,7 @@ export default function Home({ user }) {
           </span>
         </aside>
         <main className="main-flex-container">
-          <div className="post-form-div">
+          <div className="post-form-home">
             <PostForm
             userId={user.id}
             firstName={user.first_name}
@@ -155,7 +155,7 @@ export default function Home({ user }) {
               <h4> No followers to show. Please add.</h4>
           :
             posts.map((post) => (
-            <div className="card">
+            <div className="card-home">
                 <div className="user-card">
                   <div className="profile-pic-div">
                   {

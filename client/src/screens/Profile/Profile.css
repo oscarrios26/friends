@@ -360,7 +360,6 @@ color: black;
   .profile-flex-container{
   display: flex;
   flex-direction: column;
-
 }
 
 .profile-aside{
