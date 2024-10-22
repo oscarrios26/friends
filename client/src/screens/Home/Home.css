@@ -68,7 +68,7 @@
   width:35%;
 }
 
-.post-form-div{
+.post-form-home{
   margin-top: 100px;
   margin-bottom: 30px;
 }
@@ -340,7 +340,7 @@ color: red;
   flex-direction: row;
   flex-wrap: nowrap;
   overflow-y: scroll;
-  height: 100%;
+  height: 58%;
 }
 
 .suggestion-span{
@@ -350,7 +350,7 @@ color: red;
   overflow-x: hidden;
   width: 100%;
   max-width: 418px;
-  height: 600px;
+  height: 270px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 0px 0px;
   overflow-y: hidden;
 }
@@ -375,4 +375,7 @@ color: red;
   height: 160px;
 }
 
+.post-form-home{
+  background-color: red;
+}
 }

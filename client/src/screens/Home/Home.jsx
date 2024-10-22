@@ -140,7 +140,6 @@ export default function Home({ user }) {
           </span>
         </aside>
         <main className="main-flex-container">
-          {/* <div className="post-form-home"> */}
             <PostForm
             userId={user.id}
             firstName={user.first_name}
@@ -148,7 +147,6 @@ export default function Home({ user }) {
             setTrigger={setTrigger}
             profilePic={userPicture}
           />
-          {/* </div> */}
           {   
             user.following && !user.following.length
               ?
