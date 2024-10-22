@@ -315,7 +315,7 @@ color: red;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: -130px;
+    margin-top: -85px;
   }
 
   .friend-suggestions-div{
@@ -368,5 +368,11 @@ color: red;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
+  margin-top: -20px;
 }
+
+.users-links{
+  height: 160px;
+}
+
 }
