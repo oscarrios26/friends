@@ -252,7 +252,7 @@ export default function Profile({ mainUser, setRerender}) {
 
               :
             posts.map((post) => (
-						<div className="card">
+						<div className="card-profile">
               <div className="user-card">
                   { userData.bio &&
                 userData.bio.key ?
