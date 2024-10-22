@@ -62,7 +62,7 @@
 }
 
 
-.main-flex-container{
+.main-flex-container-home{
   display: flex;
   flex-direction: column;
   width:35%;
@@ -310,12 +310,12 @@ color: red;
     align-items: center;
   }
 
-  .main-flex-container{
+  .main-flex-container-home{
     min-width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: -85px;
+    /* margin-top: -85px; */
   }
 
   .friend-suggestions-div{
@@ -368,7 +368,7 @@ color: red;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
-  margin-top: -20px;
+  /* margin-top: -20px; */
 }
 
 .users-links{
