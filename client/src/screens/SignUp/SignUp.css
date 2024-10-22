@@ -14,7 +14,7 @@
   width: 500px;
   height: 600px;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
+  box-shadow: 0 0px 4px rgba(0, 0, 0, 1), 0 0px 0px rgba(0, 0, 0, .1);
 }
 
 .form-sign-up{
@@ -92,8 +92,7 @@
   align-items: center;
   background-color: #fff;
   width: 350px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
+  box-shadow: none;
   margin: 10px;
 }
 
