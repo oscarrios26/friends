@@ -143,7 +143,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	return (
     <div>
       <div>
-        <div className="input-post-container" onClick={hadleClick}>
+        <div className="input-post-container">
           {
             profilePic && profilePic ?
               <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
