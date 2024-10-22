@@ -141,8 +141,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	};
 
 	return (
-    <div>
-      <div>
+    <div className="post-form-wrapper">
         <div className="input-post-container">
           {
             profilePic ?
@@ -157,7 +156,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
         <button
           className="share-button"
           onClick={hadleClick} >Share...</button>
-      </div>
       </div>
       <Modal isOpen={openModal} className="modal-container">
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
