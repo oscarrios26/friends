@@ -232,7 +232,7 @@ export default function Profile({ mainUser, setRerender}) {
           </div>
         </aside>
         <main className="main-flex-container-profile" style={style}>
-          <div className="post-form-div">
+          <div className="post-form-div-profile">
             {mainUser.id === routerParams.userId
               ?
           <PostForm
