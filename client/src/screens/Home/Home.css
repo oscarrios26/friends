@@ -322,7 +322,7 @@ color: red;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 275px;
+    height: 220px;
     width: 100%;
   }
 
@@ -340,7 +340,7 @@ color: red;
   flex-direction: row;
   flex-wrap: nowrap;
   overflow-y: scroll;
-  height: 58%;
+  height: 200px;
 }
 
 .suggestion-span{
@@ -350,7 +350,7 @@ color: red;
   overflow-x: hidden;
   width: 100%;
   max-width: 418px;
-  height: 270px;
+  height: 200px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 0px 0px;
   overflow-y: hidden;
 }
@@ -375,7 +375,4 @@ color: red;
   height: 160px;
 }
 
-.post-form-home{
-  background-color: red;
-}
 }
