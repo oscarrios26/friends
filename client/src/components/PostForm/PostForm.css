@@ -163,7 +163,7 @@ i.gg-image{
   gap: 0px;
   margin: 0 auto;
   width: 400px;
-  margin-top: -70px;
+  /* margin-top: -70px; */
 }
 
 .btn-container{

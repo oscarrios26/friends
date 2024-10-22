@@ -145,7 +145,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
       <div>
         <div className="input-post-container">
           {
-            profilePic && profilePic ?
+            profilePic ?
               <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
                 <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
               </Link>
