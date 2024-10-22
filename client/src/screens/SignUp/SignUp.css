@@ -2,8 +2,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
 }
 
 .form-container{
@@ -82,8 +82,8 @@
   justify-content: center;
   align-items: center;
   width: 100vw;
-  height: 700px;
-  
+  height: 100dvh;
+  padding-top: 50px;
 }
 
 .form-container{
@@ -91,9 +91,9 @@
   flex-direction: column;
   align-items: center;
   background-color: #fff;
-  width: 350px;
-  box-shadow: none;
-  margin: 10px;
+  width: 100%;
+  height: 100%;
+ box-shadow:none;
 }
 
 
@@ -109,26 +109,3 @@
 }
 }
 
-
-@media (min-width: 430px) and (max-width: 1200px) {
-  .sign-up-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  min-height: 100vh;
-  
-}
-
-.form-container{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #fff;
-  width: 350px;
-  height: 600px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 8px 16px rgba(0, 0, 0, .1);
-  margin: 10px;
-}
-}
