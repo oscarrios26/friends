@@ -62,7 +62,7 @@
 }
 
 
-.main-flex-container-home{
+.main-flex-container{
   display: flex;
   flex-direction: column;
   width:35%;
@@ -310,7 +310,7 @@ color: red;
     align-items: center;
   }
 
-  .main-flex-container-home{
+  .main-flex-container{
     min-width: 100%;
     display: flex;
     justify-content: center;
