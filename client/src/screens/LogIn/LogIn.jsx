@@ -49,7 +49,8 @@ export default function LogIn({ setUser }) {
 
   return (
     <div className="log-in-container">
-			<div className="flex-form-container">
+      <div className="flex-form-container">
+        {/* <div className="lol"> */}
         <span className="log-in-title">Log in</span>
         {credentials.isError === true ? <span className="error-msg">{credentials.errorMsg}</span> : <span className="error-msg"></span>  }
         <form className="log-in-form" onSubmit={onSignIn}>
@@ -75,7 +76,8 @@ export default function LogIn({ setUser }) {
 				</form>
 				<div className="sign-up-div">
 					Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
-				</div>
+          </div>
+          {/* </div> */}
         </div>
       </div>
 	);

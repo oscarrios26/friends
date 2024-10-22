@@ -73,14 +73,14 @@
   width: 100vw;
   height: 100dvh;
 }
-  .flex-form-container{
+  /* .flex-form-container{
   display: flex;
   flex-direction: column;
   align-items: center;
   box-shadow:none;
   width: 100%;
   height: 100%;
-}
+} */
 
 .log-in-btn{
   padding: 5px;
@@ -91,6 +91,13 @@
   background-color: rgb(33, 33, 239);
   color: white;
   font-size: 1rem;
+}
+
+.flex-form-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: none;
 }
 
 }
