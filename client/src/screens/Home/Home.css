@@ -315,7 +315,6 @@ color: red;
     display: flex;
     justify-content: center;
     align-items: center;
-    /* margin-top: -85px; */
   }
 
   .friend-suggestions-div{
@@ -368,11 +367,29 @@ color: red;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
-  /* margin-top: -20px; */
 }
 
 .users-links{
   height: 160px;
 }
 
+.postform-component-phone{
+  display: block;
+  margin-top: -30px;
+
+}
+
+.home-postform{
+  display: none;
+}
+
+.suggestion-users{
+  overflow-y: hidden;
+}
+
+.users-pics{
+  border-radius: 0%;
+  width: 120px;
+  height: 110px;
+}
 }
