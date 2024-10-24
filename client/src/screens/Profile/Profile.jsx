@@ -2,7 +2,7 @@ import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, editPost, getComments, createComment} from "../../services/posts";
-import { getUser, editUser, getUsers } from "../../services/users";
+import { getUser, editUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -11,6 +11,7 @@ import EditBio from "../../components/EditBio/EditBio";
 import Modal from "react-modal";
 import moment from "moment";
 import Comments from "../../components/Comments/Comments";
+import Suggestions from "../../components/Suggestions/Suggestions";
 Modal.setAppElement("#root");
 
 export default function Profile({ mainUser, setRerender}) {
@@ -28,7 +29,6 @@ export default function Profile({ mainUser, setRerender}) {
   const [comments, setComments] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
-  const [userList, setUserList] = useState([])
   const [style, setStyle] = useState({})
 
   const routerParams = useParams();
@@ -39,7 +39,6 @@ export default function Profile({ mainUser, setRerender}) {
       const fetchPosts = async () => {
         try {
         const user = await getUser(routerParams.userId)
-        const allUsers = await getUsers()
         setUserData(user)
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
@@ -49,10 +48,6 @@ export default function Profile({ mainUser, setRerender}) {
             setAddBtn(true)
         }
         }
-        const userSuggestions = allUsers.slice()
-        let userIndex = userSuggestions.findIndex((e) => e._id === mainUser.id)
-        userSuggestions.splice(userIndex, 1)
-        setUserList(userSuggestions)
         } catch (error) {
           throw error
         }
@@ -213,22 +208,7 @@ export default function Profile({ mainUser, setRerender}) {
                 :
                 null
             }
-            <div>
-              <div className="friends-div">
-                <div className="suggeston-p">Friend Suggestions</div>
-                <div className="suggestion-users-profile">
-                {userList.map((friend) => (
-                <Link to={`/profile/${friend._id}`} className="users-links">
-                    <div className="users-div-profile">
-                    {friend.bio && friend.bio.key ? <img src={`${s3Url}/${friend.bio.key}`} alt={friend.first_name} className="users-pics-profile" /> :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={friend.first_name} className="users-pics-profile" />}
-                      {`${friend.first_name} ${friend.last_name}`}
-                    </div>
-                  </Link>
-                ))}
-                </div>
-            </div>
-          </div>
+            <Suggestions user={mainUser.id}/>
           </div>
         </aside>
         <main className="main-flex-container-profile" style={style}>

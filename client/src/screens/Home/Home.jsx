@@ -10,13 +10,13 @@ import Comments from "../../components/Comments/Comments";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
+import Suggestions from "../../components/Suggestions/Suggestions";
 Modal.setAppElement("#root");
 
 export default function Home({ user }) {
   const [userData, setUserData] = useState([])
   const [userPicture, setUserPicture] = useState('')
   const [posts, setPosts] = useState([]);
-  const [userList, setUserList] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
@@ -33,11 +33,6 @@ export default function Home({ user }) {
 
         setUserData(currentUser)
         setUserPicture(currentUser.bio && currentUser.bio.key)
-
-        const userSuggestions = allUsers.slice()
-        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
-        userSuggestions.splice(userIndex, 1)
-        setUserList(userSuggestions)
 
         let friendsPost = [...myPosts]
         for (let i = 0; i < currentUser.following.length; i++) {
@@ -121,23 +116,7 @@ export default function Home({ user }) {
             profilePic={userPicture}
           />
           </div>
-          
-          <span className="suggestion-span">
-            <div className="suggeston-p">Friend Suggestions</div>
-            <div className="suggestion-users">
-            { 
-              userList.map(user => (
-                  <Link to={`/profile/${user._id}`} className="users-links">
-                    <div className="users-div">
-                    {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}
-                      {`${user.first_name} ${user.last_name}`}
-                    </div>
-                  </Link>
-              ))
-              }
-              </div>
-          </span>
+          <Suggestions user={user.id} />
         </aside>
         <main className="main-flex-container">
           <div className="home-postform">
