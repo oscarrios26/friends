@@ -7,10 +7,10 @@ import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Comments from "../../components/Comments/Comments";
+import Suggestions from "../../components/Suggestions/Suggestions"
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
-import Suggestions from "../../components/Suggestions/Suggestions";
 Modal.setAppElement("#root");
 
 export default function Home({ user }) {
@@ -116,7 +116,10 @@ export default function Home({ user }) {
             profilePic={userPicture}
           />
           </div>
-          <Suggestions user={user.id} />
+          <div className="suggestions-home-flex">
+         <Suggestions/>   
+          </div>
+          
         </aside>
         <main className="main-flex-container">
           <div className="home-postform">

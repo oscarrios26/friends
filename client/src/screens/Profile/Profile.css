@@ -295,13 +295,6 @@ color: black;
   padding-top: 10px;
 }
 
-.friends-div{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow-x: scroll;
-}
-
 .users-div{
   display: flex;
   flex-wrap: wrap;
@@ -336,26 +329,6 @@ color: black;
   align-items: baseline;
 }
 
-.suggestion-users-profile{
-  display: flex;
-  height: 165px;
-}
-
-
-.users-div-profile{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: black;
-}
-
-.users-pics-profile{
-  width: 120px;
-  height: 130px;
-  border-radius: 0px;
-  margin: 5px;
-}
-
 .card-profile{
   border: 1px solid rgb(122, 120, 120);
   border-radius: 10px;
@@ -377,12 +350,6 @@ color: black;
   display: flex;
   flex-direction: column;
   order: 1;
-}
-
-.friends-div{
-  display: flex;
-  flex-wrap:nowrap;
-  justify-content: center;
 }
 
 .profile-span{
@@ -423,10 +390,6 @@ color: black;
 .no-post-p{
   margin-top: -200px;
   font-size: 20px;
-}
-
-.suggestion-users-profile{
-  overflow-x: scroll;
 }
 
 .card-profile{

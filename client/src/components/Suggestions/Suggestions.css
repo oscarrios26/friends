@@ -1,0 +1,38 @@
+.friends-div{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: scroll;
+}
+
+.suggestion-users-profile{
+  display: flex;
+  height: 165px;
+}
+
+.users-div-profile{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.users-pics-profile{
+  width: 120px;
+  height: 130px;
+  border-radius: 0px;
+  margin: 5px;
+}
+
+@media screen and (max-width: 430px) {
+.friends-div{
+  display: flex;
+  flex-wrap:nowrap;
+  justify-content: center;
+}
+
+.suggestion-users-profile{
+  overflow-x: scroll;
+}
+
+}

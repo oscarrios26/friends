@@ -375,8 +375,6 @@ color: red;
 
 .postform-component-phone{
   display: block;
-  margin-top: -30px;
-
 }
 
 .home-postform{
@@ -391,5 +389,9 @@ color: red;
   border-radius: 0%;
   width: 120px;
   height: 110px;
+}
+
+.suggestions-home-flex{
+  width: 100%;
 }
 }

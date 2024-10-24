@@ -24,7 +24,6 @@ export default function Suggestions({user}) {
   }, [user]);
 
   return (
-    <div>
     <div className="friends-div">
       <div className="suggeston-p">Friend Suggestions</div>
       <div className="suggestion-users-profile">
@@ -39,6 +38,5 @@ export default function Suggestions({user}) {
       ))}
       </div>
   </div>
-</div>
   )
 }
