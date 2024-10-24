@@ -163,6 +163,7 @@ i.gg-image{
   gap: 0px;
   margin: 0 auto;
   width: 400px;
+  
 }
 
 .btn-container{
@@ -174,7 +175,7 @@ i.gg-image{
   width: 30px;
 }
 
-.post-form-wrapper{
-  /* margin-top: -70px; */
-}
+.profile-picture{ 
+  justify-content: flex-end
+  }
 }
