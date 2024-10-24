@@ -8,6 +8,7 @@ import Profile from "./screens/Profile/Profile";
 import SearchUsers from "./screens/SearchUsers/SearchUsers";
 import SignOut from "./components/SignOut/SignOut";
 import Friends from "./screens/Friends/Friends";
+import Photos from "./screens/Photos/Photos";
 
 function App() {
 	const [user, setUser] = useState({});
@@ -36,6 +37,7 @@ function App() {
 					element={<SearchUsers mainUser={user} />}
 				/>
 				<Route path="/:userId/:friends" element={<Friends />} />
+				<Route path="profile/:userId/:photos" element={<Photos />} />
 				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
 			</Routes>
 		</div>

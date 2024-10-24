@@ -172,14 +172,20 @@ export default function Profile({ mainUser, setRerender}) {
               {
                 routerParams.userId === mainUser.id 
                   ?
-                  <><p className="photos-p">Photos</p>
+                  <>
+                    <Link to={`/profile/${routerParams.userId}/photos/`} style={{ textDecoration: 'none' }}>
+                    <p className="photos-p">Photos</p>
+                    </Link>
                     <Link to={`/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
                       <p className="photos-p">Friends</p>
                     </Link>
                     <EditBio mainUserData={userData} setTrigger={setTrigger} /></>
                   :
-                  <><p className="photos-p">Photos</p>
-                  <Link to={`/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
+                  <>
+                    <Link to={`/${routerParams.userId}/photos/`} style={{ textDecoration: 'none' }}>
+                    <p className="photos-p">Photos</p>
+                    </Link>
+                  <Link to={`/profile/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
                     <p className="photos-p">Friends</p>
                   </Link></>
               }
