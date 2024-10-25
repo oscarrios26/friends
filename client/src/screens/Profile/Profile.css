@@ -389,7 +389,9 @@ color: black;
 
 .no-post-p{
   margin-top: -200px;
-  font-size: 20px;
+  font-size: 30px;
+  font-family: 'Times New Roman', Times, serif;
+  color: grey;
 }
 
 .card-profile{
