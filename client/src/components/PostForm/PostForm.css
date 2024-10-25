@@ -178,4 +178,7 @@ i.gg-image{
 .profile-picture{ 
   justify-content: flex-end
   }
+  .share-button{
+    padding: 0px
+}
 }
