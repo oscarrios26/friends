@@ -1,3 +1,7 @@
+ .user-pictures{
+  padding: 5px;
+ }
+
 @media screen and (max-width: 430px) {
  .user-pictures{
   width: 150px;
@@ -6,19 +10,20 @@
  }
 
 .parent-comment-div{
-  width: 30%0%;
+  width: 100%;
   height: 100%;
+  background-color: blue;
 }
 
  .pic-modal-div{
   display: flex;
   flex-direction: column;
-   width: 100%;
+  width: 100%;
   height: 100%;
  }
  
  .picture-modal-div{
-  width: 70%;
+  width: 100%;
  }
 
  .modal-comments{

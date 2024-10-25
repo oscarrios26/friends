@@ -302,6 +302,12 @@ color: red;
 .postform-component-phone{
   display: none;
 }
+
+.home-postform{
+  margin-top: 100px;
+}
+
+
 @media screen and (max-width: 430px) {
    .home-flex-container{
     min-width: 400px;
@@ -375,8 +381,9 @@ color: red;
 
 .postform-component-phone{
   display: block;
-  margin: 0 auto;
   margin-top: 20px;
+  margin-left: 15px;
+  width: 100%;
 }
 
 .home-postform{
