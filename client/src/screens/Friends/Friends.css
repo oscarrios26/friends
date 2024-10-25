@@ -23,7 +23,7 @@
   align-content: flex-start;
   align-items: center;
   text-decoration: none;
-  margin: 10px;
+  margin: 5px;
 }
 .user-friends{
   width: 150px;
@@ -43,7 +43,6 @@
 }
 
 .bi-arrow-left-circle{
-  color: blue;
   margin-top: 80px;
   margin-left: 50px;
 
@@ -57,8 +56,15 @@
  }
 
 .bi-arrow-left-circle{
-  color: blue;
   margin-top: 80px;
   margin-left: 30px;
+}
+
+.picture-name{
+  height: 30px;
+}
+
+.friend-name{
+  font-size: 15px;
 }
 }
