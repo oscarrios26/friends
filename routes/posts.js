@@ -9,6 +9,7 @@ const router = Router();
 router.get("/posts/user/:userId", controllers.getUserPosts);
 router.get("/posts", controllers.getPosts);
 router.get("/posts/:id", controllers.getPost);
+router.get("/photos/:id", controllers.getPhotos);
 router.post(
 	"/posts",
 	async function (req, res, next) {
