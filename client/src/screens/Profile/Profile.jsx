@@ -173,16 +173,16 @@ export default function Profile({ mainUser, setRerender}) {
                 routerParams.userId === mainUser.id 
                   ?
                   <>
-                    <Link to={`/profile/${routerParams.userId}/photos/`} style={{ textDecoration: 'none' }}>
+                    <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>
                     <p className="photos-p">Photos</p>
                     </Link>
-                    <Link to={`/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
+                    <Link to={`/profile/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
                       <p className="photos-p">Friends</p>
                     </Link>
                     <EditBio mainUserData={userData} setTrigger={setTrigger} /></>
                   :
                   <>
-                    <Link to={`/${routerParams.userId}/photos/`} style={{ textDecoration: 'none' }}>
+                    <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>
                     <p className="photos-p">Photos</p>
                     </Link>
                   <Link to={`/profile/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
@@ -214,7 +214,7 @@ export default function Profile({ mainUser, setRerender}) {
                 :
                 null
             }
-            <Suggestions user={mainUser.id}/>
+            <Suggestions user={mainUser}/>
           </div>
         </aside>
         <main className="main-flex-container-profile" style={style}>

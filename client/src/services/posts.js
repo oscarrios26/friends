@@ -89,3 +89,12 @@ export const getComment = async (id) => {
 		throw error;
 	}
 };
+
+export const getPhotos = async (id) => {
+	try {
+		const response = await api.get(`/photos/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};

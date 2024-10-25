@@ -12,7 +12,7 @@ export default function Suggestions({user}) {
         const allUsers = await getUsers()
 
         const userSuggestions = allUsers.slice()
-        let userIndex = userSuggestions.findIndex((e) => e._id === user)
+        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
         userSuggestions.splice(userIndex, 1)
         setUserList(userSuggestions)
         }
@@ -21,7 +21,7 @@ export default function Suggestions({user}) {
       }
       }
     fetchPosts();
-  }, [user]);
+  }, [user.id]);
 
   return (
     <div className="friends-div">

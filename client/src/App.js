@@ -36,8 +36,14 @@ function App() {
 					path="/search/:name/:userId"
 					element={<SearchUsers mainUser={user} />}
 				/>
-				<Route path="/:userId/:friends" element={<Friends />} />
-				<Route path="profile/:userId/:photos" element={<Photos />} />
+				<Route
+					path="/profile/:userId/friends"
+					element={<Friends user={user} />}
+				/>
+				<Route
+					path="/profile/:userId/photos"
+					element={<Photos user={user} />}
+				/>
 				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
 			</Routes>
 		</div>
