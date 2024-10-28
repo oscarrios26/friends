@@ -29,8 +29,9 @@
   display: flex;
   flex-wrap:nowrap;
   justify-content: center;
-  border-top: solid rgb(157, 156, 156) 3px;
-  border-bottom: solid rgb(157, 156, 156) 3px;
+  border-top: solid rgba(174, 172, 172, 0.958) 5px;
+  border-bottom: solid rgba(174, 172, 172, 0.958) 5px;
+  margin-bottom: 20px;
 }
 
 .suggestion-users-profile{

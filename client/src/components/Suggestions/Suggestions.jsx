@@ -6,22 +6,24 @@ import { getUsers} from "../../services/users";
 export default function Suggestions({user}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const [userList, setUserList] = useState([]);
-    useEffect(() => {
+  useEffect(() => {
+    if (user) {
       const fetchPosts = async () => {
-      try {
-        const allUsers = await getUsers()
+        try {
+          const allUsers = await getUsers()
 
-        const userSuggestions = allUsers.slice()
-        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
-        userSuggestions.splice(userIndex, 1)
-        setUserList(userSuggestions)
+          const userSuggestions = allUsers.slice()
+          let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
+          userSuggestions.splice(userIndex, 1)
+          setUserList(userSuggestions)
         }
-      catch (error) {
-        throw error
+        catch (error) {
+          throw error
+        }
       }
-      }
-    fetchPosts();
-  }, [user.id]);
+      fetchPosts();
+    }
+  }, [user]);
 
   return (
     <div className="friends-div">
