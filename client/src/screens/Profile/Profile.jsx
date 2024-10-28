@@ -216,9 +216,9 @@ export default function Profile({ mainUser, setRerender}) {
           </div>
         </aside>
         <main className="main-flex-container-profile" >
-          <div className="post-form-div-profile">
             {mainUser.id === routerParams.userId
               ?
+            <div className="post-form-div-profile">
           <PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
@@ -226,10 +226,10 @@ export default function Profile({ mainUser, setRerender}) {
               lastName={mainUser.last_name}
               profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
               />
+              </div>
               :
               null
-          }
-					</div>
+            }
           {   
             !posts.length ?
               <div className="no-post-div">

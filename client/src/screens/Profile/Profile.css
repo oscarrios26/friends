@@ -398,10 +398,14 @@ height: auto;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
+  margin-top: -30px;
 }
 
 .suggestions-div-profile{
   width: 100vw;
   overflow-x: scroll;
+}
+.post-form-div-profile{
+  width: 100%;
 }
 }
