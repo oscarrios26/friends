@@ -29,8 +29,7 @@ export default function Profile({ mainUser, setRerender}) {
   const [comments, setComments] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
-  const [style, setStyle] = useState({})
-
+ 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -216,7 +215,7 @@ export default function Profile({ mainUser, setRerender}) {
             <Suggestions user={mainUser}/>  
           </div>
         </aside>
-        <main className="main-flex-container-profile" style={style}>
+        <main className="main-flex-container-profile" >
           <div className="post-form-div-profile">
             {mainUser.id === routerParams.userId
               ?
