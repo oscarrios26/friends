@@ -232,8 +232,9 @@ export default function Profile({ mainUser, setRerender}) {
 					</div>
           {   
             !posts.length ?
-              <p className="no-post-p">No Post</p>
-
+              <div className="no-post-div">
+                <p className="no-post-p">No Post</p>
+              </div>
               :
             posts.map((post) => (
 						<div className="card-profile">
