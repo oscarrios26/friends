@@ -367,7 +367,9 @@ height: auto;
 
 .main-flex-container-profile{
   order: 2;
-  margin-top: -150px;
+  display: flex;
+  padding: 0px;
+  margin: 0px;
   min-width: 100%;
 }
 
@@ -384,10 +386,16 @@ height: auto;
   padding-right: 20px;
 }
 
+.no-post-div{
+  display: flex;
+  justify-content: center;
+}
+
 .no-post-p{
   font-size: 30px;
   font-family: 'Times New Roman', Times, serif;
   color: grey;
+  
 }
 
 .card-profile{
@@ -403,6 +411,7 @@ height: auto;
 }
 .post-form-div-profile{
   width: 100%;
+  margin-top: 0px;
 }
 
 .card-profile{
