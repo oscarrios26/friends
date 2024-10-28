@@ -354,7 +354,7 @@ color: black;
 
 .profile-span{
   width: 400px;
-  height: 600px;
+height: auto;
   padding: 15px;
   border: none;
   box-shadow: none;
@@ -399,5 +399,10 @@ color: black;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
+}
+
+.suggestions-div-profile{
+  width: 100vw;
+  overflow-x: scroll;
 }
 }

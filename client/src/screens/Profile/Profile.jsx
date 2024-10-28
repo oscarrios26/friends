@@ -160,9 +160,6 @@ export default function Profile({ mainUser, setRerender}) {
       }
   }
 
-  function hello() {
-    setStyle({ marginTop: "-250px"})
-  }
 	return (
 		<Layout user={mainUser}>
       <div className="profile-flex-container">
@@ -214,7 +211,9 @@ export default function Profile({ mainUser, setRerender}) {
                 :
                 null
             }
-            <Suggestions user={mainUser}/>
+          </div>
+          <div className="suggestions-div-profile">
+            <Suggestions user={mainUser}/>  
           </div>
         </aside>
         <main className="main-flex-container-profile" style={style}>
@@ -229,7 +228,7 @@ export default function Profile({ mainUser, setRerender}) {
               profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
               />
               :
-              ()=> hello
+              null
           }
 					</div>
           {   
