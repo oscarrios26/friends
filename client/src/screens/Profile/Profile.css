@@ -369,9 +369,6 @@ height: auto;
   order: 2;
   margin-top: -150px;
   min-width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .edit-profile-btn{
@@ -398,7 +395,6 @@ height: auto;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
-  margin-top: -30px;
 }
 
 .suggestions-div-profile{
@@ -407,5 +403,9 @@ height: auto;
 }
 .post-form-div-profile{
   width: 100%;
+}
+
+.card-profile{
+  margin: 0;
 }
 }
