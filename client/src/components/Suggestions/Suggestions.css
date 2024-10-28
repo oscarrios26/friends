@@ -29,9 +29,10 @@
   display: flex;
   flex-wrap:nowrap;
   justify-content: center;
-  border-top: solid rgba(174, 172, 172, 0.958) 5px;
-  border-bottom: solid rgba(174, 172, 172, 0.958) 5px;
+  border-top: solid rgba(0, 0, 0, 0.958) 5px;
+  border-bottom: solid rgba(0, 0, 0, 0.958) 5px;
   margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .suggestion-users-profile{
