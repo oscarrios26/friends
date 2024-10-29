@@ -104,13 +104,15 @@ export default function Photos({user}) {
       </div>
       <Modal isOpen={openModal} className="modal-container">
         <div className="pic-modal-div">
-          <div className="close-modal-div">
           <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
-          </div>
           <div className="picture-modal-div">
-          <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
-          </div>    
-          <div className="parent-comment-div">
+            <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+          </div>
+          <div className='picture-modal-comment-btn'>
+             <p>Comments</p>
+          </div>
+         
+          {/* <div className="parent-comment-div">
             <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
           <div className="modal-comments">
               {postComments.map((post) => (
@@ -131,7 +133,7 @@ export default function Photos({user}) {
               <button>Submit</button>
           </div>
           </form>
-            </div>
+            </div> */}
           </div>
       </Modal>
       </Layout>
