@@ -134,7 +134,7 @@ export default function Photos({user}) {
           <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
-              <button className='submit-comment'>Submit</button>
+              <button className='submit-comment' autoFocus='false'>Submit</button>
             </div>
           </form>
 
