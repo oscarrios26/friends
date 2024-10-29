@@ -1,20 +1,21 @@
 import './Photos.css'
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getComments, createComment, getPhotos } from "../../services/posts";
-import { getUser} from "../../services/users";
+// import { getComments, createComment, getPhotos } from "../../services/posts";
+import {  getPhotos } from "../../services/posts";
+// import { getUser} from "../../services/users";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
-import moment from "moment";
+// import moment from "moment";
 
 export default function Photos({user}) {
   const [posts, setPosts] = useState([])
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
-  const [postId, setPostId] = useState('')
-  const [text, setText] = useState('')
-  const [postComments, setPostComments] = useState([])
-  const [commentText, setCommentText] = useState('')
+  // const [postId, setPostId] = useState('')
+  // const [text, setText] = useState('')
+  // const [postComments, setPostComments] = useState([])
+  // const [commentText, setCommentText] = useState('')
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
   
@@ -33,53 +34,53 @@ export default function Photos({user}) {
 
   
     const handleClick = async (pic, msg, date, postId) => {
-    setPostId(postId)
+    // setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
-    setText(msg)
-    try {
-      const comments = await getComments(postId)
-        const commentArray = []
-        for (let i = 0; i < comments.length; i++) {
-          const profilePic = await getUser(comments[i].userId)
-          comments[i].profilePic = profilePic.bio.key
-          commentArray.push(comments[i])
-        }
-        setPostComments([...commentArray])
-    } catch (error) {
-      throw error
-    }
+    // setText(msg)
+    // try {
+    //   const comments = await getComments(postId)
+    //     const commentArray = []
+    //     for (let i = 0; i < comments.length; i++) {
+    //       const profilePic = await getUser(comments[i].userId)
+    //       comments[i].profilePic = profilePic.bio.key
+    //       commentArray.push(comments[i])
+    //     }
+    //     setPostComments([...commentArray])
+    // } catch (error) {
+    //   throw error
+    // }
     }
   
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
-      try {
-        const comment = {
-          userId: user.id,
-          postId: postId,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          comment: commentText,
-          date: dateTime
-        }
-        await createComment(comment)
-        setCommentText('')
-        const comments = await getComments(postId)
-        const commentArray = []
-        for (let i = 0; i < comments.length; i++) {
-          const profilePic = await getUser(comments[i].userId)
-          comments[i].profilePic = profilePic.bio.key
-          commentArray.push(comments[i])
-        }
-        setPostComments([...commentArray])
-      } catch (error) {
-        throw error
-      }
-  }
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault()
+  //     let today = new Date();
+  //     let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+  //     let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  //   let dateTime = date + "-" + time;
+  //     try {
+  //       const comment = {
+  //         userId: user.id,
+  //         postId: postId,
+  //         first_name: user.first_name,
+  //         last_name: user.last_name,
+  //         comment: commentText,
+  //         date: dateTime
+  //       }
+  //       await createComment(comment)
+  //       setCommentText('')
+  //       const comments = await getComments(postId)
+  //       const commentArray = []
+  //       for (let i = 0; i < comments.length; i++) {
+  //         const profilePic = await getUser(comments[i].userId)
+  //         comments[i].profilePic = profilePic.bio.key
+  //         commentArray.push(comments[i])
+  //       }
+  //       setPostComments([...commentArray])
+  //     } catch (error) {
+  //       throw error
+  //     }
+  // }
 
 
   return (
