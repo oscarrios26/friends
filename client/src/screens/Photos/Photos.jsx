@@ -116,6 +116,7 @@ export default function Photos({user}) {
         <div className="comment-modal-div">
           <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
         </div>
+        <p className='p-comments'>Comments</p>
           <div className="picture-comment-div"><p className="picture-comment">{text}</p></div>
           <div className="modal-comments">
             {postComments.map((post) => (
