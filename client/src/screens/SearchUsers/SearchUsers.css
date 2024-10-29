@@ -51,11 +51,14 @@ height: 100vh;
 
 @media screen and (max-width: 430px) { 
 .search-container{
+  
   display: flex;
   flex-direction: column;
-  width: 100vw;
+  width: 100%;
   height: 700px;
   padding: 10px;
+  background-color: red;
+  padding-top: 150px;
 }
 
 }
