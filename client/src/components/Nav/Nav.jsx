@@ -44,11 +44,6 @@ export default function Nav({user}) {
           let filteredUsers = users.filter(user => (
             `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
           ))
-          filteredUsers.forEach((user) => {
-            if (user._id === user.id) {
-              console.log('yes')
-            }
-          })
           if (filteredUsers.length) {
             setSearchUser(filteredUsers)
             setVisibility(true)
@@ -83,7 +78,7 @@ export default function Nav({user}) {
   })
 
 	return (
-		<nav className="nav-container">
+		<div className="nav-container">
 				<div className="home-container">
 					<NavLink to="/home" className="logo">
 						myFriends
@@ -111,6 +106,6 @@ export default function Nav({user}) {
           </div>
 				</div>
 				{user && user ? authenticatedOptions : null}
-		</nav>
+		</div>
 	);
 }
