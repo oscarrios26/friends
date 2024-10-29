@@ -89,7 +89,7 @@ export default function Nav({user}) {
 						myFriends
         </NavLink>
         <div className="parent-search-div" style={parentSearchDiv}>
-          <input type="text" className="searchbar" value={text} onChange={handleChange} />
+          <input type="text" className="searchbar" value={text} onChange={handleChange} autoFocus/>
           <div className={visibility ? "search-bar-div": ''}>
             {
               searchUser && searchUser.map((user) => (
