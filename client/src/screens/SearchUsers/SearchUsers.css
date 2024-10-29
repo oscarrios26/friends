@@ -50,6 +50,10 @@ height: 100vh;
 }
 
 @media screen and (max-width: 430px) { 
+
+  .parent-search{
+width: 100vw;
+}
 .search-container{
   
   display: flex;
