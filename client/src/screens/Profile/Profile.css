@@ -31,7 +31,7 @@
   width: 400px;
   height: 600px;
   padding: 15px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  box-shadow: #0000003d 0px 3px 8px;
   overflow-y: scroll;
 }
 
@@ -350,10 +350,10 @@ color: black;
   display: flex;
   flex-direction: column;
   order: 1;
+  width: 100%;
 }
 
 .profile-span{
-  width: 400px;
 height: auto;
   padding: 15px;
   border: none;
@@ -403,18 +403,19 @@ height: auto;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
+  margin-bottom: 100px;
+  margin-top: 0px;
 }
 
 .suggestions-div-profile{
   width: 100vw;
   overflow-x: scroll;
-}
-.post-form-div-profile{
-  width: 100%;
-  margin-top: 0px;
-}
-
-.card-profile{
   margin: 0;
 }
+.post-form-div-profile{
+  width: 10px;
+  margin: 0;
+  margin-left: 20px;
+}
+
 }

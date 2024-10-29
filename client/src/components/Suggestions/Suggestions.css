@@ -21,7 +21,7 @@
   width: 120px;
   height: 130px;
   border-radius: 0px;
-  margin: 5px;
+  /* margin: 5px; */
 }
 
 @media screen and (max-width: 430px) {
@@ -29,10 +29,6 @@
   display: flex;
   flex-wrap:nowrap;
   justify-content: center;
-  border-top: solid rgba(174, 172, 172, 0.958) 5px;
-  border-bottom: solid rgba(174, 172, 172, 0.958) 5px;
-  margin-bottom: 20px;
-  margin-bottom: 10px;
 }
 
 .suggestion-users-profile{
