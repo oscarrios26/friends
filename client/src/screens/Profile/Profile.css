@@ -411,6 +411,7 @@ height: auto;
   width: 100vw;
   overflow-x: scroll;
   margin: 0;
+  margin-bottom: 15px;
 }
 .post-form-div-profile{
   width: 10px;

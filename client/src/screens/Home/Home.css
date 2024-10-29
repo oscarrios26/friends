@@ -310,7 +310,7 @@ color: red;
 
 @media screen and (max-width: 430px) {
    .home-flex-container{
-    min-width: 400px;
+    /* min-width: 400px; */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -386,7 +386,6 @@ color: red;
 .postform-component-phone{
   display: block;
   margin-top: 20px;
-  margin-left: 20px;
   width: 100%;
 }
 
