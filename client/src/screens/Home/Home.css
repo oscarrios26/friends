@@ -386,7 +386,8 @@ color: red;
 .postform-component-phone{
   display: block;
   margin-top: 20px;
-  width: 100%;
+ 
+  width: 90%;
 }
 
 .home-postform{
