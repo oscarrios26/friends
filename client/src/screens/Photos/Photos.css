@@ -7,7 +7,7 @@
 .comment-modal-container{
   margin: 0 auto;
   margin-top: 100px;
-  height: 500px;
+  height: 550px;
   width: 350px;
   background-color: white;
 }
@@ -56,5 +56,20 @@
  .submit-comment{
   color: white;
   background-color: blue;
+ }
+
+ .comment-text-div{
+  background-color: white;
+ }
+
+ .comment-modal-div{
+  display: flex;
+  justify-content: flex-end;
+ }
+
+ .close-comment-btn{
+  background-color: white;
+  font-size: 20px;
+  border: none;
  }
 }

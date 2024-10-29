@@ -113,8 +113,9 @@ export default function Photos({user}) {
         </div>
       </Modal>
       <Modal isOpen={commentsModal} className='comment-modal-container'>
-        <div className="parent-comment-div">
-          <button className="close-pic-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
+        <div className="comment-modal-div">
+          <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
+        </div>
           <div className="picture-comment-div"><p className="picture-comment">{text}</p></div>
           <div className="modal-comments">
             {postComments.map((post) => (
@@ -128,14 +129,15 @@ export default function Photos({user}) {
                 </div>
               </>
             ))}
-          </div>
+        </div>
+        
           <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
               <button className='submit-comment'>Submit</button>
             </div>
           </form>
-        </div>
+
       </Modal>
     </Layout>
   )
