@@ -375,7 +375,6 @@ color: red;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
-  margin-top: 60px;
 }
 
 .users-links{
@@ -384,7 +383,7 @@ color: red;
 
 .postform-component-phone{
   display: block;
-margin-top: -90px;
+  margin-top: -70px;
   width: 90%;
 }
 

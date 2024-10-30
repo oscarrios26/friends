@@ -55,12 +55,11 @@ height: 100vh;
 max-width: 100vw;
 }
 .search-container{
-  
   display: flex;
   flex-direction: column;
   height: 700px;
   padding: 10px;
-  padding-top: 150px;
+  padding-top: 50px;
 }
 
 .search-container{
