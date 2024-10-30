@@ -75,7 +75,7 @@ export default function EditBio({mainUserData, setTrigger}) {
        <Modal isOpen={modal} className="modal-container">
           <div className="bio-modal-container">
             <div className="close-modal-div">
-              <button className="close-pic-btn" onClick={()=>setModal(!modal)}>X</button>
+              <button className="close-bio-btn" onClick={()=>setModal(!modal)}>X</button>
           </div>
               <form onSubmit={handleSubmit}>
               <div className="form-div">

@@ -20,6 +20,7 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
+  const [userList, setUserList] = useState([]);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -57,6 +58,12 @@ export default function Home({ user }) {
         });
         
       setPosts([...friendsPost])
+
+          const userSuggestions = allUsers.slice()
+        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
+        userSuggestions.splice(userIndex, 1)
+        setUserList(userSuggestions)
+
         }
       catch (error) {
         throw error
@@ -106,7 +113,25 @@ export default function Home({ user }) {
   return (
     <Layout user={user}>
       <div className="home-flex-container">
-        <aside className="friend-suggestions-div">
+         <aside className="friend-suggestions-div">
+              {user && (
+              <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
+            )}
+          <span className="suggestion-span">
+            { 
+              userList.map(user => (
+                  <Link to={`/profile/${user._id}`} className="users-links">
+                    <div className="users-div">
+                    {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
+                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}
+                      {`${user.first_name} ${user.last_name}`}
+                    </div>
+                  </Link>
+              ))
+            }
+          </span>
+        </aside>
+        <aside className="friend-suggestions-div-phone">
           <div className="postform-component-phone">
           <PostForm
             userId={user.id}

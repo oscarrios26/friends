@@ -1,3 +1,7 @@
+.friend-suggestions-div-phone{
+  display: none;
+}
+
 .home-flex-container{
   display: flex;
   justify-content: space-around;
@@ -33,6 +37,18 @@
   width: 100%;
   max-width: 418px;
   height: 600px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.suggestion-span{
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-y: scroll;
+  width: 100%;
+  max-width: 418px;
+  height: 600px;
+  padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 .suggeston-p{
@@ -309,6 +325,10 @@ color: red;
 
 
 @media screen and (max-width: 430px) {
+  .friend-suggestions-div{
+    display: none;
+  }
+  
    .home-flex-container{
     display: flex;
     flex-direction: column;
@@ -320,9 +340,10 @@ color: red;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 60px;
   }
 
-  .friend-suggestions-div{
+  .friend-suggestions-div-phone{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -383,7 +404,7 @@ color: red;
 
 .postform-component-phone{
   display: block;
-  margin-top: -70px;
+  margin-top: 10px;
   width: 90%;
 }
 
@@ -403,6 +424,6 @@ color: red;
 
 .suggestions-home-flex{
   width: 100%;
-  margin-bottom: 30px;
+  margin-bottom: -30px;
 }
 }
