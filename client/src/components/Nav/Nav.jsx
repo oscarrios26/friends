@@ -106,15 +106,15 @@ export default function Nav({ user }) {
             {user && user ? authenticatedOptions : null}
               </div>
         </div>
-        <Modal isOpen={openModal} >
-          <input type="text" className="searchbar" value={text} onChange={handleChange} />
+        <Modal isOpen={openModal} className="modal-search">
+          <input type="text" className="searchbar" value={text} onChange={handleChange} placeholder="Search People"/>
           <div className={visibility ? "search-bar-div" : ''}>
             {
               searchUser && searchUser.map((user) => (
                 <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`}>
                   <div className="search-thumbnail">
                     <p>{`${user.first_name} ${user.last_name}`}</p>
-                    <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https:.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
+                    <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
                   </div>
                 </Link>
               ))
