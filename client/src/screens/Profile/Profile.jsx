@@ -238,7 +238,8 @@ export default function Profile({ mainUser, setRerender}) {
               :
             posts.map((post) => (
 						<div className="card-profile">
-              <div className="user-card">
+                <div className="user-card">
+                  <div className="profile-pic-div">
                   { userData.bio &&
                 userData.bio.key ?
                   <img
@@ -251,7 +252,7 @@ export default function Profile({ mainUser, setRerender}) {
 									alt="avatar"
 									className="profile-pic"/>
                   }
-
+                </div>
                 <div className="flex-username">
                     <p className="username">{userData.first_name} {userData.last_name}</p>
 									<p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
