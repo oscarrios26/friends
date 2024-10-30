@@ -17,7 +17,7 @@ export default function Nav({ user }) {
   const [text, setText] = useState('')
   const [visibility, setVisibility] = useState(false)
   const [notFound, setNotFound] = useState('')
-  const [parentSearchDiv, setParentSearchDiv] = useState({})
+  // const [parentSearchDiv, setParentSearchDiv] = useState({})
   const [openModal, setOpenModal] = useState(false);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -41,7 +41,7 @@ export default function Nav({ user }) {
       setVisibility(false)
       setSearchUser([])
       setNotFound('')
-      setParentSearchDiv({})
+      // setParentSearchDiv({})
     } else {
       let filteredUsers = users.filter(user => (
         `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
@@ -49,20 +49,20 @@ export default function Nav({ user }) {
       if (filteredUsers.length) {
         setSearchUser(filteredUsers)
         setVisibility(true)
-        setParentSearchDiv({
-          border: '5px solid white',
-          borderRadius: '10px 10px 0px 0px'
-        })
+        // setParentSearchDiv({
+        //   border: '5px solid white',
+        //   borderRadius: '10px 10px 0px 0px'
+        // })
         setNotFound('')
       }
       else {
         setSearchUser([])
         setNotFound('No results found.')
         setVisibility(true)
-        setParentSearchDiv({
-          border: '5px solid white',
-          borderRadius: '10px 10px 0px 0px'
-        })
+        // setParentSearchDiv({
+        //   border: '5px solid white',
+        //   borderRadius: '10px 10px 0px 0px'
+        // })
       }
     }
   }
@@ -75,7 +75,7 @@ export default function Nav({ user }) {
       setSearchUser([])
       setText('')
       setNotFound('')
-      setParentSearchDiv({})
+      // setParentSearchDiv({})
     }
   })
 
