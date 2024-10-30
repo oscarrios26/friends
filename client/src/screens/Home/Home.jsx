@@ -114,10 +114,9 @@ export default function Home({ user }) {
     <Layout user={user}>
       <div className="home-flex-container">
          <aside className="friend-suggestions-div">
-              {user && (
-              <Link to={`/profile/${user.id}`} className="profile-link">{user && `${user.first_name} ${user.last_name}`}</Link>
-            )}
           <span className="suggestion-span">
+             <div className="suggeston-p">Friend Suggestions</div>
+            <div className="suggestion-users">
             { 
               userList.map(user => (
                   <Link to={`/profile/${user._id}`} className="users-links">
@@ -128,7 +127,8 @@ export default function Home({ user }) {
                     </div>
                   </Link>
               ))
-            }
+              }
+              </div>
           </span>
         </aside>
         <aside className="friend-suggestions-div-phone">

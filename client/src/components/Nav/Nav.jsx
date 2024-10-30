@@ -150,8 +150,8 @@ export default function Nav({ user }) {
             ))}
             <div className="not-found-div">{notFound}</div>
           </div>
-        </Modal>
-      </div>
+          </Modal>
+          </div>
     </>
     );
   }
