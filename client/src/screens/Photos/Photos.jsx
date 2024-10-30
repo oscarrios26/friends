@@ -13,7 +13,6 @@ export default function Photos({user}) {
   const [commentsModal, setCommentsModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [postId, setPostId] = useState('')
-  const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
   const [commentText, setCommentText] = useState('')
   const routerParams = useParams();
@@ -37,7 +36,6 @@ export default function Photos({user}) {
     setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
-    setText(msg)
     try {
       const comments = await getComments(postId)
         const commentArray = []
@@ -117,7 +115,6 @@ export default function Photos({user}) {
           <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
         </div>
         <p className='p-comments'>Comments</p>
-          <div className="picture-comment-div"><p className="picture-comment">{text}</p></div>
           <div className="modal-comments">
             {postComments.map((post) => (
               <>
@@ -135,7 +132,7 @@ export default function Photos({user}) {
           <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
-              <button className='submit-comment' autoFocus='false'>Submit</button>
+              <button className='submit-comment'>Submit</button>
             </div>
           </form>
 
