@@ -4,7 +4,6 @@
   max-width: 900px;
   min-height: 100vh;
   margin: 0 auto;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 .all-friends-div{
   display: flex;
