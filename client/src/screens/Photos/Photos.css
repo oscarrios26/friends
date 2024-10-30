@@ -59,7 +59,7 @@
  }
 
  .comment-text-div{
-  background-color: white;
+  margin-top: 35px;
  }
 
  .comment-modal-div{
@@ -78,5 +78,10 @@
   font-family: 'Times New Roman', Times, serif;
   text-align: center;
   height: 0;
+  padding-bottom: 20px;
+ }
+
+ .div-flex-comment{
+  height: 81%;
  }
 }

@@ -115,6 +115,7 @@ export default function Photos({user}) {
           <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
         </div>
         <p className='p-comments'>Comments</p>
+        <div className='div-flex-comment'>
           <div className="modal-comments">
             {postComments.map((post) => (
               <>
@@ -133,9 +134,11 @@ export default function Photos({user}) {
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
               <button className='submit-comment'>Submit</button>
-            </div>
-          </form>
-
+           </div> 
+          </form> 
+          
+        </div>
+        
       </Modal>
     </Layout>
   )
