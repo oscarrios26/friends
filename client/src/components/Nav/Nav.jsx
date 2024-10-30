@@ -114,7 +114,7 @@ export default function Nav({ user }) {
           </svg>
         </Link>
           </div>
-          <input type="text" className="searchbar" value={text} onChange={handleChange} placeholder="Search People" autoFocus/>
+          <input type="text" className="searchbar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus/>
           <div className={visibility ? "search-bar-div" : ''}>
             {
               searchUser && searchUser.map((user) => (

@@ -117,7 +117,7 @@ export default function Home({ user }) {
           />
           </div>
           <div className="suggestions-home-flex">
-         <Suggestions user={user.id}/>   
+        <Suggestions user={user.id}/>   
           </div>
           
         </aside>
