@@ -340,6 +340,9 @@ color: black;
   overflow-wrap: break-word;
 }
 
+.suggestions-div-profile{
+  display: none;
+}
 @media screen and (max-width: 430px) {
   .profile-flex-container{
   display: flex;
@@ -403,11 +406,12 @@ height: auto;
   border-right: 0px;
   border-left: 0px;
   border-radius: 0px;
-  margin-bottom: 100px;
+  margin-bottom: 50px;
   margin-top: 20px;
 }
 
 .suggestions-div-profile{
+  display: flex;
   width: 100vw;
   overflow-x: scroll;
   margin: 0;
@@ -417,5 +421,9 @@ height: auto;
   width: 10px;
   margin: 0;
   margin-left: 20px;
+}
+
+.suggestions-div-profile-pc{
+  display: none;
 }
 }

@@ -210,6 +210,10 @@ export default function Profile({ mainUser, setRerender}) {
                 :
                 null
             }
+            <div className="suggestions-div-profile-pc">
+                <Suggestions user={mainUser}/> 
+            </div>
+            
           </div>
           <div className="suggestions-div-profile">
             <Suggestions user={mainUser}/>  

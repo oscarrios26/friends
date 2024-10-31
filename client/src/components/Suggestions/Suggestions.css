@@ -8,6 +8,7 @@
 .suggestion-users-profile{
   display: flex;
   height: 165px;
+  overflow-x: scroll;
 }
 
 .users-div-profile{

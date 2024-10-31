@@ -84,22 +84,23 @@ export default function Photos({user}) {
   return (
     <Layout>
       <div className='friends-container'>
-        <Link to={`/profile/${routerParams.userId}`}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
-          </svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+          <Link to={`/profile/${routerParams.userId}`}>
+          <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
         </Link>
-        <div className='all-friends-div'>
-          {!posts.length ?
-            <h1 className='p-friends'>No photos</h1>
-            :
-            posts.map((post) => (
-              post.s3Img &&
-              <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
-            ))}
-        </div>
+      </svg>
+
+      <div className='all-friends-div'>
+        {!posts.length ?
+          <h1 className='p-friends'>No photos</h1>
+          :
+          posts.map((post) => (
+            post.s3Img &&
+            <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
+          ))}
       </div>
-      <Modal isOpen={openModal} className="modal-container">
+    </div><Modal isOpen={openModal} className="modal-container">
         <div className="pic-modal-div">
           <div className="picture-modal-div">
             <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
@@ -109,8 +110,7 @@ export default function Photos({user}) {
             <p onClick={() => setCommentsModal(!commentsModal)}>Comments</p>
           </div>
         </div>
-      </Modal>
-      <Modal isOpen={commentsModal} className='comment-modal-container'>
+      </Modal><Modal isOpen={commentsModal} className='comment-modal-container'>
         <div className="comment-modal-div">
           <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
         </div>
@@ -128,17 +128,17 @@ export default function Photos({user}) {
                 </div>
               </>
             ))}
-        </div>
-        
+          </div>
+
           <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
               <button className='submit-comment'>Submit</button>
-           </div> 
-          </form> 
-          
+            </div>
+          </form>
+
         </div>
-        
+
       </Modal>
     </Layout>
   )
