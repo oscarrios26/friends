@@ -43,10 +43,12 @@
 
 .bi-arrow-left-circle{
   margin-top: 80px;
-  margin-left: 50px;
 
 }
-
+.link{
+  width: 30px;
+  height: 30px;
+}
 
 @media screen and (max-width: 430px) {
  .all-friends-div{

@@ -82,14 +82,13 @@ export default function Photos({user}) {
 
 
   return (
-    <Layout>
+    <Layout user={user}>
       <div className='friends-container'>
-
+        <Link to={`/profile/${routerParams.userId}`} className='link'>
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
-          <Link to={`/profile/${routerParams.userId}`}>
           <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
+          </svg>
         </Link>
-      </svg>
 
       <div className='all-friends-div'>
         {!posts.length ?
@@ -99,18 +98,21 @@ export default function Photos({user}) {
             post.s3Img &&
             <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
           ))}
+        </div>
+        
       </div>
-    </div><Modal isOpen={openModal} className="modal-container">
+      <Modal isOpen={openModal} className="modal-container">
         <div className="pic-modal-div">
+          <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
           <div className="picture-modal-div">
-            <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
             <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
           </div>
           <div className='picture-modal-comment-btn'>
-            <p onClick={() => setCommentsModal(!commentsModal)}>Comments</p>
+            <p onClick={() => setCommentsModal(!commentsModal)} className='p-comments'>Comments</p>
           </div>
         </div>
-      </Modal><Modal isOpen={commentsModal} className='comment-modal-container'>
+      </Modal>
+      <Modal isOpen={commentsModal} className='comment-modal-container'>
         <div className="comment-modal-div">
           <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
         </div>

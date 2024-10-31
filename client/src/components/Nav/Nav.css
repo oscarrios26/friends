@@ -135,7 +135,7 @@ font-size: 1.2rem;
 .nav-title-div{
 display: flex;
 align-items: baseline;
-gap: 150px;
+gap: 100px;
 height: 70px;
 }
 

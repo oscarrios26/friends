@@ -1,6 +1,15 @@
  .user-pictures{
   padding: 5px;
  }
+.pic-modal-div{
+  display: flex;
+  flex-direction: column;
+}
+
+.picture-modal-div{
+  display: flex;
+  flex-direction: column;
+}
 
 @media screen and (max-width: 430px) {
 
@@ -78,10 +87,10 @@
   font-family: 'Times New Roman', Times, serif;
   text-align: center;
   height: 0;
-  padding-bottom: 20px;
+  padding-bottom: 10px;
  }
 
  .div-flex-comment{
-  height: 81%;
+  height: 83%;
  }
 }
