@@ -319,13 +319,13 @@ export default function Profile({ mainUser, setRerender}) {
 					</span>
         </aside>
       </div>
-      <Modal isOpen={openModal} className="modal-container">
-        <div className="pic-modal-div">
-          <div className="close-modal-div">
+      <Modal isOpen={openModal} className="modal-container-pc">
+        <div className="pic-modal-div-pc">
+          <div className="close-modal-div-pc">
           <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
           </div>
-          <div className="picture-modal-div">
-          <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+          <div className="picture-modal-div-pc">
+          <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="" />
           </div>    
           <div className="parent-comment-div">
             <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
@@ -345,7 +345,7 @@ export default function Profile({ mainUser, setRerender}) {
             <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
-              <button>Submit</button>
+              <button className="comment-btn-pc">Submit</button>
           </div>
           </form>
             </div>
