@@ -4,7 +4,6 @@ import { getUsers } from "../../services/users"
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 import Modal from "react-modal";
-import Layout from "../Layout/Layout";
 
 const authenticatedOptions = (
 	<NavLink to="/sign-out" className="sign-out">
