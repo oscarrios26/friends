@@ -56,7 +56,7 @@ export default function Profile({ mainUser, setRerender}) {
   }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
 
 
-  const handleClick = async (pic, msg, date, postId) => {
+  const handleClick = async (pic, msg, postId) => {
     setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
@@ -131,10 +131,10 @@ export default function Profile({ mainUser, setRerender}) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
+      const today = new Date();
+      const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    const dateTime = date + "-" + time;
       try {
         const comment = {
           userId: mainUser.id,
@@ -285,7 +285,7 @@ export default function Profile({ mainUser, setRerender}) {
                 </div>
                 {post.s3Img  &&
                   <div className="picture-div">
-                  <img src={`${s3Url}/${post.s3Img}`} alt="" className="image-post"/>
+                  <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post"/>
                   </div>
                 }
               </div>
@@ -313,7 +313,7 @@ export default function Profile({ mainUser, setRerender}) {
             {
               posts.map((post) => (
                 post.s3Img && 
-                <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
+                <img src={`${s3Url}/${post.s3Img}`} alt='post' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
               ))
           }
 					</span>
@@ -325,7 +325,7 @@ export default function Profile({ mainUser, setRerender}) {
           <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
           </div>
           <div className="picture-modal-div-pc">
-          <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="" />
+          <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
           </div>    
           <div className="parent-comment-div">
             <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     

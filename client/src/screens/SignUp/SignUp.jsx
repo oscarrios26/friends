@@ -24,13 +24,13 @@ export default function LogIn({ setUser }) {
 		});
 	};
 
-  let date = new Date();
-  let year = date.getFullYear();
+  const date = new Date();
+  const year = date.getFullYear();
 
 	const onSignUp = async (event) => {
     event.preventDefault();
-    let minimumYear = year - 13
-    let birthdayYear = credentials.birthday.slice(0, 4)
+    const minimumYear = year - 13
+    const birthdayYear = credentials.birthday.slice(0, 4)
     try {
       if (credentials.password === credentials.confirmPassword) {
         if (+birthdayYear <= minimumYear) {

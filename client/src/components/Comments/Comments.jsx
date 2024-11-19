@@ -48,10 +48,10 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
     e.preventDefault()
     setTrigger((prev)=>!prev)
     setBtn(false)
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
+      const today = new Date();
+      const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    const dateTime = date + "-" + time;
     if (commentText !== '') {
       try {
         const comment = {
@@ -81,7 +81,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
             <div className="exit"><p onClick={(prev)=> setModal(!prev)}>X</p></div>
                 <div className="comments-div">
                   <div className="postInfo">
-                    <img src={`${s3Url}/${modalPost.profilePic}`} alt="" className="userPicModal"/>
+                    <img src={`${s3Url}/${modalPost.profilePic}`} alt="avatar" className="userPicModal"/>
                     <h3>{modalPost.first_name} {modalPost.last_name}</h3>
                     <p className="comment-moment">{moment(modalPost.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                   </div>
@@ -103,7 +103,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
                       allComments.map((e) => (
                         <>
                           <div className="post-comments">
-                            <img className="user-pic" src={`${s3Url}/${e.profilePic}`} alt="profile-pic" />
+                            <img className="user-pic" src={`${s3Url}/${e.profilePic}`} alt="avatar" />
                             <Link to={`/profile/${e.id}`} className="username">
                             <p>{e.first_name} {e.last_name}</p>
                             </Link>

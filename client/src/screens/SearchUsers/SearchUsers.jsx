@@ -74,9 +74,9 @@ export default function SearchUsers({mainUser}) {
               <div className="user-avatar">
                 {
                   user.bio && user.bio.key ?
-                    <img src={`${s3Url}/${user.bio.key}`} alt="" className="user-picture" />
+                    <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
                     :
-                    <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="" className="user-picture" />
+                    <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
                 }
                 <Link to={`/profile/${user._id}`}>
                   <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>

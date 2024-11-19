@@ -51,7 +51,7 @@ export default function Friends() {
           friend && friend.bio && friend.bio.key ?
             <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }}>
               <div className='friend-div'>
-                <img src={`${s3Url}/${friend.bio.key}`} alt='' className='user-friends' />
+                <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
                 <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
               </div>
             </Link>  
@@ -60,7 +60,7 @@ export default function Friends() {
               <div className='friend-div'>
             <img
             src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-            alt=""
+            alt="avatar"
             className='user-friends'
                 />
                 <div className='picture-name'><p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p> </div>

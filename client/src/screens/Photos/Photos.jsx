@@ -32,7 +32,7 @@ export default function Photos({user}) {
   }, [routerParams.userId])
 
   
-    const handleClick = async (pic, msg, date, postId) => {
+    const handleClick = async (pic, postId) => {
     setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
@@ -52,10 +52,10 @@ export default function Photos({user}) {
   
   const handleSubmit = async (e) => {
     e.preventDefault()
-      let today = new Date();
-      let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    let dateTime = date + "-" + time;
+      const today = new Date();
+      const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    const dateTime = date + "-" + time;
       try {
         const comment = {
           userId: user.id,
@@ -96,7 +96,7 @@ export default function Photos({user}) {
           :
           posts.map((post) => (
             post.s3Img &&
-            <img src={`${s3Url}/${post.s3Img}`} alt='' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
+            <img src={`${s3Url}/${post.s3Img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
           ))}
         </div>
         
@@ -105,7 +105,7 @@ export default function Photos({user}) {
         <div className="pic-modal-div">
           <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
           <div className="picture-modal-div">
-            <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="" />
+            <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="avatar" />
           </div>
           <div className='picture-modal-comment-btn'>
             <p onClick={() => setCommentsModal(!commentsModal)} className='p-comments'>Comments</p>

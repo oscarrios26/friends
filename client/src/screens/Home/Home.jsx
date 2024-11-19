@@ -206,7 +206,7 @@ export default function Home({ user }) {
                 </div>
                 {post.s3Img  &&
                   <div className="picture-div">
-                  <img src={`${s3Url}/${post.s3Img}`} alt="" className="image-post"/>
+                  <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post"/>
                   </div>
                 }
               </div>
