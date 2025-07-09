@@ -7,6 +7,7 @@ const today = new Date();
 const exp = new Date(today);
 exp.setDate(today.getDate() + 30);
 
+
 export const signUp = async (req, res) => {
 	try {
 		const { email, password, first_name, last_name, birthday } = req.body;
@@ -18,7 +19,7 @@ export const signUp = async (req, res) => {
 			last_name,
 			birthday,
 		});
-
+ 
 		await user.save();
 
 		const payload = {
@@ -28,7 +29,6 @@ export const signUp = async (req, res) => {
 			birthday: user.birthday,
 			email: user.email,
 			roles: user.roles,
-			following: user.following,
 			exp: parseInt(exp.getTime() / 1000),
 		};
 

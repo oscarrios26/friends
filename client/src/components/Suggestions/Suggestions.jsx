@@ -11,7 +11,6 @@ export default function Suggestions({user}) {
       const fetchPosts = async () => {
         try {
           const allUsers = await getUsers()
-
           const userSuggestions = allUsers.slice()
           let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
           userSuggestions.splice(userIndex, 1)

@@ -39,6 +39,8 @@
 }
 
 .log-in-btn{
+  display: flex;
+  justify-content: center;
   width: 120px;
   margin: 0 auto;
   margin-top: 10px;
@@ -63,6 +65,48 @@
   margin-top: 5px;
   height: 10px;
   color: red;
+}
+
+.forgot-password:hover{
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.password-modal{
+  border: 1px solid #101213;
+  background-color: white;
+  border-radius: 12px;
+  width: 500px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%)
+}
+
+.reset-pass-div{
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+}
+
+.reset-pass-p{
+  font-size: 25px;
+}
+
+.email-text{
+  height: 20px;
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+.reset-pass-btn{
+  width: 60px;
+  margin: 0 auto;
 }
 
 @media screen and (max-width: 430px) {

@@ -2,10 +2,11 @@ import "./SignUp.css";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signUp } from "../../services/users";
+import { TailSpin } from "react-loader-spinner";
 
 export default function LogIn({ setUser }) {
   const navigate = useNavigate();
-  
+  const [loading, setLoading] = useState(false);
 	const [credentials, setCredentials] = useState({
 		first_name: "",
 		last_name: "",
@@ -34,11 +35,14 @@ export default function LogIn({ setUser }) {
     try {
       if (credentials.password === credentials.confirmPassword) {
         if (+birthdayYear <= minimumYear) {
-          if (credentials.email.includes('@') && credentials.email.includes('.',credentials.email.length - 4)) {
+          if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
+            setLoading(true);
             const payload = await signUp(credentials);
             setUser(payload);
+            setLoading(false);
             navigate("/home");
           } else {
+            setLoading(true);
             setCredentials({
             isError: true,
             errorMsg: "Please enter a valid email address.",
@@ -49,9 +53,11 @@ export default function LogIn({ setUser }) {
             password: "",
             confirmPassword: "",
             });
+            setLoading(false);
             }
         }
         else {
+          setLoading(true);
           setCredentials({
           isError: true,
           errorMsg: "You need to be at least 13 years old to create an account. ",
@@ -62,8 +68,10 @@ export default function LogIn({ setUser }) {
           password: "",
           confirmPassword: "",
           });
+          setLoading(false);
         }
       } else {
+        setLoading(true);
           setCredentials({
           isError: true,
           errorMsg: "Password don't match. ",
@@ -74,8 +82,10 @@ export default function LogIn({ setUser }) {
           password: "",
           confirmPassword: "",
           });
+        setLoading(false);
       }
     } catch (error) {
+      setLoading(true);
       setCredentials({
         isError: true,
         errorMsg: "This email address has been taken. Do you already have an account?",
@@ -86,6 +96,7 @@ export default function LogIn({ setUser }) {
         password: "",
         confirmPassword: "",
       });
+      setLoading(false);
     }
     } 
 
@@ -154,8 +165,17 @@ export default function LogIn({ setUser }) {
             name="birthday"
             required
 						onChange={handleChange}
-					/>
-					<button className="sign-up-btn">Sign Up</button>
+          />
+          <button className="sign-up-btn">{loading ? <TailSpin
+                height="19px"
+                width="66px"
+                color="red"
+                ariaLabel="tail-spin-loading"
+                radius="0"
+                strokeWidth="4"
+                visible={true} />
+                : "Submit"}
+              </button>
 				</form>
 				<div className="sign-in-div">
 					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>

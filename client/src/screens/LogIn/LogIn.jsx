@@ -2,10 +2,14 @@ import "./LogIn.css";
 import { useState, useEffect } from "react";
 import { signIn, signOut } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
+import { TailSpin } from "react-loader-spinner";
+import Modal from "react-modal";
+Modal.setAppElement("#root");
 
 export default function LogIn({ setUser }) {
   const navigate = useNavigate();
-  
+  const [modal, setModal] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [credentials, setCredentials] = useState({
     email: '',
     password: '',
@@ -30,20 +34,28 @@ export default function LogIn({ setUser }) {
       [event.target.name]: event.target.value,
     })
   }
+
+  const handleClick = () => {
+    setModal(!modal)
+  }
   
 	const onSignIn = async (event) => {
 		event.preventDefault();
-		try { 
+    try { 
+      setLoading(true);
       const payload = await signIn(credentials);
       setUser(payload);
-			navigate("/home");
+      navigate("/home");
+      setLoading(false);
     } catch (error) {
+      setLoading(true);
 			setCredentials({
         isError: true,
         errorMsg: 'Invalid Credentials',
         email: '',
         password: '',
       })
+      setLoading(false);
 		}
 	};
 
@@ -71,12 +83,31 @@ export default function LogIn({ setUser }) {
             required
 						onChange={handleChange}
 					/>
-					<button className="log-in-btn">Log In</button>
+          <button className="log-in-btn">{loading ? <TailSpin
+                height="19px"
+                width="66px"
+                color="red"
+                ariaLabel="tail-spin-loading"
+                radius="0"
+                strokeWidth="4"
+                visible={true} />
+                : "Log In"}
+              </button>
 				</form>
 				<div className="sign-up-div">
 					Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
-          </div>
         </div>
+        <p className="forgot-password" onClick={handleClick}>forgot password?</p>
+      </div>
+      <Modal isOpen={modal} className="password-modal">
+        <p className="reset-pass-p">Reset Password</p>
+        <form action="POST">
+        <div className="reset-pass-div">
+            <input type="text" placeholder="email" className="email-text" required />
+            <button className="reset-pass-btn">Submit</button>
+          </div>
+        </form>
+      </Modal>
       </div>
 	);
 }

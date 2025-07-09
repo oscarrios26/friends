@@ -2,7 +2,8 @@ import "./EditButton.css";
 import { useState } from "react";
 import { editPost } from "../../services/posts";
 import Modal from "react-modal";
-	Modal.setAppElement("#root");
+Modal.setAppElement("#root");
+
 export default function EditButton({ postId, post, setTrigger }) {
 	const [openModal, setOpenModal] = useState(false);
   const [newPost, setNewPost] = useState({

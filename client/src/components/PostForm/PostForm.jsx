@@ -65,11 +65,11 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	const handleSubmit = async (e) => {
     e.preventDefault();
     setValue(true)
-    let today = new Date();
-	let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-	let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-  let dateTime = date + "-" + time;
-    let randomStr = randomstring.generate(20);
+  const today = new Date();
+	const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+	const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  const dateTime = date + "-" + time;
+    const randomStr = randomstring.generate(20);
     try{
       if (s3file && postMsg) {
       const postObject = {

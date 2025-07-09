@@ -29,7 +29,6 @@ const User = new Schema(
 		password_digest: {
 			type: String,
 			required: true,
-			unique: true,
 			select: false,
 		},
 		following: [
