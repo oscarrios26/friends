@@ -58,6 +58,15 @@ export const editUser = async (id, body) => {
 	}
 };
 
+export const updateFriends = async (id, body) => {
+	try {
+		const responce = await api.put(`/users/friends/${id}`, body);
+		return responce.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
 // export const changePassword = async (passwords, user) => {
 //   try {
 //     const resp = await api.post('/')

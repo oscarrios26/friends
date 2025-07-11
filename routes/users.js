@@ -11,6 +11,7 @@ router.get("/verify", controllers.verify);
 router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
 router.put("/users/:id", verifyUser, controllers.updateBio);
+router.put("/users/friends/:id", verifyUser, controllers.updateFriends);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
 
 export default router;

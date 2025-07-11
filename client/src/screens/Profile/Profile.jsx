@@ -2,7 +2,7 @@ import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, editPost, getComments, createComment} from "../../services/posts";
-import { getUser, editUser } from "../../services/users";
+import { getUser, updateFriends } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -42,11 +42,12 @@ export default function Profile({ mainUser, setRerender}) {
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
         
-        if(mainUser.following.length)
+        if(mainUser.following.length){
           for (let i = 0; i < mainUser.following.length; i++) {
           if (mainUser.following[i].userId === user._id) {
             setAddBtn(true)
         }
+      }
         }
         } catch (error) {
           throw error
@@ -93,17 +94,16 @@ export default function Profile({ mainUser, setRerender}) {
   
   const handleAddFriend = async (e) => {
     try {
-        const followedUser = {
-        following:[{
+        const following = [{
           first_name: userData.first_name,
           last_name: userData.last_name,
           profile_pic: userData.bio && userData.bio.key,
           userId: userData._id
         },
         ...mainUser.following
-        ],
-        }
-        const resp = await editUser(mainUser.id, followedUser)
+        ]
+        
+        const resp = await updateFriends(mainUser.id, following)
       if (resp) {
         setAddBtn(true)
         e.target.disabled = true

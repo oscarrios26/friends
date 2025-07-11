@@ -125,6 +125,21 @@ export const updateBio = async (req, res) => {
 	}
 };
 
+export const updateFriends = async (req, res) => {
+	try {
+		if (await User.findById(req.params.id)) {
+			const user = await User.findByIdAndUpdate( req.params.id, {following: req.body}, {
+				new: true,
+			});
+			res.status(200).json(user);
+		} else {
+			throw new Error(`User ${req.params.id} does not exist!`);
+		}
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
+
 export const deleteUser = async (req, res) => {
 	try {
 		const { id } = req.params;
