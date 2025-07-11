@@ -41,8 +41,9 @@ export default function Profile({ mainUser, setRerender}) {
         setUserData(user)
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
-  
-        for (let i = 0; i < mainUser.following.length; i++) {
+        
+        if(mainUser.following.length)
+          for (let i = 0; i < mainUser.following.length; i++) {
           if (mainUser.following[i].userId === user._id) {
             setAddBtn(true)
         }

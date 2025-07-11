@@ -10,7 +10,7 @@ router.get("/verify", controllers.verify);
 // router.post("/change-password", controllers.changePassword);
 router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
-router.put("/users/:id", verifyUser, controllers.updateUser);
+router.put("/users/:id", verifyUser, controllers.updateBio);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
 
 export default router;

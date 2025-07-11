@@ -110,10 +110,10 @@ export const getUser = async (req, res) => {
 	}
 };
 
-export const updateUser = async (req, res) => {
+export const updateBio = async (req, res) => {
 	try {
 		if (await User.findById(req.params.id)) {
-			const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+			const user = await User.findByIdAndUpdate( req.params.id, {bio: req.body}, {
 				new: true,
 			});
 			res.status(200).json(user);

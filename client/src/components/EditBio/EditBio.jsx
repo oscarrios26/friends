@@ -57,10 +57,10 @@ export default function EditBio({mainUserData, setTrigger}) {
         console.log(`File uploaded successfully`)
       }).promise()
       
-      await editUser(mainUserData._id, {...userData, bio:{...userData.bio}})
+      await editUser(mainUserData._id, {...userData.bio})
       }
       else {
-        await editUser(mainUserData._id, {...userData, bio:{...userData.bio}})
+        await editUser(mainUserData._id, {...userData.bio})
       }
       setModal(!modal)
       setTrigger((prev) => !prev)
