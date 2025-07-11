@@ -58,7 +58,7 @@ export const signIn = async (req, res) => {
 			};
 
 			const token = jwt.sign(payload, TOKEN_KEY);
-			res.status(201).json({ token });
+			res.status(200).json({ token });
 		} else {
 			res.status(401).send("Invalid Credentials");
 		}
@@ -85,7 +85,7 @@ export const verify = async (req, res) => {
 				following: user.following,
 				exp: parseInt(exp.getTime() / 1000),
 			};
-			res.json(payload2);
+			res.status(200).json(payload2);
 		}
 	} catch (error) {
 		res.status(401).send("Not Authorized");
@@ -95,7 +95,7 @@ export const verify = async (req, res) => {
 export const getUsers = async (req, res) => {
 	try {
 		const users = await User.find();
-		res.json(users);
+		res.status(200).json(users);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
@@ -104,7 +104,7 @@ export const getUsers = async (req, res) => {
 export const getUser = async (req, res) => {
 	try {
 		const user = await User.findById(req.params.id);
-		res.json(user);
+		res.status(200).json(user);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}

@@ -4,7 +4,7 @@ import Comment from "../models/comments.js";
 export const getPosts = async (req, res) => {
 	try {
 		const posts = await Post.find();
-		res.json(posts);
+		res.status(200).json(posts);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
@@ -15,7 +15,7 @@ export const getPost = async (req, res) => {
 		const { id } = req.params;
 		const post = await Post.findById(id);
 		if (post) {
-			return res.json(post);
+			return res.status(200).json(post);
 		}
 		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
@@ -28,7 +28,7 @@ export const getPhotos = async (req, res) => {
 		const posts = await Post.find({ userId: `${req.params.id}` }).select(
 			"s3Img date post_msg"
 		);
-		res.json(posts);
+		res.status(200).json(posts);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
@@ -81,7 +81,7 @@ export const getUserPosts = async (req, res) => {
 		const { userId } = req.params;
 		const posts = await Post.find({ userId: userId });
 		if (posts) {
-			return res.json(posts);
+			return res.status(200).json(posts);
 		}
 		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
@@ -92,7 +92,7 @@ export const getUserPosts = async (req, res) => {
 export const getComments = async (req, res) => {
 	try {
 		const comments = await Comment.find({ postId: `${req.params.postId}` });
-		res.json(comments);
+		res.status(200).json(comments);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
@@ -103,7 +103,7 @@ export const getComment = async (req, res) => {
 		const { id } = req.params;
 		const comment = await Comment.findById(id);
 		if (comment) {
-			return res.json(comment);
+			return res.status(200).json(comment);
 		}
 		res.status(404).json({ message: "Post not found!" });
 	} catch (error) {
