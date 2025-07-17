@@ -22,7 +22,7 @@ export default function LogIn({ setUser }) {
       try {
         await signOut();
       } catch (error) {
-        throw error
+        console.error("An error occurred:", error.message);
       }
     }
     logOut()
@@ -100,6 +100,7 @@ export default function LogIn({ setUser }) {
         <p className="forgot-password" onClick={handleClick}>forgot password?</p>
       </div>
       <Modal isOpen={modal} className="password-modal">
+        <p className="exit-reset-modal" onClick={()=> setModal(!modal)}>X</p>
         <p className="reset-pass-p">Reset Password</p>
         <form action="POST">
         <div className="reset-pass-div">

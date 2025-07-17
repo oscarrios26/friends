@@ -98,6 +98,13 @@
   font-size: 25px;
 }
 
+.exit-reset-modal{
+  position: relative;
+  left: 230px;
+  top: -10px;
+  cursor: pointer;
+}
+
 .email-text{
   height: 20px;
   width: 200px;

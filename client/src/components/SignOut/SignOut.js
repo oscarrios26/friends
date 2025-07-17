@@ -12,7 +12,7 @@ export default function SignOut({ setUser }) {
 				setUser(null);
 				navigate("/");
 			} catch (error) {
-				throw error;
+				console.error("An error occurred:", error.message);
 			}
 		};
 		signOutUser();

@@ -152,3 +152,16 @@ export const deleteUser = async (req, res) => {
 		res.status(500).json({ error: error.message });
 	}
 };
+
+
+export const getUserSuggestions = async (req, res) => {
+	try {
+		const users = await User.aggregate([
+  { $sample: { size: 20 } },
+   { $project: { password_digest: 0 } }
+])
+		res.status(200).json(users);
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};

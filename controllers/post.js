@@ -62,6 +62,20 @@ export const updatePost = async (req, res) => {
 		res.status(500).json({ error: error.message });
 	}
 };
+export const updateLikes = async (req, res) => {
+	try {
+		if (await Post.findById(req.params.id)) {
+			const updatedPost = await Post.findByIdAndUpdate( req.params.id, {likes: req.body}, {
+				new: true,
+			});
+			res.status(200).json(updatedPost);
+		} else {
+			throw new Error(`Post ${req.params.id} does not exist!`);
+		}
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
 
 export const deletePost = async (req, res) => {
 	try {

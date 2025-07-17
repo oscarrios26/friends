@@ -45,6 +45,15 @@ export const editPost = async (id, newPost) => {
 	}
 };
 
+export const editLikes = async (id, newPost) => {
+	try {
+		const response = await api.put(`/posts/likes/${id}`, newPost);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
 export const getAllPosts = async () => {
 	try {
 		const response = await api.get(`/posts`);

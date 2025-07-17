@@ -49,6 +49,15 @@ export const getUser = async (id) => {
 	}
 };
 
+export const getUserSuggestions = async (id) => {
+	try {
+		const response = await api.get(`/suggestions`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
 export const editUser = async (id, body) => {
 	try {
 		const responce = await api.put(`/users/${id}`, body);

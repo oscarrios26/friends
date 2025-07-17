@@ -9,6 +9,7 @@ router.get("/posts/:id", controllers.getPost);
 router.get("/photos/:id", controllers.getPhotos);
 router.post("/posts", verifyPost, controllers.createPost);
 router.put("/posts/:id", verifyPut, controllers.updatePost);
+router.put("/posts/likes/:id", controllers.updateLikes);
 router.delete("/posts/:id", verifyPut, controllers.deletePost);
 router.get("/comments/:postId", controllers.getComments);
 router.get("/comments/:id", controllers.getComment);

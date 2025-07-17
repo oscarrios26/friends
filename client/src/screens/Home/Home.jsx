@@ -1,8 +1,8 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { editPost, getUserPosts } from "../../services/posts";
-import { getUsers, getUser } from "../../services/users";
+import { editLikes, getUserPosts } from "../../services/posts";
+import { getUsers, getUser, getUserSuggestions } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -28,45 +28,39 @@ export default function Home({ user }) {
     if (user.id) {
       const fetchPosts = async () => {
       try {
-        const allUsers = await getUsers()
+        const suggestions = await getUserSuggestions()
         const myPosts = await getUserPosts(user.id)
-        const currentUser = await getUser(user.id)
+        
 
-        setUserData(currentUser)
-        setUserPicture(currentUser.bio && currentUser.bio.key)
+        setUserData(user)
+        setUserPicture(user.bio && user.bio.key)
 
-        let friendsPost = [...myPosts]
-        for (let i = 0; i < currentUser.following.length; i++) {
-          let post = await getUserPosts(currentUser.following[i].userId)
-          friendsPost.push(...post)
+        let allPosts = [...myPosts]
+        if(user.following){
+          for (let i = 0; i < user.following.length; i++) {
+          let post = await getUserPosts(user.following[i].userId)
+          allPosts.push(...post)
         }
-
-        const usersKey = allUsers.filter((user) => {
-          return user.bio
-        })
- 
-        for (let i = 0; i < usersKey.length; i++) {
-          for (let k = 0; k < friendsPost.length; k++) {
-              if (friendsPost[k].userId === usersKey[i]._id) {
-                friendsPost[k].profile_pic = usersKey[i].bio.key
-              }
+        }
+        
+        for (let i = 0; i < allPosts.length; i++) {
+          let user = await getUser(allPosts[i].userId)
+          if(user.bio){
+            allPosts[i].key = user.bio.key
           }
         }
         
-        friendsPost.sort((a,b)=>{
+        allPosts.sort((a,b)=>{
         return new Date(b.createdAt) - new Date(a.createdAt);
         });
         
-      setPosts([...friendsPost])
-
-          const userSuggestions = allUsers.slice()
-        let userIndex = userSuggestions.findIndex((e) => e._id === user.id)
-        userSuggestions.splice(userIndex, 1)
-        setUserList(userSuggestions)
-
+      setPosts([...allPosts])
+        let userIndex = suggestions.findIndex((e) => e._id === user.id)
+        suggestions.splice(userIndex, 1)
+        setUserList(suggestions)
         }
       catch (error) {
-        throw error
+        console.error("An error occurred:", error.message);
       }
       }
     fetchPosts();
@@ -90,7 +84,7 @@ export default function Home({ user }) {
       postId: postId
     })
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
 
@@ -98,15 +92,12 @@ export default function Home({ user }) {
   const handleLikes = async (post) => {
     try {
       if (!post.likes.includes(user.id)) {
-        let updatedPost = {
-        ...post,
-        likes: [...post.likes, user.id]
-        }
-        await editPost(post._id, updatedPost)
+        const likes = [...post.likes, user.id]
+        await editLikes(post._id, likes)
         setTrigger(!trigger)
       }
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
 
@@ -167,9 +158,9 @@ export default function Home({ user }) {
                 <div className="user-card">
                   <div className="profile-pic-div">
                   {
-                    post.profile_pic ? 
+                    post.key ? 
                     <img
-                    src={`${s3Url}/${post.profile_pic}`}
+                    src={`${s3Url}/${post.key}`}
                     alt="avatar"
                     className="profile-pic"/>
                     :

@@ -157,7 +157,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
           className="share-button"
           onClick={hadleClick} >Share...</button>
       </div>
-      <Modal isOpen={openModal} className="modal-container">
+      <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
                 <button className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</button>
@@ -169,6 +169,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
                 className="post-textarea"
                 value={postMsg}
                 name="post_msg"
+                autoFocus={true}
                 onChange={handleChange}
                 />
             </div>
