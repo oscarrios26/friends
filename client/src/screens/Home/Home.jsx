@@ -1,8 +1,8 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { editLikes, getUserPosts } from "../../services/posts";
-import { getUsers, getUser, getUserSuggestions } from "../../services/users";
+import { editLikes, getUserPosts, getComments  } from "../../services/posts";
+import { getUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -20,18 +20,16 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
-  const [userList, setUserList] = useState([]);
-
+  // const [render, setRender] = useState(false)
+ 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
       try {
-        const suggestions = await getUserSuggestions()
         const myPosts = await getUserPosts(user.id)
         
-
         setUserData(user)
         setUserPicture(user.bio && user.bio.key)
 
@@ -55,9 +53,7 @@ export default function Home({ user }) {
         });
         
       setPosts([...allPosts])
-        let userIndex = suggestions.findIndex((e) => e._id === user.id)
-        suggestions.splice(userIndex, 1)
-        setUserList(suggestions)
+    
         }
       catch (error) {
         console.error("An error occurred:", error.message);
@@ -72,7 +68,6 @@ export default function Home({ user }) {
   const handleComments = async (first_name, last_name, msg, date, userId, postId, comments) => {
     try {
     const postUser = await getUser(userId)
-    setModal(!modal)
     setModalPost({
       first_name: first_name,
       last_name: last_name,
@@ -83,10 +78,14 @@ export default function Home({ user }) {
       comments: comments,
       postId: postId
     })
+      setTrigger(!trigger)
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
+  finally{
+    setModal(!modal)
   }
+}
 
 
   const handleLikes = async (post) => {
@@ -106,20 +105,9 @@ export default function Home({ user }) {
       <div className="home-flex-container">
          <aside className="friend-suggestions-div">
           <span className="suggestion-span">
-             <div className="suggeston-p">Friend Suggestions</div>
-            <div className="suggestion-users">
-            { 
-              userList.map(user => (
-                  <Link to={`/profile/${user._id}`} className="users-links">
-                    <div className="users-div">
-                    {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
-                      <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}
-                      {`${user.first_name} ${user.last_name}`}
-                    </div>
-                  </Link>
-              ))
-              }
-              </div>
+
+              <Suggestions user={user.id}/>
+
           </span>
         </aside>
         <aside className="friend-suggestions-div-phone">
@@ -218,7 +206,7 @@ export default function Home({ user }) {
                   </>}
             </div>
             ))}
-          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} user={user} />
+          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} userId={user.id} postId={modalPost.postId} trigger={trigger}/>
         </main>
         <aside className="rigth-aside"></aside>
       </div>

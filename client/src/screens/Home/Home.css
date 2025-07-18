@@ -32,25 +32,14 @@
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  align-content: flex-start;
-  overflow-y: scroll;
+  align-content: center;
+  overflow: hidden;
   width: 100%;
   max-width: 418px;
   height: 600px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.suggestion-span{
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  overflow-y: scroll;
-  width: 100%;
-  max-width: 418px;
-  height: 600px;
-  padding: 10px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-}
 .suggeston-p{
   display: flex;
   justify-content: center;

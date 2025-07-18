@@ -7,33 +7,34 @@ import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Comments({ modal, modalPost, userData, setTrigger, setModal}) {
+export default function Comments({ modal, modalPost, setTrigger, setModal, userId, trigger}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   const [commentText, setCommentText] = useState('')
   const [btn, setBtn] = useState(false)
   const [allComments, setAllCommetns] = useState([])
-  const [reload, setReload] = useState(false)
- 
-  useEffect(() => {
-    if (modalPost.postId) {
-      const fetchComments = async () => {
-        try {
+  const [render, setRerender] = useState(trigger)
+
+  useEffect(()=>{
+    if(modalPost.userId){
+          const fetchPosts = async () => {
+      try {
         const comments = await getComments(modalPost.postId)
-        const commentArray = []
+        const commentsArray = []
         for (let i = 0; i < comments.length; i++) {
           const profilePic = await getUser(comments[i].userId)
           comments[i].profilePic = profilePic.bio.key
-          commentArray.push(comments[i])
+          commentsArray.push(comments[i])
         }
-        setAllCommetns([...commentArray])
-        } catch (error) {
-          throw error
+        setAllCommetns([...commentsArray])
         }
+      catch (error) {
+        console.error("An error occurred:", error.message);
       }
-      fetchComments()
+      }
+    fetchPosts();
     }
-  }, [modalPost, reload])
+  },[trigger])
 
   const handleChange = (e) => {
     setCommentText(e.target.value)
@@ -55,7 +56,7 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
     if (commentText !== '') {
       try {
         const comment = {
-          userId: userData._id,
+          userId: userId,
           postId: modalPost.postId,
           first_name: modalPost.first_name,
           last_name: modalPost.last_name,
@@ -64,9 +65,10 @@ export default function Comments({ modal, modalPost, userData, setTrigger, setMo
         }
         setCommentText('')
         await createComment(comment)
-        setReload((prev)=>!prev)
+        setTrigger((prev)=>!prev)
+        setRerender(!render)
       } catch (error) {
-        throw error
+        console.error("An error occurred:", error.message);
       }
     } else {
       setBtn(true)

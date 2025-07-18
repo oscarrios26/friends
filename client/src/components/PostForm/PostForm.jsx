@@ -87,7 +87,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
       };
       await s3.upload(params, function(error, data) {
         if (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
       }).promise()
       await createPost(postObject);
@@ -103,7 +103,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
       };
       await s3.upload(params, function(error, data) {
         if (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
       }).promise()
 
@@ -136,7 +136,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
     setImageUrl(null)
     setS3file('')
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
 	};
 

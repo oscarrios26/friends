@@ -27,7 +27,7 @@ export default function DeleteButton({postId, setTrigger, s3Img}) {
       setTrigger((prev)=>!prev)
     }   
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
 

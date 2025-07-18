@@ -33,7 +33,7 @@ export default function SearchUsers({mainUser}) {
           setUsers(searchResults)
         
         } catch (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
       }
       fetchUsers()
@@ -58,7 +58,7 @@ export default function SearchUsers({mainUser}) {
         e.target.disabled = true
       }
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
   

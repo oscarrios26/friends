@@ -23,7 +23,7 @@ export default function EditButton({ postId, post, setTrigger }) {
 		setNewPost(updatedPost);
 		setTrigger((prev) => !prev);
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
 
 	};
