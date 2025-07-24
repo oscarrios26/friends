@@ -1,8 +1,8 @@
 import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts, editPost, getComments, createComment} from "../../services/posts";
-import { getUser, updateFriends } from "../../services/users";
+import { getPosts, editLikes, getComments, createComment} from "../../services/posts";
+import { getUser, updateFriends, getFriend } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -25,10 +25,11 @@ export default function Profile({ mainUser, setRerender}) {
   const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
   const [addBtn, setAddBtn] = useState(false)
-  const [commentModal, setCommentModal] = useState({})
+  const [modalPost, setModalPost] = useState({})
   const [comments, setComments] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
+  const [modal, setModal] = useState(false);
  
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -41,16 +42,16 @@ export default function Profile({ mainUser, setRerender}) {
         setUserData(user)
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
-        
-        if(mainUser.following.length){
-          for (let i = 0; i < mainUser.following.length; i++) {
-          if (mainUser.following[i].userId === user._id) {
-            setAddBtn(true)
+ 
+        const following = await getFriend(mainUser.id, routerParams.userId)
+        if(following){
+          setAddBtn(true)
+        }else{
+          setAddBtn(false)
         }
-      }
-        }
+      
         } catch (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
     } 
       fetchPosts();
@@ -73,24 +74,21 @@ export default function Profile({ mainUser, setRerender}) {
         }
         setPostComments([...commentArray])
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
 
     const handleLikes = async (post) => {
-      try {
-      if (!post.likes.includes(mainUser.id)) {
-        let updatedPost = {
-        ...post,
-        likes: [...post.likes, mainUser.id]
+        try {
+          if (!post.likes.includes(mainUser.id)) {
+            const likes = [...post.likes, mainUser.id]
+            await editLikes(post._id, likes)
+            setTrigger(!trigger)
+          }
+        } catch (error) {
+          console.error("An error occurred:", error.message);
         }
-        await editPost(post._id, updatedPost)
-        setTrigger(!trigger)
       }
-    } catch (error) {
-      throw error
-    }
-    }
   
   const handleAddFriend = async (e) => {
     try {
@@ -111,24 +109,32 @@ export default function Profile({ mainUser, setRerender}) {
         setRerender((prev)=> !prev)
         }
     } catch (error) {
-      throw error
+      console.error("An error occurred:", error.message);
     }
   }
 
-  const handleComments = async(first_name, last_name, msg, date, userId, postId, comments) => {
-    setModalComment(!modalComment)
-    setComments(comments)
-    setCommentModal({
+  const handleComments = async (first_name, last_name, msg, date, userId, postId, comments) => {
+    try {
+    const postUser = await getUser(userId)
+    setModalPost({
       first_name: first_name,
       last_name: last_name,
       post_msg: msg,
       date: date,
       userId: userId,
-      profilePic: userData.bio.key,
+      profilePic: postUser.bio.key,
       comments: comments,
       postId: postId
     })
+      setTrigger(!trigger)
+    } catch (error) {
+      console.error("An error occurred:", error.message);
+    }
+  finally{
+    setModal(!modal)
   }
+}
+
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -156,7 +162,7 @@ export default function Profile({ mainUser, setRerender}) {
         }
         setPostComments([...commentArray])
       } catch (error) {
-        throw error
+        console.error("An error occurred:", error.message);
       }
   }
 
@@ -307,7 +313,7 @@ export default function Profile({ mainUser, setRerender}) {
 						</div>
 					))}
         </main>
-        <Comments modal={modalComment} comments={comments} modalPost={commentModal} setModal={setModalComment} setTrigger={setTrigger} userData={userData} user={mainUser} setComments={setComments}/>
+        <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} userId={mainUser.id} postId={modalPost.postId} trigger={trigger}/>
         <aside className="profile-aside-pics">
           
 					<span className="profile-span-pics">

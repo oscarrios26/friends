@@ -1,8 +1,7 @@
 import './Photos.css'
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getComments, createComment, getPhotos } from "../../services/posts";
-import { getUser} from "../../services/users";
+import { getPhotos } from "../../services/posts";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
 import moment from "moment";
@@ -10,11 +9,8 @@ import moment from "moment";
 export default function Photos({user}) {
   const [posts, setPosts] = useState([])
   const [openModal, setOpenModal] = useState(false);
-  const [commentsModal, setCommentsModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
-  const [postId, setPostId] = useState('')
-  const [postComments, setPostComments] = useState([])
-  const [commentText, setCommentText] = useState('')
+
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
   
@@ -24,61 +20,17 @@ export default function Photos({user}) {
         const postResp = await getPhotos(routerParams.userId);  
         setPosts(postResp.reverse())
         } catch (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
     } 
       fetchPosts();
       
   }, [routerParams.userId])
 
-  
-    const handleClick = async (pic, postId) => {
-    setPostId(postId)
+  const handleClick = async (pic) => {
     setOpenModal(!openModal)
     setModalPic(pic)
-    try {
-      const comments = await getComments(postId)
-        const commentArray = []
-        for (let i = 0; i < comments.length; i++) {
-          const profilePic = await getUser(comments[i].userId)
-          comments[i].profilePic = profilePic.bio.key
-          commentArray.push(comments[i])
-        }
-        setPostComments([...commentArray])
-    } catch (error) {
-      throw error
     }
-    }
-  
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-      const today = new Date();
-      const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-      const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-    const dateTime = date + "-" + time;
-      try {
-        const comment = {
-          userId: user.id,
-          postId: postId,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          comment: commentText,
-          date: dateTime
-        }
-        await createComment(comment)
-        setCommentText('')
-        const comments = await getComments(postId)
-        const commentArray = []
-        for (let i = 0; i < comments.length; i++) {
-          const profilePic = await getUser(comments[i].userId)
-          comments[i].profilePic = profilePic.bio.key
-          commentArray.push(comments[i])
-        }
-        setPostComments([...commentArray])
-      } catch (error) {
-        throw error
-      }
-  }
 
 
   return (
@@ -107,40 +59,7 @@ export default function Photos({user}) {
           <div className="picture-modal-div">
             <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="avatar" />
           </div>
-          <div className='picture-modal-comment-btn'>
-            <p onClick={() => setCommentsModal(!commentsModal)} className='p-comments'>Comments</p>
-          </div>
         </div>
-      </Modal>
-      <Modal isOpen={commentsModal} className='comment-modal-container'>
-        <div className="comment-modal-div">
-          <button className="close-comment-btn" onClick={() => setCommentsModal(!commentsModal)}>X</button>
-        </div>
-        <p className='p-comments'>Comments</p>
-        <div className='div-flex-comment'>
-          <div className="modal-comments">
-            {postComments.map((post) => (
-              <>
-                <div className="picture-comment-container">
-                  <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
-                  <Link to={`/profile/${post.id}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
-                  <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
-                </div><div>
-                  <p className="post-comment-pic">{post.comment}</p>
-                </div>
-              </>
-            ))}
-          </div>
-
-          <form action="POST" onSubmit={handleSubmit}>
-            <div className="comment-text-div">
-              <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
-              <button className='submit-comment'>Submit</button>
-            </div>
-          </form>
-
-        </div>
-
       </Modal>
     </Layout>
   )

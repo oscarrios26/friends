@@ -165,3 +165,26 @@ export const getUserSuggestions = async (req, res) => {
 		res.status(500).json({ error: error.message });
 	}
 };
+
+export const getUserFriends = async (req, res) => {
+	try {
+		const friends = await User.findById(req.params.id).select('following')
+		res.status(200).json(friends);
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};
+
+export const getUserFriend = async (req, res) => {
+	try {
+		const user = await User.findById(req.params.id);
+		if (user){
+			const boolean = user.following.some(user => user.userId === req.params.userId)
+			res.status(200).json(boolean);
+		}else{
+		res.status(200).json(false)
+	}
+	} catch (error) {
+		res.status(500).json({ error: error.message });
+	}
+};

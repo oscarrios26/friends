@@ -58,6 +58,24 @@ export const getUserSuggestions = async (id) => {
 	}
 };
 
+export const getUserFriends = async (id) => {
+	try {
+		const response = await api.get(`/friends/${id}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
+export const getFriend = async (userId, friendId) => {
+	try {
+		const response = await api.get(`/friends/${userId}/${friendId}`);
+		return response.data;
+	} catch (error) {
+		throw error;
+	}
+};
+
 export const editUser = async (id, body) => {
 	try {
 		const responce = await api.put(`/users/${id}`, body);
