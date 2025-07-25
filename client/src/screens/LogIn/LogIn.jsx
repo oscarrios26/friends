@@ -34,10 +34,6 @@ export default function LogIn({ setUser }) {
       [event.target.name]: event.target.value,
     })
   }
-
-  const handleClick = () => {
-    setModal(!modal)
-  }
   
 	const onSignIn = async (event) => {
 		event.preventDefault();
@@ -97,7 +93,7 @@ export default function LogIn({ setUser }) {
 				<div className="sign-up-div">
 					Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
         </div>
-        <p className="forgot-password" onClick={handleClick}>forgot password?</p>
+        <p className="forgot-password" onClick={()=> setModal(!modal)}>forgot password?</p>
       </div>
       <Modal isOpen={modal} className="password-modal">
         <p className="exit-reset-modal" onClick={()=> setModal(!modal)}>X</p>

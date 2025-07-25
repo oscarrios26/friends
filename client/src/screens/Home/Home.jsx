@@ -20,7 +20,6 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
-  // const [render, setRender] = useState(false)
  
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
