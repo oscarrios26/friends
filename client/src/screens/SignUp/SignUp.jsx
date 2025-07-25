@@ -4,7 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { signUp } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
 
-export default function LogIn({ setUser }) {
+export default function SignUp({ setUser }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 	const [credentials, setCredentials] = useState({

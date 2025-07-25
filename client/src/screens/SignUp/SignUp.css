@@ -2,19 +2,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
+  background: linear-gradient(180deg,rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
 }
 
 .form-container{
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #fff;
-  width: 500px;
+  background-color: rgb(0, 0, 0, .1); 
+  border: 2px solid white; 
+  border-radius: 10px;
+  width: 400px;
   height: 600px;
-  border-radius: 8px;
-  box-shadow: 0 0px 4px rgba(0, 0, 0, 1), 0 0px 0px rgba(0, 0, 0, .1);
 }
 
 .form-sign-up{
@@ -28,6 +28,7 @@
   font-size: 3.2rem;
   margin-top: 30px;
   font-family: 'Times New Roman', Times, serif;
+  color: white;
 }
 
 .credentials-error{
@@ -49,7 +50,10 @@
   line-height: 20px;
   font-size:1.2rem;
   margin: 10px;
-  border: 1.5px solid black;
+}
+
+input[type=date]:invalid {
+  color: grey
 }
 
 .sign-up-btn{
@@ -60,23 +64,25 @@
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
-  background-color: rgb(33, 33, 239);
-  color: white;
+  background-color: white;
+  color: black;
   font-size: 1rem;
   cursor: pointer;
 }
 
 .sign-in-div{
   margin-top: 20px;
+  color: white;
 }
 
 .log-in-link{
-  color: rgb(33, 33, 239);
+  color: white;
   font-style: italic;
 }
 
 .birthday{
   margin: 0 auto;
+  color: white;
 }
 
 @media screen and (max-width: 430px) {
