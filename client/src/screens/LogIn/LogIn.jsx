@@ -84,15 +84,15 @@ export default function LogIn({ setUser }) {
 						onChange={handleChange}
 					/>
           <button className="log-in-btn">{loading ? <TailSpin
-                height="19px"
-                width="66px"
-                color="red"
-                ariaLabel="tail-spin-loading"
-                radius="0"
-                strokeWidth="4"
-                visible={true} />
-                : "Log In"}
-              </button>
+            height="19px"
+            width="66px"
+            color="red"
+            ariaLabel="tail-spin-loading"
+            radius="0"
+            strokeWidth="4"
+            visible={true} />
+            : "Log In"}
+          </button>
 				</form>
 				<div className="sign-up-div">
 					Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
