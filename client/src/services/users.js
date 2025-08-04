@@ -8,7 +8,7 @@ export const signUp = async (credentials) => {
 		const user = jwtDecode(resp.data.token);
 		return user;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -19,7 +19,7 @@ export const signIn = async (credentials) => {
 		const user = jwtDecode(resp.data.token);
 		return user;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -28,7 +28,7 @@ export const signOut = async () => {
 		localStorage.removeItem("token");
 		return true;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 export const getUsers = async () => {
@@ -36,7 +36,7 @@ export const getUsers = async () => {
 		const responce = await api.get("/users");
 		return responce.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -45,7 +45,7 @@ export const getUser = async (id) => {
 		const response = await api.get(`/users/${id}`);
 		return response.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -54,7 +54,7 @@ export const getUserSuggestions = async (id) => {
 		const response = await api.get(`/suggestions`);
 		return response.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -63,7 +63,7 @@ export const getUserFriends = async (id) => {
 		const response = await api.get(`/friends/${id}`);
 		return response.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -72,7 +72,7 @@ export const getFriend = async (userId, friendId) => {
 		const response = await api.get(`/friends/${userId}/${friendId}`);
 		return response.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -81,7 +81,7 @@ export const editUser = async (id, body) => {
 		const responce = await api.put(`/users/${id}`, body);
 		return responce.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 
@@ -90,7 +90,7 @@ export const updateFriends = async (id, body) => {
 		const responce = await api.put(`/users/friends/${id}`, body);
 		return responce.data;
 	} catch (error) {
-		throw error;
+		 console.error("An error occurred:", error.message);
 	}
 };
 

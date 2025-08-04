@@ -40,10 +40,11 @@ export default function LogIn({ setUser }) {
     try { 
       setLoading(true);
       const payload = await signIn(credentials);
+      if(payload){
       setUser(payload);
       navigate("/home");
       setLoading(false);
-    } catch (error) {
+      }else{
       setLoading(true);
 			setCredentials({
         isError: true,
@@ -52,6 +53,9 @@ export default function LogIn({ setUser }) {
         password: '',
       })
       setLoading(false);
+      }
+    } catch (error) {
+      console.error("An error occurred:", error.message);
 		}
 	};
 

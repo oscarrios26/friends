@@ -24,6 +24,13 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+.error-msg{
+  margin: 0 auto;
+  margin-top: 5px;
+  height: 10px;
+  color: red;
+}
+
 .log-in-form{
   display: flex;
   flex-direction: column;
@@ -62,13 +69,6 @@
   font-style: italic;
 }
 
-.error-msg{
-  margin: 0 auto;
-  margin-top: 5px;
-  height: 10px;
-  color: red;
-}
-
 .forgot-password{
   color: white;
 }
@@ -100,15 +100,15 @@
   margin-top: 40px;
 }
 
-.reset-pass-p{
-  font-size: 25px;
-}
-
 .exit-reset-modal{
   position: relative;
   left: 230px;
   top: -10px;
   cursor: pointer;
+}
+
+.reset-pass-p{
+  font-size: 25px;
 }
 
 .email-text{
