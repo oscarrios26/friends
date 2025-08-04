@@ -5,17 +5,24 @@
   display: flex;
   flex-direction: column;
   width: 600px;
+  background-color:  rgb(122, 120, 120)
 }
 
 .picture-modal-div{
   display: flex;
   flex-direction: column;
-  height: 600px;
+  height: 100%;
+}
+
+.pictures-modal{
+  height: 95%;
+  width: 100%;
+  border-radius: 1px;
 }
 
  .close-pic-btn{
-  color: rgb(0, 0, 0);
-  background-color: white;
+  color: white;
+  background-color:  rgb(122, 120, 120);
   width: 50px;
   align-self: flex-end;
  }

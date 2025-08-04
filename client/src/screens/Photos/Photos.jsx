@@ -57,7 +57,7 @@ export default function Photos({user}) {
         <div className="pic-modal-div">
           <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
           <div className="picture-modal-div">
-            <img src={`${s3Url}/${modalPic}`} className="picture-modal" alt="avatar" />
+            <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />
           </div>
         </div>
       </Modal>

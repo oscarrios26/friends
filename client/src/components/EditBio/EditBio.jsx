@@ -78,16 +78,16 @@ export default function EditBio({mainUserData, setTrigger}) {
               <button className="close-bio-btn" onClick={()=>setModal(!modal)}>X</button>
           </div>
               <form onSubmit={handleSubmit}>
-              <div className="form-div">
-                Bio
-                <select id="gender-select" value={userData.bio && userData.bio.gender} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio, gender: e.target.value } })} >
+              <div className="form-div-bio">
+                <p>Bio</p>
+                <select id="gender-select" className="edit-text" value={userData.bio && userData.bio.gender} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio, gender: e.target.value } })} >
                 <option value="">--Gender--</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-                <select id="relationshipStatus-select" value={userData.bio && userData.bio.relationshipStatus} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,relationshipStatus: e.target.value } })} >
+                <select id="relationshipStatus-select" className="edit-text" value={userData.bio && userData.bio.relationshipStatus} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,relationshipStatus: e.target.value } })} >
                 <option value="">--Relationship Status--</option>
                 <option value="single">Single</option>
                 <option value="In a relationship">In a relationship</option>
@@ -96,13 +96,12 @@ export default function EditBio({mainUserData, setTrigger}) {
                 <option value="separated">Separated</option>
                 <option value="widowed">Widowed</option>
               </select>
-                <input type="text" className="Country" placeholder="Country" value={userData.bio && userData.bio.country} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,country: e.target.value } })} />
-                <input type="text" className="State" placeholder="State" value={userData.bio && userData.bio.state} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,state: e.target.value } })} />
-                <input type="text" className="City" placeholder="City" value={userData.bio && userData.bio.city} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,city: e.target.value } })} />
-                <label for="files" className="profile-title">Profile Picture</label>
-                <input id="files" type="file" accept="image/*" name={userData.bio && userData.bio.key} onChange={handleFileChange}>
+                <input type="text" className="State edit-text" placeholder="State" value={userData.bio && userData.bio.state} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,state: e.target.value } })} />
+                <input type="text" className="City edit-text" placeholder="City" value={userData.bio && userData.bio.city} onChange={(e) => setUserData({ ...userData, bio: { ...userData.bio,city: e.target.value } })} />
+                <label for="files" className="profile-title edit-text">Profile Picture</label>
+                <input id="files" type="file" accept="image/*" className="edit-text" name={userData.bio && userData.bio.key} onChange={handleFileChange}>
                 </input>
-                <button className='bio-btn-submit'>Submit</button>
+                <button className='bio-btn-submit'>Submit</button> 
               </div>
             </form>
           </div>

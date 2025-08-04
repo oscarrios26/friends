@@ -73,7 +73,7 @@ export const verify = async (req, res) => {
 		const payload = jwt.verify(token, TOKEN_KEY);
 		if (payload) {
 			const user = await User.findOne({ email: payload.email }).select(
-				"username email roles password_digest first_name last_name birthday following"
+				"username email roles password_digest first_name last_name birthday following bio"
 			);
 			const payload2 = {
 				id: user._id,
@@ -83,6 +83,7 @@ export const verify = async (req, res) => {
 				email: user.email,
 				roles: user.roles,
 				following: user.following,
+				bio: user.bio,
 				exp: parseInt(exp.getTime() / 1000),
 			};
 			res.status(200).json(payload2);

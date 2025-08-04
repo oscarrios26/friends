@@ -104,12 +104,14 @@ export default function Home({ user }) {
       <div className="home-flex-container">
          <aside className="friend-suggestions-div">
           <span className="suggestion-span">
-
-              <Suggestions user={user.id}/>
+              <div className="suggestion-divv">
+                 <Suggestions user={user.id}/>
+              </div>
+             
 
           </span>
         </aside>
-        <aside className="friend-suggestions-div-phone">
+        {/* <aside className="friend-suggestions-div-phone">
           <div className="postform-component-phone">
           <PostForm
             userId={user.id}
@@ -123,7 +125,7 @@ export default function Home({ user }) {
         <Suggestions user={user.id}/>   
           </div>
           
-        </aside>
+        </aside> */}
         <main className="main-flex-container">
           <div className="home-postform">
             <PostForm

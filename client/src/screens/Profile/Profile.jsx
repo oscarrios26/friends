@@ -16,17 +16,15 @@ Modal.setAppElement("#root");
 
 export default function Profile({ mainUser, setRerender}) {
   
-  const [userData, setUserData] = useState([])
+  const [userData, setUserData] = useState('')
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
-  const [modalComment, setModalComment] = useState(false);
   const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
-  const [addBtn, setAddBtn] = useState(false)
+  const [addBtn, setAddBtn] = useState(true)
   const [modalPost, setModalPost] = useState({})
-  const [comments, setComments] = useState([])
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
   const [modal, setModal] = useState(false);
@@ -196,35 +194,45 @@ export default function Profile({ mainUser, setRerender}) {
             {routerParams.userId === mainUser.id
             ?
             null
+            
             :
             addBtn ?
-            null
+            false
               :
-            <div className="add-btn">
+            <div className="add-btn-div">
             <button onClick={(e)=>handleAddFriend(e)} className="add-friend-btn">Add Friend</button>
+            
             </div>
           }
             <h3 className="about-me">About Me</h3>
-            <p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p>
-            <p>Birthday: <span className="bio-data">{userData.birthday}</span></p>
+            <div className="user-bio-div">
+            {
+              userData ?
+              <><p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p><p>Birthday: <span className="bio-data">{userData.birthday}</span></p></>
+              :
+              ""
+            }
+            
+            
             {
               userData.bio ?
                 <>
                   <p>Gender: <span className="bio-data">{userData.bio.gender}</span></p>
                   <p>Relationship Status: <span className="bio-data">{userData.bio.relationshipStatus}</span></p>
                   <p>From: <span className="bio-data">{userData.bio.city}, {userData.bio.state} {userData.bio.country}</span></p>
-                </>
+                  </>
                 :
                 null
             }
+            </div>
             <div className="suggestions-div-profile-pc">
                 <Suggestions user={mainUser}/> 
             </div>
             
           </div>
-          <div className="suggestions-div-profile">
+          {/* <div className="suggestions-div-profile">
             <Suggestions user={mainUser}/>  
-          </div>
+          </div> */}
         </aside>
         <main className="main-flex-container-profile" >
             {mainUser.id === routerParams.userId
@@ -239,16 +247,16 @@ export default function Profile({ mainUser, setRerender}) {
               />
               </div>
               :
-              null
+              <div className="user-profile-card"></div>
             }
           {   
-            !posts.length ?
+            !posts ?
               <div className="no-post-div">
                 <p className="no-post-p">No Post</p>
               </div>
               :
             posts.map((post) => (
-						<div className="card-profile">
+						<div className="card-home-profile">
                 <div className="user-card">
                   <div className="profile-pic-div">
                   { userData.bio &&
@@ -298,7 +306,7 @@ export default function Profile({ mainUser, setRerender}) {
               </div>
               {
                 <>
-                  <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
+                  <div className="comments-div-no-pic">
                     <hr width="95%" />
                     <div className="comments-sub-div">
                     <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
@@ -328,12 +336,14 @@ export default function Profile({ mainUser, setRerender}) {
       </div>
       <Modal isOpen={openModal} className="modal-container-pc">
         <div className="pic-modal-div-pc">
+          <div className="user-pic-div">
           <div className="close-modal-div-pc">
           <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
           </div>
           <div className="picture-modal-div-pc">
           <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
           </div>    
+          </div>
           <div className="parent-comment-div">
             <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
           <div className="modal-comments">
