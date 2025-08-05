@@ -25,11 +25,10 @@ export default function SignUp({ setUser }) {
 		});
 	};
 
-  const date = new Date();
-  const year = date.getFullYear();
-
 	const onSignUp = async (event) => {
     event.preventDefault();
+    const date = new Date();
+    const year = date.getFullYear();
     const minimumYear = year - 13
     const birthdayYear = credentials.birthday.slice(0, 4)
     try {
@@ -38,9 +37,25 @@ export default function SignUp({ setUser }) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
             setLoading(true);
             const payload = await signUp(credentials);
+            if(payload){
             setUser(payload);
             setLoading(false);
             navigate("/home");
+            }
+            else{
+            setLoading(true);
+            setCredentials({
+              isError: true,
+              errorMsg: "This email address has been taken. Do you already have an account?",
+              first_name: "",
+              last_name: "",
+              birthday: "",
+              email: "",
+              password: "",
+              confirmPassword: "",
+            });
+            setLoading(false);
+            }
           } else {
             setLoading(true);
             setCredentials({
@@ -85,18 +100,7 @@ export default function SignUp({ setUser }) {
         setLoading(false);
       }
     } catch (error) {
-      setLoading(true);
-      setCredentials({
-        isError: true,
-        errorMsg: "This email address has been taken. Do you already have an account?",
-        first_name: "",
-        last_name: "",
-        birthday: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-      });
-      setLoading(false);
+      console.error("An error occurred:", error.message);
     }
     } 
 
@@ -104,7 +108,9 @@ export default function SignUp({ setUser }) {
 		<div className="sign-up-container">
 			<div className="form-container">
         <span className="sign-up-title">Sign up</span>
-        {credentials.isError === true ? <span className="credentials-error">{credentials.errorMsg}</span> : <span className="credential-error"></span>  }
+        <div className="credentials-error">
+          {credentials.isError === true ? <p>{credentials.errorMsg} </p>: "" }
+        </div>
 				<form className="form-sign-up" onSubmit={onSignUp}>
 					<input
 						type="text"
@@ -167,15 +173,15 @@ export default function SignUp({ setUser }) {
 						onChange={handleChange}
           />
           <button className="sign-up-btn">{loading ? <TailSpin
-                height="19px"
-                width="66px"
-                color="red"
-                ariaLabel="tail-spin-loading"
-                radius="0"
-                strokeWidth="4"
-                visible={true} />
-                : "Submit"}
-              </button>
+            height="19px"
+            width="66px"
+            color="red"
+            ariaLabel="tail-spin-loading"
+            radius="0"
+            strokeWidth="4"
+            visible={true} />
+            : "Submit"}
+          </button>
 				</form>
 				<div className="sign-in-div">
 					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
