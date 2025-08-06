@@ -11,6 +11,28 @@
   overflow-x: scroll;
 }
 
+
+.users-div{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+}
+
+.users-pics{
+  border-radius: 0%;
+  width: 133px;
+  padding: 3px;
+  height: 130px;
+}
+
+.suggestion-p{
+  display: flex;
+  justify-content: center;
+  color: grey;
+  margin-bottom: 10px;
+}
+
 .users-div-profile{
   display: flex;
   flex-direction: column;

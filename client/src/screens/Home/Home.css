@@ -1,10 +1,7 @@
-.friend-suggestions-div-phone{
-  display: none;
-}
-
 .home-flex-container{
   display: flex;
   justify-content: space-around;
+  min-height: 100vh;
 }
 
 .friend-suggestions-div{
@@ -12,20 +9,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: white;
   height: 100%;
   margin-top: 100px;
+  margin-right: 20px;
   flex: 1;
-}
-
-.profile-link{
-  font-size: 1.2rem;
-  padding-bottom: 20px;
-  color: black;
-}
-
-.profile-link:hover{
-  cursor: pointer;
 }
 
 .suggestion-span{
@@ -36,74 +23,52 @@
   overflow: hidden;
   width: 418px;
   height: 600px;
+  padding: 15px;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.suggestion-divv{
+.suggestion-div{
   overflow-x: scroll;
   width: 100%;
   margin-top: 30px;
 }
 
-.suggeston-p{
-  display: flex;
-  justify-content: center;
-  color: grey;
-  margin-bottom: 10px;
+.friend-suggestions-div-phone{
+  display: none;
 }
 
-.suggestion-users{
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.users-div{
+.home-card-container{
   display: flex;
   flex-direction: column;
-  align-items: center;
-  color: black;
+  flex: 1; 
+  gap: 10px;
+  margin-bottom: 100px;
+  margin-right: 20px;
 }
 
-.users-pics{
-  border-radius: 0%;
-  width: 133px;
-  padding: 3px;
-  height: 130px;
-}
-
-
-.main-flex-container{
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.post-form-home{
+.home-postform{
   margin-top: 100px;
-  margin-bottom: 30px;
 }
 
 .card-home{
   border: 1px solid rgb(122, 120, 120);
   border-radius: 10px;
   width: 100%;
-  min-height: 200px;
   background-color: #fff;
-  margin-bottom: 20px;
   margin-top: 40px;
   overflow-wrap: break-word;
-}
-
-.profile-pic{
-  width: 50px;
-  height: 50px;
-  border-radius: 60%;
 }
 
 .user-card{
   display: flex;
   margin-left: 20px;
   margin-top: 10px;
+}
+
+.profile-pic{
+  width: 50px;
+  height: 50px;
+  border-radius: 60%;
 }
 
 .flex-username{
@@ -126,14 +91,19 @@
 font-size: 10px;
 }
 
-.rigth-aside{
-  flex: 1;
-}
-
 .msg-div{
 display: flex;
 flex-direction: column;
+}
 
+
+.post-msg-div{
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 0px 15px 10px 20px;
+}
+
+.picture-div{
+  background-color: rgba(121, 119, 119, 0.425);
 }
 
 .image-post{
@@ -144,20 +114,20 @@ flex-direction: column;
   object-fit: contain;
 }
 
-.picture-div{
-  background-color: rgba(121, 119, 119, 0.425);
-}
-
-.post-msg-div{
-  font-family:Arial, Helvetica, sans-serif;
-  padding: 0px 15px 10px 20px;
-}
-
-.comments-div{
+.comments-div-no-pic{
   display: flex;
-  justify-content:space-around;
-  align-items: center;
+  flex-direction: column;
+}
+
+.comments-sub-div{
+  display: flex;
+  justify-content: space-around;
   padding-bottom: 5px;
+}
+
+.comments-link:hover{
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .like-div{
@@ -178,251 +148,14 @@ margin-right: 5px;
 color: red;
 }
 
-.comments-link:hover{
-  text-decoration: underline;
-  cursor: pointer;
+.rigth-aside{
+  flex: 1;
 }
 
-.comments-div-no-pic{
-  display: flex;
-  flex-direction: column;
-}
-
-.comments-sub-div{
-  display: flex;
-  justify-content: space-around;
-  padding-bottom: 5px;
-}
-
-.comments-modal-div{
-  border: 1px solid #101213;
-  background-color: white;
-  border-radius: 12px;
-  width: 500px;
-  height: 500px;
-  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  padding: 20px;
-  transform: translate(-50%, -50%)
-}
-
-.comments-div{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-}
-
-.postInfo{
-  display: flex;
-  width: 100%;
-}
-
-.userPicModal{
-  width: 60px;
-  height: 60px;
-  margin-right: 10px;
-}
-
-.postValue{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow-y: scroll;
-  width: 100%;
-}
-
-.comment-text{
- width: 100%;
- display: flex;
-}
-
-.all-comments-div{
-  width: 100%;
-  height: 50%;
-  overflow-y: scroll;
-}
-
-.comment-textarea{
-  width: 100%;
-  border: none;
-  resize: none;
-}
-
-.comment-textarea:focus, input:focus{
-  outline: 0;
-}
-
-.comment-textarea::placeholder {
-  font-size: 20px;
-}
-
-
-.comment-moment{
-  font-size: x-small;
-}
-
-.comment-btn{
-  margin-right: 15px;
-  padding: 5px 10px;
-  font-size: 20px;
-  border-radius: 10px;
-  border: 1px solid black;
-  cursor: pointer;
-  background-color: blue;
-  color: white;
-}
-
-.exit-modal{
-  display: flex;
-  justify-content: flex-end;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.exit-modal:hover{
-  text-decoration: underline;
-}
-
-.user-pic{
-  width: 50px;
-  height: 50px;
-}
-
-.users-links{
-  text-decoration: none;
-}
-
-.users-links:hover{
-  text-decoration: underline;
-}
-
-.home-profile-p:hover{
-  text-decoration: underline;
-}
-
-.p-friends{
-  font-family:'Times New Roman', Times, serif;
-  color: gray;
-  margin: 0 auto;
-}
-
-.postform-component-phone{
+/* .postform-component-phone{
   display: none;
 }
-
-.home-postform{
-  margin-top: 100px;
-}
-
-
-
-/* @media screen and (max-width: 430px) {
-  .friend-suggestions-div{
-    display: none;
-  }
-  
-   .home-flex-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .main-flex-container{
-    min-width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 60px;
-  }
-
-  .friend-suggestions-div-phone{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 220px;
-    width: 100%;
-  }
-
-  .profile-pic{
-    width: 200px;
-  }
- 
-  .user-card{
-    margin: 0px 0px;
-    padding: 0px 0px;
-  }
-
-  .suggestion-users{
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  overflow-y: scroll;
-  height: 200px;
-}
-
-.suggestion-span{
-  display: flex;
-  flex-direction: row;
-  align-content: flex-start;
-  overflow-x: hidden;
-  width: 100%;
-  max-width: 418px;
-  height: 200px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 0px 0px;
-  overflow-y: hidden;
-}
-
-.suggeston-p{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 30px;
-  margin-bottom: 0px;
-  font-size: 20px;
-  color: grey;
-}
-
-.card-home{
-  border-top: 1px solid rgb(122, 120, 120);
-  border-right: 0px;
-  border-left: 0px;
-  border-radius: 0px;
-}
-
-.users-links{
-  height: 160px;
-}
-
-.postform-component-phone{
-  display: block;
-  margin-top: 15px;
-  width: 90%;
-}
-
-.home-postform{
-  display: none;
-}
-
-.suggestion-users{
-  overflow-y: hidden;
-}
-
-.users-pics{
-  border-radius: 0%;
-  width: 120px;
-  height: 110px;
-}
-
-.suggestions-home-flex{
-  width: 100%;
-  margin-bottom: -30px;
-} 
-}  */
-
+ */
 
 @media screen and(max-width: 1411px) {
 .friend-suggestions-div{

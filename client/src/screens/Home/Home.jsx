@@ -28,7 +28,6 @@ export default function Home({ user }) {
       const fetchPosts = async () => {
       try {
         const myPosts = await getUserPosts(user.id)
-        
         setUserData(user)
         setUserPicture(user.bio && user.bio.key)
 
@@ -104,11 +103,9 @@ export default function Home({ user }) {
       <div className="home-flex-container">
          <aside className="friend-suggestions-div">
           <span className="suggestion-span">
-              <div className="suggestion-divv">
+              <div className="suggestion-div">
                  <Suggestions user={user.id}/>
               </div>
-             
-
           </span>
         </aside>
         {/* <aside className="friend-suggestions-div-phone">
@@ -126,7 +123,7 @@ export default function Home({ user }) {
           </div>
           
         </aside> */}
-        <main className="main-flex-container">
+        <main className="home-card-container">
           <div className="home-postform">
             <PostForm
             userId={user.id}
@@ -145,7 +142,7 @@ export default function Home({ user }) {
             posts.map((post) => (
             <div className="card-home">
                 <div className="user-card">
-                  <div className="profile-pic-div">
+                  <div>
                   {
                     post.key ? 
                     <img

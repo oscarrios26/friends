@@ -26,7 +26,7 @@ export default function Suggestions({user}) {
 
   return (
     <div className="friends-div">
-      <div className="suggeston-p">Friend Suggestions</div>
+      <div className="suggestion-p">Friend Suggestions</div>
       <div className="suggestion-users-profile">
  { 
               userList.map(user => (

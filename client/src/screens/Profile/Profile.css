@@ -1,4 +1,4 @@
-.profile-flex-container{
+/* .profile-flex-container{
   display: flex;
   height: 100vh;
 }
@@ -113,10 +113,10 @@ flex-direction: column;
   display: block;
   width: 100%;
   /* max-height: 400px; */
-  border-radius: 0px;
+  /* border-radius: 0px;
   object-fit: contain;
-}
-
+} */
+/* 
 .picture-div{
   background-color: rgba(121, 119, 119, 0.425);
 }
@@ -482,4 +482,4 @@ height: auto;
 .modal-container-pc{
   display: none;
 }
-}
+}  */

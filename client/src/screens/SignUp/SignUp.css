@@ -17,12 +17,6 @@
   height: 600px;
 }
 
-.form-sign-up{
-  display: flex;
-  flex-direction: column;
-  width: 300px;
-}
-
 .sign-up-title{
   font-size: 3.2rem;
   margin-top: 30px;
@@ -36,12 +30,23 @@
   min-height: 70px;
 }
 
+.form-sign-up{
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+
 .sign-up-text{
   padding: 2px 5px;
   line-height: 20px;
   font-size:1.2rem;
   margin: 10px;
   border: 1.5px solid black;
+}
+
+.birthday{
+  margin: 0 auto;
+  color: white;
 }
 
 .input-date{
@@ -77,11 +82,6 @@ input[type=date]:invalid {
 .log-in-link{
   color: white;
   font-style: italic;
-}
-
-.birthday{
-  margin: 0 auto;
-  color: white;
 }
 
 @media screen and (max-width: 430px) {

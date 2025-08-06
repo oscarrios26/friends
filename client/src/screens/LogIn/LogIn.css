@@ -94,12 +94,6 @@
   transform: translate(-50%, -50%)
 }
 
-.reset-pass-div{
-  display: flex;
-  flex-direction: column;
-  margin-top: 40px;
-}
-
 .exit-reset-modal{
   position: relative;
   left: 230px;
@@ -109,6 +103,12 @@
 
 .reset-pass-p{
   font-size: 25px;
+}
+
+.reset-pass-div{
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
 }
 
 .email-text{
