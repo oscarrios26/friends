@@ -164,8 +164,6 @@ export default function Home({ user }) {
                         <DeleteButton
                         postId={post._id}
                         setTrigger={setTrigger}
-                        image={post.Key}
-                        pictureId={post.pictureId}
                         s3Img={post.s3Img} />
                         <EditButton
                         postId={post._id}
