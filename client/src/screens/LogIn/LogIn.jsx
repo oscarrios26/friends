@@ -1,7 +1,7 @@
 import "./LogIn.css";
 import { useState, useEffect } from "react";
-import { signIn, signOut } from "../../services/users";
 import { Link, useNavigate } from "react-router-dom";
+import { signIn, signOut } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
