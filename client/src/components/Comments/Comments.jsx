@@ -77,7 +77,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
 
   return (
     <div>
-      <Modal isOpen={modal} className="modal-container">
+      <Modal isOpen={modal} className="">
         <form action="POST" onSubmit={handleSubmit}>
           <div className="comments-modal-div">
             <div className="exit"><p onClick={(prev)=> setModal(!prev)}>X</p></div>

@@ -5,6 +5,22 @@
   width: 400px;
 }
 
+.profile-link{
+  font-size: 1.2rem;
+  padding-bottom: 20px;
+  color: black;
+}
+
+.profile-link:hover{
+  cursor: pointer;
+}
+
+.profile-picture{
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
 .share-button{
   font-size: 35px;
   display: flex;
@@ -17,6 +33,7 @@
 .share-button:hover{
   cursor: pointer;
 }
+
 
 .post-form-container{
   border: 1px solid #101213;
@@ -33,6 +50,16 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%)
+}
+
+.exit-create-modal{
+  font-size: 25px;
+  font-family: 'Times New Roman', Times, serif;
+  border: none;
+  background-color: white;
+  cursor: pointer;
+  align-self: flex-end;
+  color: black;
 }
 
 .post-div{
@@ -59,13 +86,30 @@
   resize: none;
 }
 
-.profile-link{
-  font-size: 1.2rem;
-  padding-bottom: 20px;
-  color: black;
+.img-container{
+  width: 250px;
+  height: 290px;
+  margin-bottom: 15px;
 }
 
-.profile-link:hover{
+.preview-image{
+width: 100%;
+height: 270px;
+border-radius: 1px;
+} 
+
+.btn-container{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 95%;
+}
+
+#file-input {
+  display: none;
+}
+
+i.gg-image{
   cursor: pointer;
 }
 
@@ -82,54 +126,8 @@
   opacity: 0.5;
 }
 
-#file-input {
-  display: none;
-}
 
-.btn-container{
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  width: 95%;
-}
-
-.img-container{
-  width: 250px;
-  height: 290px;
-  margin-bottom: 15px;
-}
-
-.preview-image{
-width: 100%;
-height: 270px;
-border-radius: 1px;
-} 
-
-.profile-picture{
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-}
-
-.modalExit{
-  background-color: red;
-}
-
-i.gg-image{
-  cursor: pointer;
-}
-
-.exit-create-modal{
-  font-size: 25px;
-  font-family: 'Times New Roman', Times, serif;
-  border: none;
-  background-color: white;
-  cursor: pointer;
-  align-self: flex-end;
-  color: black;
-}
-
-@media screen and (max-width: 430px) {
+/* @media screen and (max-width: 430px) {
 .post-form-container{
   width: 350px;
   height: 500px;
@@ -193,4 +191,4 @@ i.gg-image{
 .share-button{
     padding: 0px
 }
-}
+} */

@@ -1,7 +1,7 @@
 import "./PostForm.css";
 import { Link } from "react-router-dom";
-import { createPost } from "../../services/posts";
 import { useState, useEffect } from "react";
+import { createPost } from "../../services/posts";
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
 import Modal from "react-modal";
@@ -65,10 +65,10 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	const handleSubmit = async (e) => {
     e.preventDefault();
     setValue(true)
-  const today = new Date();
-	const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-	const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-  const dateTime = date + "-" + time;
+    const today = new Date();
+    const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+    const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+    const dateTime = date + "-" + time;
     const randomStr = randomstring.generate(20);
     try{
       if (s3file && postMsg) {
@@ -141,7 +141,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
 	};
 
 	return (
-    <div className="post-form-wrapper">
+    <div>
         <div className="input-post-container">
           {
             profilePic ?
