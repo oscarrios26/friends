@@ -1,16 +1,3 @@
-.post-comments{
-  display: flex;
-  margin-top: 25px;
-}
-
-.comments-div{
-  display: flex;
-  justify-content:space-around;
-  align-items: center;
-  padding-bottom: 5px;
-}
-
-
 .comments-modal-div{
   border: 1px solid #101213;
   background-color: white;
@@ -23,21 +10,6 @@
   left: 50%;
   padding: 20px;
   transform: translate(-50%, -50%)
-}
-
-.comments-div{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-}
-
-.user-pic{
-  margin-right: 5px;
-}
-
-.moment{
-  font-size: x-small;
 }
 
 .exit{
@@ -54,8 +26,11 @@
   cursor: pointer;
 }
 
-.comment-textarea{
-  font-size: 20px;
+.comments-div{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
 }
 
 .postInfo{
@@ -67,6 +42,10 @@
   width: 60px;
   height: 60px;
   margin-right: 10px;
+}
+
+.comment-moment{
+  font-size: x-small;
 }
 
 .postValue{
@@ -82,13 +61,8 @@
  display: flex;
 }
 
-.all-comments-div{
-  width: 100%;
-  height: 50%;
-  overflow-y: scroll;
-}
-
 .comment-textarea{
+  font-size: 20px;
   width: 100%;
   border: none;
   resize: none;
@@ -102,11 +76,6 @@
   font-size: 20px;
 }
 
-
-.comment-moment{
-  font-size: x-small;
-}
-
 .comment-btn{
   margin-right: 15px;
   padding: 5px 10px;
@@ -118,27 +87,30 @@
   color: white;
 }
 
-.exit-modal{
-  display: flex;
-  justify-content: flex-end;
-  font-size: 1.5rem;
-  cursor: pointer;
+.all-comments-div{
+  width: 100%;
+  height: 50%;
+  overflow-y: scroll;
 }
 
-.exit-modal:hover{
-  text-decoration: underline;
+.post-comments{
+  display: flex;
+  margin-top: 25px;
 }
 
 .user-pic{
+  margin-right: 5px;
   width: 50px;
   height: 50px;
 }
 
-.home-profile-p:hover{
-  text-decoration: underline;
+
+.moment{
+  font-size: x-small;
 }
 
-@media screen and (max-width: 430px) {
+
+/* @media screen and (max-width: 430px) {
   .comments-modal-div{
   width: 350px;
   height: 500px;
@@ -153,4 +125,4 @@
   .all-comments-div{
     margin-top: -50px;
   }
-}
+} */

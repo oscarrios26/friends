@@ -1,8 +1,8 @@
 import "./Comments.css"
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { getComments, createComment } from "../../services/posts";
 import { getUser } from "../../services/users"
-import { Link } from "react-router-dom";
 import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
@@ -77,7 +77,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
 
   return (
     <div>
-      <Modal isOpen={modal} className="">
+      <Modal isOpen={modal}>
         <form action="POST" onSubmit={handleSubmit}>
           <div className="comments-modal-div">
             <div className="exit"><p onClick={(prev)=> setModal(!prev)}>X</p></div>

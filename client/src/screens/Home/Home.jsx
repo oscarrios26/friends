@@ -202,7 +202,7 @@ export default function Home({ user }) {
                   </>}
             </div>
             ))}
-          <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} userId={user.id} postId={modalPost.postId} trigger={trigger}/>
+          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user.id}  trigger={trigger}/>
         </main>
         <aside className="rigth-aside"></aside>
       </div>
