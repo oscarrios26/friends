@@ -27,6 +27,20 @@
   transform: translate(-50%, -50%)
 }
 
+.exit-edit-modal{
+  align-self: flex-end;
+  font-family: 'Times New Roman', Times, serif;
+  margin-right: 10px;
+ font-size: 25px;
+ border: none;
+ background-color: #fff;
+ color: black;
+}
+
+.exit-edit-modal:hover{
+  cursor: pointer;
+}
+
 .edit-post-title{
   font-size: 30px;
   font-weight: 600;
@@ -50,21 +64,8 @@
   cursor: pointer;
 }
 
-.exit-edit-modal{
-  align-self: flex-end;
-  font-family: 'Times New Roman', Times, serif;
-  margin-right: 10px;
- font-size: 25px;
- border: none;
- background-color: #fff;
- color: black;
-}
 
-.exit-edit-modal:hover{
-  cursor: pointer;
-}
-
-@media screen and (max-width: 430px) {
+/* @media screen and (max-width: 430px) {
   .edit-btn{
   background-color: blue;
   font-size: 20px;
@@ -102,4 +103,4 @@
   height: 50px;
 }
 
-}
+} */

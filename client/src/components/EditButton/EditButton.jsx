@@ -6,9 +6,7 @@ Modal.setAppElement("#root");
 
 export default function EditButton({ postId, post, setTrigger }) {
 	const [openModal, setOpenModal] = useState(false);
-  const [newPost, setNewPost] = useState({
-		post_msg: post,
-	});
+  	const [newPost, setNewPost] = useState({post_msg: post});
 
 	const handleChange = (e) => {
 		setNewPost({
@@ -19,13 +17,12 @@ export default function EditButton({ postId, post, setTrigger }) {
 	const handleClick = async () => {
     setOpenModal(!openModal);
     try {
-    const updatedPost = await editPost(postId, newPost);
+    	const updatedPost = await editPost(postId, newPost);
 		setNewPost(updatedPost);
 		setTrigger((prev) => !prev);
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      	console.error("An error occurred:", error.message);
     }
-
 	};
 
 	return (
