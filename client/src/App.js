@@ -34,7 +34,7 @@ function App() {
 				/>
 				<Route
 					path="/search/:name/:userId"
-					element={<SearchUsers mainUser={user} />}
+					element={<SearchUsers user={user} />}
 				/>
 				<Route
 					path="/profile/:userId/friends"

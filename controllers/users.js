@@ -43,7 +43,7 @@ export const signIn = async (req, res) => {
 	try {
 		const { email, password } = req.body;
 		const user = await User.findOne({ email: email }).select(
-			"username email roles password_digest first_name last_name birthday following"
+			"username email roles password_digest first_name last_name birthday following bio"
 		);
 		if (await bcrypt.compare(password, user.password_digest)) {
 			const payload = {
@@ -54,6 +54,7 @@ export const signIn = async (req, res) => {
 				email: user.email,
 				roles: user.roles,
 				following: user.following,
+				bio: user.bio,
 				exp: parseInt(exp.getTime() / 1000),
 			};
 

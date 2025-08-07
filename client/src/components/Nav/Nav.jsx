@@ -1,8 +1,8 @@
-import { NavLink } from "react-router-dom";
 import "./Nav.css";
-import { getUsers } from "../../services/users"
 import { useState, useEffect } from "react"
+import { NavLink } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { getUsers } from "../../services/users"
 import Modal from "react-modal";
 
 const authenticatedOptions = (
@@ -29,7 +29,7 @@ export default function Nav({ user }) {
           const users = await getUsers()
           setUsers(users)
         } catch (error) {
-          throw error
+          console.error("An error occurred:", error.message);
         }
       }
       fetchUsers()
@@ -91,13 +91,14 @@ export default function Nav({ user }) {
     }
   }
   return (
-      <><nav className="nav-container">
+      <>
+      <nav className="nav-container">
       <div className="home-container">
         <NavLink to="/home" className="logo">
           myFriends
         </NavLink>
         <div className="parent-search-div" style={parentSearchDiv}>
-          <input type="text" className="searchbar" value={text} onChange={handleChange} />
+          <input type="text" className="search-bar" value={text} onChange={handleChange} />
           <div className={visibility ? "search-bar-div" : ''}>
             {searchUser && searchUser.map((user) => (
               <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`}>
@@ -138,7 +139,7 @@ export default function Nav({ user }) {
                </Link>}
               </svg>
           </div>
-          <input type="text" className="searchbar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
+          <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
           <div className={visibility ? "search-bar-div" : ''}>
             {searchUser && searchUser.map((user) => (
               <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`}>

@@ -6,7 +6,7 @@ import { editUser } from "../../services/users";
 import { Link } from "react-router-dom";
 import Layout from '../../components/Layout/Layout'
 
-export default function SearchUsers({mainUser}) {
+export default function SearchUsers({user}) {
   const [users, setUsers] = useState([])
   const [usr, setUsr] = useState({})
   const routerParams = useParams();
@@ -14,18 +14,18 @@ export default function SearchUsers({mainUser}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
   
   useEffect(() => {
-    if (mainUser.id) {
+    if (user.id) {
       const fetchUsers = async () => {
         try {
           const users = await getUsers()
-          setUsr(mainUser)
+          setUsr(user)
           let searchResults = users.filter(user => `${user.first_name}${user.last_name}` === routerParams.name)
           let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
           let targetUser = searchResults.splice(userIndex, 1)
           searchResults.unshift(...targetUser)
-          for (let i = 0; i < mainUser.following.length; i++) {
+          for (let i = 0; i < user.following.length; i++) {
             for (let k = 0; k < searchResults.length; k++) {
-              if (mainUser.following[i].userId === searchResults[k]._id) {
+              if (user.following[i].userId === searchResults[k]._id) {
                 searchResults[k].followingStatus = true
               } 
             }
@@ -38,7 +38,7 @@ export default function SearchUsers({mainUser}) {
       }
       fetchUsers()
     }
-  }, [routerParams.name, routerParams.userId, mainUser])
+  }, [routerParams.name, routerParams.userId, user])
 
   const handleClick = async (user, e) => {
     try {
@@ -52,7 +52,7 @@ export default function SearchUsers({mainUser}) {
         ...usr.following
         ],
       }
-      const resp = await editUser(mainUser.id, followedUser)
+      const resp = await editUser(user.id, followedUser)
       if (resp) {
         e.target.innerText = 'Following'
         e.target.disabled = true
@@ -63,7 +63,7 @@ export default function SearchUsers({mainUser}) {
   }
   
   return (
-    <Layout user={mainUser}>
+    <Layout user={user}>
     <div className="parent-search">
     <div className="search-container">
       {users.map(user => (

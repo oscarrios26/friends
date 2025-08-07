@@ -14,7 +14,6 @@ import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 export default function Home({ user }) {
-  const [userData, setUserData] = useState([])
   const [userPicture, setUserPicture] = useState('')
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
@@ -28,7 +27,6 @@ export default function Home({ user }) {
       const fetchPosts = async () => {
       try {
         const myPosts = await getUserPosts(user.id)
-        setUserData(user)
         setUserPicture(user.bio && user.bio.key)
 
         let allPosts = [...myPosts]
