@@ -6,6 +6,7 @@ import Layout from '../../components/Layout/Layout';
 
 export default function Friends({user}) {
   const [friends, setFriends] = useState([])
+  const [trigger, setTrigger] = useState(false)
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
   
@@ -14,8 +15,9 @@ export default function Friends({user}) {
       try {
         const friends = await getUserFriends(routerParams.userId)
           setFriends(friends.following)
+          setTrigger(true)
       } catch (error) {
-        throw error
+        console.error("An error occurred:", error.message);
       }
       
     }
@@ -33,6 +35,7 @@ export default function Friends({user}) {
           </Link>
         <div className='all-friends-div'>
           {
+            trigger ?
             !friends.length ?
           <h1 className='p-friends'>No friends</h1>
           :
@@ -56,7 +59,8 @@ export default function Friends({user}) {
                 
                 </div>
             </Link>
-        ))
+        )):
+        ''
           }
           </div>
       </div>

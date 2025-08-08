@@ -39,11 +39,11 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 500px;
-  height: 550px;
+  width: 400px;
+  min-height: 250px; 
+  height: auto; 
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
   position: absolute;
@@ -53,13 +53,17 @@
 }
 
 .exit-create-modal{
+  display: flex;
+  justify-content: flex-end;
+   border-radius: 12px;
   font-size: 25px;
   font-family: 'Times New Roman', Times, serif;
   border: none;
   background-color: white;
   cursor: pointer;
-  align-self: flex-end;
+  width: 100%;
   color: black;
+  
 }
 
 .post-div{
@@ -68,8 +72,6 @@
   justify-content: center;
   align-items: center;
   width: 95%;
-  height: 150px;
-  margin-bottom: 10px;
 }
 
 .post-title{
@@ -78,9 +80,10 @@
 }
 
 .post-textarea{
-  height: 350px;
   font-size: 20px;
   min-width: 95%;
+  height: 100px;
+  margin-bottom: 10px;
   border: none;
   outline: none;
   resize: none;
@@ -88,13 +91,11 @@
 
 .img-container{
   width: 250px;
-  height: 290px;
   margin-bottom: 15px;
 }
 
 .preview-image{
 width: 100%;
-height: 270px;
 border-radius: 1px;
 } 
 
@@ -103,6 +104,7 @@ border-radius: 1px;
   justify-content: space-around;
   align-items: center;
   width: 95%;
+  margin-bottom: 10px;
 }
 
 #file-input {

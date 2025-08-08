@@ -157,7 +157,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
           className="share-button"
           onClick={hadleClick} >Share...</button>
       </div>
-      <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
+      <Modal isOpen={openModal} className="modal-containerrr" autoFocus={false}>
         <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
                 <button className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</button>

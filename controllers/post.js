@@ -26,7 +26,7 @@ export const getPost = async (req, res) => {
 export const getPhotos = async (req, res) => {
 	try {
 		const posts = await Post.find({ userId: `${req.params.id}` }).select(
-			"s3Img date post_msg"
+			's3Img -_id'
 		);
 		res.status(200).json(posts);
 	} catch (error) {

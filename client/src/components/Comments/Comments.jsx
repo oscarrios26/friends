@@ -77,7 +77,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
 
   return (
     <div>
-      <Modal isOpen={modal}>
+      <Modal isOpen={modal} className="modal-comment">
         <form action="POST" onSubmit={handleSubmit}>
           <div className="comments-modal-div">
             <div className="exit"><p onClick={(prev)=> setModal(!prev)}>X</p></div>
@@ -102,16 +102,16 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                   <div className="all-comments-div">
                     <hr width="95%" />
                     {allComments  &&
-                      allComments.map((e) => (
+                      allComments.map((comment) => (
                         <>
                           <div className="post-comments">
-                            <img className="user-pic" src={`${s3Url}/${e.profilePic}`} alt="avatar" />
-                            <Link to={`/profile/${e.id}`} className="username">
-                            <p>{e.first_name} {e.last_name}</p>
+                            <img className="user-pic" src={`${s3Url}/${comment.profilePic}`} alt="avatar" />
+                            <Link to={`/profile/${comment.userId}`} className="username">
+                            <p>{comment.first_name} {comment.last_name}</p>
                             </Link>
-                          <p className="moment">{moment(e.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                          <p className="moment">{moment(comment.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                         </div>
-                          <p>{e.comment}</p>
+                          <p>{comment.comment}</p>
                         </>
                       ))
                     }

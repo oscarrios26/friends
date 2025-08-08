@@ -30,7 +30,7 @@ function App() {
 				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
 				<Route
 					path="/profile/:userId"
-					element={<Profile mainUser={user} setRerender={setRerender} />}
+					element={<Profile user={user} setRerender={setRerender} />}
 				/>
 				<Route
 					path="/search/:name/:userId"

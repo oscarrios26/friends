@@ -8,40 +8,40 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Layout from "../../components/Layout/Layout";
 import EditBio from "../../components/EditBio/EditBio";
-import Modal from "react-modal";
 import moment from "moment";
 import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions";
+import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Profile({ mainUser, setRerender}) {
+export default function Profile({ user, setRerender}) {
   
   const [userData, setUserData] = useState('')
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
-  const [text, setText] = useState('')
   const [postComments, setPostComments] = useState([])
   const [addBtn, setAddBtn] = useState(true)
   const [modalPost, setModalPost] = useState({})
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
   const [modal, setModal] = useState(false);
+  const [render, setRender] = useState(false);
  
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
-    if (mainUser.id) {
+    if (user.id) {
       const fetchPosts = async () => {
         try {
         const user = await getUser(routerParams.userId)
         setUserData(user)
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
- 
-        const following = await getFriend(mainUser.id, routerParams.userId)
+        setRender(true)
+        const following = await getFriend(user.id, routerParams.userId)
         if(following){
           setAddBtn(true)
         }else{
@@ -54,14 +54,13 @@ export default function Profile({ mainUser, setRerender}) {
     } 
       fetchPosts();
     }
-  }, [routerParams.userId, trigger, mainUser.id, mainUser.following]);
+  }, [routerParams.userId, trigger, user.id, user.following]);
 
 
   const handleClick = async (pic, msg, postId) => {
     setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
-    setText(msg)
     try {
       const comments = await getComments(postId)
         const commentArray = []
@@ -78,8 +77,8 @@ export default function Profile({ mainUser, setRerender}) {
 
     const handleLikes = async (post) => {
         try {
-          if (!post.likes.includes(mainUser.id)) {
-            const likes = [...post.likes, mainUser.id]
+          if (!post.likes.includes(user.id)) {
+            const likes = [...post.likes, user.id]
             await editLikes(post._id, likes)
             setTrigger(!trigger)
           }
@@ -96,10 +95,10 @@ export default function Profile({ mainUser, setRerender}) {
           profile_pic: userData.bio && userData.bio.key,
           userId: userData._id
         },
-        ...mainUser.following
+        ...user.following
         ]
         
-        const resp = await updateFriends(mainUser.id, following)
+        const resp = await updateFriends(user.id, following)
       if (resp) {
         setAddBtn(true)
         e.target.disabled = true
@@ -142,10 +141,10 @@ export default function Profile({ mainUser, setRerender}) {
     const dateTime = date + "-" + time;
       try {
         const comment = {
-          userId: mainUser.id,
+          userId: user.id,
           postId: postId,
-          first_name: mainUser.first_name,
-          last_name: mainUser.last_name,
+          first_name: user.first_name,
+          last_name: user.last_name,
           comment: commentText,
           date: dateTime
         }
@@ -165,13 +164,13 @@ export default function Profile({ mainUser, setRerender}) {
   }
 
 	return (
-		<Layout user={mainUser}>
+		<Layout user={user}>
       <div className="profile-flex-container">
         <aside className="profile-aside">
           <div className="profile-span">
             <div className="edit-profile-btn">
               {
-                routerParams.userId === mainUser.id 
+                routerParams.userId === user.id 
                   ?
                   <>
                     <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>
@@ -191,7 +190,7 @@ export default function Profile({ mainUser, setRerender}) {
                   </Link></>
               }
             </div>
-            {routerParams.userId === mainUser.id
+            {routerParams.userId === user.id
             ?
             null
             
@@ -226,23 +225,23 @@ export default function Profile({ mainUser, setRerender}) {
             }
             </div>
             <div className="suggestions-div-profile-pc">
-                <Suggestions user={mainUser}/> 
+                <Suggestions user={user}/> 
             </div>
             
           </div>
           {/* <div className="suggestions-div-profile">
-            <Suggestions user={mainUser}/>  
+            <Suggestions user={user}/>  
           </div> */}
         </aside>
         <main className="main-flex-container-profile" >
-            {mainUser.id === routerParams.userId
+            {user.id === routerParams.userId
               ?
             <div className="post-form-div-profile">
           <PostForm
 							userId={routerParams.userId}
               setTrigger={setTrigger}
-              firstName={mainUser.first_name}
-              lastName={mainUser.last_name}
+              firstName={user.first_name}
+              lastName={user.last_name}
               profilePic = {userData.bio && userData.bio.key ? userData.bio.key : null}  
               />
               </div>
@@ -250,15 +249,16 @@ export default function Profile({ mainUser, setRerender}) {
               <div className="user-profile-card"></div>
             }
           {   
-            !posts ?
-              <div className="no-post-div">
+            render ?
+            !posts.length ?
+              // <div className="no-post-div">
                 <p className="no-post-p">No Post</p>
-              </div>
+              // </div>
               :
             posts.map((post) => (
 						<div className="card-home-profile">
                 <div className="user-card">
-                  <div className="profile-pic-div">
+                  <div>
                   { userData.bio &&
                 userData.bio.key ?
                   <img
@@ -277,7 +277,7 @@ export default function Profile({ mainUser, setRerender}) {
 									<p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
 								</div>
                   {
-                    routerParams.userId === mainUser.id
+                    routerParams.userId === user.id
                     ?
                   <>
                     <DeleteButton
@@ -306,7 +306,7 @@ export default function Profile({ mainUser, setRerender}) {
               </div>
               {
                 <>
-                  <div className="comments-div-no-pic">
+                  <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
                     <div className="comments-sub-div">
                     <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
@@ -319,9 +319,9 @@ export default function Profile({ mainUser, setRerender}) {
                   </div>
                 </div></>}
 						</div>
-					))}
+					)):null}
         </main>
-        <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} userId={mainUser.id} postId={modalPost.postId} trigger={trigger}/>
+        <Comments modal={modal} modalPost={modalPost} userData={userData} setTrigger={setTrigger} setModal={setModal} userId={user.id} postId={modalPost.postId} trigger={trigger}/>
         <aside className="profile-aside-pics">
           
 					<span className="profile-span-pics">
@@ -344,20 +344,22 @@ export default function Profile({ mainUser, setRerender}) {
           <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
           </div>    
           </div>
-          <div className="parent-comment-div">
-            <div className="picture-comment-div"><p className="picture-comment">{text}</p>  </div>     
+          <div className="parent-comment-div">  
           <div className="modal-comments">
               {postComments.map((post) => (
                 <>
                   <div className="picture-comment-container">
                     <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
-                  <Link to={`/profile/${post.id}`} className="profile-link-pic" onClick={(prev)=>setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
+                  <Link to={`/profile/${post.userId}`} className="profile-link-pic" onClick={(prev)=>setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
                   <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
-                </div><div>
+                </div>
+                  <div>
                     <p className="post-comment-pic">{post.comment}</p>
                   </div>
                 </>  
               ))}
+            </div>
+            
             </div>
             <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
@@ -365,7 +367,6 @@ export default function Profile({ mainUser, setRerender}) {
               <button className="comment-btn-pc">Submit</button>
           </div>
           </form>
-            </div>
           </div>
       </Modal>
 		</Layout>

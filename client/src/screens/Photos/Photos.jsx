@@ -10,6 +10,7 @@ export default function Photos({user}) {
   const [posts, setPosts] = useState([])
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
+  const [render, setRerender] = useState(false);
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -18,7 +19,9 @@ export default function Photos({user}) {
     const fetchPosts = async () => {
         try {
         const postResp = await getPhotos(routerParams.userId);  
+        console.log(postResp)
         setPosts(postResp.reverse())
+        setRerender(true)
         } catch (error) {
           console.error("An error occurred:", error.message);
         }
@@ -43,17 +46,22 @@ export default function Photos({user}) {
         </Link>
 
       <div className='all-friends-div'>
-        {!posts.length ?
-          <h1 className='p-friends'>No photos</h1>
-          :
+        {
+        render ?
+        
+        posts[0]&& posts[0].s3Img &&
+        posts[0].s3Img ?
           posts.map((post) => (
             post.s3Img &&
             <img src={`${s3Url}/${post.s3Img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
-          ))}
-        </div>
-        
+          ))
+          :
+          <h1 className='p-friends'>No photos</h1>
+          :
+          null}
+          </div>
       </div>
-      <Modal isOpen={openModal} className="modal-container">
+      <Modal isOpen={openModal} className="modal-container-pictures">
         <div className="pic-modal-div">
           <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
           <div className="picture-modal-div">

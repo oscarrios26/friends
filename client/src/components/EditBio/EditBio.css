@@ -4,9 +4,46 @@
   border: none;
 }
 
+.close-modal-div{
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  position: absolute;
+  top: 0px;
+}
+
+.bio-modal-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
+  width: 300px;
+  height: 400px;
+}
+
+#files{
+  font-size: 10px;
+}
+
+.profile-title{
+  font-size: 15px;
+}
+
 .bio-btn-submit{
   background-color: blue;
   color: white;
+  width: 120px;
+  margin: 0 auto;
+}
+
+.bio-btn-submit:hover{
+  cursor: pointer;
 }
 
 .fa-edit{

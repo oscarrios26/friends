@@ -5,7 +5,6 @@
   display: flex;
   flex-direction: column;
   width: 600px;
-  background-color:  rgb(122, 120, 120)
 }
 
 .picture-modal-div{
@@ -15,14 +14,13 @@
 }
 
 .pictures-modal{
-  height: 95%;
+  height: 600px;
   width: 100%;
   border-radius: 1px;
 }
 
  .close-pic-btn{
-  color: white;
-  background-color:  rgb(122, 120, 120);
+  color: black;
   width: 50px;
   align-self: flex-end;
  }
@@ -122,10 +120,6 @@
  .submit-comment{
   color: white;
   background-color: blue;
- }
-
- .comment-text-div{
-  margin-top: 35px;
  }
 
  .comment-modal-div{

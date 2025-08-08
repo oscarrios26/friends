@@ -1,9 +1,9 @@
 import "./SearchUsers.css"
-import { getUsers } from "../../services/users"
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { editUser } from "../../services/users";
-import { Link } from "react-router-dom";
+import { getUsers } from "../../services/users"
 import Layout from '../../components/Layout/Layout'
 
 export default function SearchUsers({user}) {
