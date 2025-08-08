@@ -34,7 +34,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
       }
     fetchPosts();
     }
-  },[trigger])
+  },[trigger, modalPost.userId, modalPost.postId])
 
   const handleChange = (e) => {
     setCommentText(e.target.value)
