@@ -252,7 +252,7 @@ export default function Profile({ user, setRerender}) {
             render ?
             !posts.length ?
               // <div className="no-post-div">
-                <p className="no-post-p">No Post</p>
+                <p className="user-feed">No Post</p>
               // </div>
               :
             posts.map((post) => (

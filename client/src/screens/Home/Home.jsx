@@ -135,7 +135,7 @@ export default function Home({ user }) {
           {   
             user.following && !user.following.length
               ?
-              <h4> No followers to show. Please add.</h4>
+              <p className="user-feed"> No followers to show. Please add.</p>
           :
             posts.map((post) => (
             <div className="card-home">

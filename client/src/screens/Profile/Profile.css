@@ -300,7 +300,7 @@ text-decoration: underline;
   cursor: pointer;
 }
 
-.no-post-p{
+.user-feed{
   font-family:'Times New Roman', Times, serif;
   color: gray;
   margin: 0 auto;
@@ -374,7 +374,7 @@ height: auto;
   justify-content: center;
 }
 
-.no-post-p{
+.user-feed{
   /* font-size: 30px;
   font-family: 'Times New Roman', Times, serif;
   color: grey; */
