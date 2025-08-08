@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { getPhotos } from "../../services/posts";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
-import moment from "moment";
 
 export default function Photos({user}) {
   const [posts, setPosts] = useState([])

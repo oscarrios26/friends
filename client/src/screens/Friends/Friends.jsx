@@ -1,7 +1,7 @@
 import './Friends.css'
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getUserFriends, getUsers } from "../../services/users";
+import { getUserFriends } from "../../services/users";
 import Layout from '../../components/Layout/Layout';
 
 export default function Friends({user}) {

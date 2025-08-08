@@ -57,7 +57,7 @@ export default function Home({ user }) {
       }
     fetchPosts();
     }
-  }, [user.id, trigger, user.first_name, user.last_name]);
+  }, [user.id, trigger, user.first_name, user.last_name, user.bio, user.following]);
 
   
   
