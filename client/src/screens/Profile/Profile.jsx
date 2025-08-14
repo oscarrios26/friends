@@ -22,13 +22,13 @@ export default function Profile({ user, setRerender}) {
   const [openModal, setOpenModal] = useState(false);
   const [modalPic, setModalPic] = useState('');
   const [postComments, setPostComments] = useState([])
-  const [addBtn, setAddBtn] = useState(true)
+  const [addBtn, setAddBtn] = useState(false)
   const [modalPost, setModalPost] = useState({})
   const [commentText, setCommentText] = useState('')
   const [postId, setPostId] = useState('')
   const [modal, setModal] = useState(false);
   const [render, setRender] = useState(false);
- 
+
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -36,28 +36,28 @@ export default function Profile({ user, setRerender}) {
     if (user.id) {
       const fetchPosts = async () => {
         try {
-        const user = await getUser(routerParams.userId)
-        setUserData(user)
+        const profileUser = await getUser(routerParams.userId)
+        setUserData(profileUser)
         const postResp = await getPosts(routerParams.userId);  
         setPosts(postResp.reverse())
         setRender(true)
         const following = await getFriend(user.id, routerParams.userId)
-        if(following){
+
+        if(!following){
           setAddBtn(true)
         }else{
           setAddBtn(false)
         }
-      
         } catch (error) {
           console.error("An error occurred:", error.message);
         }
-    } 
+      }
       fetchPosts();
     }
-  }, [routerParams.userId, trigger, user.id, user.following]);
+  }, [routerParams.userId, trigger, user.id]);
 
 
-  const handleClick = async (pic, msg, postId) => {
+  const handleClick = async (pic, postId) => {
     setPostId(postId)
     setOpenModal(!openModal)
     setModalPic(pic)
@@ -190,19 +190,17 @@ export default function Profile({ user, setRerender}) {
                   </Link></>
               }
             </div>
-            {routerParams.userId === user.id
-            ?
-            null
-            
-            :
+   
+          {
+          routerParams.userId === user.id ?
+          '':
             addBtn ?
-            false
-              :
-            <div className="add-btn-div">
+             <div className="add-btn-div">
             <button onClick={(e)=>handleAddFriend(e)} className="add-friend-btn">Add Friend</button>
-            
             </div>
+       : ''
           }
+    
             <h3 className="about-me">About Me</h3>
             <div className="user-bio-div">
             {
