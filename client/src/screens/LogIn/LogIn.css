@@ -121,35 +121,40 @@
   width: 60px;
   margin: 0 auto;
 }
-/* 
-@media screen and (max-width: 430px) {
-  .log-in-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  height: 100dvh;
+
+.password-log-in{
+  position: relative;
+  right: -250px;
+  top: -70%;
+  cursor:pointer
 }
 
-.log-in-btn{
-  padding: 5px;
-  margin: 0 auto;
-  margin-top: 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  background-color: rgb(33, 33, 239);
-  color: white;
-  font-size: 1rem;
+@media (max-width: 430px) {
+
+.log-in-container{
+  min-height: 100dvh;
 }
 
-.flex-form-container{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: none;
-}
 .log-in-form{
   margin-top: 10px;
 }
-} */
 
+.flex-form-container{
+  padding: 0px;
+  margin: 0px;
+  background-color: transparent;
+  border: none;
+}
+
+ body {
+	overflow-y: hidden;
+}
+
+.password-log-in{
+  position: relative;
+  right: -250px;
+  top: -80%;
+  cursor:pointer;
+  font-size: 20px;
+}
+}

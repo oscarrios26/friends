@@ -3,10 +3,12 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signUp } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 export default function SignUp({ setUser }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 	const [credentials, setCredentials] = useState({
 		first_name: "",
 		last_name: "",
@@ -24,6 +26,11 @@ export default function SignUp({ setUser }) {
 			[e.target.name]: e.target.value,
 		});
 	};
+
+   const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
 
 	const onSignUp = async (event) => {
     event.preventDefault();
@@ -140,19 +147,29 @@ export default function SignUp({ setUser }) {
             size="30"
 						onChange={handleChange}
           />
+
+          <div className="password-div">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Password"
+              className="sign-up-text"
+              value={credentials.password}
+              name="password"
+              required
+              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+              title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+              onChange={handleChange}
+					  />
+
+          <span className="password-span"
+            onClick={togglePasswordVisibility}
+          >
+        {showPassword ? <FaEyeSlash /> : <FaEye />}
+      </span>
+          </div>
+          
           <input
-						type="text"
-						placeholder="Password"
-						className="sign-up-text"
-						value={credentials.password}
-            name="password"
-            required
-            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-            title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
-						onChange={handleChange}
-					/>
-          <input
-						type="text"
+						 type={showPassword ? 'text' : 'password'}
 						placeholder="Confirm Password"
 						className="sign-up-text"
 						value={credentials.confirmPassword}
@@ -162,10 +179,10 @@ export default function SignUp({ setUser }) {
             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
 						onChange={handleChange}
 					/>
-          <span className="birthday">Birthday:</span>
 					<input
             type="date"
-            placeholder="Date"
+            placeholder="Birthday"
+            onfocus="(this.type='date')"
 						className="input-date"
 						value={credentials.birthday}
             name="birthday"

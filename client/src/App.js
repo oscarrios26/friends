@@ -23,7 +23,7 @@ function App() {
 	}, [rerender]);
 
 	return (
-		<div>
+		<div className="app">
 			<Routes>
 				<Route path="/" element={<LogIn setUser={setUser} />} />
 				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />

@@ -44,11 +44,6 @@
   border: 1.5px solid black;
 }
 
-.birthday{
-  margin: 0 auto;
-  color: white;
-}
-
 .input-date{
   padding: 2px 5px;
   line-height: 20px;
@@ -64,7 +59,6 @@ input[type=date]:invalid {
   display: flex;
   justify-content: center;
   width: 120px;
-  padding: 3px;
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
@@ -84,33 +78,86 @@ input[type=date]:invalid {
   font-style: italic;
 }
 
-@media screen and (max-width: 430px) {
+.password-div > input{
+  width: 267px;
+}
+
+.password-div{
+  padding-bottom: -20px;
+  height: 47px;
+}
+
+.password-span{
+  position: relative;
+  right: -250px;
+  top: -65%;
+  cursor:pointer
+}
+
+@media (max-width: 430px) {
   .sign-up-container{
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100vw;
-  height: 100dvh;
-}
+  min-height: 100dvh;
+}                               
 
 .form-container{
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #fff;
- box-shadow:none;
+  background-color: transparent;
+  box-shadow:none;
+  border: none;
 }
-
 
 .sign-up-btn{
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
-  background-color: rgb(33, 33, 239);
-  color: white;
+  background-color: white;
+  color: black;
   font-size:1rem;
   cursor: pointer;
-  padding: 5px;
+}
+
+.sign-in-div{
+  margin-top: 0px;
+  color: white;
+  margin-top: 15px;
+}
+
+.sign-up-title{
+  margin-top: 0px;
+}
+
+.credentials-error{
+  min-height: 50px;
+}
+
+input[type=date] {
+  text-align: right;
+}
+
+input[type="date"]:before {
+  color: rgba(128, 128, 128, 0.739);
+  content: attr(placeholder) !important;
+}
+
+.input-date{
+  padding: 2px 5px;
+  font-size:1.1rem;
+  margin: 10px;
+  border: 1.5px solid black;
+  width: 260px;
+}
+
+.password-span{
+  position: relative;
+  right:-250px;
+  top: -37px;
+  font-size: 25px;
 }
 }
 

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signIn, signOut } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -10,6 +11,7 @@ export default function LogIn({ setUser }) {
   const navigate = useNavigate();
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [credentials, setCredentials] = useState({
     email: '',
     password: '',
@@ -34,6 +36,11 @@ export default function LogIn({ setUser }) {
       [event.target.name]: event.target.value,
     })
   }
+
+    const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
   
 	const onSignIn = async (event) => {
 		event.preventDefault();
@@ -74,8 +81,9 @@ export default function LogIn({ setUser }) {
             required
 						onChange={handleChange}
 					/>
+          <div className="password-div">
 					<input
-						type="text"
+						type={showPassword ? 'text' : 'password'}
 						placeholder="Password"
 						className="sign-in-text"
 						value={credentials.password}
@@ -83,6 +91,13 @@ export default function LogIn({ setUser }) {
             required
 						onChange={handleChange}
 					/>
+
+          <span className="password-log-in"
+            onClick={togglePasswordVisibility}
+          >
+        {showPassword ? <FaEyeSlash /> : <FaEye />}
+      </span>
+      </div>
           <button className="log-in-btn">{loading ? <TailSpin
             height="19px"
             width="66px"
