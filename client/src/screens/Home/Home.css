@@ -152,6 +152,7 @@ color: red;
 }
 
 .rigth-aside{
+  min-width: 400px;
   flex: 1;
 }
 
@@ -160,11 +161,9 @@ color: red;
 }
  */
 
-@media screen and(max-width: 1411px) {
-.friend-suggestions-div{
-    margin-right: 80px;
-}
+@media (max-width: 430px) {
 .home-flex-container{
+  flex-direction: column;
 border: blue;
 }
 
