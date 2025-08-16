@@ -162,8 +162,12 @@ color: red;
   flex-direction: column;
 }
 
+.friend-suggestions-div{
+  margin-top: 10px;
+}
+
 .suggestion-span{
-  height: 250px;
+  height: 225px;
 }
 
 .home-postform{
@@ -174,5 +178,9 @@ color: red;
   margin-top: 10px;
 }
 
+.user-feed{
+  text-align: center;
+  font-size: 15px;
+}
 
 }
