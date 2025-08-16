@@ -374,13 +374,10 @@ height: auto;
 }
 
 .user-feed{
-  /* font-size: 30px;
-  font-family: 'Times New Roman', Times, serif;
-  color: grey; */
-    font-family:'Times New Roman', Times, serif;
+  font-family:'Times New Roman', Times, serif;
   color: gray;
   margin: 0 auto;
-  font-size: 40px;
+  font-size: 25px;
 }
 
 .card-profile{

@@ -163,17 +163,20 @@ color: red;
 }
 
 .friend-suggestions-div{
+  justify-content: start;
   margin-top: 0px;
+  margin-right: 0px;
+  flex: 0;
 }
 
 .suggestion-span{
   height: 225px;
   padding: 0px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 0px;
+  box-shadow: rgba(0, 0, 0, 0.24) 2px 2px 2px;
 }
 
 .home-postform{
-  margin-top:20px;
+  margin-top:10px;
 }
 
 .card-home{
@@ -182,7 +185,13 @@ color: red;
 
 .user-feed{
   text-align: center;
-  font-size: 10px;
+  font-size: 5px;
+}
+
+.suggestion-div{
+  overflow-x: scroll;
+  width: 100%;
+  margin-top: 10px;
 }
 
 }
