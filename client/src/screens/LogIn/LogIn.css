@@ -146,10 +146,6 @@
   border: none;
 }
 
- body {
-	overflow-y: hidden;
-}
-
 .password-log-in{
   position: relative;
   right: -250px;

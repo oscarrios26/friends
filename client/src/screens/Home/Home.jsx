@@ -106,21 +106,6 @@ export default function Home({ user }) {
               </div>
           </span>
         </aside>
-        {/* <aside className="friend-suggestions-div-phone">
-          <div className="postform-component-phone">
-          <PostForm
-            userId={user.id}
-            firstName={user.first_name}
-            lastName={user.last_name}
-            setTrigger={setTrigger}
-            profilePic={userPicture}
-          />
-          </div>
-          <div className="suggestions-home-flex">
-        <Suggestions user={user.id}/>   
-          </div>
-          
-        </aside> */}
         <main className="home-card-container">
           <div className="home-postform">
             <PostForm

@@ -156,15 +156,23 @@ color: red;
   flex: 1;
 }
 
-/* .postform-component-phone{
-  display: none;
-}
- */
 
 @media (max-width: 430px) {
 .home-flex-container{
   flex-direction: column;
-border: blue;
 }
+
+.suggestion-span{
+  height: 250px;
+}
+
+.home-postform{
+  margin-top: 30px;
+}
+
+.card-home{
+  margin-top: 10px;
+}
+
 
 }
