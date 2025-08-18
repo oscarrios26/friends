@@ -313,15 +313,6 @@ text-decoration: underline;
 
 
 
-
-/* 
-.suggestions-div-profile{
-  display: none;
-} */
-
-
-
-
 @media screen and (max-width: 430px) {
   .profile-flex-container{
   display: flex;
@@ -331,13 +322,12 @@ text-decoration: underline;
 .profile-aside{
   display: flex;
   flex-direction: column;
-  order: 1;
   width: 100%;
+  max-height: 200px;
 }
 
 .profile-span{
-height: auto;
-  padding: 15px;
+  max-height: 300px;
   border: none;
   box-shadow: none;
   margin-top: -120px;
@@ -378,6 +368,7 @@ height: auto;
   color: gray;
   margin: 0 auto;
   font-size: 25px;
+  margin-top: 0px;
 }
 
 .card-profile{
@@ -413,4 +404,10 @@ height: auto;
 .modal-container-pc{
   display: none;
 }
+
+.card-home-profile{
+  margin-top: 0px;
+  margin-bottom: 20px;
+}
+
 } 

@@ -171,6 +171,7 @@ color: red;
 
 .suggestion-span{
   height: 225px;
+  width: 100%;
   padding: 0px;
   box-shadow: rgba(0, 0, 0, 0.24) 2px 2px 2px;
 }
@@ -183,9 +184,12 @@ color: red;
   margin-top: 10px;
 }
 
-.user-feed{
+.user-followers{
+  font-family:'Times New Roman', Times, serif;
+  color: gray;
   text-align: center;
-  font-size: 5px;
+  font-size: 25px;
+  margin-top: 100px;
 }
 
 .suggestion-div{
