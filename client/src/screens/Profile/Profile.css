@@ -20,10 +20,7 @@
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.edit-profile-btn{
-  display: flex;
-  justify-content: flex-end;
-}
+
 
 .edit-profile-btn{
   display: flex;
@@ -324,13 +321,16 @@ text-decoration: underline;
   flex-direction: column;
   width: 100%;
   max-height: 200px;
+  margin-bottom: 30px;
 }
 
 .profile-span{
   max-height: 300px;
+  width: 100vw;
   border: none;
   box-shadow: none;
   margin-top: -120px;
+  padding: 0px;
 }
 
 .profile-aside-pics{
@@ -348,7 +348,7 @@ text-decoration: underline;
 .edit-profile-btn{
   display: flex;
   justify-content:space-around;
-  align-items: baseline;
+  margin-top: 20px;
 }
 
 .photos-p{
