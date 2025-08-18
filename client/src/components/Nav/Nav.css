@@ -88,6 +88,7 @@ font-size: 1.2rem;
   overflow: hidden;
   background: linear-gradient(180deg,rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
   width: 100vw;
+  height: 55px;
 }
 
 .topnav #myLinks {
@@ -111,7 +112,7 @@ font-size: 1.2rem;
   position: absolute;
   right: 0;
   top: 0;
-  height:50px;
+  height:55px;
 }
 
 .fa-bars{

@@ -20,8 +20,6 @@
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-
-
 .edit-profile-btn{
   display: flex;
   justify-content: space-between;
@@ -117,7 +115,6 @@ font-size: 10px;
 .msg-div{
 display: flex;
 flex-direction: column;
-
 }
 
 .post-msg-div{
@@ -343,6 +340,7 @@ text-decoration: underline;
   padding: 0px;
   margin: 0px;
   min-width: 100%;
+  margin-bottom: 100px;
 }
 
 .edit-profile-btn{
@@ -408,6 +406,10 @@ text-decoration: underline;
 .card-home-profile{
   margin-top: 0px;
   margin-bottom: 20px;
+}
+
+.user-bio-div{
+  padding-left: 10px;
 }
 
 } 
