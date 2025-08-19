@@ -164,7 +164,7 @@ color: red;
 
 .friend-suggestions-div{
   justify-content: start;
-  margin-top: 0px;
+  margin-top: 10px;
   margin-right: 0px;
   flex: 0;
 }

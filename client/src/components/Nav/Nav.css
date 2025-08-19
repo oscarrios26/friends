@@ -85,7 +85,6 @@ font-size: 1.2rem;
 
 .topnav {
   display: block;
-  overflow: hidden;
   background: linear-gradient(180deg,rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
   width: 100vw;
   height: 55px;
@@ -94,6 +93,8 @@ font-size: 1.2rem;
 .topnav #myLinks {
   display: none;
   background: linear-gradient(180deg,rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  margin: 0px;
+  margin-top: -15px;
 }
 
 .topnav a {
