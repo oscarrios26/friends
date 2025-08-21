@@ -39,9 +39,8 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 400px;
+  width: 90vw;
   min-height: 250px; 
-  height: auto; 
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,7 +62,6 @@
   cursor: pointer;
   width: 100%;
   color: black;
-  
 }
 
 .post-div{

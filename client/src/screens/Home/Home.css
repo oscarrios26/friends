@@ -53,7 +53,6 @@
 .card-home{
   border: 1px solid rgb(122, 120, 120);
   border-radius: 10px;
-  width: 100%;
   background-color: #fff;
   margin-top: 40px;
   overflow-wrap: break-word;
@@ -170,6 +169,7 @@ color: red;
   justify-content: start;
   margin-top: 10px;
   margin-right: 0px;
+  margin-left: 0px;
   flex: 0;
 }
 

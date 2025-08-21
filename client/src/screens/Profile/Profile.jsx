@@ -28,6 +28,7 @@ export default function Profile({ user, setRerender}) {
   const [postId, setPostId] = useState('')
   const [modal, setModal] = useState(false);
   const [render, setRender] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -48,6 +49,7 @@ export default function Profile({ user, setRerender}) {
         }else{
           setAddBtn(false)
         }
+        setLoading(false)
         } catch (error) {
           console.error("An error occurred:", error.message);
         }
@@ -202,6 +204,8 @@ export default function Profile({ user, setRerender}) {
           }
     
             <h3 className="about-me">About Me</h3>
+           { loading ? <div class="loader"></div>
+            :
             <div className="user-bio-div">
             {
               userData ?
@@ -222,6 +226,7 @@ export default function Profile({ user, setRerender}) {
                 null
             }
             </div>
+            }
             <div className="suggestions-div-profile-pc">
                 <Suggestions user={user}/> 
             </div>
@@ -246,10 +251,9 @@ export default function Profile({ user, setRerender}) {
           {   
             render ?
             !posts.length ?
-              // <div className="no-post-div">
                 <p className="user-feed">No Post</p>
-              // </div>
               :
+              loading ? <div class="loader"></div>:
             posts.map((post) => (
 						<div className="card-home-profile">
                 <div className="user-card">

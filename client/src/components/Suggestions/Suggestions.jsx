@@ -6,6 +6,7 @@ import { getUserSuggestions} from "../../services/users";
 export default function Suggestions({user}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const [userList, setUserList] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (user) {
@@ -15,6 +16,7 @@ export default function Suggestions({user}) {
         let userIndex = suggestions.findIndex((e) => e._id === user.id)
         suggestions.splice(userIndex, 1)
         setUserList(suggestions)
+        setLoading(false)
         }
         catch (error) {
           console.error("An error occurred:", error.message);
@@ -28,7 +30,8 @@ export default function Suggestions({user}) {
     <div className="friends-div">
       <div className="suggestion-p">Friend Suggestions</div>
       <div className="suggestion-users-profile">
- { 
+ { loading ? 
+ <div className="loader"></div>:
               userList.map(user => (
                   <Link to={`/profile/${user._id}`} className="users-links">
                     <div className="users-div">

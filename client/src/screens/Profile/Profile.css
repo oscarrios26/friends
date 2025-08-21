@@ -78,7 +78,6 @@
 .card-home-profile{
   border: 1px solid rgb(122, 120, 120);
   border-radius: 10px;
-  width: 100%;
   background-color: #fff;
   margin-top: 40px;
   overflow-wrap: break-word;
@@ -329,7 +328,8 @@ text-decoration: underline;
   box-shadow: none;
   margin-top: -120px;
   padding: 0px;
-  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.5);
+  /* box-shadow: 0px 4px 2px 2px rgba(0, 0, 0, 0.24); */
 }
 
 .profile-aside-pics{

@@ -19,6 +19,7 @@ export default function Home({ user }) {
   const [trigger, setTrigger] = useState(false);
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
+  const [loading, setLoading] = useState(true);
  
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -49,7 +50,7 @@ export default function Home({ user }) {
         });
         
       setPosts([...allPosts])
-    
+      setLoading(false)
         }
       catch (error) {
         console.error("An error occurred:", error.message);
@@ -122,6 +123,9 @@ export default function Home({ user }) {
               ?
               <p className="user-followers"> No followers to show. Please add.</p>
           :
+            loading ? 
+            <div className="loader"></div>
+            :
             posts.map((post) => (
             <div className="card-home">
                 <div className="user-card">
