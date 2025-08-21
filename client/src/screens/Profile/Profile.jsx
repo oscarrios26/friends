@@ -227,9 +227,6 @@ export default function Profile({ user, setRerender}) {
             </div>
             
           </div>
-          {/* <div className="suggestions-div-profile">
-            <Suggestions user={user}/>  
-          </div> */}
         </aside>
         <main className="main-flex-container-profile" >
             {user.id === routerParams.userId

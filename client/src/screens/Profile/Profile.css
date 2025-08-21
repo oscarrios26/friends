@@ -406,6 +406,7 @@ text-decoration: underline;
 .card-home-profile{
   margin-top: 0px;
   margin-bottom: 20px;
+  border-radius: 0px;
 }
 
 .user-bio-div{

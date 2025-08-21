@@ -162,6 +162,10 @@ color: red;
   flex-direction: column;
 }
 
+.home-card-container{
+  margin-right: 0px;
+}
+
 .friend-suggestions-div{
   justify-content: start;
   margin-top: 10px;
@@ -181,6 +185,7 @@ color: red;
 }
 
 .card-home{
+  border-radius: 0px;
   margin-top: 10px;
 }
 
