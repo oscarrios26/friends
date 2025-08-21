@@ -320,7 +320,6 @@ text-decoration: underline;
   width: 100%;
   min-height: 100px;
   margin-top: 140px;
-  /* box-shadow: rgba(0, 0, 0, 0.24) 8px 2px 8px; */
 }
 
 .profile-span{
@@ -330,7 +329,7 @@ text-decoration: underline;
   box-shadow: none;
   margin-top: -120px;
   padding: 0px;
-   box-shadow: rgba(0, 0, 0, 0.24) 8px 2px 8px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.24);
 }
 
 .profile-aside-pics{
@@ -369,7 +368,7 @@ text-decoration: underline;
   color: gray;
   margin: 0 auto;
   font-size: 25px;
-  margin-top: 0px;
+  margin-top: 60px;
 }
 
 .card-profile{
@@ -389,10 +388,7 @@ text-decoration: underline;
   margin-bottom: 15px;
 }
 .post-form-div-profile{
-  width: 10px;
-  /* margin: 0; */
-  margin-top: 100px;
-  margin-left: 20px;
+  margin-top: 20px;
 }
 
 .suggestions-div-profile-pc{
@@ -414,7 +410,6 @@ text-decoration: underline;
 
 .user-bio-div{
   padding-left: 10px;
-  /* min-height: 80px; */
   height: auto;
 }
 
