@@ -74,10 +74,9 @@ font-size: 1.2rem;
   display: none;
 }
 
-@media screen and (max-width: 430px) {
+@media(max-width: 430px) {
 .phone-nav{
   display: flex;
-  width: 100vw;
 }
 
 .nav-container{
@@ -143,7 +142,7 @@ display: flex;
 align-items: baseline;
 gap: 100px;
 height: 70px;
-width: 100px;
+width: 100%;
 }
 
 
@@ -191,4 +190,14 @@ width: 100px;
   text-align: center;
   padding-top: 100px;
 }
+
+.bi-search{
+  color: rgb(10, 8, 8);
+  font-size: 50px;
+}
+
+.back-errow{
+  width: 100%;
+}
+
 }

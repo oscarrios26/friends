@@ -1,6 +1,6 @@
 import "./Nav.css";
 import { useState, useEffect } from "react"
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { getUsers } from "../../services/users"
 import Modal from "react-modal";
@@ -21,7 +21,8 @@ export default function Nav({ user }) {
   const [openModal, setOpenModal] = useState(false);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
-  
+  const navigate = useNavigate();
+
   useEffect(() => {
     if (user) {
       const fetchUsers = async () => {
@@ -90,12 +91,18 @@ export default function Nav({ user }) {
       x.style.display = "block";
     }
   }
+
+  const handleClick=()=>{
+    setOpenModal(!openModal)
+    navigate("/home")
+  }
+  
   return (
       <>
       <nav className="nav-container">
       <div className="home-container">
         <NavLink to="/home" className="logo">
-          myFriends
+          myFriends 
         </NavLink>
         <div className="parent-search-div" style={parentSearchDiv}>
           <input type="text" className="search-bar" value={text} onChange={handleChange} />
@@ -133,13 +140,11 @@ export default function Nav({ user }) {
         </div>
         <Modal isOpen={openModal} className="modal-search">
           
-          {/* <div className="back-errow"> */}
-                    <Link to={"/home"} className='link'>
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+          <div className="back-errow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16" onClick={handleClick}>
           <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
           </svg>
-        </Link>
-          {/* </div> */}
+          </div>
           
           <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
           <div className={visibility ? "search-bar-div" : ''}>
