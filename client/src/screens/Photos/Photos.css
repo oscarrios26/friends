@@ -2,7 +2,7 @@
   padding: 5px;
  }
 .photos-modal-div{
-  background-color: #fff;
+  background-color: black;
   box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
   width: 470px;
   height: 650px;
@@ -35,7 +35,8 @@
   font-size: 25px;
   font-family: 'Times New Roman', Times, serif;
   cursor: pointer;
-  color: black;
+  color: white;
+  background-color: black;
  }
 
  .p-comments{
@@ -78,6 +79,11 @@
   color: white;
   background-color: blue;
  }
+
+  .photos-return{
+  display: none;
+ }
+
 @media screen and (max-width: 430px) {
 
 .comment-modal-container{
@@ -99,7 +105,7 @@
   height: 100%;
 }
 
- .pic-modal-div{
+ .photos-modal-div{
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -124,10 +130,7 @@
  }
 
  .close-pic-btn{
-  color: rgb(255, 255, 255);
-  background-color: black;
-  width: 50px;
-  align-self: flex-end;
+  display: none;
  }
 
  .submit-comment{
@@ -156,5 +159,10 @@
 
  .div-flex-comment{
   height: 83%;
+ }
+
+ .photos-return{
+  margin-right: 350px;
+  display: block;
  }
 }
