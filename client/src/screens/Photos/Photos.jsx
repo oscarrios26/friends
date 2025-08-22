@@ -61,8 +61,8 @@ export default function Photos({user}) {
           </div>
       </div>
       <Modal isOpen={openModal} className="modal-container-pictures">
-        <div className="pic-modal-div">
-          <button className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</button>
+        <div className="photos-modal-div">
+          <x className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</x>
           <div className="picture-modal-div">
             <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />
           </div>
