@@ -204,8 +204,7 @@ export default function Profile({ user, setRerender}) {
           }
     
             <h3 className="about-me">About Me</h3>
-           { loading ? <div class="loader"></div>
-            :
+
             <div className="user-bio-div">
             {
               userData ?
@@ -226,7 +225,7 @@ export default function Profile({ user, setRerender}) {
                 null
             }
             </div>
-            }
+      
             <div className="suggestions-div-profile-pc">
                 <Suggestions user={user}/> 
             </div>

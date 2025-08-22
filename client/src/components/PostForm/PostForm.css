@@ -39,7 +39,7 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 90vw;
+  width: 400px;
   min-height: 250px; 
   display: flex;
   flex-direction: column;
@@ -52,24 +52,21 @@
 }
 
 .exit-create-modal{
-  display: flex;
-  justify-content: flex-end;
-   border-radius: 12px;
+  position: relative;
+  top: -25px;
+  left: 187px;
   font-size: 25px;
   font-family: 'Times New Roman', Times, serif;
-  border: none;
-  background-color: white;
   cursor: pointer;
-  width: 100%;
   color: black;
 }
 
 .post-div{
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   width: 95%;
+  margin-top: -50px;
 }
 
 .post-title{
