@@ -72,6 +72,7 @@ export default function Profile({ user, setRerender}) {
           commentArray.push(comments[i])
         }
         setPostComments([...commentArray])
+        console.log(postComments)
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
@@ -333,17 +334,16 @@ export default function Profile({ user, setRerender}) {
         </aside>
       </div>
       <Modal isOpen={openModal} className="modal-container-pc">
-        <div className="pic-modal-div-pc">
-          <div className="user-pic-div">
-          <div className="close-modal-div-pc">
-          <button className="close-pic-btn" onClick={(prev)=> setOpenModal(!prev)}>X</button>
-          </div>
-          <div className="picture-modal-div-pc">
+        
+        
+        
+          <p className="close-pic" onClick={(prev)=> setOpenModal(!prev)}>X</p>
+      
+       
           <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
-          </div>    
-          </div>
-          <div className="parent-comment-div">  
-          <div className="modal-comments">
+   
+          <div className="parent-picture-div">  
+          
               {postComments.map((post) => (
                 <>
                   <div className="picture-comment-container">
@@ -356,15 +356,17 @@ export default function Profile({ user, setRerender}) {
                   </div>
                 </>  
               ))}
-            </div>
+          
             
-            </div>
+     
+            
             <form action="POST" onSubmit={handleSubmit}>
             <div className="comment-text-div">
               <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
               <button className="comment-btn-pc">Submit</button>
           </div>
           </form>
+          
           </div>
       </Modal>
 		</Layout>
