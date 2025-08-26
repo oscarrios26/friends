@@ -57,7 +57,7 @@
   width: 100%;
 }
 
-.comment-text{
+.comment-div{
  width: 100%;
  display: flex;
 }
@@ -113,7 +113,7 @@
 }
 
 
-/* @media screen and (max-width: 430px) {
+@media screen and (max-width: 430px) {
   .comments-modal-div{
   width: 350px;
   height: 500px;
@@ -128,4 +128,4 @@
   .all-comments-div{
     margin-top: -50px;
   }
-} */
+}

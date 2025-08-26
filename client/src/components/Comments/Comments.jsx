@@ -90,7 +90,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                   <div className="postValue">
                     <p>{modalPost.post_msg}</p>
                   </div>
-                  <div className="comment-text">
+                  <div className="comment-div">
                     <textarea
                     className="comment-textarea"
                     placeholder="Comment"
