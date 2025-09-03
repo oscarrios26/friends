@@ -127,14 +127,15 @@ i.gg-image{
 @media screen and (max-width: 430px) {
 .post-form-container{
   width: 350px;
-  max-height: 500px;
+  max-height: 550px;
 }
 
 /* .img-container{
+  background-color: red;
   width: 200px;
   height: 210px;
 
-}
+} */
 
 .post-textarea{
   height: 70px;
@@ -142,7 +143,7 @@ i.gg-image{
   border: none;
   outline: none;
   resize: none;
-} */
+}
 /* 
 .post-btn{
   background-color: blue;
