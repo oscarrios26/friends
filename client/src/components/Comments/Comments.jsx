@@ -7,7 +7,7 @@ import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Comments({ modal, modalPost, setTrigger, setModal, userId, trigger}) {
+export default function Comments({modal, modalPost, setTrigger, setModal, userId, trigger}) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   const [commentText, setCommentText] = useState('')
@@ -23,8 +23,10 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
         const commentsArray = []
         for (let i = 0; i < comments.length; i++) {
           const profilePic = await getUser(comments[i].userId)
+          if(profilePic.bio){
           comments[i].profilePic = profilePic.bio.key
           commentsArray.push(comments[i])
+          }
         }
         setAllCommetns([...commentsArray])
         }
@@ -83,7 +85,11 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
             <div className="exit"><p onClick={(prev)=> setModal(!prev)}>X</p></div>
                 <div className="comments-div">
                   <div className="postInfo">
-                    <img src={`${s3Url}/${modalPost.profilePic}`} alt="avatar" className="userPicModal"/>
+                    {
+                      modalPost.profilePic ? <img src={`${s3Url}/${modalPost.profilePic}`} alt="avatar" className="userPicModal"/>
+                      :  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
+                    }
+                    
                     <h3>{modalPost.first_name} {modalPost.last_name}</h3>
                     <p className="comment-moment">{moment(modalPost.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                   </div>

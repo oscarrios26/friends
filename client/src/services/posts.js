@@ -83,7 +83,7 @@ export const createComment = async (post) => {
 
 export const getComments = async (postId) => {
 	try {
-		const response = await api.get(`/comments/${postId}`);
+		const response = await api.get(`/posts/comments/${postId}`);
 		return response.data;
 	} catch (error) {
 		  console.error("An error occurred:", error.message);

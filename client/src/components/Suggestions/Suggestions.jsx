@@ -13,7 +13,8 @@ export default function Suggestions({user}) {
       const fetchPosts = async () => {
         try {
         const suggestions = await getUserSuggestions()
-        let userIndex = suggestions.findIndex((e) => e._id === user.id)
+        console.log(suggestions)
+        let userIndex = suggestions.findIndex((e) => e._id === user)
         suggestions.splice(userIndex, 1)
         setUserList(suggestions)
         setLoading(false)
@@ -28,7 +29,7 @@ export default function Suggestions({user}) {
 
   return (
     <div className="friends-div">
-      <div className="suggestion-p">Friend Suggestions</div>
+      <div className="suggestion-p">Friend Suggestionss</div>
       <div className="suggestion-users-profile">
  { loading ? 
  <div className="loader"></div>:

@@ -1,7 +1,7 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { editLikes, getUserPosts  } from "../../services/posts";
+import { editLikes, getUserPosts } from "../../services/posts";
 import { getUser } from "../../services/users";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
@@ -62,26 +62,23 @@ export default function Home({ user }) {
 
   
   
-  const handleComments = async (first_name, last_name, msg, date, userId, postId, comments) => {
+  const handleComments = async (first_name, last_name, msg, date, userId, postId) => {
     try {
+    setModal(!modal)
     const postUser = await getUser(userId)
-    setModalPost({
+
+      setModalPost({
       first_name: first_name,
       last_name: last_name,
       post_msg: msg,
       date: date,
       userId: userId,
-      profilePic: postUser.bio.key,
-      comments: comments,
+      profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
       postId: postId
     })
-      setTrigger(!trigger)
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
-  finally{
-    setModal(!modal)
-  }
 }
 
 
@@ -127,7 +124,7 @@ export default function Home({ user }) {
             <div className="loader"></div>
             :
             posts.map((post) => (
-            <div className="card-home">
+            <div className="card-home" key={post._id}>
                 <div className="user-card">
                   <div>
                   {
@@ -177,7 +174,7 @@ export default function Home({ user }) {
                   <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
                     <div className="comments-sub-div">
-                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
+                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id)}>
                   Commets
                     </span>
                     <button className="like-div" onClick={()=>handleLikes(post)} >

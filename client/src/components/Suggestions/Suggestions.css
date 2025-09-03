@@ -9,6 +9,7 @@
   display: flex;
   justify-content: center;
   color: grey;
+  font-size: 20px;
   margin-bottom: 10px;
 }
 
@@ -64,6 +65,10 @@
 
 .suggestion-users-profile{
   overflow-x: scroll;
+}
+
+.suggestion-p{
+  font-size: 16px;
 }
 
 }
