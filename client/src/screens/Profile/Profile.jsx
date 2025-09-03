@@ -327,7 +327,7 @@ export default function Profile({ user, setRerender}) {
             {
               posts.map((post) => (
                 post.s3Img && 
-                <img src={`${s3Url}/${post.s3Img}`} alt='post' className="user-pictures" onClick={()=>handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
+                <img src={`${s3Url}/${post.s3Img}`} alt='post' className="user-pictures" onClick={()=>handleClick(post.s3Img, post._id)} />
               ))
           }
 					</span>
@@ -341,9 +341,14 @@ export default function Profile({ user, setRerender}) {
       
        
           <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
+          <form action="POST" onSubmit={handleSubmit}>
+            <div className="comment-text-div">
+              <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
+              <button className="comment-btn-pc">Submit</button>
+          </div>
+          </form>
    
           <div className="parent-picture-div">  
-          
               {postComments.map((post) => (
                 <>
                   <div className="picture-comment-container">
@@ -356,17 +361,6 @@ export default function Profile({ user, setRerender}) {
                   </div>
                 </>  
               ))}
-          
-            
-     
-            
-            <form action="POST" onSubmit={handleSubmit}>
-            <div className="comment-text-div">
-              <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e)=> setCommentText(e.target.value)}/>
-              <button className="comment-btn-pc">Submit</button>
-          </div>
-          </form>
-          
           </div>
       </Modal>
 		</Layout>

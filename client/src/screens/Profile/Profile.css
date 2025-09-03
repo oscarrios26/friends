@@ -189,17 +189,16 @@ flex-direction: column;
 
 .modal-container-pc{
   display: flex;
-  justify-content: center;
+  justify-content: start;
   flex-direction: column;
   align-items: center;
   width: 500px;
-  height: 700px;
+  height: 750px;
   margin: 0 auto;
   background-color: white;
   margin-top: 100px;
   box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
   outline: none;
-  background-color: yellow;
 }
 
 
@@ -218,22 +217,18 @@ flex-direction: column;
   color: black;
 }
 
-
-
-
 .picture-modal-pc{
   width: 450px;
   height: 450px;
-  margin-top: -40px;
+  /* margin-top: -40px; */
   border-radius:0px;
   object-fit:contain;
 }
 
 .parent-picture-div{ 
-  width: 200px;
-  height: 328px;
-  background-color: red;
-
+  width: 100%;
+  max-height: 328px;
+  overflow-y: scroll;
 }
 
 .modal-comments{
@@ -269,6 +264,7 @@ text-decoration: underline;
 .comment-text-div{
   display: flex;
   justify-content: center;
+  margin-top: 10px;
 }
 
 .comment-text{
