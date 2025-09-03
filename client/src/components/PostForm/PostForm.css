@@ -124,13 +124,13 @@ i.gg-image{
 }
 
 
-/* @media screen and (max-width: 430px) {
+@media screen and (max-width: 430px) {
 .post-form-container{
   width: 350px;
-  height: 500px;
+  max-height: 500px;
 }
 
-.img-container{
+/* .img-container{
   width: 200px;
   height: 210px;
 
@@ -142,8 +142,8 @@ i.gg-image{
   border: none;
   outline: none;
   resize: none;
-}
-
+} */
+/* 
 .post-btn{
   background-color: blue;
   font-size: 20px;
@@ -187,5 +187,5 @@ i.gg-image{
   
 .share-button{
     padding: 0px
-}
 } */
+}
