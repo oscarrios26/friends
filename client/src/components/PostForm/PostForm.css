@@ -141,4 +141,8 @@ i.gg-image{
   outline: none;
   resize: none;
 }
+
+.preview-image{
+  height: 200px;
+}
 }
