@@ -130,12 +130,9 @@ i.gg-image{
   max-height: 550px;
 }
 
-/* .img-container{
-  background-color: red;
+.img-container{
   width: 200px;
-  height: 210px;
-
-} */
+}
 
 .post-textarea{
   height: 70px;
