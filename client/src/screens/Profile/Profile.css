@@ -189,7 +189,7 @@ flex-direction: column;
 
 .modal-container-pc{
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   flex-direction: column;
   align-items: center;
   width: 500px;
