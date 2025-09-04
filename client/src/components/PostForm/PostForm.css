@@ -141,49 +141,4 @@ i.gg-image{
   outline: none;
   resize: none;
 }
-/* 
-.post-btn{
-  background-color: blue;
-  font-size: 20px;
-  color: white;
-  border-radius: 1000px;
-  padding: 5px 30px;
-  cursor: pointer;
-
-}
-
-.exit-create-modal{
-  font-size: 25px;
-  border: none;
-  background-color: white;
-  padding: 0px;
-  align-self: flex-end;
-  margin-right: 10px;
-}
-
-.input-post-container{
-  display: flex;
-  align-items:center;
-  gap: 5px;
-  width: 100%;
-  height: 70px;
-  margin-top: 20px;
-}
-
-.btn-container{
-  margin-bottom: 30px;
-}
-
-.gg-image{
-  height: 30px;
-  width: 30px;
-}
-
-.profile-picture{ 
-  display: inline-block;
-  }
-  
-.share-button{
-    padding: 0px
-} */
 }
