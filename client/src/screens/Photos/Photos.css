@@ -5,7 +5,7 @@
  .photos-modal-div {
    background-color: white;
    box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
-   width: 470px;
+   width: 550px;
    height: 650px;
    display: flex;
    flex-direction: column;
@@ -24,6 +24,7 @@
  }
 
  .pictures-modal {
+   object-fit: contain;
    height: 590px;
    margin-top: -40px;
    width: 100%;
@@ -33,7 +34,7 @@
  .close-pic-btn {
    position: relative;
    top: -20px;
-   left: 220px;
+   left: 260px;
    font-size: 25px;
    font-family: 'Times New Roman', Times, serif;
    cursor: pointer;
