@@ -53,7 +53,7 @@ export default function SignUp({ setUser }) {
                 userId: defaultUser._id
               }
               ]
-              await updateFriends(defaultUser._id, user)
+              await updateFriends(payload.id, user)
               setUser(payload);
               setLoading(false);
               navigate("/home");
