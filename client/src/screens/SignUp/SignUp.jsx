@@ -56,8 +56,8 @@ export default function SignUp({ setUser, setRefresh }) {
               await updateFriends(payload.id, user)
               setUser(payload);
               setLoading(false);
-              navigate("/home");
               setRefresh(prev => !prev)
+              navigate("/home");
             }
             else {
               setLoading(true);
