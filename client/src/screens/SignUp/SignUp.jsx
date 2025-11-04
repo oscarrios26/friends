@@ -1,7 +1,7 @@
 import "./SignUp.css";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { signUp } from "../../services/users";
+import { signUp, getUser, updateFriends } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
@@ -45,6 +45,15 @@ export default function SignUp({ setUser }) {
             setLoading(true);
             const payload = await signUp(credentials);
             if (payload) {
+              let defaultUser = await getUser("68ad212c5d548b28e9b4a387")
+              const user = [{
+                first_name: defaultUser.first_name,
+                last_name: defaultUser.last_name,
+                profile_pic: defaultUser.bio && defaultUser.bio.key,
+                userId: defaultUser._id
+              }
+              ]
+              await updateFriends(defaultUser._id, user)
               setUser(payload);
               setLoading(false);
               navigate("/home");
