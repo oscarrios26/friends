@@ -11,43 +11,44 @@ import Friends from "./screens/Friends/Friends";
 import Photos from "./screens/Photos/Photos";
 
 function App() {
-	const [user, setUser] = useState({});
-	const [rerender, setRerender] = useState(false);
+  const [user, setUser] = useState({});
+  const [rerender, setRerender] = useState(false);
+  const [reFresh, setRefresh] = useState(false);
 
-	useEffect(() => {
-		const fetchUser = async () => {
-			const payload = await verifyUser();
-			payload ? setUser(payload) : setUser(null);
-		};
-		fetchUser();
-	}, [rerender]);
+  useEffect(() => {
+    const fetchUser = async () => {
+      const payload = await verifyUser();
+      payload ? setUser(payload) : setUser(null);
+    };
+    fetchUser();
+  }, [rerender]);
 
-	return (
-		<div className="app">
-			<Routes>
-				<Route path="/" element={<LogIn setUser={setUser} />} />
-				<Route path="/sign-up" element={<SignUp setUser={setUser} />} />
-				<Route path="/home" element={<Home user={user} setUser={setUser} />} />
-				<Route
-					path="/profile/:userId"
-					element={<Profile user={user} setRerender={setRerender} />}
-				/>
-				<Route
-					path="/search/:name/:userId"
-					element={<SearchUsers user={user} />}
-				/>
-				<Route
-					path="/profile/:userId/friends"
-					element={<Friends user={user} />}
-				/>
-				<Route
-					path="/profile/:userId/photos"
-					element={<Photos user={user} />}
-				/>
-				<Route path="/sign-out" element={<SignOut setUser={setUser} />} />
-			</Routes>
-		</div>
-	);
+  return (
+    <div className="app">
+      <Routes>
+        <Route path="/" element={<LogIn setUser={setUser} />} />
+        <Route path="/sign-up" element={<SignUp setUser={setUser} setRefresh={setRefresh} />} />
+        <Route path="/home" element={<Home user={user} setUser={setUser} reFresh={reFresh} />} />
+        <Route
+          path="/profile/:userId"
+          element={<Profile user={user} setRerender={setRerender} />}
+        />
+        <Route
+          path="/search/:name/:userId"
+          element={<SearchUsers user={user} />}
+        />
+        <Route
+          path="/profile/:userId/friends"
+          element={<Friends user={user} />}
+        />
+        <Route
+          path="/profile/:userId/photos"
+          element={<Photos user={user} />}
+        />
+        <Route path="/sign-out" element={<SignOut setUser={setUser} />} />
+      </Routes>
+    </div>
+  );
 }
 
 export default App;

@@ -5,7 +5,7 @@ import { signUp, getUser, updateFriends } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
-export default function SignUp({ setUser }) {
+export default function SignUp({ setUser, setRefresh }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -57,6 +57,7 @@ export default function SignUp({ setUser }) {
               setUser(payload);
               setLoading(false);
               navigate("/home");
+              setRefresh(prev => !prev)
             }
             else {
               setLoading(true);

@@ -13,7 +13,7 @@ import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Home({ user }) {
+export default function Home({ user, reFresh }) {
   const [userPicture, setUserPicture] = useState('')
   const [posts, setPosts] = useState([]);
   const [trigger, setTrigger] = useState(false);
@@ -58,7 +58,7 @@ export default function Home({ user }) {
       }
       fetchPosts();
     }
-  }, [user.id, trigger, user.first_name, user.last_name, user.bio, user.following]);
+  }, [user.id, trigger, user.first_name, user.last_name, user.bio, user.following, reFresh]);
 
 
 
