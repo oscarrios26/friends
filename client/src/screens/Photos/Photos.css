@@ -1,165 +1,167 @@
- .user-pictures{
-  padding: 5px;
- }
-.photos-modal-div{
-  background-color: white;
-  box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
-  width: 470px;
-  height: 650px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%)
-}
-
-.picture-modal-div{
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.pictures-modal{
-  height: 600px;
-  width: 100%;
-  border-radius: 1px;
-}
-
- .close-pic-btn{
-  position: relative;
-  top: 0px;
-  left: 220px;
-  font-size: 25px;
-  font-family: 'Times New Roman', Times, serif;
-  cursor: pointer;
-  color: black;
-  background-color: white;
+ .user-pictures {
+   padding: 5px;
  }
 
- .p-comments{
-  cursor: pointer;
+ .photos-modal-div {
+   background-color: white;
+   box-shadow: rgba(0, 0, 0, 1) 0px 3px 8px;
+   width: 470px;
+   height: 650px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%)
  }
 
- .comment-modal-container{
-  margin: 0 auto;
-  margin-top: 70px;
-  height: 740px;
-  width: 650px;
-  background-color: rgb(255, 255, 255);
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-}
-
- .comment-modal-div{
-  display: flex;
-  justify-content: flex-end;
+ .picture-modal-div {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
  }
 
-  .close-comment-btn{
-  background-color: rgb(255, 255, 255);
-  font-size: 25px;
-  border: none;
+ .pictures-modal {
+   height: 590px;
+   margin-top: -40px;
+   width: 100%;
+   border-radius: 1px;
  }
 
-.div-flex-comment{
-  height: 100%;
+ .close-pic-btn {
+   position: relative;
+   top: -20px;
+   left: 220px;
+   font-size: 25px;
+   font-family: 'Times New Roman', Times, serif;
+   cursor: pointer;
+   color: black;
+   background-color: white;
  }
 
-.p-comments{
-  font-size: 30px;
-  font-family: 'Times New Roman', Times, serif;
-  text-align: center;
-  height: 0;
-  padding-bottom: 10px;
+ .p-comments {
+   cursor: pointer;
  }
 
-  .submit-comment{
-  color: white;
-  background-color: blue;
+ .comment-modal-container {
+   margin: 0 auto;
+   margin-top: 70px;
+   height: 740px;
+   width: 650px;
+   background-color: rgb(255, 255, 255);
+   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
  }
 
-  .photos-return{
-  display: none;
+ .comment-modal-div {
+   display: flex;
+   justify-content: flex-end;
  }
 
-@media screen and (max-width: 430px) {
-
-.comment-modal-container{
-  margin: 0 auto;
-  margin-top: 100px;
-  height: 550px;
-  width: 350px;
-  background-color: white;
-}
-
- .user-pictures{
-  width: 150px;
-  height: 150px;
-  padding: 5px;
+ .close-comment-btn {
+   background-color: rgb(255, 255, 255);
+   font-size: 25px;
+   border: none;
  }
 
-.parent-comment-div{
-  width: 100%;
-  height: 100%;
-}
-
- .photos-modal-div{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100dvh;
-  background-color: rgb(0, 0, 0);
- }
- 
- .picture-modal-div{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 500px;
-  margin-top: 60px;
+ .div-flex-comment {
+   height: 100%;
  }
 
-
- .picture-modal-comment-btn{
-  color: rgb(255, 255, 255);
+ .p-comments {
+   font-size: 30px;
+   font-family: 'Times New Roman', Times, serif;
+   text-align: center;
+   height: 0;
+   padding-bottom: 10px;
  }
 
- .close-pic-btn{
-  display: none;
+ .submit-comment {
+   color: white;
+   background-color: blue;
  }
 
- .submit-comment{
-  color: white;
-  background-color: blue;
+ .photos-return {
+   display: none;
  }
 
- .comment-modal-div{
-  display: flex;
-  justify-content: flex-end;
- }
+ @media screen and (max-width: 430px) {
 
- .close-comment-btn{
-  background-color: white;
-  font-size: 20px;
-  border: none;
- }
+   .comment-modal-container {
+     margin: 0 auto;
+     margin-top: 100px;
+     height: 550px;
+     width: 350px;
+     background-color: white;
+   }
 
- .p-comments{
-  font-size: 30px;
-  font-family: 'Times New Roman', Times, serif;
-  text-align: center;
-  height: 0;
-  padding-bottom: 10px;
- }
+   .user-pictures {
+     width: 150px;
+     height: 150px;
+     padding: 5px;
+   }
 
- .div-flex-comment{
-  height: 83%;
- }
+   .parent-comment-div {
+     width: 100%;
+     height: 100%;
+   }
 
- .photos-return{
-  margin-right: 350px;
-  display: block;
+   .photos-modal-div {
+     display: flex;
+     flex-direction: column;
+     width: 100%;
+     height: 100dvh;
+     background-color: rgb(0, 0, 0);
+   }
+
+   .picture-modal-div {
+     display: flex;
+     flex-direction: column;
+     width: 100%;
+     height: 500px;
+     margin-top: 60px;
+   }
+
+
+   .picture-modal-comment-btn {
+     color: rgb(255, 255, 255);
+   }
+
+   .close-pic-btn {
+     display: none;
+   }
+
+   .submit-comment {
+     color: white;
+     background-color: blue;
+   }
+
+   .comment-modal-div {
+     display: flex;
+     justify-content: flex-end;
+   }
+
+   .close-comment-btn {
+     background-color: white;
+     font-size: 20px;
+     border: none;
+   }
+
+   .p-comments {
+     font-size: 30px;
+     font-family: 'Times New Roman', Times, serif;
+     text-align: center;
+     height: 0;
+     padding-bottom: 10px;
+   }
+
+   .div-flex-comment {
+     height: 83%;
+   }
+
+   .photos-return {
+     margin-right: 350px;
+     display: block;
+   }
  }
-}

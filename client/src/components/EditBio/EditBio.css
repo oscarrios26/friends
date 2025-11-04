@@ -1,10 +1,10 @@
-.bio-btn{
+.bio-btn {
   cursor: pointer;
-  background-color:white;
+  background-color: white;
   border: none;
 }
 
-.close-modal-div{
+.close-modal-div {
   display: flex;
   justify-content: flex-end;
   width: 100%;
@@ -12,7 +12,7 @@
   top: 0px;
 }
 
-.bio-modal-container{
+.bio-modal-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -22,95 +22,95 @@
   left: 50%;
   transform: translate(-50%, -50%);
   background-color: #fff;
-  box-shadow: rgba(0, 0, 0, 1) 0px 0px 8px;
+  box-shadow: rgba(0, 0, 0, 1) 0px 0px 4px;
   width: 300px;
   height: 400px;
 }
 
-#files{
+#files {
   font-size: 10px;
 }
 
-.profile-title{
+.profile-title {
   font-size: 15px;
 }
 
-.bio-btn-submit{
+.bio-btn-submit {
   background-color: blue;
   color: white;
   width: 120px;
   margin: 0 auto;
 }
 
-.bio-btn-submit:hover{
+.bio-btn-submit:hover {
   cursor: pointer;
 }
 
-.fa-edit{
+.fa-edit {
   font-size: 15px;
 }
 
-.form-div-bio{
+.form-div-bio {
   display: flex;
   flex-direction: column;
   height: 360px;
   width: 250px;
 }
 
-.form-div-bio > p{
+.form-div-bio>p {
   text-align: center;
   font-size: 20px;
 }
 
-.edit-text{
+.edit-text {
   margin-bottom: 10px;
 }
 
-.close-bio-btn{
+.close-bio-btn {
   font-size: 20px;
   position: relative;
   top: -20px;
   right: 3px;
 }
 
-.close-bio-btn:hover{
+.close-bio-btn:hover {
   cursor: pointer;
 }
 
 @media screen and (max-width: 430px) {
- .bio-btn{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  width: 40px;
-  height: 35px;
-  font-size: 20px;
-  color: black;
-}
+  .bio-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 40px;
+    height: 35px;
+    font-size: 20px;
+    color: black;
+  }
 
-.form-div{
-  width: 100%;
-  margin: 0px;
+  .form-div {
+    width: 100%;
+    margin: 0px;
 
-}
+  }
 
-.bio-btn-submit{
-  font-size: 15px;
-  padding: 2px 10px;
-  width:120px;
-  margin: 0 auto;
-  border-radius: 20px;
-  margin-top: 15px;
-}
+  .bio-btn-submit {
+    font-size: 15px;
+    padding: 2px 10px;
+    width: 120px;
+    margin: 0 auto;
+    border-radius: 20px;
+    margin-top: 15px;
+  }
 
-.edit-profile-bio{
-  font-size: 20px;
-}
+  .edit-profile-bio {
+    font-size: 20px;
+  }
 
-.close-bio-btn{
-  font-size: 20px;
-  background-color: white;
-  border: none;
-}
+  .close-bio-btn {
+    font-size: 20px;
+    background-color: white;
+    border: none;
+  }
 }

@@ -6,13 +6,13 @@ import { editUser } from "../../services/users";
 import { getUsers } from "../../services/users"
 import Layout from '../../components/Layout/Layout'
 
-export default function SearchUsers({user}) {
+export default function SearchUsers({ user }) {
   const [users, setUsers] = useState([])
   const [usr, setUsr] = useState({})
   const routerParams = useParams();
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
-  
+
   useEffect(() => {
     if (user.id) {
       const fetchUsers = async () => {
@@ -27,11 +27,11 @@ export default function SearchUsers({user}) {
             for (let k = 0; k < searchResults.length; k++) {
               if (user.following[i].userId === searchResults[k]._id) {
                 searchResults[k].followingStatus = true
-              } 
+              }
             }
           }
           setUsers(searchResults)
-        
+
         } catch (error) {
           console.error("An error occurred:", error.message);
         }
@@ -43,7 +43,7 @@ export default function SearchUsers({user}) {
   const handleClick = async (user, e) => {
     try {
       const followedUser = {
-        following:[{
+        following: [{
           first_name: user.first_name,
           last_name: user.last_name,
           profile_pic: user.picture,
@@ -61,42 +61,42 @@ export default function SearchUsers({user}) {
       console.error("An error occurred:", error.message);
     }
   }
-  
+
   return (
     <Layout user={user}>
-    <div className="parent-search">
-    <div className="search-container">
-      {users.map(user => (
-        <div className="search-users-div">
-        {
-          
-            <>
-              <div className="user-avatar">
-                {
-                  user.bio && user.bio.key ?
-                    <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
-                    :
-                    <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
-                }
-                <Link to={`/profile/${user._id}`}>
-                  <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
-                </Link>
-              </div>
-              <div className="btn-div">
-                {
-                  user.followingStatus ? 
-                    <button className="folowing-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
-                    :
-                    <button className="add-friend-btn" onClick={(e)=>handleClick(user, e)}>Add Friend</button>
-                }
-              </div>
-            </>
-    
-          }
+      <div className="parent-search">
+        <div className="search-container">
+          {users.map(user => (
+            <div className="search-users-div" key={user._id}>
+              {
+
+                <>
+                  <div className="user-avatar">
+                    {
+                      user.bio && user.bio.key ?
+                        <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
+                        :
+                        <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
+                    }
+                    <Link to={`/profile/${user._id}`}>
+                      <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
+                    </Link>
+                  </div>
+                  <div className="btn-div">
+                    {
+                      user.followingStatus ?
+                        <button className="folowing-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
+                        :
+                        <button className="add-friend-btn" onClick={(e) => handleClick(user, e)}>Add Friend</button>
+                    }
+                  </div>
+                </>
+
+              }
+            </div>
+          ))}
         </div>
-      ))}
       </div>
-      </div>
-      </Layout>
+    </Layout>
   )
 }

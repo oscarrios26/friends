@@ -20,66 +20,66 @@ export default function Home({ user }) {
   const [modal, setModal] = useState(false);
   const [modalPost, setModalPost] = useState({});
   const [loading, setLoading] = useState(true);
- 
+
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
     if (user.id) {
       const fetchPosts = async () => {
-      try {
-        const myPosts = await getUserPosts(user.id)
-        setUserPicture(user.bio && user.bio.key)
+        try {
+          const myPosts = await getUserPosts(user.id)
+          setUserPicture(user.bio && user.bio.key)
 
-        let allPosts = [...myPosts]
-        if(user.following){
-          for (let i = 0; i < user.following.length; i++) {
-          let post = await getUserPosts(user.following[i].userId)
-          allPosts.push(...post)
-        }
-        }
-        
-        for (let i = 0; i < allPosts.length; i++) {
-          let user = await getUser(allPosts[i].userId)
-          if(user.bio){
-            allPosts[i].key = user.bio.key
+          let allPosts = [...myPosts]
+          if (user.following) {
+            for (let i = 0; i < user.following.length; i++) {
+              let post = await getUserPosts(user.following[i].userId)
+              allPosts.push(...post)
+            }
           }
+
+          for (let i = 0; i < allPosts.length; i++) {
+            let user = await getUser(allPosts[i].userId)
+            if (user.bio) {
+              allPosts[i].key = user.bio.key
+            }
+          }
+
+          allPosts.sort((a, b) => {
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          });
+
+          setPosts([...allPosts])
+          setLoading(false)
         }
-        
-        allPosts.sort((a,b)=>{
-        return new Date(b.createdAt) - new Date(a.createdAt);
-        });
-        
-      setPosts([...allPosts])
-      setLoading(false)
+        catch (error) {
+          console.error("An error occurred:", error.message);
         }
-      catch (error) {
-        console.error("An error occurred:", error.message);
       }
-      }
-    fetchPosts();
+      fetchPosts();
     }
   }, [user.id, trigger, user.first_name, user.last_name, user.bio, user.following]);
 
-  
-  
+
+
   const handleComments = async (first_name, last_name, msg, date, userId, postId) => {
     try {
-    setModal(!modal)
-    const postUser = await getUser(userId)
+      setModal(!modal)
+      const postUser = await getUser(userId)
 
       setModalPost({
-      first_name: first_name,
-      last_name: last_name,
-      post_msg: msg,
-      date: date,
-      userId: userId,
-      profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-      postId: postId
-    })
+        first_name: first_name,
+        last_name: last_name,
+        post_msg: msg,
+        date: date,
+        userId: userId,
+        profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+        postId: postId
+      })
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
-}
+  }
 
 
   const handleLikes = async (post) => {
@@ -97,96 +97,96 @@ export default function Home({ user }) {
   return (
     <Layout user={user}>
       <div className="home-flex-container">
-         <aside className="friend-suggestions-div">
+        <aside className="friend-suggestions-div">
           <span className="suggestion-span">
-              <div className="suggestion-div">
-                 <Suggestions user={user.id}/>
-              </div>
+            <div className="suggestion-div">
+              <Suggestions user={user.id} />
+            </div>
           </span>
         </aside>
         <main className="home-card-container">
           <div className="home-postform">
             <PostForm
-            userId={user.id}
-            firstName={user.first_name}
-            lastName={user.last_name}
-            setTrigger={setTrigger}
-            profilePic={userPicture}
-          />
+              userId={user.id}
+              firstName={user.first_name}
+              lastName={user.last_name}
+              setTrigger={setTrigger}
+              profilePic={userPicture}
+            />
           </div>
-            
-          {   
-            user.following && !user.following.length
+
+          {
+            user.following && !user.following.length && !posts
               ?
               <p className="user-followers"> No followers to show. Please add.</p>
-          :
-            loading ? 
-            <div className="loader"></div>
-            :
-            posts.map((post) => (
-            <div className="card-home" key={post._id}>
-                <div className="user-card">
-                  <div>
-                  {
-                    post.key ? 
-                    <img
-                    src={`${s3Url}/${post.key}`}
-                    alt="avatar"
-                    className="profile-pic"/>
-                    :
-                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
-                    }
+              :
+              loading ?
+                <div className="loader"></div>
+                :
+                posts.map((post) => (
+                  <div className="card-home" key={post._id}>
+                    <div className="user-card">
+                      <div>
+                        {
+                          post.key ?
+                            <img
+                              src={`${s3Url}/${post.key}`}
+                              alt="avatar"
+                              className="profile-pic" />
+                            :
+                            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
+                        }
+                      </div>
+                      <div className="flex-username">
+                        <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
+                        <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                      </div>
+                      {
+                        user.id === post.userId
+                          ?
+                          <>
+                            <DeleteButton
+                              postId={post._id}
+                              setTrigger={setTrigger}
+                              s3Img={post.s3Img} />
+                            <EditButton
+                              postId={post._id}
+                              post={post.post_msg}
+                              setTrigger={setTrigger} />
+                          </>
+                          :
+                          null
+                      }
                     </div>
-                <div className="flex-username">
-                    <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
-                  <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
-                </div>
-                {
-                    user.id === post.userId
-                      ?
-                      <>
-                        <DeleteButton
-                        postId={post._id}
-                        setTrigger={setTrigger}
-                        s3Img={post.s3Img} />
-                        <EditButton
-                        postId={post._id}
-                        post={post.post_msg}
-                        setTrigger={setTrigger} />
-                      </>  
-                      :
-                      null
-                }
-              </div>
-              <hr width="95%" />
-              <div className="msg-div">
-                <div className="post-msg-div">
-                  {post.post_msg}
-                </div>
-                {post.s3Img  &&
-                  <div className="picture-div">
-                  <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post"/>
-                  </div>
-                }
-              </div>
-              {
-                <>
-                  <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                     <hr width="95%" />
-                    <div className="comments-sub-div">
-                    <span className="comments-link" onClick={()=> handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id)}>
-                  Commets
-                    </span>
-                    <button className="like-div" onClick={()=>handleLikes(post)} >
-                    <i class="fa fa-thumbs-up"></i>
-                    {post.likes.length}
-                  </button>
-                  </div>
+                    <div className="msg-div">
+                      <div className="post-msg-div">
+                        {post.post_msg}
+                      </div>
+                      {post.s3Img &&
+                        <div className="picture-div">
+                          <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post" />
+                        </div>
+                      }
                     </div>
-                  </>}
-            </div>
-            ))}
-          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user.id}  trigger={trigger}/>
+                    {
+                      <>
+                        <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
+                          <hr width="95%" />
+                          <div className="comments-sub-div">
+                            <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id)}>
+                              Commets
+                            </span>
+                            <button className="like-div" onClick={() => handleLikes(post)} >
+                              <i className="fa fa-thumbs-up"></i>
+                              {post.likes.length}
+                            </button>
+                          </div>
+                        </div>
+                      </>}
+                  </div>
+                ))}
+          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user.id} trigger={trigger} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>

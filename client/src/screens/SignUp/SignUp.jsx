@@ -9,30 +9,30 @@ export default function SignUp({ setUser }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-	const [credentials, setCredentials] = useState({
-		first_name: "",
-		last_name: "",
+  const [credentials, setCredentials] = useState({
+    first_name: "",
+    last_name: "",
     birthday: "",
     email: "",
-		password: "",
-		confirmPassword: "",
-		isError: false,
-		errorMsg: "",
-	});
+    password: "",
+    confirmPassword: "",
+    isError: false,
+    errorMsg: "",
+  });
 
-	const handleChange = (e) => {
-		setCredentials({
-			...credentials,
-			[e.target.name]: e.target.value,
-		});
-	};
+  const handleChange = (e) => {
+    setCredentials({
+      ...credentials,
+      [e.target.name]: e.target.value,
+    });
+  };
 
-   const togglePasswordVisibility = () => {
+  const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
 
 
-	const onSignUp = async (event) => {
+  const onSignUp = async (event) => {
     event.preventDefault();
     const date = new Date();
     const year = date.getFullYear();
@@ -44,16 +44,30 @@ export default function SignUp({ setUser }) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
             setLoading(true);
             const payload = await signUp(credentials);
-            if(payload){
-            setUser(payload);
-            setLoading(false);
-            navigate("/home");
+            if (payload) {
+              setUser(payload);
+              setLoading(false);
+              navigate("/home");
             }
-            else{
+            else {
+              setLoading(true);
+              setCredentials({
+                isError: true,
+                errorMsg: "This email address has been taken. Do you already have an account?",
+                first_name: "",
+                last_name: "",
+                birthday: "",
+                email: "",
+                password: "",
+                confirmPassword: "",
+              });
+              setLoading(false);
+            }
+          } else {
             setLoading(true);
             setCredentials({
               isError: true,
-              errorMsg: "This email address has been taken. Do you already have an account?",
+              errorMsg: "Please enter a valid email address.",
               first_name: "",
               last_name: "",
               birthday: "",
@@ -62,39 +76,25 @@ export default function SignUp({ setUser }) {
               confirmPassword: "",
             });
             setLoading(false);
-            }
-          } else {
-            setLoading(true);
-            setCredentials({
+          }
+        }
+        else {
+          setLoading(true);
+          setCredentials({
             isError: true,
-            errorMsg: "Please enter a valid email address.",
+            errorMsg: "You need to be at least 13 years old to create an account. ",
             first_name: "",
             last_name: "",
             birthday: "",
             email: "",
             password: "",
             confirmPassword: "",
-            });
-            setLoading(false);
-            }
-        }
-        else {
-          setLoading(true);
-          setCredentials({
-          isError: true,
-          errorMsg: "You need to be at least 13 years old to create an account. ",
-          first_name: "",
-		      last_name: "",
-		      birthday: "",
-          email: "",
-          password: "",
-          confirmPassword: "",
           });
           setLoading(false);
         }
       } else {
         setLoading(true);
-          setCredentials({
+        setCredentials({
           isError: true,
           errorMsg: "Password don't match. ",
           first_name: "",
@@ -103,49 +103,49 @@ export default function SignUp({ setUser }) {
           email: "",
           password: "",
           confirmPassword: "",
-          });
+        });
         setLoading(false);
       }
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
-    } 
+  }
 
   return (
-		<div className="sign-up-container">
-			<div className="form-container">
+    <div className="sign-up-container">
+      <div className="form-container">
         <span className="sign-up-title">Sign up</span>
         <div className="credentials-error">
-          {credentials.isError === true ? <p>{credentials.errorMsg} </p>: "" }
+          {credentials.isError === true ? <p>{credentials.errorMsg} </p> : ""}
         </div>
-				<form className="form-sign-up" onSubmit={onSignUp}>
-					<input
-						type="text"
-						placeholder="First Name"
-						className="sign-up-text"
-						value={credentials.first_name}
+        <form className="form-sign-up" onSubmit={onSignUp}>
+          <input
+            type="text"
+            placeholder="First Name"
+            className="sign-up-text"
+            value={credentials.first_name}
             name="first_name"
             required
-						onChange={handleChange}
-					/>
-					<input
-						type="text"
-						placeholder="Last Name"
-						className="sign-up-text"
-						value={credentials.last_name}
-            name="last_name"
-            required
-						onChange={handleChange}
+            onChange={handleChange}
           />
           <input
-						type="email"
-						placeholder="Email"
-						className="sign-up-text"
-						value={credentials.email}
+            type="text"
+            placeholder="Last Name"
+            className="sign-up-text"
+            value={credentials.last_name}
+            name="last_name"
+            required
+            onChange={handleChange}
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            className="sign-up-text"
+            value={credentials.email}
             name="email"
             required
             size="30"
-						onChange={handleChange}
+            onChange={handleChange}
           />
 
           <div className="password-div">
@@ -159,35 +159,35 @@ export default function SignUp({ setUser }) {
               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
               title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
               onChange={handleChange}
-					  />
+            />
 
-          <span className="password-span"
-            onClick={togglePasswordVisibility}
-          >
-        {showPassword ? <FaEyeSlash /> : <FaEye />}
-      </span>
+            <span className="password-span"
+              onClick={togglePasswordVisibility}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
           </div>
-          
+
           <input
-						 type={showPassword ? 'text' : 'password'}
-						placeholder="Confirm Password"
-						className="sign-up-text"
-						value={credentials.confirmPassword}
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Confirm Password"
+            className="sign-up-text"
+            value={credentials.confirmPassword}
             name="confirmPassword"
             required
             pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
-						onChange={handleChange}
-					/>
-					<input
+            onChange={handleChange}
+          />
+          <input
             type="date"
             placeholder="Birthday"
-            onfocus="(this.type='date')"
-						className="input-date"
-						value={credentials.birthday}
+            // onFocus="(this.type='date')"
+            className="input-date"
+            value={credentials.birthday}
             name="birthday"
             required
-						onChange={handleChange}
+            onChange={handleChange}
           />
           <button className="sign-up-btn">{loading ? <TailSpin
             height="19px"
@@ -199,11 +199,11 @@ export default function SignUp({ setUser }) {
             visible={true} />
             : "Submit"}
           </button>
-				</form>
-				<div className="sign-in-div">
-					Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
-				</div>
-			</div>
+        </form>
+        <div className="sign-in-div">
+          Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
+        </div>
       </div>
-	);
+    </div>
+  );
 }

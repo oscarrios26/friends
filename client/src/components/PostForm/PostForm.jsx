@@ -7,32 +7,32 @@ import randomstring from "randomstring";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function PostForm({ userId, setTrigger, profilePic, firstName,  lastName }) {
+export default function PostForm({ userId, setTrigger, profilePic, firstName, lastName }) {
 
   const [openModal, setOpenModal] = useState(false);
-	const [postMsg, setPostMsg] = useState("");
-	const [selectedImage, setSelectedImage] = useState(null);
-	const [imageUrl, setImageUrl] = useState(null);
+  const [postMsg, setPostMsg] = useState("");
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [imageUrl, setImageUrl] = useState(null);
   const [s3file, setS3file] = useState("")
   const [value, setValue] = useState(true);
   const [disabledStyle, setDisabledStyle] = useState({})
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
-  
+
   useEffect(() => {
     if (selectedImage) {
-    setImageUrl(URL.createObjectURL(selectedImage));
-  }
+      setImageUrl(URL.createObjectURL(selectedImage));
+    }
   }, [selectedImage, userId]);
 
-  
+
   const hadleClick = () => {
     setOpenModal(!openModal)
     if (postMsg === '' && selectedImage === null) {
       setDisabledStyle({
-      opacity : '.1'
-    })
-    } 
+        opacity: '.1'
+      })
+    }
   }
 
   const s3 = new AWS.S3({
@@ -40,19 +40,19 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
     secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
     region: process.env.REACT_APP_REGION
   });
- 
+
   const handleChange = (e) => {
     setPostMsg(e.target.value);
     if (e.target.value === '') {
       setDisabledStyle({
-      opacity : '.1'
-    })
+        opacity: '.1'
+      })
       setValue(true)
     } else {
       setDisabledStyle({})
       setValue(false)
     }
-	};
+  };
 
   const handleInputFile = (e) => {
     setDisabledStyle({})
@@ -60,9 +60,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
     setSelectedImage(e.target.files[0]);
     const file = e.target.files[0];
     setS3file(file)
-	};
+  };
 
-	const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setValue(true)
     const today = new Date();
@@ -70,98 +70,98 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
     const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
     const dateTime = date + "-" + time;
     const randomStr = randomstring.generate(20);
-    try{
+    try {
       if (s3file && postMsg) {
-      const postObject = {
-        post_msg:postMsg,
-        date: dateTime,
-        first_name: firstName,
-        last_name: lastName,
-        userId: userId,
-        s3Img: `${randomStr}/${dateTime}/${userId}`,
-      };
-      const params = {
-        Bucket: 'friends-pictures',
-        Key: `${randomStr}/${dateTime}/${userId}`,
-        Body: s3file
-      };
-      await s3.upload(params, function(error, data) {
-        if (error) {
-          console.error("An error occurred:", error.message);
-        }
-      }).promise()
-      await createPost(postObject);
-      setPostMsg("");
-      setOpenModal(!openModal);
-      setTrigger((prev) => !prev);
-    }
-    if (s3file && postMsg === '') {
-      const params = {
-        Bucket: 'friends-pictures',
-        Key: `${randomStr}/${dateTime}/${userId}`,
-        Body: s3file
-      };
-      await s3.upload(params, function(error, data) {
-        if (error) {
-          console.error("An error occurred:", error.message);
-        }
-      }).promise()
+        const postObject = {
+          post_msg: postMsg,
+          date: dateTime,
+          first_name: firstName,
+          last_name: lastName,
+          userId: userId,
+          s3Img: `${randomStr}/${dateTime}/${userId}`,
+        };
+        const params = {
+          Bucket: 'friends-pictures',
+          Key: `${randomStr}/${dateTime}/${userId}`,
+          Body: s3file
+        };
+        await s3.upload(params, function (error, data) {
+          if (error) {
+            console.error("An error occurred:", error.message);
+          }
+        }).promise()
+        await createPost(postObject);
+        setPostMsg("");
+        setOpenModal(!openModal);
+        setTrigger((prev) => !prev);
+      }
+      if (s3file && postMsg === '') {
+        const params = {
+          Bucket: 'friends-pictures',
+          Key: `${randomStr}/${dateTime}/${userId}`,
+          Body: s3file
+        };
+        await s3.upload(params, function (error, data) {
+          if (error) {
+            console.error("An error occurred:", error.message);
+          }
+        }).promise()
 
-      const postObject = {
-        date: dateTime,
-        first_name: firstName,
-        last_name: lastName,
-        userId: userId,
-        s3Img: `${randomStr}/${dateTime}/${userId}`
-      };
-      await createPost(postObject);
-      setPostMsg("");
-      setOpenModal(!openModal);
-      setTrigger((prev) => !prev);
-    }
-    if (!s3file && postMsg) {
-      const postObject = {
-        post_msg:postMsg,
-        date: dateTime,
-        first_name: firstName,
-        last_name: lastName,
-        userId: userId
-      };
-      await createPost(postObject);
-      setPostMsg("");
-      setOpenModal(!openModal);
-      setTrigger((prev) => !prev);
-    }
-    setSelectedImage(null)
-    setImageUrl(null)
-    setS3file('')
+        const postObject = {
+          date: dateTime,
+          first_name: firstName,
+          last_name: lastName,
+          userId: userId,
+          s3Img: `${randomStr}/${dateTime}/${userId}`
+        };
+        await createPost(postObject);
+        setPostMsg("");
+        setOpenModal(!openModal);
+        setTrigger((prev) => !prev);
+      }
+      if (!s3file && postMsg) {
+        const postObject = {
+          post_msg: postMsg,
+          date: dateTime,
+          first_name: firstName,
+          last_name: lastName,
+          userId: userId
+        };
+        await createPost(postObject);
+        setPostMsg("");
+        setOpenModal(!openModal);
+        setTrigger((prev) => !prev);
+      }
+      setSelectedImage(null)
+      setImageUrl(null)
+      setS3file('')
     } catch (error) {
       console.error("An error occurred:", error.message);
     }
-	};
+  };
 
-	return (
+  return (
     <div>
-        <div className="input-post-container">
-          {
-            profilePic ?
-              <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture"/>
-              </Link>
-              : 
-              <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture"/>
-              </Link>
-          }
+      <div className="input-post-container">
+        {
+          profilePic ?
+            <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
+              <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture" />
+            </Link>
+            :
+            <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
+              <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
+            </Link>
+        }
         <button
           className="share-button"
           onClick={hadleClick} >Share...</button>
       </div>
       <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
-        <form action="post" enctype="multipart/form-data" onSubmit={handleSubmit}>
+        <form action="post" encType="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
-                <p className="exit-create-modal" onClick={()=>setOpenModal(!openModal)}>X</p>
-            
+            <p className="exit-create-modal" onClick={() => setOpenModal(!openModal)}>X</p>
+
             <div className="post-div">
               <span className="post-title">Create Post</span>
               <hr width="95%" />
@@ -171,7 +171,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
                 name="post_msg"
                 autoFocus={true}
                 onChange={handleChange}
-                />
+              />
             </div>
             <div className="img-container">
               {imageUrl && selectedImage && (
@@ -182,8 +182,8 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
               )}
             </div>
             <div className="btn-container">
-              <label for="file-input">
-                <i class="gg-image"></i>
+              <label htmlFor="file-input">
+                <i className="gg-image"></i>
               </label>
               <input
                 type="file"
@@ -197,5 +197,5 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName,  l
         </form>
       </Modal>
     </div>
-	);
+  );
 }
