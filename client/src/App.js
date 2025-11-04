@@ -13,7 +13,6 @@ import Photos from "./screens/Photos/Photos";
 function App() {
   const [user, setUser] = useState({});
   const [rerender, setRerender] = useState(false);
-  const [reFresh, setRefresh] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -27,8 +26,8 @@ function App() {
     <div className="app">
       <Routes>
         <Route path="/" element={<LogIn setUser={setUser} />} />
-        <Route path="/sign-up" element={<SignUp setUser={setUser} setRefresh={setRefresh} />} />
-        <Route path="/home" element={<Home user={user} setUser={setUser} reFresh={reFresh} />} />
+        <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
+        <Route path="/home" element={<Home user={user} setUser={setUser} rerender={rerender} />} />
         <Route
           path="/profile/:userId"
           element={<Profile user={user} setRerender={setRerender} />}
