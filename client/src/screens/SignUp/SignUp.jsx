@@ -58,6 +58,7 @@ export default function SignUp({ setUser, setRefresh }) {
               setLoading(false);
               setRefresh(prev => !prev)
               navigate("/home");
+              window.location.reload();
             }
             else {
               setLoading(true);
