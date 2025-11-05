@@ -1,27 +1,27 @@
-.input-post-container{
+.input-post-container {
   display: flex;
   gap: 20px;
   margin: 0 auto;
   width: 400px;
 }
 
-.profile-link{
+.profile-link {
   font-size: 1.2rem;
   padding-bottom: 20px;
   color: black;
 }
 
-.profile-link:hover{
+.profile-link:hover {
   cursor: pointer;
 }
 
-.profile-picture{
+.profile-picture {
   width: 60px;
   height: 60px;
   border-radius: 50%;
 }
 
-.share-button{
+.share-button {
   font-size: 35px;
   display: flex;
   align-items: center;
@@ -30,28 +30,28 @@
   color: grey
 }
 
-.share-button:hover{
+.share-button:hover {
   cursor: pointer;
 }
 
 
-.post-form-container{
+.post-form-container {
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
   width: 400px;
-  min-height: 250px; 
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%)
 }
 
-.exit-create-modal{
+.exit-create-modal {
   position: relative;
   top: -25px;
   left: 187px;
@@ -61,7 +61,7 @@
   color: black;
 }
 
-.post-div{
+.post-div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,12 +69,12 @@
   margin-top: -50px;
 }
 
-.post-title{
+.post-title {
   font-size: 30px;
   font-weight: 600;
 }
 
-.post-textarea{
+.post-textarea {
   font-size: 20px;
   min-width: 95%;
   height: 100px;
@@ -84,17 +84,17 @@
   resize: none;
 }
 
-.img-container{
+.img-container {
   width: 250px;
   margin-bottom: 15px;
 }
 
-.preview-image{
-width: 100%;
-border-radius: 1px;
-} 
+.preview-image {
+  width: 100%;
+  border-radius: 1px;
+}
 
-.btn-container{
+.btn-container {
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -106,11 +106,11 @@ border-radius: 1px;
   display: none;
 }
 
-i.gg-image{
+i.gg-image {
   cursor: pointer;
 }
 
-.post-btn{
+.post-btn {
   background-color: blue;
   font-size: 1rem;
   color: white;
@@ -119,30 +119,40 @@ i.gg-image{
   cursor: pointer;
 }
 
-.post-btn:hover{
+.post-btn:hover {
   opacity: 0.5;
 }
 
 
 @media screen and (max-width: 430px) {
-.post-form-container{
-  width: 350px;
-  max-height: 550px;
-}
+  .post-form-container {
+    width: 350px;
+    max-height: 550px;
+  }
 
-.img-container{
-  width: 200px;
-}
+  .img-container {
+    width: 200px;
+  }
 
-.post-textarea{
-  height: 70px;
-  min-width: 95%;
-  border: none;
-  outline: none;
-  resize: none;
-}
+  .post-textarea {
+    height: 70px;
+    min-width: 95%;
+    border: none;
+    outline: none;
+    resize: none;
+  }
 
-.preview-image{
-  height: 200px;
-}
+  .preview-image {
+    height: 200px;
+  }
+
+  .exit-create-modal {
+    position: relative;
+    top: -25px;
+    left: 162px;
+    font-size: 25px;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+    color: black;
+  }
 }
