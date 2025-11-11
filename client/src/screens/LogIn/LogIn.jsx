@@ -1,7 +1,7 @@
 import "./LogIn.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { signIn, signOut } from "../../services/users";
+import { signIn, signOut, createLink } from "../../services/users";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import Modal from "react-modal";
@@ -9,8 +9,11 @@ Modal.setAppElement("#root");
 
 export default function LogIn({ setUser }) {
   const navigate = useNavigate();
+  const verificationRef = useRef(null);
+  const divRef = useRef(null);
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [credentials, setCredentials] = useState({
     email: '',
@@ -66,6 +69,21 @@ export default function LogIn({ setUser }) {
     }
   };
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const resp = await createLink({ email: email })
+      if (resp) {
+        verificationRef.current.textContent = "Link Sent"
+        divRef.current.remove()
+      }
+    } catch (error) {
+      console.error("An error occurred:", error.message);
+    }
+  };
+
+
+
   return (
     <div className="log-in-container">
       <div className="flex-form-container">
@@ -114,12 +132,12 @@ export default function LogIn({ setUser }) {
         </div>
         <p className="forgot-password" onClick={() => setModal(!modal)}>forgot password?</p>
       </div>
-      <Modal isOpen={modal} className="password-modal">
+      <Modal isOpen={modal} className="password-modal" >
         <p className="exit-reset-modal" onClick={() => setModal(!modal)}>X</p>
-        <p className="reset-pass-p">Reset Password</p>
-        <form action="POST">
-          <div className="reset-pass-div">
-            <input type="text" placeholder="email" className="email-text" required />
+        <p className="reset-pass-p" ref={verificationRef}>Reset Password</p>
+        <form action="POST" onSubmit={(event) => handleSubmit(event)}>
+          <div className="reset-pass-div" ref={divRef}>
+            <input type="text" placeholder="email" className="email-text" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <button className="reset-pass-btn">Submit</button>
           </div>
         </form>

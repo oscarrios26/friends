@@ -155,4 +155,9 @@
     cursor: pointer;
     font-size: 20px;
   }
+
+  .password-modal {
+    width: 400px;
+    height: 300px;
+  }
 }

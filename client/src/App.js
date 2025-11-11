@@ -9,6 +9,7 @@ import SearchUsers from "./screens/SearchUsers/SearchUsers";
 import SignOut from "./components/SignOut/SignOut";
 import Friends from "./screens/Friends/Friends";
 import Photos from "./screens/Photos/Photos";
+import ResetPass from "./screens/ResetPass/ResetPass";
 
 function App() {
   const [user, setUser] = useState({});
@@ -45,6 +46,7 @@ function App() {
           element={<Photos user={user} />}
         />
         <Route path="/sign-out" element={<SignOut setUser={setUser} />} />
+        <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
       </Routes>
     </div>
   );
