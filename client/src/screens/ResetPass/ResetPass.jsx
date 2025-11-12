@@ -31,7 +31,7 @@ export default function ResetPass() {
       }
     }
     verification();
-  }, [])
+  }, [userId, token])
 
 
   const handleSubmit = async (event) => {
