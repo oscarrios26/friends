@@ -13,7 +13,7 @@ exp.setDate(today.getDate() + 30);
 export const signUp = async (req, res) => {
   try {
     const { email, password, first_name, last_name, birthday } = req.body;
-    const password_digest = bcrypt.hash(password, Number(process.env.REACT_APP_SALT_ROUNDS));
+    const password_digest = bcrypt.hash(password, Number(process.env.SALT_ROUNDS));
     const user = new User({
       email,
       password_digest,
@@ -34,7 +34,7 @@ export const signUp = async (req, res) => {
       exp: parseInt(exp.getTime() / 1000),
     };
 
-    const token = jwt.sign(payload, process.env.REACT_APP_TOKEN_KEY);
+    const token = jwt.sign(payload, process.env.TOKEN_KEY);
     res.status(201).json({ token });
   } catch (error) {
     res.status(400).json({ error: error.message });
@@ -60,7 +60,7 @@ export const signIn = async (req, res) => {
         exp: parseInt(exp.getTime() / 1000),
       };
 
-      const token = jwt.sign(payload, process.env.REACT_APP_TOKEN_KEY);
+      const token = jwt.sign(payload, process.env.TOKEN_KEY);
       res.status(200).json({ token });
     } else {
       res.status(401).send("Invalid Credentials");
@@ -73,7 +73,7 @@ export const signIn = async (req, res) => {
 export const verify = async (req, res) => {
   try {
     const token = req.headers.authorization.split(" ")[1];
-    const payload = jwt.verify(token, process.env.REACT_APP_TOKEN_KEY);
+    const payload = jwt.verify(token, process.env.TOKEN_KEY);
     if (payload) {
       const user = await User.findOne({ email: payload.email }).select(
         "username email roles password_digest first_name last_name birthday following bio"
@@ -206,15 +206,15 @@ export const createLink = async (req, res) => {
       );
 
       const transporter = nodemailer.createTransport({
-        host: process.env.REACT_APP_EMAIL_HOST,
-        port: process.env.REACT_APP_PORT,
+        host: process.env.EMAIL_HOST,
+        port: process.env.PORT,
         auth: {
-          user: process.env.REACT_APP_EMAIL_USER,
-          pass: process.env.REACT_APP_EMAIL_PASS,
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS,
         },
       });
       const mailOptions = {
-        from: process.env.REACT_APP_EMAIL_USER,
+        from: process.env.EMAIL_USER,
         to: email,
         subject: 'Password Reset',
         text: `Click the following link to reset your password: http://localhost:3001/reset-password/${user._id}/${token}`,
@@ -262,7 +262,7 @@ export const authResetLink = async (req, res) => {
 export const resetPassword = async (req, res) => {
   const { password } = req.body;
   try {
-    const password_digest = await bcrypt.hash(password, Number(process.env.REACT_APP_SALT_ROUNDS))
+    const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
 
     const user = await User.findByIdAndUpdate(req.params.userId, { password_digest: password_digest }, {
       new: true,

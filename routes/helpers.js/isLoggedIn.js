@@ -4,7 +4,7 @@ import Post from "../../models/post.js";
 const verifyPost = async function (req, res, next) {
   try {
     const token = req.headers.authorization.split(" ")[1];
-    const user = jwt.verify(token, process.env.REACT_APP_TOKEN_KEY);
+    const user = jwt.verify(token, process.env.TOKEN_KEY);
     const userId = req.body.userId;
     if (user.id === userId) {
       next();
@@ -19,7 +19,7 @@ const verifyPost = async function (req, res, next) {
 const verifyPut = async function (req, res, next) {
   try {
     const token = req.headers.authorization.split(" ")[1];
-    const user = jwt.verify(token, process.env.REACT_APP_TOKEN_KEY);
+    const user = jwt.verify(token, process.env.TOKEN_KEY);
     const post = await Post.find({ _id: `${req.params.id}` });
     if (post[0].userId === user.id) {
       next();
@@ -34,7 +34,7 @@ const verifyPut = async function (req, res, next) {
 const verifyUser = function (req, res, next) {
   try {
     const token = req.headers.authorization.split(" ")[1];
-    const user = jwt.verify(token, process.env.REACT_APP_TOKEN_KEY);
+    const user = jwt.verify(token, process.env.TOKEN_KEY);
     if (user.id === req.params.id) {
       next();
     }
