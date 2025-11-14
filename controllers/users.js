@@ -193,9 +193,6 @@ export const getUserFriend = async (req, res) => {
   }
 };
 
-const API_BASE_URL = window.location.hostname === 'localhost'
-  ? 'http://localhost:3001/reset-password/'
-  : process.env.APP_URL;
 
 export const createLink = async (req, res) => {
   const { email } = req.body;
@@ -220,7 +217,7 @@ export const createLink = async (req, res) => {
         from: process.env.EMAIL_USER,
         to: email,
         subject: 'Password Reset',
-        text: `Click the following link to reset your password: ${API_BASE_URL}/reset-password/${user._id}/${token}`
+        text: `Click the following link to reset your password: ${process.env.APP_URL || 'http://localhost:3001/reset-password/'}/reset-password/${user._id}/${token}`
       };
 
       transporter.sendMail(mailOptions, (error, info) => {
