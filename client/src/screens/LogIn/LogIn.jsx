@@ -132,7 +132,7 @@ export default function LogIn({ setUser }) {
         </div>
         <p className="forgot-password" onClick={() => setModal(!modal)}>forgot password?</p>
       </div>
-      <Modal isOpen={modal} className="password-modal" autoFocus={false}>
+      <Modal isOpen={modal} className="password-modal" disableAutoFocus={true}>
         <p className="exit-reset-modal" onClick={() => setModal(!modal)}>X</p>
         <p className="reset-pass-p" ref={verificationRef}>Reset Password</p>
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>

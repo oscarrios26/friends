@@ -160,4 +160,12 @@
     width: 400px;
     height: 300px;
   }
+
+  .exit-reset-modal {
+    position: relative;
+    left: 185px;
+    top: -10px;
+    cursor: pointer;
+  }
+
 }
