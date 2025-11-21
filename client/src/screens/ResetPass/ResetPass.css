@@ -14,6 +14,7 @@
   background-color: white;
   height: 500px;
   width: 300px;
+  border-radius: 10px;
 }
 
 .reset-pass-text {
