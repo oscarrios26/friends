@@ -12,7 +12,7 @@ exp.setDate(today.getDate() + 30);
 export const signUp = async (req, res) => {
   try {
     const { email, password, first_name, last_name, birthday } = req.body;
-    const password_digest = await bcrypt.hash(password, 11)
+    const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
     const user = new User({
       email,
       password_digest,
@@ -33,7 +33,7 @@ export const signUp = async (req, res) => {
       exp: parseInt(exp.getTime() / 1000),
     };
 
-    const token = jwt.sign(payload, "chicharito14");
+    const token = jwt.sign(payload, process.env.TOKEN_KEY);
     res.status(201).json({ token });
   } catch (error) {
     res.status(400).json({ error: error.message });
