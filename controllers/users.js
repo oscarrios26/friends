@@ -3,7 +3,6 @@ import jwt from "jsonwebtoken";
 import User from "../models/user.js";
 import random from "random-string-generator";
 import nodemailer from "nodemailer"
-import 'dotenv/config';
 
 const today = new Date();
 const exp = new Date(today);
