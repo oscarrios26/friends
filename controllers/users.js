@@ -35,7 +35,7 @@ export const signUp = async (req, res) => {
       exp: parseInt(exp.getTime() / 1000),
     };
 
-    const token = jwt.sign(payload, process.env.TOKEN_KEY);
+    const token = await jwt.sign(payload, process.env.TOKEN_KEY);
     res.status(201).json({ token });
   } catch (error) {
     res.status(400).json({ error: error.message });
