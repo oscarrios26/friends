@@ -12,7 +12,7 @@ exp.setDate(today.getDate() + 30);
 export const signUp = async (req, res) => {
   try {
     const { email, password, first_name, last_name, birthday } = req.body;
-    const password_digest = bcrypt.hash(password, 11)
+    const password_digest = await bcrypt.hash(password, 11)
     const user = new User({
       email,
       password_digest,
