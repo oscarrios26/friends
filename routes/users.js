@@ -16,7 +16,7 @@ router.get("/suggestions", controllers.getUserSuggestions);
 router.get("/friends/:id", controllers.getUserFriends);
 router.get("/friends/:id/:userId", controllers.getUserFriend);
 router.put("/users/:id", verifyUser, controllers.updateBio);
-router.put("/users/friends/:id", verifyUser, controllers.updateFriends);
+router.put("/users/friends/:id", controllers.updateFriends);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
 
 export default router;

@@ -45,14 +45,13 @@ export default function SignUp({ setUser, setRerender }) {
             setLoading(true);
             const payload = await signUp(credentials);
             if (payload) {
-              let defaultUser = await getUser("68ad212c5d548b28e9b4a387")
-              const user = [{
+              let defaultUser = await getUser("6927b2bd36fde6b8d0dd2927")
+              const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
                 profile_pic: defaultUser.bio && defaultUser.bio.key,
                 userId: defaultUser._id
               }
-              ]
               await updateFriends(payload.id, user)
               setUser(payload);
               setLoading(false);
