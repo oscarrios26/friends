@@ -91,16 +91,14 @@ export default function Profile({ user, setRerender }) {
 
   const handleAddFriend = async (e) => {
     try {
-      const following = [{
+      const friend = {
         first_name: userData.first_name,
         last_name: userData.last_name,
         profile_pic: userData.bio && userData.bio.key,
         userId: userData._id
-      },
-      ...user.following
-      ]
+      }
 
-      const resp = await updateFriends(user.id, following)
+      const resp = await updateFriends(user.id, friend)
       if (resp) {
         setAddBtn(true)
         e.target.disabled = true

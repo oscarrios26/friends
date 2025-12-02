@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 import User from "../models/user.js";
 import random from "random-string-generator";
 import nodemailer from "nodemailer"
+import dotenv from 'dotenv'
+dotenv.config()
 
 const today = new Date();
 const exp = new Date(today);
@@ -131,9 +133,10 @@ export const updateBio = async (req, res) => {
 export const updateFriends = async (req, res) => {
   try {
     if (await User.findById(req.params.id)) {
-      const user = await User.findByIdAndUpdate(req.params.id, { following: req.body }, {
-        new: true,
-      });
+      const user = await User.findByIdAndUpdate(req.params.id,
+        { $push: { following: req.body } },
+        { new: true }
+      );
       res.status(200).json(user);
     } else {
       throw new Error(`User ${req.params.id} does not exist!`);

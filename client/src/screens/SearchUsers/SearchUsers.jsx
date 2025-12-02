@@ -2,13 +2,11 @@ import "./SearchUsers.css"
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import { editUser } from "../../services/users";
-import { getUsers } from "../../services/users"
+import { updateFriends, getUsers } from "../../services/users";
 import Layout from '../../components/Layout/Layout'
 
-export default function SearchUsers({ user }) {
+export default function SearchUsers({ user, setRerender }) {
   const [users, setUsers] = useState([])
-  const [usr, setUsr] = useState({})
   const routerParams = useParams();
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -18,7 +16,6 @@ export default function SearchUsers({ user }) {
       const fetchUsers = async () => {
         try {
           const users = await getUsers()
-          setUsr(user)
           let searchResults = users.filter(user => `${user.first_name}${user.last_name}` === routerParams.name)
           let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
           let targetUser = searchResults.splice(userIndex, 1)
@@ -40,22 +37,19 @@ export default function SearchUsers({ user }) {
     }
   }, [routerParams.name, routerParams.userId, user])
 
-  const handleClick = async (user, e) => {
+  const handleClick = async (usr, e) => {
     try {
-      const followedUser = {
-        following: [{
-          first_name: user.first_name,
-          last_name: user.last_name,
-          profile_pic: user.picture,
-          userId: user._id
-        },
-        ...usr.following
-        ],
+      const friend = {
+        first_name: usr.first_name,
+        last_name: usr.last_name,
+        profile_pic: usr.bio && usr.bio.key,
+        userId: usr._id
       }
-      const resp = await editUser(user.id, followedUser)
+      const resp = await updateFriends(user.id, friend)
       if (resp) {
         e.target.innerText = 'Following'
         e.target.disabled = true
+        setRerender((prev) => !prev)
       }
     } catch (error) {
       console.error("An error occurred:", error.message);

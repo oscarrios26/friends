@@ -1,11 +1,11 @@
-.friends-div{
+.friends-div {
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow-x: scroll;
 }
 
-.suggestion-p{
+.suggestion-p {
   display: flex;
   justify-content: center;
   color: grey;
@@ -13,28 +13,36 @@
   margin-bottom: 10px;
 }
 
-.suggestion-users-profile{
+.suggestion-users-profile {
   display: flex;
   height: 165px;
   overflow-x: scroll;
 }
 
-.users-links{
+.user-names {
+  width: 120px;
+  height: 30px;
+  text-align: center;
+  overflow-x: scroll;
+  white-space: nowrap;
+}
+
+.users-links {
   text-decoration: none;
 }
 
-.users-links:hover{
+.users-links:hover {
   text-decoration: underline;
 }
 
-.users-div{
+.users-div {
   display: flex;
   flex-direction: column;
   align-items: center;
   color: black;
 }
 
-.users-pics{
+.users-pics {
   border-radius: 0%;
   width: 133px;
   padding: 3px;
@@ -49,26 +57,42 @@
   border-radius: 50%;
   animation: l5 1s infinite linear alternate;
 }
+
 @keyframes l5 {
-    0%  {box-shadow: 20px 0 #000, -20px 0 #0002;background: #000 }
-    33% {box-shadow: 20px 0 #000, -20px 0 #0002;background: #0002}
-    66% {box-shadow: 20px 0 #0002,-20px 0 #000; background: #0002}
-    100%{box-shadow: 20px 0 #0002,-20px 0 #000; background: #000 }
+  0% {
+    box-shadow: 20px 0 #000, -20px 0 #0002;
+    background: #000
+  }
+
+  33% {
+    box-shadow: 20px 0 #000, -20px 0 #0002;
+    background: #0002
+  }
+
+  66% {
+    box-shadow: 20px 0 #0002, -20px 0 #000;
+    background: #0002
+  }
+
+  100% {
+    box-shadow: 20px 0 #0002, -20px 0 #000;
+    background: #000
+  }
 }
 
 @media screen and (max-width: 430px) {
-.friends-div{
-  display: flex;
-  flex-wrap:nowrap;
-  justify-content: center;
-}
+  .friends-div {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
 
-.suggestion-users-profile{
-  overflow-x: scroll;
-}
+  .suggestion-users-profile {
+    overflow-x: scroll;
+  }
 
-.suggestion-p{
-  font-size: 16px;
-}
+  .suggestion-p {
+    font-size: 16px;
+  }
 
 }
