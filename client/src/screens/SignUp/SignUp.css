@@ -1,53 +1,53 @@
-.sign-up-container{
+.sign-up-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(180deg,rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
 }
 
-.form-container{
+.form-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: rgb(0, 0, 0, .1); 
-  border: 2px solid white; 
+  background-color: rgb(0, 0, 0, .1);
+  border: 2px solid white;
   border-radius: 10px;
   width: 400px;
   height: 600px;
 }
 
-.sign-up-title{
+.sign-up-title {
   font-size: 3.2rem;
   margin-top: 30px;
   font-family: 'Times New Roman', Times, serif;
   color: white;
 }
 
-.credentials-error{
+.credentials-error {
   text-align: center;
   color: red;
   min-height: 70px;
 }
 
-.form-sign-up{
+.form-sign-up {
   display: flex;
   flex-direction: column;
   width: 300px;
 }
 
-.sign-up-text{
+.sign-up-text {
   padding: 2px 5px;
   line-height: 20px;
-  font-size:1.2rem;
+  font-size: 1.2rem;
   margin: 10px;
   border: 1.5px solid black;
 }
 
-.input-date{
+.input-date {
   padding: 2px 5px;
   line-height: 20px;
-  font-size:1.2rem;
+  font-size: 1.2rem;
   margin: 10px;
 }
 
@@ -55,10 +55,11 @@ input[type=date]:invalid {
   color: grey
 }
 
-.sign-up-btn{
+.sign-up-btn {
   display: flex;
   justify-content: center;
   width: 120px;
+  height: 25px;
   margin: 0 auto;
   border-radius: 5px;
   margin-top: 10px;
@@ -68,96 +69,95 @@ input[type=date]:invalid {
   cursor: pointer;
 }
 
-.sign-in-div{
+.sign-in-div {
   margin-top: 20px;
   color: white;
 }
 
-.log-in-link{
+.log-in-link {
   color: white;
   font-style: italic;
 }
 
-.password-div > input{
+.password-div>input {
   width: 267px;
 }
 
-.password-div{
+.password-div {
   padding-bottom: -20px;
   height: 47px;
 }
 
-.password-span{
+.password-span {
   position: relative;
   right: -250px;
   top: -65%;
-  cursor:pointer
+  cursor: pointer
 }
 
 @media (max-width: 430px) {
-  .sign-up-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  min-height: 100dvh;
-}                               
+  .sign-up-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    min-height: 100dvh;
+  }
 
-.form-container{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: transparent;
-  box-shadow:none;
-  border: none;
-}
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+  }
 
-.sign-up-btn{
-  margin: 0 auto;
-  border-radius: 5px;
-  margin-top: 10px;
-  background-color: white;
-  color: black;
-  font-size:1rem;
-  cursor: pointer;
-}
+  .sign-up-btn {
+    margin: 0 auto;
+    border-radius: 5px;
+    margin-top: 10px;
+    background-color: white;
+    color: black;
+    font-size: 1rem;
+    cursor: pointer;
+  }
 
-.sign-in-div{
-  margin-top: 0px;
-  color: white;
-  margin-top: 15px;
-}
+  .sign-in-div {
+    margin-top: 0px;
+    color: white;
+    margin-top: 15px;
+  }
 
-.sign-up-title{
-  margin-top: 0px;
-}
+  .sign-up-title {
+    margin-top: 0px;
+  }
 
-.credentials-error{
-  min-height: 50px;
-}
+  .credentials-error {
+    min-height: 50px;
+  }
 
-input[type=date] {
-  text-align: right;
-}
+  input[type=date] {
+    text-align: right;
+  }
 
-input[type="date"]:before {
-  color: rgba(128, 128, 128, 0.739);
-  content: attr(placeholder) !important;
-}
+  input[type="date"]:before {
+    color: rgba(128, 128, 128, 0.739);
+    content: attr(placeholder) !important;
+  }
 
-.input-date{
-  padding: 2px 5px;
-  font-size:1.1rem;
-  margin: 10px;
-  border: 1.5px solid black;
-  width: 260px;
-}
+  .input-date {
+    padding: 2px 5px;
+    font-size: 1.1rem;
+    margin: 10px;
+    border: 1.5px solid black;
+    width: 260px;
+  }
 
-.password-span{
-  position: relative;
-  right:-250px;
-  top: -37px;
-  font-size: 25px;
+  .password-span {
+    position: relative;
+    right: -250px;
+    top: -37px;
+    font-size: 25px;
+  }
 }
-}
-

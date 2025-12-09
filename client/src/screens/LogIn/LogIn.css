@@ -50,6 +50,7 @@
   display: flex;
   justify-content: center;
   width: 120px;
+  height: 25px;
   margin: 0 auto;
   margin-top: 10px;
   border-radius: 5px;
@@ -118,6 +119,8 @@
 }
 
 .reset-pass-btn {
+  height: 25px;
+  width: 100px;
   cursor: pointer;
   padding: 1px 25px;
   border-radius: 10px;
