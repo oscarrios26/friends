@@ -88,6 +88,7 @@ input:focus {
   background-color: blue;
   color: white;
   height: 35px;
+  width: 90px;
 }
 
 .all-comments-div {

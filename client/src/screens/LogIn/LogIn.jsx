@@ -72,8 +72,10 @@ export default function LogIn({ setUser }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
+      setLoading(true);
       const resp = await createLink({ email: email })
       if (resp) {
+        setLoading(false);
         verificationRef.current.textContent = "Link Sent"
         divRef.current.remove()
       }
@@ -138,7 +140,16 @@ export default function LogIn({ setUser }) {
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
           <div className="reset-pass-div" ref={divRef}>
             <input type="text" placeholder="email" className="email-text" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="reset-pass-btn">Submit</button>
+            <button className="reset-pass-btn">{loading ? <TailSpin
+              height="15px"
+              width="45px"
+              color="red"
+              ariaLabel="tail-spin-loading"
+              radius="0"
+              strokeWidth="4"
+              visible={true} />
+              : "Submit"
+            }</button>
           </div>
         </form>
       </Modal>

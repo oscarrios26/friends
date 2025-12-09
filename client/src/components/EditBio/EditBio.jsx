@@ -1,6 +1,7 @@
 import './EditBio.css'
 import { useEffect, useState } from "react";
 import { editUser } from "../../services/users"
+import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 import AWS from 'aws-sdk'
 Modal.setAppElement("#root");
@@ -9,6 +10,7 @@ export default function EditBio({ mainUserData, setTrigger }) {
   const [userData, setUserData] = useState({})
   const [profilePic, setProfilePic] = useState('')
   const [modal, setModal] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (mainUserData) {
@@ -36,6 +38,7 @@ export default function EditBio({ mainUserData, setTrigger }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true)
     try {
       if (profilePic) {
         if (mainUserData.bio && mainUserData.bio.key) {
@@ -65,6 +68,7 @@ export default function EditBio({ mainUserData, setTrigger }) {
       }
       setModal(!modal)
       setTrigger((prev) => !prev)
+      setLoading(false)
     } catch (error) {
       throw error
     }
@@ -102,7 +106,16 @@ export default function EditBio({ mainUserData, setTrigger }) {
               <label htmlFor="files" className="profile-title edit-text">Profile Picture</label>
               <input id="files" type="file" accept="image/*" className="edit-text" name={userData.bio && userData.bio.key} onChange={handleFileChange}>
               </input>
-              <button className='bio-btn-submit'>Submit</button>
+              <button className='bio-btn-submit'>{loading ? <TailSpin
+                height="15px"
+                width="75px"
+                color="red"
+                ariaLabel="tail-spin-loading"
+                radius="0"
+                strokeWidth="4"
+                visible={true} />
+                : "Submit"
+              }</button>
             </div>
           </form>
         </div>

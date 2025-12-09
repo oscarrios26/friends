@@ -1,32 +1,32 @@
-.edit-button{
+.edit-button {
   border: none;
   background-color: #fff;
   margin-right: 5px;
   color: black;
 }
 
-.edit-button:hover{
+.edit-button:hover {
   opacity: 0.5;
   cursor: pointer;
 }
 
-.edit-form-container{
-    border: 1px solid #101213;
+.edit-form-container {
+  border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
   width: 400px;
-  min-height: 250px; 
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%)
 }
 
-.exit-edit-modal{
+.exit-edit-modal {
   position: relative;
   top: -25px;
   left: 180px;
@@ -36,16 +36,16 @@
   color: black;
 }
 
-.exit-edit-modal:hover{
+.exit-edit-modal:hover {
   cursor: pointer;
 }
 
-.edit-post-title{
+.edit-post-title {
   font-size: 30px;
   font-weight: 600;
 }
 
-.edit-textarea{
+.edit-textarea {
   height: 110px;
   min-width: 90%;
   border: none;
@@ -55,7 +55,9 @@
   margin-bottom: 10px;
 }
 
-.edit-btn{
+.edit-btn {
+  height: 30px;
+  width: 80px;
   background-color: blue;
   font-size: 1rem;
   color: white;
@@ -66,21 +68,21 @@
 
 
 @media screen and (max-width: 430px) {
-  .edit-form-container{
-  border: 1px solid #101213;
-  background-color: white;
-  border-radius: 12px;
-  width: 90vw;
-  min-height: 250px; 
-  height: auto; 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%)
-}
+  .edit-form-container {
+    border: 1px solid #101213;
+    background-color: white;
+    border-radius: 12px;
+    width: 90vw;
+    min-height: 250px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+  }
 
 }

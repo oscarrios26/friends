@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { createPost } from "../../services/posts";
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
+import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -16,6 +17,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
   const [s3file, setS3file] = useState("")
   const [value, setValue] = useState(true);
   const [disabledStyle, setDisabledStyle] = useState({})
+  const [loading, setLoading] = useState(false);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -64,6 +66,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true)
     setValue(true)
     const today = new Date();
     const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
@@ -94,6 +97,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
         setPostMsg("");
         setOpenModal(!openModal);
         setTrigger((prev) => !prev);
+        setLoading(false)
       }
       if (s3file && postMsg === '') {
         const params = {
@@ -118,6 +122,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
         setPostMsg("");
         setOpenModal(!openModal);
         setTrigger((prev) => !prev);
+        setLoading(false)
       }
       if (!s3file && postMsg) {
         const postObject = {
@@ -131,6 +136,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
         setPostMsg("");
         setOpenModal(!openModal);
         setTrigger((prev) => !prev);
+        setLoading(false)
       }
       setSelectedImage(null)
       setImageUrl(null)
@@ -191,7 +197,15 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
                 accept="image/*"
                 name="myFile"
                 onChange={handleInputFile} />
-              <button className="post-btn" style={disabledStyle} disabled={value}>Post</button>
+              <button className="post-btn" style={disabledStyle} disabled={value}>{loading ? <TailSpin
+                height="20px"
+                width="46px"
+                color="red"
+                ariaLabel="tail-spin-loading"
+                radius="0"
+                strokeWidth="4"
+                visible={true} />
+                : "Post"}</button>
             </div>
           </div>
         </form>

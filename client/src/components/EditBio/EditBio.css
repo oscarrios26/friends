@@ -38,7 +38,9 @@
 .bio-btn-submit {
   background-color: blue;
   color: white;
-  width: 120px;
+  width: 80px;
+  height: 25px;
+  border-radius: 10px;
   margin: 0 auto;
 }
 

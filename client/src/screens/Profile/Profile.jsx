@@ -11,6 +11,7 @@ import EditBio from "../../components/EditBio/EditBio";
 import moment from "moment";
 import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions";
+import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -29,6 +30,7 @@ export default function Profile({ user, setRerender }) {
   const [modal, setModal] = useState(false);
   const [render, setRender] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [spinner, setSpinner] = useState(false);
 
   const routerParams = useParams();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -135,6 +137,7 @@ export default function Profile({ user, setRerender }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setSpinner(true)
     const today = new Date();
     const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
     const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
@@ -150,6 +153,7 @@ export default function Profile({ user, setRerender }) {
       }
       await createComment(comment)
       setCommentText('')
+      setSpinner(false)
       const comments = await getComments(postId)
       const commentArray = []
       for (let i = 0; i < comments.length; i++) {
@@ -341,7 +345,15 @@ export default function Profile({ user, setRerender }) {
         <form action="POST" onSubmit={handleSubmit}>
           <div className="comment-text-div">
             <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
-            <button className="comment-btn-pc">Submit</button>
+            <button className="comment-btn-pc">{spinner ? <TailSpin
+              height="20px"
+              width="46px"
+              color="red"
+              ariaLabel="tail-spin-loading"
+              radius="0"
+              strokeWidth="4"
+              visible={true} />
+              : "Submit"}</button>
           </div>
         </form>
 

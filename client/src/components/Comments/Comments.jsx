@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { getComments, createComment } from "../../services/posts";
 import { getUser } from "../../services/users"
 import moment from "moment";
+import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -14,6 +15,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
   const [btn, setBtn] = useState(false)
   const [allComments, setAllCommetns] = useState([])
   const [render, setRerender] = useState(trigger)
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (modalPost.userId) {
@@ -52,6 +54,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setLoading(true)
     setTrigger((prev) => !prev)
     setBtn(false)
     const today = new Date();
@@ -72,6 +75,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
         await createComment(comment)
         setTrigger((prev) => !prev)
         setRerender(!render)
+        setLoading(false)
       } catch (error) {
         console.error("An error occurred:", error.message);
       }
@@ -105,7 +109,15 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                   placeholder="Comment"
                   value={commentText}
                   onChange={handleChange} />
-                <button disabled={btn} className="comment-btn">Submit</button>
+                <button disabled={btn} className="comment-btn">{loading ? <TailSpin
+                  height="20px"
+                  width="46px"
+                  color="red"
+                  ariaLabel="tail-spin-loading"
+                  radius="0"
+                  strokeWidth="4"
+                  visible={true} />
+                  : "Submit"}</button>
               </div>
 
               <div className="all-comments-div">

@@ -3,10 +3,12 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { updateFriends, getUsers } from "../../services/users";
+import { TailSpin } from "react-loader-spinner";
 import Layout from '../../components/Layout/Layout'
 
 export default function SearchUsers({ user, setRerender }) {
   const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(false);
   const routerParams = useParams();
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -39,6 +41,7 @@ export default function SearchUsers({ user, setRerender }) {
 
   const handleClick = async (usr, e) => {
     try {
+      setLoading(true)
       const friend = {
         first_name: usr.first_name,
         last_name: usr.last_name,
@@ -47,8 +50,7 @@ export default function SearchUsers({ user, setRerender }) {
       }
       const resp = await updateFriends(user.id, friend)
       if (resp) {
-        e.target.innerText = 'Following'
-        e.target.disabled = true
+        setLoading(false)
         setRerender((prev) => !prev)
       }
     } catch (error) {
@@ -79,9 +81,17 @@ export default function SearchUsers({ user, setRerender }) {
                   <div className="btn-div">
                     {
                       user.followingStatus ?
-                        <button className="folowing-btn" onClick={(e) => handleClick(user, e)} disabled>Following</button>
+                        <button className="folowing-btn" disabled>Following</button>
                         :
-                        <button className="add-friend-btn" onClick={(e) => handleClick(user, e)}>Add Friend</button>
+                        <button className="add-friend-btn" onClick={(e) => handleClick(user, e)}>{loading ? <TailSpin
+                          height="19px"
+                          width="66px"
+                          color="red"
+                          ariaLabel="tail-spin-loading"
+                          radius="0"
+                          strokeWidth="4"
+                          visible={true} />
+                          : "Add friend"}</button>
                     }
                   </div>
                 </>
