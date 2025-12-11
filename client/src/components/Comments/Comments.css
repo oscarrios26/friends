@@ -131,6 +131,7 @@ input:focus {
     font-size: 20px;
     padding: 0px 20px;
     height: 35px;
+    width: 150px;
   }
 
   .all-comments-div {

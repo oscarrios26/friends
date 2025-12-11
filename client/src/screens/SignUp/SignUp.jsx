@@ -191,7 +191,6 @@ export default function SignUp({ setUser, setRerender }) {
           <input
             type="date"
             placeholder="Birthday"
-            // onFocus="(this.type='date')"
             className="input-date"
             value={credentials.birthday}
             name="birthday"
