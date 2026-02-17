@@ -2,6 +2,7 @@ import "./ResetPass.css";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
 import { verifyLink, updatePassword } from "../../services/users"
+import { errorLog } from "../../services/apiConfig";
 
 export default function ResetPass() {
   const { token, userId } = useParams();
@@ -25,7 +26,7 @@ export default function ResetPass() {
           setExpired(false)
         }
       } catch (error) {
-        console.error("An error occurred:", error.message);
+        await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
         setLoading(false)
         setExpired(true)
       }
@@ -48,7 +49,7 @@ export default function ResetPass() {
         setErrorMsg("Password don't match")
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
     }
   };
 

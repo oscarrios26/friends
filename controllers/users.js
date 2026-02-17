@@ -1,8 +1,11 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/user.js";
+import Post from "../models/post.js";
+import ErrorLogs from "../models/errorLogs.js";
 import random from "random-string-generator";
 import nodemailer from "nodemailer"
+import axios from "axios";
 import dotenv from 'dotenv'
 dotenv.config()
 
@@ -115,6 +118,36 @@ export const getUser = async (req, res) => {
   }
 };
 
+export const getFriendsPosts = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    const myPosts = await Post.find({ userId: req.params.id });
+    const friendsPosts = [...myPosts];
+    if (user) {
+      for (const friend of user.following) {
+        const posts = await Post.find({ userId: friend.userId })
+        friendsPosts.push(...posts);
+
+      }
+      const sortedPosts = friendsPosts.sort((a, b) => {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+
+      const arrayPost = [];
+      for (const post of sortedPosts) {
+        const userPost = post.toObject();
+        const postUser = await User.findById(post.userId)
+        const userData = postUser.toJSON()
+        userPost.bio = userData.bio
+        arrayPost.push(userPost);
+      }
+      res.status(200).json(arrayPost);
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 export const updateBio = async (req, res) => {
   try {
     if (await User.findById(req.params.id)) {
@@ -130,11 +163,27 @@ export const updateBio = async (req, res) => {
   }
 };
 
-export const updateFriends = async (req, res) => {
+export const updateFollowing = async (req, res) => {
   try {
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id,
         { $push: { following: req.body } },
+        { new: true }
+      );
+      res.status(200).json(user);
+    } else {
+      throw new Error(`User ${req.params.id} does not exist!`);
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const updateFollowed = async (req, res) => {
+  try {
+    if (await User.findById(req.params.id)) {
+      const user = await User.findByIdAndUpdate(req.params.id,
+        { $push: { followed: req.body } },
         { new: true }
       );
       res.status(200).json(user);
@@ -195,6 +244,33 @@ export const getUserFriend = async (req, res) => {
   }
 };
 
+export const getSearchUsers = async (req, res) => {
+  try {
+    const users = await User.find({ first_name: req.params.first, last_name: req.params.last });
+    if (users) {
+      res.status(200).json(users);
+    } else {
+      res.status(200).json(false)
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const getSearchBar = async (req, res) => {
+  try {
+    const users = await User.find({
+      $or: [
+        { first_name: { $regex: `^${req.params.first}`, $options: 'i' } },
+        { last_name: { $regex: `^${req.params.last}`, $options: 'i' } }
+      ]
+    });
+    res.status(200).json(users);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 
 export const createLink = async (req, res) => {
   const { email } = req.body;
@@ -224,10 +300,8 @@ export const createLink = async (req, res) => {
 
       transporter.sendMail(mailOptions, (error, info) => {
         if (error) {
-          console.log(error);
           res.status(500).send('Error sending email');
         } else {
-          console.log(`Email sent: ${info.response}`);
           res.status(200).send('Check your email for instructions on resetting your password');
         }
       })
@@ -280,4 +354,23 @@ export const resetPassword = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 
+};
+
+export const createErrorLog = async (req, res) => {
+  try {
+    const errorLog = new ErrorLogs(req.body);
+    await errorLog.save();
+    res.status(201).json(errorLog);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const mongodbErrorLog = async (message) => {
+  try {
+    const response = await axios.post('/mongodb-error-logs/', message);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 };

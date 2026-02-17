@@ -1,8 +1,9 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { editLikes, getUserPosts } from "../../services/posts";
-import { getUser } from "../../services/users";
+import { editLikes } from "../../services/posts";
+import { getUser, getFriendsPosts } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -27,38 +28,19 @@ export default function Home({ user, rerender }) {
     if (user.id) {
       const fetchPosts = async () => {
         try {
-          const myPosts = await getUserPosts(user.id)
           setUserPicture(user.bio && user.bio.key)
+          const friendsPosts = await getFriendsPosts(user.id);
 
-          let allPosts = [...myPosts]
-          if (user.following) {
-            for (let i = 0; i < user.following.length; i++) {
-              let post = await getUserPosts(user.following[i].userId)
-              allPosts.push(...post)
-            }
-          }
-
-          for (let i = 0; i < allPosts.length; i++) {
-            let user = await getUser(allPosts[i].userId)
-            if (user.bio) {
-              allPosts[i].key = user.bio.key
-            }
-          }
-
-          allPosts.sort((a, b) => {
-            return new Date(b.createdAt) - new Date(a.createdAt);
-          });
-
-          setPosts([...allPosts])
+          setPosts(friendsPosts)
           setLoading(false)
         }
         catch (error) {
-          console.error("An error occurred:", error.message);
+          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
         }
       }
       fetchPosts();
     }
-  }, [user.id, trigger, user.first_name, user.last_name, user.bio, user.following, rerender]);
+  }, [user, trigger, rerender]);
 
 
 
@@ -77,7 +59,7 @@ export default function Home({ user, rerender }) {
         postId: postId
       })
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -90,7 +72,7 @@ export default function Home({ user, rerender }) {
         setTrigger(!trigger)
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -128,9 +110,9 @@ export default function Home({ user, rerender }) {
                     <div className="user-card">
                       <div>
                         {
-                          post.key ?
+                          post.bio && post.bio.key ?
                             <img
-                              src={`${s3Url}/${post.key}`}
+                              src={`${s3Url}/${post.bio.key}`}
                               alt="avatar"
                               className="profile-pic" />
                             :
@@ -148,11 +130,13 @@ export default function Home({ user, rerender }) {
                             <DeleteButton
                               postId={post._id}
                               setTrigger={setTrigger}
-                              s3Img={post.s3Img} />
+                              s3Img={post.s3Img}
+                              user={user} />
                             <EditButton
                               postId={post._id}
                               post={post.post_msg}
-                              setTrigger={setTrigger} />
+                              setTrigger={setTrigger}
+                              user={user} />
                           </>
                           :
                           null

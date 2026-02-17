@@ -2,6 +2,7 @@ import "./Suggestions.css"
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUserSuggestions } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 
 export default function Suggestions({ user }) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -13,13 +14,13 @@ export default function Suggestions({ user }) {
       const fetchPosts = async () => {
         try {
           const suggestions = await getUserSuggestions()
-          let userIndex = suggestions.findIndex((e) => e._id === user)
+          const userIndex = suggestions.findIndex((e) => e._id === user)
           suggestions.splice(userIndex, 1)
           setUserList(suggestions)
           setLoading(false)
         }
         catch (error) {
-          console.error("An error occurred:", error.message);
+          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
         }
       }
       fetchPosts();
@@ -38,8 +39,6 @@ export default function Suggestions({ user }) {
                 {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
                   <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}
                 <div className="user-names">{`${user.first_name} ${user.last_name}`}</div>
-
-
               </div>
             </Link>
           ))

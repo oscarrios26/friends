@@ -12,11 +12,17 @@ router.get("/auth-link/:userId/:token", controllers.authResetLink);
 router.put("/reset-password/:userId", controllers.resetPassword);
 router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
+router.get("/search/:first/:last/", controllers.getSearchUsers);
+router.get("/search-bar/:first/:last/", controllers.getSearchBar);
+router.get("/friends-posts/:id", controllers.getFriendsPosts);
 router.get("/suggestions", controllers.getUserSuggestions);
 router.get("/friends/:id", controllers.getUserFriends);
 router.get("/friends/:id/:userId", controllers.getUserFriend);
 router.put("/users/:id", verifyUser, controllers.updateBio);
-router.put("/users/friends/:id", controllers.updateFriends);
+router.put("/users/following/:id", controllers.updateFollowing);
+router.put("/users/followed/:id", controllers.updateFollowed);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
+router.post("/error-logs", controllers.createErrorLog);
+router.post("/mongodb-error-logs", controllers.mongodbErrorLog);
 
 export default router;

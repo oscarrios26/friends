@@ -44,6 +44,14 @@ const User = new Schema(
         userId: String,
       },
     ],
+    followed: [
+      {
+        first_name: String,
+        last_name: String,
+        profile_pic: String,
+        userId: String,
+      },
+    ],
     bio: {
       gender: { type: String },
       relationshipStatus: { type: String },

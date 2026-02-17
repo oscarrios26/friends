@@ -1,4 +1,4 @@
-import api from "./apiConfig";
+import { api } from "./apiConfig";
 import jwtDecode from "jwt-decode";
 
 export const signUp = async (credentials) => {
@@ -8,7 +8,7 @@ export const signUp = async (credentials) => {
     const user = jwtDecode(resp.data.token);
     return user;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
@@ -19,24 +19,17 @@ export const signIn = async (credentials) => {
     const user = jwtDecode(resp.data.token);
     return user;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
-export const signOut = async () => {
-  try {
-    localStorage.removeItem("token");
-    return true;
-  } catch (error) {
-    console.error("An error occurred:", error.message);
-  }
-};
+
 export const getUsers = async () => {
   try {
     const responce = await api.get("/users");
     return responce.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
@@ -45,7 +38,34 @@ export const getUser = async (id) => {
     const response = await api.get(`/users/${id}`);
     return response.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
+  }
+};
+
+export const getSearchUsers = async (first, last) => {
+  try {
+    const response = await api.get(`/search/${first}/${last}/`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getSearchBarUsers = async (first, last) => {
+  try {
+    const response = await api.get(`/search-bar/${first}/${last}/`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getFriendsPosts = async (id) => {
+  try {
+    const response = await api.get(`/friends-posts/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
   }
 };
 
@@ -54,7 +74,7 @@ export const getUserSuggestions = async (id) => {
     const response = await api.get(`/suggestions`);
     return response.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
@@ -63,7 +83,7 @@ export const getUserFriends = async (id) => {
     const response = await api.get(`/friends/${id}`);
     return response.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
@@ -72,7 +92,7 @@ export const getFriend = async (userId, friendId) => {
     const response = await api.get(`/friends/${userId}/${friendId}`);
     return response.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
@@ -81,16 +101,25 @@ export const editUser = async (id, body) => {
     const responce = await api.put(`/users/${id}`, body);
     return responce.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
   }
 };
 
-export const updateFriends = async (id, body) => {
+export const updateFollowing = async (id, body) => {
   try {
-    const responce = await api.put(`/users/friends/${id}`, body);
+    const responce = await api.put(`/users/following/${id}`, body);
     return responce.data;
   } catch (error) {
-    console.error("An error occurred:", error.message);
+    throw error
+  }
+};
+
+export const updateFollowed = async (id, body) => {
+  try {
+    const responce = await api.put(`/users/followed/${id}`, body);
+    return responce.data;
+  } catch (error) {
+    throw error
   }
 };
 
@@ -122,10 +151,13 @@ export const verifyLink = async (userId, token) => {
 }
 
 export const verifyUser = async () => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    const res = await api.get("/verify");
-    return res.data;
+  try {
+    const token = localStorage.getItem("token");
+    if (token) {
+      const res = await api.get("/verify");
+      return res.data;
+    }
+  } catch (error) {
+    throw error
   }
-  return false;
 };

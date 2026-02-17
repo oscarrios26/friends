@@ -1,7 +1,8 @@
 import "./LogIn.css";
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { signIn, signOut, createLink } from "../../services/users";
+import { signIn, createLink } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import Modal from "react-modal";
@@ -23,12 +24,8 @@ export default function LogIn({ setUser }) {
   })
 
   useEffect(() => {
-    const logOut = async () => {
-      try {
-        await signOut();
-      } catch (error) {
-        console.error("An error occurred:", error.message);
-      }
+    const logOut = () => {
+      localStorage.removeItem("token");
     }
     logOut()
   }, [])
@@ -65,7 +62,7 @@ export default function LogIn({ setUser }) {
         setLoading(false);
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `log-in-error ${credentials.email}` });
     }
   };
 
@@ -80,7 +77,7 @@ export default function LogIn({ setUser }) {
         divRef.current.remove()
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `reset-pass-error ${email}` });
     }
   };
 

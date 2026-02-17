@@ -2,6 +2,7 @@ import './Friends.css'
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getUserFriends } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import Layout from '../../components/Layout/Layout';
 
 export default function Friends({ user }) {
@@ -17,9 +18,8 @@ export default function Friends({ user }) {
         setFriends(friends.following)
         setTrigger(true)
       } catch (error) {
-        console.error("An error occurred:", error.message);
+        await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
       }
-
     }
     fetchUsers()
   }, [routerParams.userId, user])

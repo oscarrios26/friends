@@ -1,7 +1,8 @@
 import "./SignUp.css";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { signUp, getUser, updateFriends } from "../../services/users";
+import { signUp, getUser, updateFollowing, updateFollowed } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
@@ -45,14 +46,19 @@ export default function SignUp({ setUser, setRerender }) {
             setLoading(true);
             const payload = await signUp(credentials);
             if (payload) {
-              let defaultUser = await getUser("6927b2bd36fde6b8d0dd2927")
+              // let defaultUser = await getUser("6927b2bd36fde6b8d0dd2927")    ///use this for development
+              let defaultUser = await getUser("68ade49477cbf8b63f85f324")
               const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
                 profile_pic: defaultUser.bio && defaultUser.bio.key,
                 userId: defaultUser._id
               }
-              await updateFriends(payload.id, user)
+              const resp = await Promise.all([updateFollowing(payload.id, user), updateFollowed(defaultUser._id, {
+                first_name: credentials.first_name,
+                last_name: credentials.last_name,
+                userId: payload.id
+              })])
               setUser(payload);
               setLoading(false);
               setRerender(prev => !prev)
@@ -116,7 +122,7 @@ export default function SignUp({ setUser, setRerender }) {
         setLoading(false);
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `sign-up-error ${credentials.email}` });
     }
   }
 

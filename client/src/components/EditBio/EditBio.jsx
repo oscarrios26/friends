@@ -1,6 +1,7 @@
 import './EditBio.css'
 import { useEffect, useState } from "react";
 import { editUser } from "../../services/users"
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 import AWS from 'aws-sdk'
@@ -42,13 +43,13 @@ export default function EditBio({ mainUserData, setTrigger }) {
     try {
       if (profilePic) {
         if (mainUserData.bio && mainUserData.bio.key) {
-          let params = {
+          const params = {
             Bucket: "friends-pictures",
             Key: `${mainUserData.bio.key}`
           };
-          s3.deleteObject(params, function (err, data) {
-            if (err) console.log(err, err.stack);
-            else console.log(data);
+          s3.deleteObject(params, async function (error, data) {
+            if (error) await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: mainUserData._id });
+            else return data;
           })
         }
         const params2 = {
@@ -56,9 +57,9 @@ export default function EditBio({ mainUserData, setTrigger }) {
           Key: `${userData.bio.key}`,
           Body: profilePic
         };
-        await s3.upload(params2, function (error, data) {
-          if (error) console.log(error)
-          console.log(`File uploaded successfully`)
+        await s3.upload(params2, async function (error, data) {
+          if (error) await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: mainUserData._id });
+          return data;
         }).promise()
 
         await editUser(mainUserData._id, { ...userData.bio })
@@ -70,7 +71,7 @@ export default function EditBio({ mainUserData, setTrigger }) {
       setTrigger((prev) => !prev)
       setLoading(false)
     } catch (error) {
-      throw error
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: mainUserData._id });
     }
   }
 

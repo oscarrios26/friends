@@ -2,7 +2,8 @@ import "./SearchUsers.css"
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import { updateFriends, getUsers } from "../../services/users";
+import { updateFollowing, updateFollowed, getSearchUsers } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import Layout from '../../components/Layout/Layout'
 
@@ -17,22 +18,16 @@ export default function SearchUsers({ user, setRerender }) {
     if (user.id) {
       const fetchUsers = async () => {
         try {
-          const users = await getUsers()
-          let searchResults = users.filter(user => `${user.first_name}${user.last_name}` === routerParams.name)
-          let userIndex = searchResults.findIndex((user) => user._id === routerParams.userId)
-          let targetUser = searchResults.splice(userIndex, 1)
-          searchResults.unshift(...targetUser)
-          for (let i = 0; i < user.following.length; i++) {
-            for (let k = 0; k < searchResults.length; k++) {
-              if (user.following[i].userId === searchResults[k]._id) {
-                searchResults[k].followingStatus = true
-              }
+          const searchResults = await getSearchUsers(routerParams.first, routerParams.last)
+          for (let j = 0; j < searchResults.length; j++) {
+            if (searchResults[j].followed && searchResults[j].followed.some(followed => followed.userId === user.id)) {
+              searchResults[j].followingStatus = true
             }
           }
           setUsers(searchResults)
 
         } catch (error) {
-          console.error("An error occurred:", error.message);
+          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
         }
       }
       fetchUsers()
@@ -48,13 +43,18 @@ export default function SearchUsers({ user, setRerender }) {
         profile_pic: usr.bio && usr.bio.key,
         userId: usr._id
       }
-      const resp = await updateFriends(user.id, friend)
+      const resp = await Promise.all([updateFollowing(user.id, friend), updateFollowed(usr._id, {
+        first_name: user.first_name,
+        last_name: user.last_name,
+        profile_pic: user.bio && user.bio.key,
+        userId: user.id
+      })])
       if (resp) {
         setLoading(false)
         setRerender((prev) => !prev)
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 

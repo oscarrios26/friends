@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { verifyUser } from "./services/users";
+import { errorLog } from "./services/apiConfig";
 import LogIn from "./screens/LogIn/LogIn";
 import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
@@ -17,8 +18,12 @@ function App() {
 
   useEffect(() => {
     const fetchUser = async () => {
-      const payload = await verifyUser();
-      payload ? setUser(payload) : setUser(null);
+      try {
+        const payload = await verifyUser();
+        payload ? setUser(payload) : setUser(null);
+      } catch (error) {
+        await errorLog({ error_message: `An error occurred on verifyUser: ${error.message}` });
+      }
     };
     fetchUser();
   }, [rerender]);
@@ -34,7 +39,7 @@ function App() {
           element={<Profile user={user} setRerender={setRerender} />}
         />
         <Route
-          path="/search/:name/:userId"
+          path="/search/:first/:last/:userId"
           element={<SearchUsers user={user} setRerender={setRerender} />}
         />
         <Route

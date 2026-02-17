@@ -1,11 +1,12 @@
 import "./EditButton.css";
 import { useState } from "react";
 import { editPost } from "../../services/posts";
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function EditButton({ postId, post, setTrigger }) {
+export default function EditButton({ postId, post, setTrigger, user }) {
   const [openModal, setOpenModal] = useState(false);
   const [newPost, setNewPost] = useState({ post_msg: post });
   const [loading, setLoading] = useState(false);
@@ -25,7 +26,7 @@ export default function EditButton({ postId, post, setTrigger }) {
       setTrigger((prev) => !prev);
       setLoading(false)
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   };
 

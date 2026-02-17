@@ -2,7 +2,8 @@ import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPosts, editLikes, getComments, createComment } from "../../services/posts";
-import { getUser, updateFriends, getFriend } from "../../services/users";
+import { getUser, updateFollowing, getFriend, updateFollowed } from "../../services/users";
+import { errorLog } from "../../services/apiConfig";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -53,7 +54,7 @@ export default function Profile({ user, setRerender }) {
           }
           setLoading(false)
         } catch (error) {
-          console.error("An error occurred:", error.message);
+          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
         }
       }
       fetchPosts();
@@ -67,15 +68,9 @@ export default function Profile({ user, setRerender }) {
     setModalPic(pic)
     try {
       const comments = await getComments(postId)
-      const commentArray = []
-      for (let i = 0; i < comments.length; i++) {
-        const profilePic = await getUser(comments[i].userId)
-        comments[i].profilePic = profilePic.bio.key
-        commentArray.push(comments[i])
-      }
-      setPostComments([...commentArray])
+      setPostComments([...comments])
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -87,7 +82,7 @@ export default function Profile({ user, setRerender }) {
         setTrigger(!trigger)
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -100,7 +95,12 @@ export default function Profile({ user, setRerender }) {
         userId: userData._id
       }
 
-      const resp = await updateFriends(user.id, friend)
+      const resp = await Promise.all([updateFollowing(user.id, friend), updateFollowed(userData._id, {
+        first_name: user.first_name,
+        last_name: user.last_name,
+        profile_pic: user.bio && user.bio.key,
+        userId: user.id
+      })])
       if (resp) {
         setAddBtn(true)
         e.target.disabled = true
@@ -108,7 +108,7 @@ export default function Profile({ user, setRerender }) {
         setRerender((prev) => !prev)
       }
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -130,7 +130,7 @@ export default function Profile({ user, setRerender }) {
       setTrigger(!trigger)
 
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -155,15 +155,9 @@ export default function Profile({ user, setRerender }) {
       setCommentText('')
       setSpinner(false)
       const comments = await getComments(postId)
-      const commentArray = []
-      for (let i = 0; i < comments.length; i++) {
-        const profilePic = await getUser(comments[i].userId)
-        comments[i].profilePic = profilePic.bio.key
-        commentArray.push(comments[i])
-      }
-      setPostComments([...commentArray])
+      setPostComments([...comments])
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
     }
   }
 
@@ -361,7 +355,10 @@ export default function Profile({ user, setRerender }) {
           {postComments.map((post) => (
             <div key={post._id}>
               <div className="picture-comment-container" >
-                <img src={`${s3Url}/${post.profilePic}`} alt={post.first_name} className="picture-comment-user" />
+                {post.bio && post.bio.key ? <img src={`${s3Url}/${post.bio.key}`} alt={post.first_name} className="picture-comment-user" /> : <img
+                  src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+                  alt="avatar"
+                  className="picture-comment-user" />}
                 <Link to={`/profile/${post.userId}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
                 <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
               </div>

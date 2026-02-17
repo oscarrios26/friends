@@ -2,9 +2,10 @@ import "./PostForm.css";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { createPost } from "../../services/posts";
+import { errorLog } from "../../services/apiConfig";
+import { TailSpin } from "react-loader-spinner";
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
-import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -88,9 +89,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, function (error, data) {
+        await s3.upload(params, async function (error, data) {
           if (error) {
-            console.error("An error occurred:", error.message);
+            await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
           }
         }).promise()
         await createPost(postObject);
@@ -105,9 +106,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, function (error, data) {
+        await s3.upload(params, async function (error, data) {
           if (error) {
-            console.error("An error occurred:", error.message);
+            await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
           }
         }).promise()
 
@@ -142,7 +143,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
       setImageUrl(null)
       setS3file('')
     } catch (error) {
-      console.error("An error occurred:", error.message);
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
     }
   };
 

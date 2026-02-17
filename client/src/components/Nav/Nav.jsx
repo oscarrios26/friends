@@ -1,8 +1,9 @@
 import "./Nav.css";
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { getUsers } from "../../services/users"
+import { getSearchBarUsers } from "../../services/users"
+import { errorLog } from "../../services/apiConfig";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -13,7 +14,6 @@ const authenticatedOptions = (
 );
 
 export default function Nav({ user }) {
-  const [users, setUsers] = useState([])
   const [searchUser, setSearchUser] = useState([])
   const [text, setText] = useState('')
   const [visibility, setVisibility] = useState(false)
@@ -24,54 +24,44 @@ export default function Nav({ user }) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user) {
-      const fetchUsers = async () => {
-        try {
-          const users = await getUsers()
-          setUsers(users)
-        } catch (error) {
-          console.error("An error occurred:", error.message);
+  const handleChange = async (e) => {
+    try {
+      const userInput = e.target.value.toLowerCase()
+      setText(userInput)
+      if (userInput === '') {
+        setVisibility(false)
+        setSearchUser([])
+        setNotFound('')
+        setParentSearchDiv({})
+      } else {
+        const users = []
+        const filteredUsers = await getSearchBarUsers(userInput)
+        users.push(...filteredUsers)
+        if (users.length) {
+          setSearchUser(users)
+          setVisibility(true)
+          setParentSearchDiv({
+            border: '5px solid white',
+            borderRadius: '10px 10px 0px 0px'
+          })
+          setNotFound('')
+        }
+        else {
+          setSearchUser([])
+          setNotFound('No results found.')
+          setVisibility(true)
+          setParentSearchDiv({
+            border: '5px solid white',
+            borderRadius: '10px 10px 0px 0px'
+          })
         }
       }
-      fetchUsers()
-    }
-  }, [user])
-
-  const handleChange = (e) => {
-    let userInput = e.target.value.toLowerCase()
-    setText(userInput)
-    if (userInput === '') {
-      setVisibility(false)
-      setSearchUser([])
-      setNotFound('')
-      setParentSearchDiv({})
-    } else {
-      let filteredUsers = users.filter(user => (
-        `${user.first_name} ${user.last_name}`.toLowerCase().startsWith(userInput)
-      ))
-      if (filteredUsers.length) {
-        setSearchUser(filteredUsers)
-        setVisibility(true)
-        setParentSearchDiv({
-          border: '5px solid white',
-          borderRadius: '10px 10px 0px 0px'
-        })
-        setNotFound('')
-      }
-      else {
-        setSearchUser([])
-        setNotFound('No results found.')
-        setVisibility(true)
-        setParentSearchDiv({
-          border: '5px solid white',
-          borderRadius: '10px 10px 0px 0px'
-        })
-      }
+    } catch (error) {
+      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user._id });
     }
   }
 
-  let searchDiv = document.querySelector('.parent-search-div')
+  const searchDiv = document.querySelector('.parent-search-div')
 
   document.addEventListener('click', (e) => {
     if (e.target.nodeName !== searchDiv) {
@@ -85,7 +75,7 @@ export default function Nav({ user }) {
 
   function myFunction(e) {
     e.preventDefault()
-    let x = document.getElementById("myLinks");
+    const x = document.getElementById("myLinks");
     if (x.style.display === "block") {
       x.style.display = "none";
     } else {
@@ -109,7 +99,7 @@ export default function Nav({ user }) {
             <input type="text" className="search-bar" value={text} onChange={handleChange} />
             <div className={visibility ? "search-bar-div" : ''}>
               {searchUser && searchUser.map((user) => (
-                <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`} key={user._id}>
+                <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
                   <div className="search-thumbnail">
                     <p>{`${user.first_name} ${user.last_name}`}</p>
                     <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />

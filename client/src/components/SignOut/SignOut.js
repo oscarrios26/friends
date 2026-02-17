@@ -1,22 +1,17 @@
-import { signOut } from "../../services/users";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function SignOut({ setUser }) {
-	const navigate = useNavigate();
+  const navigate = useNavigate();
 
-	useEffect(() => {
-		const signOutUser = async () => {
-			try {
-				await signOut();
-				setUser(null);
-				navigate("/");
-			} catch (error) {
-				console.error("An error occurred:", error.message);
-			}
-		};
-		signOutUser();
-	}, [setUser, navigate]);
+  useEffect(() => {
+    const signOutUser = () => {
+      localStorage.removeItem("token");
+      setUser(null);
+      navigate("/");
+    };
+    signOutUser();
+  }, [setUser, navigate]);
 
-	return null;
+  return null;
 }

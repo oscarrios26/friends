@@ -3,8 +3,9 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getComments, createComment } from "../../services/posts";
 import { getUser } from "../../services/users"
-import moment from "moment";
+import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
+import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -22,21 +23,10 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
       const fetchPosts = async () => {
         try {
           const comments = await getComments(modalPost.postId)
-          const commentsArray = []
-          for (let i = 0; i < comments.length; i++) {
-            const profilePic = await getUser(comments[i].userId)
-            if (profilePic.bio) {
-              comments[i].profilePic = profilePic.bio.key
-              commentsArray.push(comments[i])
-            }
-            else {
-              commentsArray.push(comments[i])
-            }
-          }
-          setAllCommetns([...commentsArray])
+          setAllCommetns([...comments])
         }
         catch (error) {
-          console.error("An error occurred:", error.message);
+          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
         }
       }
       fetchPosts();
@@ -77,7 +67,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
         setRerender(!render)
         setLoading(false)
       } catch (error) {
-        console.error("An error occurred:", error.message);
+        await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
       }
     } else {
       setBtn(true)
@@ -126,8 +116,8 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                   allComments.map((comment) => (
                     <div key={comment._id}>
                       <div className="post-comments" >
-                        {comment.profilePic ?
-                          <img className="user-pic" src={`${s3Url}/${comment.profilePic}`} alt="avatar" />
+                        {comment.bio && comment.bio.key ?
+                          <img className="user-pic" src={`${s3Url}/${comment.bio.key}`} alt="avatar" />
                           :
                           <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic-comments" />
                         }

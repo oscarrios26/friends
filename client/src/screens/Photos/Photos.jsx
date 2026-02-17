@@ -2,6 +2,7 @@ import './Photos.css'
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPhotos } from "../../services/posts";
+import { errorLog } from "../../services/apiConfig";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
 Modal.setAppElement("#root");
@@ -22,7 +23,7 @@ export default function Photos({ user }) {
         setPosts(postResp.reverse())
         setRerender(true)
       } catch (error) {
-        console.error("An error occurred:", error.message);
+        await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
       }
     }
     fetchPosts();

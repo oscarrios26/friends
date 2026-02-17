@@ -23,4 +23,14 @@ api.interceptors.request.use(
   }
 );
 
-export default api;
+const errorLog = async (message) => {
+  try {
+    const response = await api.post('/error-logs/', message);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export { api, errorLog };
+
