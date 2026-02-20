@@ -2,7 +2,6 @@ import "./Comments.css"
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getComments, createComment } from "../../services/posts";
-import { getUser } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import moment from "moment";
