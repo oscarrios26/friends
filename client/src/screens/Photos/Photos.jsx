@@ -28,7 +28,7 @@ export default function Photos({ user }) {
     }
     fetchPosts();
 
-  }, [routerParams.userId])
+  }, [routerParams.userId, user.id])
 
   const handleClick = async (pic) => {
     setOpenModal(!openModal)

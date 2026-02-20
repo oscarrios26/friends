@@ -32,7 +32,7 @@ export default function SearchUsers({ user, setRerender }) {
       }
       fetchUsers()
     }
-  }, [routerParams.name, routerParams.userId, user])
+  }, [routerParams.name, routerParams.userId, user, routerParams.first, routerParams.last])
 
   const handleClick = async (usr, e) => {
     try {

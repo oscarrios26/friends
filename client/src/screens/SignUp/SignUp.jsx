@@ -59,10 +59,12 @@ export default function SignUp({ setUser, setRerender }) {
                 last_name: credentials.last_name,
                 userId: payload.id
               })])
-              setUser(payload);
-              setLoading(false);
-              setRerender(prev => !prev)
-              navigate("/home");
+              if (resp) {
+                setUser(payload);
+                setLoading(false);
+                setRerender(prev => !prev)
+                navigate("/home");
+              }
             }
             else {
               setLoading(true);
