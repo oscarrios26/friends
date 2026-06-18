@@ -51,6 +51,8 @@ export const signIn = async (req, res) => {
     const user = await User.findOne({ email: email }).select(
       "username email roles password_digest first_name last_name birthday following bio"
     );
+    console.log(user)
+    console.log(password, email)
     if (await bcrypt.compare(password, user.password_digest)) {
       const payload = {
         id: user._id,
@@ -363,14 +365,5 @@ export const createErrorLog = async (req, res) => {
     res.status(201).json(errorLog);
   } catch (error) {
     res.status(500).json({ error: error.message });
-  }
-};
-
-export const mongodbErrorLog = async (message) => {
-  try {
-    const response = await axios.post('/mongodb-error-logs/', message);
-    return response.data;
-  } catch (error) {
-    throw error;
   }
 };

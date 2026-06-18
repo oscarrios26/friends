@@ -23,6 +23,5 @@ router.put("/users/following/:id", controllers.updateFollowing);
 router.put("/users/followed/:id", controllers.updateFollowed);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
 router.post("/error-logs", controllers.createErrorLog);
-router.post("/mongodb-error-logs", controllers.mongodbErrorLog);
 
 export default router;
