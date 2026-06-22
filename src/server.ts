@@ -13,5 +13,5 @@ app.use(logger("dev"));
 app.use("/api", routes);
 
 db.on("connected", () => {
-	app.listen(PORT);
+  app.listen(PORT);
 });
