@@ -1,0 +1,13 @@
+export declare const createPost: (post: any) => Promise<any>;
+export declare const getPosts: (userId: any) => Promise<any>;
+export declare const getPost: (id: any) => Promise<any>;
+export declare const deletePost: (id: any) => Promise<any>;
+export declare const editPost: (id: any, newPost: any) => Promise<any>;
+export declare const editLikes: (id: any, newPost: any) => Promise<any>;
+export declare const getAllPosts: () => Promise<any>;
+export declare const getUserPosts: (userId: any) => Promise<any>;
+export declare const createComment: (post: any) => Promise<any>;
+export declare const getComments: (postId: any) => Promise<any>;
+export declare const getComment: (id: any) => Promise<any>;
+export declare const getPhotos: (id: any) => Promise<any>;
+//# sourceMappingURL=posts.d.ts.map

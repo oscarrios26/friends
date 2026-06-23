@@ -1,20 +1,20 @@
 import mongoose from "mongoose";
 declare const _default: mongoose.Model<{
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps, {
@@ -23,10 +23,10 @@ declare const _default: mongoose.Model<{
     timestamps: true;
 }> & Omit<{
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps & {
@@ -39,18 +39,18 @@ declare const _default: mongoose.Model<{
     timestamps: true;
 }, {
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, {
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps, {
@@ -59,10 +59,10 @@ declare const _default: mongoose.Model<{
     timestamps: true;
 }> & Omit<{
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
 } & mongoose.DefaultTimestampProps & {
@@ -73,10 +73,10 @@ declare const _default: mongoose.Model<{
     id: string;
 }, unknown, {
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
     createdAt: NativeDate;
@@ -87,10 +87,10 @@ declare const _default: mongoose.Model<{
     __v: number;
 }>, {
     likes: string[];
+    userId?: string | null;
     first_name?: string | null;
     date?: string | null;
     last_name?: string | null;
-    userId?: string | null;
     post_msg?: string | null;
     s3Img?: string | null;
     createdAt: NativeDate;

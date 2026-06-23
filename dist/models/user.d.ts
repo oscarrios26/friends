@@ -4,36 +4,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -54,36 +54,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -106,36 +106,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -162,36 +162,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -210,36 +210,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -262,36 +262,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -316,36 +316,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
@@ -370,36 +370,36 @@ declare const _default: mongoose.Model<{
     roles: ("basic" | "admin")[];
     password_digest: string;
     following: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     followed: mongoose.Types.DocumentArray<{
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }, {}, {}> & {
+        userId?: string | null;
         first_name?: string | null;
         last_name?: string | null;
         profile_pic?: string | null;
-        userId?: string | null;
     }>;
     first_name?: string | null;
     last_name?: string | null;
