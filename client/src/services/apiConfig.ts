@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios, { type InternalAxiosRequestConfig } from 'axios';
 
-const getToken = () => {
+const getToken = (): Promise<string> => {
   return new Promise((resolve) => {
     resolve(`Bearer ${localStorage.getItem("token") || null}`);
   });
@@ -14,16 +14,21 @@ const api = axios.create({
 });
 
 api.interceptors.request.use(
-  async function (config) {
+  async function (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> {
     config.headers["Authorization"] = await getToken();
     return config;
   },
-  function (error) {
+  function (error: unknown): Promise<unknown> {
     return Promise.reject(error);
   }
 );
 
-const errorLog = async (message) => {
+interface ErrorLogMessage {
+  error_message: string;
+  user_id: string;
+}
+
+const errorLog = async (message: ErrorLogMessage): Promise<ErrorLogMessage> => {
   try {
     const response = await api.post('/error-logs/', message);
     return response.data;

@@ -37,5 +37,14 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  // ADD THIS BLOCK OUTSIDE COMPILER OPTIONS
+  "exclude": [
+    "node_modules",
+    "dist",
+    "client"
+  ]
 }

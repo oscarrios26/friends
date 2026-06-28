@@ -1,7 +1,48 @@
 import { api } from "./apiConfig";
 import jwtDecode from "jwt-decode";
 
-export const signUp = async (credentials) => {
+interface Credentials {
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  birthday: string;
+}
+interface LoginCredentials {
+  email: string;
+  password: string;
+}
+interface UserBio {
+  bio: string;
+  relationshipStatus: string;
+  country: string;
+  state: string;
+  city: string;
+  key: string;
+}
+interface Following {
+  first_name: string;
+  last_name: string;
+  profile_pic: string;
+  userId: string;
+}
+interface Followed {
+  first_name: string;
+  last_name: string;
+  profile_pic: string;
+  userId: string;
+}
+interface Email {
+  email: string;
+}
+interface PasswordReset {
+  password: string;
+}
+interface Token {
+  token: string;
+}
+
+export const signUp = async (credentials: Credentials) => {
   try {
     const resp = await api.post("/sign-up", credentials);
     localStorage.setItem("token", resp.data.token);
@@ -12,9 +53,9 @@ export const signUp = async (credentials) => {
   }
 };
 
-export const signIn = async (credentials) => {
+export const signIn = async (loginCredentials: LoginCredentials) => {
   try {
-    const resp = await api.post("/sign-in", credentials);
+    const resp = await api.post("/sign-in", loginCredentials);
     localStorage.setItem("token", resp.data.token);
     const user = jwtDecode(resp.data.token);
     return user;
@@ -33,7 +74,7 @@ export const getUsers = async () => {
   }
 };
 
-export const getUser = async (id) => {
+export const getUser = async (id: string) => {
   try {
     const response = await api.get(`/users/${id}`);
     return response.data;
@@ -42,7 +83,7 @@ export const getUser = async (id) => {
   }
 };
 
-export const getSearchUsers = async (first, last) => {
+export const getSearchUsers = async (first: string, last: string) => {
   try {
     const response = await api.get(`/search/${first}/${last}/`);
     return response.data;
@@ -51,7 +92,7 @@ export const getSearchUsers = async (first, last) => {
   }
 };
 
-export const getSearchBarUsers = async (first, last) => {
+export const getSearchBarUsers = async (first: string, last: string) => {
   try {
     const response = await api.get(`/search-bar/${first}/${last}/`);
     return response.data;
@@ -60,7 +101,7 @@ export const getSearchBarUsers = async (first, last) => {
   }
 };
 
-export const getFriendsPosts = async (id) => {
+export const getFriendsPosts = async (id: string) => {
   try {
     const response = await api.get(`/friends-posts/${id}`);
     return response.data;
@@ -69,7 +110,7 @@ export const getFriendsPosts = async (id) => {
   }
 };
 
-export const getUserSuggestions = async (id) => {
+export const getUserSuggestions = async (id: string) => {
   try {
     const response = await api.get(`/suggestions`);
     return response.data;
@@ -78,7 +119,7 @@ export const getUserSuggestions = async (id) => {
   }
 };
 
-export const getUserFriends = async (id) => {
+export const getUserFriends = async (id: string) => {
   try {
     const response = await api.get(`/friends/${id}`);
     return response.data;
@@ -87,7 +128,7 @@ export const getUserFriends = async (id) => {
   }
 };
 
-export const getFriend = async (userId, friendId) => {
+export const getFriend = async (userId: string, friendId: string) => {
   try {
     const response = await api.get(`/friends/${userId}/${friendId}`);
     return response.data;
@@ -96,7 +137,7 @@ export const getFriend = async (userId, friendId) => {
   }
 };
 
-export const editUser = async (id, body) => {
+export const editUser = async (id: string, body: UserBio) => {
   try {
     const responce = await api.put(`/users/${id}`, body);
     return responce.data;
@@ -105,43 +146,43 @@ export const editUser = async (id, body) => {
   }
 };
 
-export const updateFollowing = async (id, body) => {
+export const updateFollowing = async (id: string, following: Following) => {
   try {
-    const responce = await api.put(`/users/following/${id}`, body);
+    const responce = await api.put(`/users/following/${id}`, following);
     return responce.data;
   } catch (error) {
     throw error
   }
 };
 
-export const updateFollowed = async (id, body) => {
+export const updateFollowed = async (id: string, followed: Followed) => {
   try {
-    const responce = await api.put(`/users/followed/${id}`, body);
+    const responce = await api.put(`/users/followed/${id}`, followed);
     return responce.data;
   } catch (error) {
     throw error
   }
 };
 
-export const createLink = async (body) => {
+export const createLink = async (email: Email) => {
   try {
-    const resp = await api.post('/email-link', body)
+    const resp = await api.post('/email-link', email)
     return resp.data
   } catch (error) {
     throw error
   }
 }
 
-export const updatePassword = async (userId, body) => {
+export const updatePassword = async (userId: string, password: PasswordReset) => {
   try {
-    const resp = await api.put(`/reset-password/${userId}`, body)
+    const resp = await api.put(`/reset-password/${userId}`, password)
     return resp.data
   } catch (error) {
     throw error
   }
 }
 
-export const verifyLink = async (userId, token) => {
+export const verifyLink = async (userId: string, token: Token) => {
   try {
     const resp = await api.get(`/auth-link/${userId}/${token}`)
     return resp.data

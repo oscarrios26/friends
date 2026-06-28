@@ -7,8 +7,8 @@ mongoose.set('returnDocument', 'after')
 
 mongoose
   .connect(MONGODB_URI)
-  .catch((error) =>
-    console.error("Error connecting to MongoDB:", error.message)
-  );
+  .catch((error) => {
+    throw new Error(`Error connecting to MongoDB: ${error.message}`);
+  });
 
 export default mongoose.connection;

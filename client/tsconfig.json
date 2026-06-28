@@ -1,16 +1,27 @@
 {
+  "compileOnSave": false,
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./src",
-    "outDir": "./dist",
+    // "rootDir": "./src",
+    // "outDir": "./dist",
     // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    // "module": "esnext",
+    // See also https://aka.ms/tsconfig/module,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    // "module": "nodenext",
     "target": "esnext",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "types": [],
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -37,5 +48,5 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
 }

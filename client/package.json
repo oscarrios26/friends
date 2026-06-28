@@ -2,6 +2,7 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.498.0",
     "@emotion/react": "^11.11.1",
@@ -10,6 +11,8 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.0.0",
     "aws-sdk": "^2.1542.0",
     "axios": "^1.4.0",
     "jwt-decode": "^3.1.2",
@@ -24,6 +27,7 @@
     "react-modal": "^3.16.3",
     "react-router-dom": "^6.23.1",
     "react-scripts": "5.0.1",
+    "typescript": "^6.0.3",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -52,5 +56,9 @@
   },
   "browser": {
     "crypto": false
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3"
   }
 }

@@ -1,6 +1,24 @@
 import { api } from "./apiConfig";
 
-export const createPost = async (post) => {
+interface Post {
+  post_msg: string;
+  date: string;
+  first_name: string;
+  last_name: string;
+  userId: string;
+  s3Img?: string;
+  likes?: string[];
+}
+interface Comment {
+  userId: string;
+  postId: string;
+  first_name: string;
+  last_name: string;
+  comment: string;
+  date: string;
+}
+
+export const createPost = async (post: Post) => {
   try {
     const response = await api.post(`/posts`, post);
     return response.data;
@@ -9,7 +27,7 @@ export const createPost = async (post) => {
   }
 };
 
-export const getPosts = async (userId) => {
+export const getPosts = async (userId: string) => {
   try {
     const response = await api.get(`/posts/user/${userId}`);
     return response.data;
@@ -18,7 +36,7 @@ export const getPosts = async (userId) => {
   }
 };
 
-export const getPost = async (id) => {
+export const getPost = async (id: string) => {
   try {
     const response = await api.get(`/posts/${id}`);
     return response.data;
@@ -27,7 +45,7 @@ export const getPost = async (id) => {
   }
 };
 
-export const deletePost = async (id) => {
+export const deletePost = async (id: string) => {
   try {
     const response = await api.delete(`/posts/${id}`);
     return response.data;
@@ -36,7 +54,7 @@ export const deletePost = async (id) => {
   }
 };
 
-export const editPost = async (id, newPost) => {
+export const editPost = async (id: string, newPost: Post) => {
   try {
     const response = await api.put(`/posts/${id}`, newPost);
     return response.data;
@@ -45,9 +63,9 @@ export const editPost = async (id, newPost) => {
   }
 };
 
-export const editLikes = async (id, newPost) => {
+export const editLikes = async (id: string, newLike: string) => {
   try {
-    const response = await api.put(`/posts/likes/${id}`, newPost);
+    const response = await api.put(`/posts/likes/${id}`, newLike);
     return response.data;
   } catch (error) {
     throw error
@@ -63,7 +81,7 @@ export const getAllPosts = async () => {
   }
 };
 
-export const getUserPosts = async (userId) => {
+export const getUserPosts = async (userId: string) => {
   try {
     const response = await api.get(`/posts/user/${userId}`);
     return response.data;
@@ -72,25 +90,25 @@ export const getUserPosts = async (userId) => {
   }
 };
 
-export const createComment = async (post) => {
+export const createComment = async (comment: Comment) => {
   try {
-    const response = await api.post(`/comments`, post);
+    const response = await api.post(`/comments`, comment);
     return response.data;
   } catch (error) {
     throw error
   }
 };
 
-export const getComments = async (postId) => {
+export const getComments = async (commentId: string) => {
   try {
-    const response = await api.get(`/posts/comments/${postId}`);
+    const response = await api.get(`/posts/comments/${commentId}`);
     return response.data;
   } catch (error) {
     throw error
   }
 };
 
-export const getComment = async (id) => {
+export const getComment = async (id: string) => {
   try {
     const response = await api.get(`/comments/${id}`);
     return response.data;
@@ -99,7 +117,7 @@ export const getComment = async (id) => {
   }
 };
 
-export const getPhotos = async (id) => {
+export const getPhotos = async (id: string) => {
   try {
     const response = await api.get(`/photos/${id}`);
     return response.data;
