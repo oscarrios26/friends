@@ -1,13 +1,21 @@
 import "./DeleteButton.css"
-import { deletePost } from "../../services/posts.js"
-import { errorLog } from "../../services/apiConfig.js";
+import { deletePost } from "../../services/posts"
+import { errorLog } from "../../services/apiConfig";
 import AWS from 'aws-sdk'
+import type { User } from "../../App";
 
-export default function DeleteButton({ postId, setTrigger, s3Img, user }) {
+interface DeleteButtonProps {
+  postId: string;
+  setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
+  s3Img: string | undefined;
+  user: User | null;
+}
+
+export default function DeleteButton({ postId, setTrigger, s3Img, user }: DeleteButtonProps) {
   const s3 = new AWS.S3({
-    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
-    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
-    region: process.env.REACT_APP_REGION
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
+    region: process.env.REACT_APP_REGION || ''
   });
   const handleClick = async () => {
     try {
@@ -25,8 +33,10 @@ export default function DeleteButton({ postId, setTrigger, s3Img, user }) {
         await deletePost(postId)
         setTrigger((prev) => !prev)
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
+    } catch (error: unknown) {
+      if (user && user.id) {
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user.id });
+      }
     }
   }
 

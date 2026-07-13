@@ -5,18 +5,29 @@ import { signIn, createLink } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { type User } from "../../App";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function LogIn({ setUser }) {
+interface LogInProps {
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+interface LoginCredentials {
+  email: string;
+  password: string;
+  isError: boolean;
+  errorMsg: string;
+}
+
+export default function LogIn({ setUser }: LogInProps) {
   const navigate = useNavigate();
-  const verificationRef = useRef(null);
-  const divRef = useRef(null);
-  const [modal, setModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [credentials, setCredentials] = useState({
+  const verificationRef = useRef<HTMLParagraphElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
+  const [modal, setModal] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [email, setEmail] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [credentials, setCredentials] = useState<LoginCredentials>({
     email: '',
     password: '',
     isError: false,
@@ -30,7 +41,7 @@ export default function LogIn({ setUser }) {
     logOut()
   }, [])
 
-  const handleChange = (event) => {
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setCredentials({
       ...credentials,
       [event.target.name]: event.target.value,
@@ -42,11 +53,11 @@ export default function LogIn({ setUser }) {
   };
 
 
-  const onSignIn = async (event) => {
+  const onSignIn = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
       setLoading(true);
-      const payload = await signIn(credentials);
+      const payload = await signIn(credentials) as User;
       if (payload) {
         setUser(payload);
         navigate("/home");
@@ -61,23 +72,27 @@ export default function LogIn({ setUser }) {
         })
         setLoading(false);
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `log-in-error ${credentials.email}` });
+    } catch (error: unknown) {
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `log-in-error ${credentials.email}` });
     }
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
       setLoading(true);
       const resp = await createLink({ email: email })
       if (resp) {
         setLoading(false);
-        verificationRef.current.textContent = "Link Sent"
-        divRef.current.remove()
+        if (verificationRef.current) {
+          verificationRef.current.textContent = "Link Sent"
+        }
+        if (divRef.current) {
+          divRef.current.remove()
+        }
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `reset-pass-error ${email}` });
+    } catch (error: unknown) {
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `reset-pass-error ${email}` });
     }
   };
 

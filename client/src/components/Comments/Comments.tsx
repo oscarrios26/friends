@@ -4,18 +4,28 @@ import { Link } from "react-router-dom";
 import { getComments, createComment } from "../../services/posts";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
+import { type ModalPost } from "../../screens/Home/Home";
 import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function Comments({ modal, modalPost, setTrigger, setModal, userId, trigger }) {
+interface CommentsProps {
+  modal: boolean;
+  modalPost: ModalPost
+  setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
+  setModal: React.Dispatch<React.SetStateAction<boolean>>;
+  userId: string;
+  trigger: boolean;
+}
+
+export default function Comments({ modal, modalPost, setTrigger, setModal, userId, trigger }: CommentsProps) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
-  const [commentText, setCommentText] = useState('')
-  const [btn, setBtn] = useState(false)
-  const [allComments, setAllCommetns] = useState([])
-  const [render, setRerender] = useState(trigger)
-  const [loading, setLoading] = useState(false);
+  const [commentText, setCommentText] = useState<string>('')
+  const [btn, setBtn] = useState<boolean>(false)
+  const [allComments, setAllCommetns] = useState<ModalPost[]>([])
+  const [render, setRerender] = useState<boolean>(trigger)
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (modalPost.userId) {
@@ -24,15 +34,15 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
           const comments = await getComments(modalPost.postId)
           setAllCommetns([...comments])
         }
-        catch (error) {
-          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
+        catch (error: unknown) {
+          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
         }
       }
       fetchPosts();
     }
   }, [trigger, modalPost.userId, modalPost.postId, userId])
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setCommentText(e.target.value)
     if (e.target.value === '') {
       setBtn(true)
@@ -41,7 +51,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
     }
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
     setTrigger((prev) => !prev)
@@ -65,8 +75,8 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
         setTrigger((prev) => !prev)
         setRerender(!render)
         setLoading(false)
-      } catch (error) {
-        await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
+      } catch (error: unknown) {
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
       }
     } else {
       setBtn(true)
@@ -110,10 +120,10 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
               </div>
 
               <div className="all-comments-div">
-                <hr width="95%" />
+                <hr style={{ width: '95%' }} />
                 {allComments &&
                   allComments.map((comment) => (
-                    <div key={comment._id}>
+                    <div key={comment.postId}>
                       <div className="post-comments" >
                         {comment.bio && comment.bio.key ?
                           <img className="user-pic" src={`${s3Url}/${comment.bio.key}`} alt="avatar" />

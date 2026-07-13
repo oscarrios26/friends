@@ -5,7 +5,13 @@ import { Link } from "react-router-dom";
 import { getSearchBarUsers } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
 import Modal from "react-modal";
+import type { User } from "../../App";
 Modal.setAppElement("#root");
+
+
+interface NavProps {
+  user: User | null;
+}
 
 const authenticatedOptions = (
   <NavLink to="/sign-out" className="sign-out">
@@ -13,18 +19,18 @@ const authenticatedOptions = (
   </NavLink>
 );
 
-export default function Nav({ user }) {
-  const [searchUser, setSearchUser] = useState([])
-  const [text, setText] = useState('')
-  const [visibility, setVisibility] = useState(false)
-  const [notFound, setNotFound] = useState('')
-  const [parentSearchDiv, setParentSearchDiv] = useState({})
-  const [openModal, setOpenModal] = useState(false);
+export default function Nav({ user }: NavProps) {
+  const [searchUser, setSearchUser] = useState<User[]>([])
+  const [text, setText] = useState<string>('')
+  const [visibility, setVisibility] = useState<boolean>(false)
+  const [notFound, setNotFound] = useState<string>('')
+  const [parentSearchDiv, setParentSearchDiv] = useState<React.CSSProperties>({})
+  const [openModal, setOpenModal] = useState<boolean>(false);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const navigate = useNavigate();
 
-  const handleChange = async (e) => {
+  const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     try {
       const userInput = e.target.value.toLowerCase()
       setText(userInput)
@@ -35,7 +41,7 @@ export default function Nav({ user }) {
         setParentSearchDiv({})
       } else {
         const users = []
-        const filteredUsers = await getSearchBarUsers(userInput)
+        const filteredUsers = await getSearchBarUsers(userInput, 'dfd') ///come back to this and make sure it works with the backend
         users.push(...filteredUsers)
         if (users.length) {
           setSearchUser(users)
@@ -56,15 +62,17 @@ export default function Nav({ user }) {
           })
         }
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user._id });
+    } catch (error: unknown) {
+      if (user)
+        await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: user.id });
     }
   }
 
   const searchDiv = document.querySelector('.parent-search-div')
 
-  document.addEventListener('click', (e) => {
-    if (e.target.nodeName !== searchDiv) {
+  document.addEventListener('click', (e: MouseEvent) => {
+    const target = e.target as HTMLElement;
+    if (searchDiv && !searchDiv.contains(target)) {
       setVisibility(false)
       setSearchUser([])
       setText('')
@@ -73,13 +81,15 @@ export default function Nav({ user }) {
     }
   })
 
-  function myFunction(e) {
+  function myFunction(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
     e.preventDefault()
     const x = document.getElementById("myLinks");
-    if (x.style.display === "block") {
-      x.style.display = "none";
-    } else {
-      x.style.display = "block";
+    if (x) {
+      if (x.style.display === "block") {
+        x.style.display = "none";
+      } else {
+        x.style.display = "block";
+      }
     }
   }
 
@@ -99,7 +109,7 @@ export default function Nav({ user }) {
             <input type="text" className="search-bar" value={text} onChange={handleChange} />
             <div className={visibility ? "search-bar-div" : ''}>
               {searchUser && searchUser.map((user) => (
-                <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
+                <Link to={`/search/${user.first_name}/${user.last_name}/${user.id}`} key={user.id}>
                   <div className="search-thumbnail">
                     <p>{`${user.first_name} ${user.last_name}`}</p>
                     <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
@@ -140,7 +150,7 @@ export default function Nav({ user }) {
           <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
           <div className={visibility ? "search-bar-div" : ''}>
             {searchUser && searchUser.map((user) => (
-              <Link to={`/search/${user.first_name}${user.last_name}/${user._id}`} key={user._id}>
+              <Link to={`/search/${user.first_name}${user.last_name}/${user.id}`} key={user.id}>
                 <div className="search-thumbnail">
                   <p>{`${user.first_name} ${user.last_name}`}</p>
                   <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />

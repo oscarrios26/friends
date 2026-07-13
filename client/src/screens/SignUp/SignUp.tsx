@@ -1,4 +1,5 @@
 import "./SignUp.css";
+import { type User } from "../../App";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signUp, getUser, updateFollowing, updateFollowed } from "../../services/users";
@@ -6,11 +7,27 @@ import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
-export default function SignUp({ setUser, setRerender }) {
+interface SignUpCredentials {
+  first_name: string;
+  last_name: string;
+  birthday: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  isError: boolean;
+  errorMsg: string;
+}
+
+interface SignUpProps {
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export default function SignUp({ setUser, setRerender }: SignUpProps) {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [credentials, setCredentials] = useState({
+  const [loading, setLoading] = useState<boolean>(false);
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [credentials, setCredentials] = useState<SignUpCredentials>({
     first_name: "",
     last_name: "",
     birthday: "",
@@ -21,7 +38,7 @@ export default function SignUp({ setUser, setRerender }) {
     errorMsg: "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCredentials({
       ...credentials,
       [e.target.name]: e.target.value,
@@ -33,7 +50,7 @@ export default function SignUp({ setUser, setRerender }) {
   };
 
 
-  const onSignUp = async (event) => {
+  const onSignUp = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const date = new Date();
     const year = date.getFullYear();
@@ -44,10 +61,11 @@ export default function SignUp({ setUser, setRerender }) {
         if (+birthdayYear <= minimumYear) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
             setLoading(true);
-            const payload = await signUp(credentials);
+            const payload = await signUp(credentials) as User;
             if (payload) {
+              console.log("payload", payload)
               // let defaultUser = await getUser("6927b2bd36fde6b8d0dd2927")    ///use this for development
-              let defaultUser = await getUser("68ade49477cbf8b63f85f324")
+              let defaultUser = await getUser("68ade49477cbf8b63f85f324") // use this for production
               const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
@@ -57,7 +75,8 @@ export default function SignUp({ setUser, setRerender }) {
               const resp = await Promise.all([updateFollowing(payload.id, user), updateFollowed(defaultUser._id, {
                 first_name: credentials.first_name,
                 last_name: credentials.last_name,
-                userId: payload.id
+                userId: payload.id,
+                profile_pic: ''
               })])
               if (resp) {
                 setUser(payload);
@@ -123,8 +142,8 @@ export default function SignUp({ setUser, setRerender }) {
         });
         setLoading(false);
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: `sign-up-error ${credentials.email}` });
+    } catch (error: unknown) {
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
     }
   }
 
@@ -161,7 +180,7 @@ export default function SignUp({ setUser, setRerender }) {
             value={credentials.email}
             name="email"
             required
-            size="30"
+            size={30}
             onChange={handleChange}
           />
 

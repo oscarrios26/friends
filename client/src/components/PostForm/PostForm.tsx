@@ -9,16 +9,24 @@ import randomstring from "randomstring";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-export default function PostForm({ userId, setTrigger, profilePic, firstName, lastName }) {
+interface PostFormProps {
+  userId: string;
+  setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
+  profilePic: string;
+  firstName: string;
+  lastName: string;
+}
 
-  const [openModal, setOpenModal] = useState(false);
-  const [postMsg, setPostMsg] = useState("");
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [imageUrl, setImageUrl] = useState(null);
-  const [s3file, setS3file] = useState("")
-  const [value, setValue] = useState(true);
-  const [disabledStyle, setDisabledStyle] = useState({})
-  const [loading, setLoading] = useState(false);
+export default function PostForm({ userId, setTrigger, profilePic, firstName, lastName }: PostFormProps) {
+
+  const [openModal, setOpenModal] = useState<boolean>(false);
+  const [postMsg, setPostMsg] = useState<string>("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [s3file, setS3file] = useState<File | "">("");
+  const [value, setValue] = useState<boolean>(true);
+  const [disabledStyle, setDisabledStyle] = useState<React.CSSProperties>({});
+  const [loading, setLoading] = useState<boolean>(false);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -39,12 +47,12 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
   }
 
   const s3 = new AWS.S3({
-    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
-    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
-    region: process.env.REACT_APP_REGION
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
+    region: process.env.REACT_APP_REGION || ''
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setPostMsg(e.target.value);
     if (e.target.value === '') {
       setDisabledStyle({
@@ -57,15 +65,17 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
     }
   };
 
-  const handleInputFile = (e) => {
+  const handleInputFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     setDisabledStyle({})
     setValue(false)
-    setSelectedImage(e.target.files[0]);
-    const file = e.target.files[0];
-    setS3file(file)
+    if (e.target.files && e.target.files[0]) {
+      setSelectedImage(e.target.files[0]);
+      const file = e.target.files[0];
+      setS3file(file)
+    }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true)
     setValue(true)
@@ -89,9 +99,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, async function (error, data) {
+        await s3.upload(params, async function (error: unknown) {
           if (error) {
-            await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
+            await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
           }
         }).promise()
         await createPost(postObject);
@@ -106,9 +116,9 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, async function (error, data) {
+        await s3.upload(params, async function (error: unknown) {
           if (error) {
-            await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
+            await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
           }
         }).promise()
 
@@ -117,7 +127,8 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           first_name: firstName,
           last_name: lastName,
           userId: userId,
-          s3Img: `${randomStr}/${dateTime}/${userId}`
+          s3Img: `${randomStr}/${dateTime}/${userId}`,
+          post_msg: ''
         };
         await createPost(postObject);
         setPostMsg("");
@@ -143,7 +154,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
       setImageUrl(null)
       setS3file('')
     } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
     }
   };
 
@@ -171,7 +182,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
 
             <div className="post-div">
               <span className="post-title">Create Post</span>
-              <hr width="95%" />
+              <hr style={{ width: "95%" }} />
               <textarea
                 className="post-textarea"
                 value={postMsg}

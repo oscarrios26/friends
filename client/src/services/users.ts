@@ -13,12 +13,11 @@ interface LoginCredentials {
   password: string;
 }
 interface UserBio {
-  bio: string;
-  relationshipStatus: string;
-  country: string;
-  state: string;
-  city: string;
-  key: string;
+  relationshipStatus?: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  key?: string;
 }
 interface Following {
   first_name: string;
@@ -110,7 +109,7 @@ export const getFriendsPosts = async (id: string) => {
   }
 };
 
-export const getUserSuggestions = async (id: string) => {
+export const getUserSuggestions = async () => {
   try {
     const response = await api.get(`/suggestions`);
     return response.data;

@@ -6,43 +6,43 @@ import LogIn from "./screens/LogIn/LogIn";
 import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
 import Profile from "./screens/Profile/Profile";
-import SearchUsers from "./screens/SearchUsers/SearchUsers";
+// import SearchUsers from "./screens/SearchUsers/SearchUsers";
 import SignOut from "./components/SignOut/SignOut";
-import Friends from "./screens/Friends/Friends";
-import Photos from "./screens/Photos/Photos";
-import ResetPass from "./screens/ResetPass/ResetPass";
+// import Friends from "./screens/Friends/Friends";
+// import Photos from "./screens/Photos/Photos";
+// import ResetPass from "./screens/ResetPass/ResetPass";
+
+interface Roles {
+  basic: string;
+  admin: string;
+}
+export interface Following {
+  first_name: string;
+  last_name: string;
+  profile_pic: string;
+  userId: string;
+}
+interface Bio {
+  gender: string;
+  relationshipStatus: string;
+  country: string;
+  state: string;
+  city: string;
+  key?: string;
+}
+export interface User {
+  id: string;
+  first_name: string;
+  last_name: string;
+  birthday: string;
+  email: string;
+  roles?: Roles[];
+  following?: Following[];
+  bio: Bio;
+  exp: number;
+}
 
 function App() {
-  interface Roles {
-    basic: string;
-    admin: string;
-  }
-  interface Following {
-    first_name: string;
-    last_name: string;
-    profile_pic: string;
-    userId: string;
-  }
-  interface Bio {
-    gender: string;
-    relationshipStatus: string;
-    country: string;
-    state: string;
-    city: string;
-    key: string;
-  }
-  interface User {
-    id: string;
-    firstName: string;
-    lastName: string;
-    birthday: string;
-    email: string;
-    roles: Roles[];
-    folloing: Following[];
-    bio: Bio[];
-    exp: number;
-  }
-
   const [user, setUser] = useState<User | null>(null);
   const [rerender, setRerender] = useState<boolean>(false);
 
@@ -67,11 +67,11 @@ function App() {
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
         <Route path="/home" element={<Home user={user} rerender={rerender} />} />
-        <Route
+        {<Route
           path="/profile/:userId"
           element={<Profile user={user} setRerender={setRerender} />}
         />
-        <Route
+        /* <Route
           path="/search/:first/:last/:userId"
           element={<SearchUsers user={user} setRerender={setRerender} />}
         />
@@ -83,8 +83,9 @@ function App() {
           path="/profile/:userId/photos"
           element={<Photos user={user} />}
         />
+        <Route path="/reset-password/:userId/:token" element={<ResetPass />} /> */}
+
         <Route path="/sign-out" element={<SignOut setUser={setUser} />} />
-        <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
       </Routes>
     </div>
   );

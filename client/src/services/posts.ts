@@ -17,6 +17,9 @@ interface Comment {
   comment: string;
   date: string;
 }
+interface UpdatedPost {
+  post_msg: string;
+}
 
 export const createPost = async (post: Post) => {
   try {
@@ -54,7 +57,7 @@ export const deletePost = async (id: string) => {
   }
 };
 
-export const editPost = async (id: string, newPost: Post) => {
+export const editPost = async (id: string, newPost: UpdatedPost) => {
   try {
     const response = await api.put(`/posts/${id}`, newPost);
     return response.data;
@@ -63,7 +66,7 @@ export const editPost = async (id: string, newPost: Post) => {
   }
 };
 
-export const editLikes = async (id: string, newLike: string) => {
+export const editLikes = async (id: string, newLike: string[]) => {
   try {
     const response = await api.put(`/posts/likes/${id}`, newLike);
     return response.data;

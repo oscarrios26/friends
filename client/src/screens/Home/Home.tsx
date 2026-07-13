@@ -12,30 +12,87 @@ import Suggestions from "../../components/Suggestions/Suggestions"
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
+import type { User } from "../../App";
 Modal.setAppElement("#root");
 
-export default function Home({ user, rerender }) {
-  const [userPicture, setUserPicture] = useState('')
-  const [posts, setPosts] = useState([]);
-  const [trigger, setTrigger] = useState(false);
-  const [modal, setModal] = useState(false);
-  const [modalPost, setModalPost] = useState({});
-  const [loading, setLoading] = useState(true);
+interface HomeProps {
+  user: User | null;
+  rerender: boolean;
+}
+export interface ModalPost {
+  comment?: string;
+  first_name: string;
+  last_name: string;
+  post_msg: string;
+  date: string;
+  bio?: User["bio"];
+  comments?: Comment[];
+  userId: string;
+  profilePic: string;
+  postId: string;
+}
+export interface Comment {
+  userId: string;
+  postId: string;
+  first_name: string;
+  last_name: string;
+  comment: string;
+  date: string;
+  bio?: {
+    key: string;
+  };
+}
+export interface Post {
+  _id: string;
+  userId: string;
+  first_name: string;
+  last_name: string;
+  post_msg: string;
+  date: string;
+  s3Img?: string;
+  bio?: {
+    key: string;
+  };
+  likes: string[];
+  comments: Comment[];
+}
+
+
+
+export default function Home({ user, rerender }: HomeProps) {
+  const [userPicture, setUserPicture] = useState<string>('')
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [trigger, setTrigger] = useState<boolean>(false);
+  const [modal, setModal] = useState<boolean>(false);
+  const [modalPost, setModalPost] = useState<ModalPost>({
+    first_name: '',
+    last_name: '',
+    post_msg: '',
+    date: '',
+    userId: '',
+    profilePic: '',
+    postId: ''
+  });
+  const [loading, setLoading] = useState<boolean>(true);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
-    if (user.id) {
+    if (user && user.id) {
       const fetchPosts = async () => {
         try {
-          setUserPicture(user.bio && user.bio.key)
+          const userPicture = user.bio
+          setUserPicture(userPicture && userPicture.key ? userPicture.key : '')
           const friendsPosts = await getFriendsPosts(user.id);
 
           setPosts(friendsPosts)
           setLoading(false)
         }
-        catch (error) {
-          await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
+        catch (error: unknown) {
+          await errorLog({
+            error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+            user_id: user.id
+          });
         }
       }
       fetchPosts();
@@ -44,7 +101,7 @@ export default function Home({ user, rerender }) {
 
 
 
-  const handleComments = async (first_name, last_name, msg, date, userId, postId) => {
+  const handleComments = async (first_name: string, last_name: string, msg: string, date: string, userId: string, postId: string) => {
     try {
       setModal(!modal)
       const postUser = await getUser(userId)
@@ -58,22 +115,43 @@ export default function Home({ user, rerender }) {
         profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
         postId: postId
       })
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
+    } catch (error: unknown) {
+      const userId = user ? user.id : '';
+      await errorLog({
+        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: userId
+      });
     }
   }
 
-
-  const handleLikes = async (post) => {
+  const handleLikes = async (post: Post) => {
     try {
-      if (!post.likes.includes(user.id)) {
-        const likes = [...post.likes, user.id]
-        await editLikes(post._id, likes)
-        setTrigger(!trigger)
+      if (user) {
+        if (!post.likes.includes(user.id)) {
+          const likes = [...post.likes, user.id]
+          await editLikes(post._id, likes)
+          setTrigger(!trigger)
+        }
       }
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
+    } catch (error: unknown) {
+      const userId = user ? user.id : '';
+      await errorLog({
+        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: userId
+      });
     }
+  }
+
+  if (!user) {
+    return (
+      <Layout user={null}>
+        <div className="home-flex-container">
+          <main className="home-card-container">
+            <div className="loader">Loading user profile information...</div>
+          </main>
+        </div>
+      </Layout>
+    );
   }
 
   return (
@@ -82,7 +160,7 @@ export default function Home({ user, rerender }) {
         <aside className="friend-suggestions-div">
           <span className="suggestion-span">
             <div className="suggestion-div">
-              <Suggestions user={user.id} />
+              <Suggestions user={user} />
             </div>
           </span>
         </aside>
@@ -130,7 +208,7 @@ export default function Home({ user, rerender }) {
                             <DeleteButton
                               postId={post._id}
                               setTrigger={setTrigger}
-                              s3Img={post.s3Img}
+                              s3Img={post.s3Img ? post.s3Img : ''}
                               user={user} />
                             <EditButton
                               postId={post._id}
@@ -142,7 +220,7 @@ export default function Home({ user, rerender }) {
                           null
                       }
                     </div>
-                    <hr width="95%" />
+                    <hr style={{ width: '95%' }} />
                     <div className="msg-div">
                       <div className="post-msg-div">
                         {post.post_msg}
@@ -156,7 +234,7 @@ export default function Home({ user, rerender }) {
                     {
                       <>
                         <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
-                          <hr width="95%" />
+                          <hr style={{ width: '95%' }} />
                           <div className="comments-sub-div">
                             <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id)}>
                               Commets

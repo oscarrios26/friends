@@ -1,7 +1,11 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { type User } from "../../App";
 
-export default function SignOut({ setUser }) {
+interface SignOutProps {
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+export default function SignOut({ setUser }: SignOutProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
