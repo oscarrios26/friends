@@ -19,13 +19,13 @@ export default function Suggestions({ user }: SuggestionsProps) {
       const fetchPosts = async () => {
         try {
           const suggestions = await getUserSuggestions()
-          const userIndex = suggestions.findIndex((e: User) => e.id === user.id)
+          const userIndex = suggestions.findIndex((e: User) => e._id === user._id)
           suggestions.splice(userIndex, 1)
           setUserList(suggestions)
           setLoading(false)
         }
         catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user.id });
+          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
         }
       }
       fetchPosts();
@@ -39,7 +39,7 @@ export default function Suggestions({ user }: SuggestionsProps) {
         {loading ?
           <div className="loader"></div> :
           userList.map(user => (
-            <Link to={`/profile/${user.id}`} className="users-links" key={user.id}>
+            <Link to={`/profile/${user._id}`} className="users-links" key={user._id}>
               <div className="users-div">
                 {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :
                   <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt={user.first_name} className="users-pics" />}

@@ -37,9 +37,6 @@ interface Email {
 interface PasswordReset {
   password: string;
 }
-interface Token {
-  token: string;
-}
 
 export const signUp = async (credentials: Credentials) => {
   try {
@@ -181,7 +178,7 @@ export const updatePassword = async (userId: string, password: PasswordReset) =>
   }
 }
 
-export const verifyLink = async (userId: string, token: Token) => {
+export const verifyLink = async (userId: string, token: string) => {
   try {
     const resp = await api.get(`/auth-link/${userId}/${token}`)
     return resp.data

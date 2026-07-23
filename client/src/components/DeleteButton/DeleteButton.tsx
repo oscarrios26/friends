@@ -34,8 +34,8 @@ export default function DeleteButton({ postId, setTrigger, s3Img, user }: Delete
         setTrigger((prev) => !prev)
       }
     } catch (error: unknown) {
-      if (user && user.id) {
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user.id });
+      if (user && user._id) {
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
       }
     }
   }

@@ -44,7 +44,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
 
   useEffect(() => {
     if (!user || !routerParams.userId) return;
-    if (user.id) {
+    if (user._id) {
       const fetchPosts = async () => {
         try {
           const profileUser = await getUser(routerParams.userId)
@@ -52,7 +52,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           const postResp = await getPosts(routerParams.userId);
           setPosts(postResp.reverse())
           setRender(true)
-          const following = await getFriend(user.id, routerParams.userId)
+          const following = await getFriend(user._id, routerParams.userId)
 
           if (!following) {
             setAddBtn(true)
@@ -61,12 +61,12 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           }
           setLoading(false)
         } catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user.id });
+          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
         }
       }
       fetchPosts();
     }
-  }, [routerParams.userId, trigger, user?.id]);
+  }, [routerParams.userId, trigger, user?._id]);
 
 
   const handleClick = async (pic: string, postId: string) => {
@@ -77,42 +77,42 @@ export default function Profile({ user, setRerender }: ProfileProps) {
       const comments = await getComments(postId)
       setPostComments([...comments])
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
   const handleLikes = async (post: Post) => {
     try {
-      if (!user || !user.id) return;
-      if (!post.likes.includes(user.id)) {
-        const likes = [...post.likes, user.id]
+      if (!user || !user._id) return;
+      if (!post.likes.includes(user._id)) {
+        const likes = [...post.likes, user._id]
         await editLikes(post._id, likes)
         setTrigger(!trigger)
       }
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
   const handleAddFriend = async (e: React.MouseEvent<HTMLButtonElement>) => {
     try {
-      if (!user || !user.id) return;
+      if (!user || !user._id) return;
       if (userData) {
         const friend = {
           first_name: userData.first_name,
           last_name: userData.last_name,
           profile_pic: userData.bio && userData.bio.key || '',
-          userId: userData.id
+          userId: userData._id
 
         }
 
-        const resp = await Promise.all([updateFollowing(user.id, friend), updateFollowed(userData.id, {
+        const resp = await Promise.all([updateFollowing(user._id, friend), updateFollowed(userData._id, {
           first_name: user.first_name,
           last_name: user.last_name,
           profile_pic: user.bio && user.bio.key || '',
-          userId: user.id
+          userId: user._id
         })])
         if (resp) {
           setAddBtn(true)
@@ -122,7 +122,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         }
       }
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
@@ -145,7 +145,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
       setTrigger(!trigger)
 
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
@@ -153,7 +153,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!user || !user.id) return;
+    if (!user || !user._id) return;
     setSpinner(true)
     const today = new Date();
     const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
@@ -161,7 +161,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
     const dateTime = date + "-" + time;
     try {
       const comment = {
-        userId: user.id,
+        userId: user._id,
         postId: postId,
         first_name: user.first_name,
         last_name: user.last_name,
@@ -174,7 +174,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
       const comments = await getComments(postId)
       setPostComments([...comments])
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
@@ -185,8 +185,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         <aside className="profile-aside">
           <div className="profile-span">
             <div className="edit-profile-btn">
-              {user && user.id &&
-                routerParams.userId === user.id
+              {user && user._id &&
+                routerParams.userId === user._id
                 ?
                 <>
                   <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>
@@ -208,8 +208,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
             </div>
 
             {
-              user && user.id &&
-                routerParams.userId === user.id ?
+              user && user._id &&
+                routerParams.userId === user._id ?
                 '' :
                 addBtn ?
                   <div className="add-btn-div">
@@ -249,7 +249,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         </aside>
         <main className="main-flex-container-profile" >
           {
-            user && user.id === routerParams.userId
+            user && user._id === routerParams.userId
               ?
               <div className="post-form-div-profile">
                 <PostForm
@@ -290,8 +290,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                           <p className="username">{userData?.first_name} {userData?.last_name}</p>
                           <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                         </div>
-                        {user && user.id &&
-                          routerParams.userId === user.id
+                        {user && user._id &&
+                          routerParams.userId === user._id
                           ?
                           <>
                             <DeleteButton
@@ -339,7 +339,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                     </div>
                   )) : null}
         </main>
-        {modalPost && <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user?.id || ''} trigger={trigger} />}
+        {modalPost && <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user?._id || ''} trigger={trigger} />}
         <aside className="profile-aside-pics">
 
           <span className="profile-span-pics">

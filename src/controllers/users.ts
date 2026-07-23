@@ -28,7 +28,7 @@ export const signUp = async (req: Request, res: Response): Promise<void> => {
     if (user) {
       await user.save();
       const payload = {
-        id: user._id,
+        _id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
         birthday: user.birthday,
@@ -58,7 +58,7 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
     }
     if (await bcrypt.compare(password, user.password_digest)) {
       const payload = {
-        id: user._id,
+        _id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
         birthday: user.birthday,
@@ -97,7 +97,7 @@ export const verify = async (req: Request, res: Response): Promise<void> => {
         return;
       }
       const payload2 = {
-        id: user._id,
+        _id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
         birthday: user.birthday,
@@ -276,11 +276,11 @@ export const getSearchUsers = async (req: Request, res: Response): Promise<void>
 
 export const getSearchBar = async (req: Request, res: Response): Promise<void> => {
   try {
+    const first = typeof req.params.first === 'string' ? req.params.first : '';
+    const last = typeof req.params.last === 'string' ? req.params.last : '';
     const users = await User.find({
-      $or: [
-        { first_name: { $regex: `^${req.params.first}`, $options: 'i' } },
-        { last_name: { $regex: `^${req.params.last}`, $options: 'i' } }
-      ]
+      first_name: { $regex: new RegExp(first, 'i') },
+      last_name: { $regex: new RegExp(last, 'i') }
     });
     res.status(200).json(users);
   } catch (error: unknown) {

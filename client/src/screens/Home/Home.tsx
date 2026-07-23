@@ -78,12 +78,12 @@ export default function Home({ user, rerender }: HomeProps) {
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
-    if (user && user.id) {
+    if (user && user._id) {
       const fetchPosts = async () => {
         try {
           const userPicture = user.bio
           setUserPicture(userPicture && userPicture.key ? userPicture.key : '')
-          const friendsPosts = await getFriendsPosts(user.id);
+          const friendsPosts = await getFriendsPosts(user._id);
 
           setPosts(friendsPosts)
           setLoading(false)
@@ -91,7 +91,7 @@ export default function Home({ user, rerender }: HomeProps) {
         catch (error: unknown) {
           await errorLog({
             error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-            user_id: user.id
+            user_id: user._id
           });
         }
       }
@@ -116,7 +116,7 @@ export default function Home({ user, rerender }: HomeProps) {
         postId: postId
       })
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({
         error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
         user_id: userId
@@ -127,14 +127,14 @@ export default function Home({ user, rerender }: HomeProps) {
   const handleLikes = async (post: Post) => {
     try {
       if (user) {
-        if (!post.likes.includes(user.id)) {
-          const likes = [...post.likes, user.id]
+        if (!post.likes.includes(user._id)) {
+          const likes = [...post.likes, user._id]
           await editLikes(post._id, likes)
           setTrigger(!trigger)
         }
       }
     } catch (error: unknown) {
-      const userId = user ? user.id : '';
+      const userId = user ? user._id : '';
       await errorLog({
         error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
         user_id: userId
@@ -167,7 +167,7 @@ export default function Home({ user, rerender }: HomeProps) {
         <main className="home-card-container">
           <div className="home-postform">
             <PostForm
-              userId={user.id}
+              userId={user._id}
               firstName={user.first_name}
               lastName={user.last_name}
               setTrigger={setTrigger}
@@ -202,7 +202,7 @@ export default function Home({ user, rerender }: HomeProps) {
                         <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                       </div>
                       {
-                        user.id === post.userId
+                        user._id === post.userId
                           ?
                           <>
                             <DeleteButton
@@ -248,7 +248,7 @@ export default function Home({ user, rerender }: HomeProps) {
                       </>}
                   </div>
                 ))}
-          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user.id} trigger={trigger} />
+          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user._id} trigger={trigger} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>

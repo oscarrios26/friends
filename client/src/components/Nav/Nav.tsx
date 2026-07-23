@@ -41,7 +41,9 @@ export default function Nav({ user }: NavProps) {
         setParentSearchDiv({})
       } else {
         const users = []
-        const filteredUsers = await getSearchBarUsers(userInput, 'dfd') ///come back to this and make sure it works with the backend
+        const firstName = userInput.split(' ')[0] || ''
+        const lastName = userInput.split(' ')[1] || ''
+        const filteredUsers = await getSearchBarUsers(firstName, lastName)
         users.push(...filteredUsers)
         if (users.length) {
           setSearchUser(users)
@@ -64,7 +66,7 @@ export default function Nav({ user }: NavProps) {
       }
     } catch (error: unknown) {
       if (user)
-        await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: user.id });
+        await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: user._id });
     }
   }
 
@@ -109,7 +111,7 @@ export default function Nav({ user }: NavProps) {
             <input type="text" className="search-bar" value={text} onChange={handleChange} />
             <div className={visibility ? "search-bar-div" : ''}>
               {searchUser && searchUser.map((user) => (
-                <Link to={`/search/${user.first_name}/${user.last_name}/${user.id}`} key={user.id}>
+                <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
                   <div className="search-thumbnail">
                     <p>{`${user.first_name} ${user.last_name}`}</p>
                     <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
@@ -150,7 +152,7 @@ export default function Nav({ user }: NavProps) {
           <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
           <div className={visibility ? "search-bar-div" : ''}>
             {searchUser && searchUser.map((user) => (
-              <Link to={`/search/${user.first_name}${user.last_name}/${user.id}`} key={user.id}>
+              <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
                 <div className="search-thumbnail">
                   <p>{`${user.first_name} ${user.last_name}`}</p>
                   <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />

@@ -40,7 +40,7 @@ export default function EditButton({ postId, post, setTrigger, user }: EditButto
       setLoading(false)
     } catch (error: unknown) {
       if (user) {
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user.id });
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
       }
     }
   };

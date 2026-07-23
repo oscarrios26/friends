@@ -58,7 +58,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
             Key: `${mainUserData.bio.key}`
           };
           s3.deleteObject(params, async function (error: unknown, data) {
-            if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData.id });
+            if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData._id });
             else return data;
           })
         }
@@ -68,19 +68,19 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
           Body: profilePic
         };
         await s3.upload(params2, async function (error: unknown) {
-          if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData.id });
+          if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData._id });
         }).promise()
 
-        await editUser(mainUserData.id, { ...userData.bio })
+        await editUser(mainUserData._id, { ...userData.bio })
       }
       else {
-        await editUser(mainUserData.id, { ...userData.bio })
+        await editUser(mainUserData._id, { ...userData.bio })
       }
       setModal(!modal)
       setTrigger((prev) => !prev)
       setLoading(false)
     } catch (error: unknown) {
-      const userId = mainUserData ? mainUserData.id : '';
+      const userId = mainUserData ? mainUserData._id : '';
       await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }

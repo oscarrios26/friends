@@ -1,74 +1,83 @@
-// import './Photos.css'
-// import { useParams, Link } from "react-router-dom";
-// import { useEffect, useState } from "react";
-// import { getPhotos } from "../../services/posts";
-// import { errorLog } from "../../services/apiConfig";
-// import Layout from '../../components/Layout/Layout';
-// import Modal from "react-modal";
-// Modal.setAppElement("#root");
+import './Photos.css'
+import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getPhotos } from "../../services/posts";
+import { errorLog } from "../../services/apiConfig";
+import Layout from '../../components/Layout/Layout';
+import Modal from "react-modal";
+import type { User } from '../../App';
+Modal.setAppElement("#root");
 
-// export default function Photos({ user }) {
-//   const [posts, setPosts] = useState([])
-//   const [openModal, setOpenModal] = useState(false);
-//   const [modalPic, setModalPic] = useState('');
-//   const [render, setRerender] = useState(false);
+interface PhotosProps {
+  user: User | null;
+}
+interface Post {
+  s3Img: string;
+}
 
-//   const routerParams = useParams();
-//   const s3Url = process.env.REACT_APP_WS_PREFIX
+export default function Photos({ user }: PhotosProps) {
+  const [posts, setPosts] = useState<Post[]>([])
+  const [openModal, setOpenModal] = useState<boolean>(false);
+  const [modalPic, setModalPic] = useState<string>('');
+  const [render, setRerender] = useState<boolean>(false);
 
-//   useEffect(() => {
-//     const fetchPosts = async () => {
-//       try {
-//         const postResp = await getPhotos(routerParams.userId);
-//         setPosts(postResp.reverse())
-//         setRerender(true)
-//       } catch (error) {
-//         await errorLog({ error_message: `An error occurred: ${error.message}`, user_id: user.id });
-//       }
-//     }
-//     fetchPosts();
+  const routerParams = useParams<{ userId: string }>();
+  const s3Url = process.env.REACT_APP_WS_PREFIX
 
-//   }, [routerParams.userId, user.id])
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const postResp = await getPhotos(routerParams.userId || '');
+        setPosts(postResp.reverse())
+        setRerender(true)
+      } catch (error: unknown) {
+        const userId = user ? user._id : '';
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      }
+    }
+    fetchPosts();
 
-//   const handleClick = async (pic) => {
-//     setOpenModal(!openModal)
-//     setModalPic(pic)
-//   }
+  }, [routerParams.userId, user?._id])
+
+  const handleClick = async (pic: string) => {
+    setOpenModal(!openModal)
+    setModalPic(pic)
+  }
 
 
-//   return (
-//     <Layout user={user}>
-//       <div className='friends-container'>
-//         <Link to={`/profile/${routerParams.userId}`} className='link'>
-//           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
-//             <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
-//           </svg>
-//         </Link>
+  return (
+    <Layout user={user}>
+      <div className='friends-container'>
+        <Link to={`/profile/${routerParams.userId}`} className='link'>
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+            <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
+          </svg>
+        </Link>
 
-//         <div className='all-friends-div'>
-//           {
-//             render ?
+        <div className='all-friends-div'>
+          {
+            render ?
 
-//               posts[0] && posts[0].s3Img &&
-//                 posts[0].s3Img ?
-//                 posts.map((post) => (
-//                   post.s3Img &&
-//                   <img key={post.s3Img} src={`${s3Url}/${post.s3Img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3Img, post.post_msg, post.date, post._id)} />
-//                 ))
-//                 :
-//                 <h1 className='p-friends'>No photos</h1>
-//               :
-//               null}
-//         </div>
-//       </div>
-//       <Modal isOpen={openModal} className="modal-container-pictures">
-//         <div className="photos-modal-div">
-//           <p className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</p>
-//           <div className="picture-modal-div">
-//             <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />
-//           </div>
-//         </div>
-//       </Modal>
-//     </Layout>
-//   )
-// }
+              posts[0] && posts[0].s3Img &&
+                posts[0].s3Img ?
+                posts.map((post) => (
+                  post.s3Img &&
+                  <img key={post.s3Img} src={`${s3Url}/${post.s3Img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3Img)} />
+                ))
+                :
+                <h1 className='p-friends'>No photos</h1>
+              :
+              null}
+        </div>
+      </div>
+      <Modal isOpen={openModal} className="modal-container-pictures">
+        <div className="photos-modal-div">
+          <p className="close-pic-btn" onClick={(prev) => setOpenModal(!prev)}>X</p>
+          <div className="picture-modal-div">
+            <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />
+          </div>
+        </div>
+      </Modal>
+    </Layout>
+  )
+}
