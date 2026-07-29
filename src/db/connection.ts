@@ -5,10 +5,15 @@ const MONGODB_URI =
 
 mongoose.set('returnDocument', 'after')
 
-mongoose
-  .connect(MONGODB_URI)
-  .catch((error) => {
-    console.error("Error connecting to MongoDB:", error);
-  });
+async function connectDB() {
+  try {
+    await mongoose.connect(MONGODB_URI);
+    console.log('MongoDB Cloud Connected Successfully...');
+  } catch (error) {
+    console.error('Error connecting to MongoDB:', error);
+    process.exit(1);
+  }
+}
+connectDB();
 
 export default mongoose.connection;
