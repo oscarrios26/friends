@@ -72,7 +72,7 @@ function App() {
       }
     };
     fetchUser();
-  }, [rerender]);
+  }, [rerender, user]);
 
   return (
     <div className="app">

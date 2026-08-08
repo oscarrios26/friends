@@ -95,7 +95,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
           <form onSubmit={handleSubmit}>
             <div className="form-div-bio">
               <p>Bio</p>
-              <select id="gender-select" className="edit-text" value={userData && userData.bio && userData.bio.gender || ""} onChange={(e) => {
+              <select id="gender-select" className="edit-text" value={(userData && userData.bio && userData.bio.gender) || ""} onChange={(e) => {
                 setUserData((prev) => {
                   if (!prev) return null;
                   return {
@@ -110,7 +110,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
                 <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-              <select id="relationshipStatus-select" className="edit-text" value={userData && userData.bio && userData.bio.relationshipStatus || ""} onChange={(e) => {
+              <select id="relationshipStatus-select" className="edit-text" value={(userData && userData.bio && userData.bio.relationshipStatus) || ""} onChange={(e) => {
                 setUserData((prev) => {
                   if (!prev) return null;
                   return {
@@ -146,7 +146,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
                 });
               }} />
               <label htmlFor="files" className="profile-title edit-text">Profile Picture</label>
-              <input id="files" type="file" accept="image/*" className="edit-text" name={userData && userData.bio && userData.bio.key || ""} onChange={handleFileChange}>
+              <input id="files" type="file" accept="image/*" className="edit-text" name={(userData && userData.bio && userData.bio.key) || ""} onChange={handleFileChange}>
               </input>
               <button className='bio-btn-submit'>{loading ? <TailSpin
                 height="15px"
