@@ -1,0 +1,22 @@
+import express from "express";
+import db from "./db/connection.js";
+import routes from "./routes/index.js";
+import cors from "cors";
+import logger from "morgan";
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors({
+  origin: 'https://my-friends-react-app.netlify.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.options('*', cors());
+app.use(express.json());
+app.use(logger("dev"));
+app.use("/api", routes);
+
+db.on("connected", () => {
+  app.listen(PORT);
+});

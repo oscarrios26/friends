@@ -1,0 +1,130 @@
+import { api } from "./apiConfig";
+
+interface Post {
+  post_msg: string;
+  date: string;
+  first_name: string;
+  last_name: string;
+  userId: string;
+  s3Img?: string;
+  likes?: string[];
+}
+interface Comment {
+  userId: string;
+  postId: string;
+  first_name: string;
+  last_name: string;
+  comment: string;
+  date: string;
+}
+interface UpdatedPost {
+  post_msg: string;
+}
+
+export const createPost = async (post: Post) => {
+  try {
+    const response = await api.post(`/posts/`, post);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getPosts = async (userId: string) => {
+  try {
+    const response = await api.get(`/posts/user/${userId}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getPost = async (id: string) => {
+  try {
+    const response = await api.get(`/posts/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const deletePost = async (id: string) => {
+  try {
+    const response = await api.delete(`/posts/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const editPost = async (id: string, newPost: UpdatedPost) => {
+  try {
+    const response = await api.put(`/posts/${id}`, newPost);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const editLikes = async (id: string, newLike: string[]) => {
+  try {
+    const response = await api.put(`/posts/likes/${id}`, newLike);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getAllPosts = async () => {
+  try {
+    const response = await api.get(`/posts`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getUserPosts = async (userId: string) => {
+  try {
+    const response = await api.get(`/posts/user/${userId}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const createComment = async (comment: Comment) => {
+  try {
+    const response = await api.post(`/comments`, comment);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getComments = async (commentId: string) => {
+  try {
+    const response = await api.get(`/posts/comments/${commentId}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getComment = async (id: string) => {
+  try {
+    const response = await api.get(`/comments/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
+
+export const getPhotos = async (id: string) => {
+  try {
+    const response = await api.get(`/photos/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+};
