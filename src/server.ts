@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors({origin: [
-    "https://netlify.app", 
+    "https://my-friends-react-app.netlify.app", 
     "http://localhost:3000"], 
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
