@@ -64,7 +64,7 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
             setLoading(true);
             const payload = await signUp(credentials) as PayloadCredentials;
             if (payload && payload._id) {
-              let defaultUser = await getUser("6a335ee8b8acbe8e98275739")
+              let defaultUser = await getUser(process.env.REACT_APP_DEFAULT_USER_ID as string || '6a335ee8b8acbe8e98275739')
               const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
