@@ -1,5 +1,6 @@
 import "./SignUp.css";
-import { type User } from "../../App";
+import axios from 'axios';
+import { type PayloadCredentials, type User } from "../../App";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signUp, getUser, updateFollowing, updateFollowed } from "../../services/users";
@@ -61,18 +62,16 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
         if (+birthdayYear <= minimumYear) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
             setLoading(true);
-            const payload = await signUp(credentials) as User;
-            if (payload) {
-              console.log("payload", payload)
-              // let defaultUser = await getUser("6927b2bd36fde6b8d0dd2927")    ///use this for development
-              let defaultUser = await getUser("68ade49477cbf8b63f85f324") // use this for production
+            const payload = await signUp(credentials) as PayloadCredentials;
+            if (payload && payload._id) {
+              let defaultUser = await getUser("6a335ee8b8acbe8e98275739")
               const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
                 profile_pic: defaultUser.bio && defaultUser.bio.key,
                 userId: defaultUser._id
               }
-              const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser.id, {
+              const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser._id, {
                 first_name: credentials.first_name,
                 last_name: credentials.last_name,
                 userId: payload._id,
@@ -84,20 +83,6 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
                 setRerender(prev => !prev)
                 navigate("/home");
               }
-            }
-            else {
-              setLoading(true);
-              setCredentials({
-                isError: true,
-                errorMsg: "This email address has been taken. Do you already have an account?",
-                first_name: "",
-                last_name: "",
-                birthday: "",
-                email: "",
-                password: "",
-                confirmPassword: "",
-              });
-              setLoading(false);
             }
           } else {
             setLoading(true);
@@ -143,6 +128,19 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
         setLoading(false);
       }
     } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+      setLoading(true);
+      setCredentials({
+        isError: true,
+        errorMsg: "This email address has been taken. Do you already have an account?",
+        first_name: "",
+        last_name: "",
+        birthday: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
+      setLoading(false);}
       await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
     }
   }

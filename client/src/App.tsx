@@ -42,6 +42,19 @@ export interface User {
   exp: number;
 }
 
+export interface PayloadCredentials {
+  _id: string;
+  first_name: string;
+  last_name: string;
+  birthday: string;
+  email: string;
+  roles?: Roles[];
+  following?: Following[];
+  bio: Bio;
+  error?: string;
+  exp: number;
+}
+
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [rerender, setRerender] = useState<boolean>(false);
@@ -54,7 +67,7 @@ function App() {
       } catch (error: unknown) {
         await errorLog({
           error_message: `An error occurred on verifyUser: ${error instanceof Error ? error.message : 'Unknown error'}`,
-          user_id: ""
+          user_id: user ? user._id : '',
         });
       }
     };
@@ -67,7 +80,7 @@ function App() {
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
         <Route path="/home" element={<Home user={user} rerender={rerender} />} />
-        <Route path="/profile/:userId" element={<Profile user={user} setRerender={setRerender} />} />
+        <Route path="/profile/:userId" element={<Profile user={user} setRerender={setRerender}/>} />
         <Route path="/search/:first/:last/:userId" element={<SearchUsers user={user} setRerender={setRerender} />} />
         <Route path="/profile/:userId/friends" element={<Friends user={user} />} />
         <Route path="/profile/:userId/photos" element={<Photos user={user} />} />

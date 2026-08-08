@@ -23,7 +23,7 @@ interface UpdatedPost {
 
 export const createPost = async (post: Post) => {
   try {
-    const response = await api.post(`/posts`, post);
+    const response = await api.post(`/posts/`, post);
     return response.data;
   } catch (error) {
     throw error

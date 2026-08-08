@@ -17,6 +17,11 @@ exp.setDate(today.getDate() + 30);
 export const signUp = async (req: Request, res: Response): Promise<void> => {
   try {
     const { email, password, first_name, last_name, birthday } = req.body;
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      res.status(409).json({ error: 'Email is already registered.' });
+      return;
+    }
     const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
     const user = new User({
       email,
@@ -53,10 +58,10 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
     );
 
     if (!user) {
-      res.status(401).send("Invalid Credentials");
+      res.status(404).send("User not found");
       return;
     }
-    if (await bcrypt.compare(password, user.password_digest)) {
+    else if (await bcrypt.compare(password, user.password_digest)) {
       const payload = {
         _id: user._id,
         first_name: user.first_name,
@@ -168,7 +173,7 @@ export const updateBio = async (req: Request, res: Response): Promise<void> => {
   try {
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id, { bio: req.body }, {
-        new: true,
+        returnDocument: 'after'
       });
       res.status(200).json(user);
     } else {
@@ -184,7 +189,7 @@ export const updateFollowing = async (req: Request, res: Response): Promise<void
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id,
         { $push: { following: req.body } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       res.status(200).json(user);
     } else {
@@ -200,7 +205,7 @@ export const updateFollowed = async (req: Request, res: Response): Promise<void>
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id,
         { $push: { followed: req.body } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       res.status(200).json(user);
     } else {
@@ -274,19 +279,37 @@ export const getSearchUsers = async (req: Request, res: Response): Promise<void>
   }
 };
 
+const escapeRegExp = (string: string): string => {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+};
+
 export const getSearchBar = async (req: Request, res: Response): Promise<void> => {
   try {
-    const first = typeof req.params.first === 'string' ? req.params.first : '';
-    const last = typeof req.params.last === 'string' ? req.params.last : '';
-    const users = await User.find({
-      first_name: { $regex: new RegExp(first, 'i') },
-      last_name: { $regex: new RegExp(last, 'i') }
-    });
+    const firstParam = typeof req.params.first === 'string' ? req.params.first : '';
+    const lastParam = typeof req.params.last === 'string' ? req.params.last : '';
+
+    const query: any = {};
+
+    if (firstParam.trim() !== '') {
+      query.first_name = { $regex: new RegExp(`^${escapeRegExp(firstParam.trim())}`, 'i') };
+    }
+    
+    if (lastParam.trim() !== '') {
+      query.last_name = { $regex: new RegExp(`^${escapeRegExp(lastParam.trim())}`, 'i') };
+    }
+
+    if (Object.keys(query).length === 0) {
+      res.status(200).json([]);
+      return;
+    }
+
+    const users = await User.find(query);
     res.status(200).json(users);
   } catch (error: unknown) {
     res.status(500).json({ error: (error as Error).message });
   }
 };
+
 
 
 export const createLink = async (req: Request, res: Response): Promise<void> => {
@@ -297,7 +320,7 @@ export const createLink = async (req: Request, res: Response): Promise<void> => 
       const user = await User.findOneAndUpdate(
         { email: email },
         { $set: { reset_token: token } },
-        { new: true, upsert: false }
+        { returnDocument: 'after', upsert: false }
       );
       if (!user) {
         res.status(404).send('No user found with that email address');
@@ -315,7 +338,7 @@ export const createLink = async (req: Request, res: Response): Promise<void> => 
         from: process.env.EMAIL_USER,
         to: email,
         subject: 'Password Reset',
-        text: `Click the following link to reset your password: ${process.env.APP_URL || 'http://localhost:3001/reset-password/'}reset-password/${user._id}/${token}`
+        text: `Click the following link to reset your password: ${process.env.APP_URL || 'http://localhost:3001/'}reset-password/${user._id}/${token}`
       };
 
       transporter.sendMail(mailOptions, (error, info) => {
@@ -364,7 +387,7 @@ export const resetPassword = async (req: Request, res: Response): Promise<void> 
     const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
 
     const user = await User.findByIdAndUpdate(req.params.userId, { password_digest: password_digest }, {
-      new: true,
+      returnDocument: 'after',
     });
     if (user) {
       res.status(200).send('Password successfully reseted');

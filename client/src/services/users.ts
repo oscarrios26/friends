@@ -52,14 +52,14 @@ export const signUp = async (credentials: Credentials) => {
 export const signIn = async (loginCredentials: LoginCredentials) => {
   try {
     const resp = await api.post("/sign-in", loginCredentials);
-    localStorage.setItem("token", resp.data.token);
-    const user = jwtDecode(resp.data.token);
+    const token = resp.data.token;
+    localStorage.setItem("token", token);
+    const user = jwtDecode(token);
     return user;
-  } catch (error) {
+  } catch (error: unknown) {
     throw error
   }
 };
-
 
 export const getUsers = async () => {
   try {
@@ -81,7 +81,7 @@ export const getUser = async (id: string) => {
 
 export const getSearchUsers = async (first: string, last: string) => {
   try {
-    const response = await api.get(`/search/${first}/${last}/`);
+    const response = await api.get(`/search/${first}/${last}`);
     return response.data;
   } catch (error) {
     throw error
@@ -90,10 +90,15 @@ export const getSearchUsers = async (first: string, last: string) => {
 
 export const getSearchBarUsers = async (first: string, last: string) => {
   try {
-    const response = await api.get(`/search-bar/${first}/${last}/`);
+    let url = `/search-bar/${encodeURIComponent(first)}`;
+    if (last) {
+      url += `/${encodeURIComponent(last)}`;
+    }
+
+    const response = await api.get(url);
     return response.data;
   } catch (error) {
-    throw error
+    throw error;
   }
 };
 

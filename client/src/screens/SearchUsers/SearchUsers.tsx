@@ -75,28 +75,29 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
     <Layout user={user}>
       <div className="parent-search">
         <div className="search-container">
-          {users.map(user => (
-            <div className="search-users-div" key={user._id}>
+          {users.map(usr => (
+            <div className="search-users-div" key={usr._id}>
               {
 
                 <>
                   <div className="user-avatar">
                     {
-                      user.bio && user.bio.key ?
-                        <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
+                      usr.bio && usr.bio.key ?
+                        <img src={`${s3Url}/${usr.bio.key}`} alt="avatar" className="user-picture" />
                         :
                         <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
                     }
-                    <Link to={`/profile/${user._id}`}>
-                      <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
+                    <Link to={`/profile/${usr._id}`}>
+                      <p className="search-username">{`${usr.first_name} ${usr.last_name}`}</p>
                     </Link>
                   </div>
                   <div className="btn-div">
                     {
-                      user.followingStatus ?
+                      usr._id === user?._id ? null :
+                      usr.followingStatus ?
                         <button className="folowing-btn" disabled>Following</button>
                         :
-                        <button className="add-friend-btn" onClick={() => handleClick(user)}>{loading ? <TailSpin
+                        <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
                           height="19px"
                           width="66px"
                           color="red"

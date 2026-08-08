@@ -32,7 +32,7 @@ export default function Nav({ user }: NavProps) {
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     try {
-      const userInput = e.target.value.toLowerCase()
+      const userInput = e.target.value
       setText(userInput)
       if (userInput === '') {
         setVisibility(false)
@@ -41,8 +41,9 @@ export default function Nav({ user }: NavProps) {
         setParentSearchDiv({})
       } else {
         const users = []
-        const firstName = userInput.split(' ')[0] || ''
-        const lastName = userInput.split(' ')[1] || ''
+        const parts = userInput.trim().split(/\s+/)
+        const firstName = parts[0] || ''
+        const lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
         const filteredUsers = await getSearchBarUsers(firstName, lastName)
         users.push(...filteredUsers)
         if (users.length) {

@@ -1,3 +1,4 @@
+import axios from 'axios';
 import "./LogIn.css";
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -62,8 +63,11 @@ export default function LogIn({ setUser }: LogInProps) {
         setUser(payload);
         navigate("/home");
         setLoading(false);
-      } else {
-        setLoading(true);
+      } 
+    } catch (error: unknown) {
+        if (axios.isAxiosError(error) && error.response) {
+
+      if(error.response && error.response.status === 401) {
         setCredentials({
           isError: true,
           errorMsg: 'Invalid Credentials',
@@ -71,8 +75,15 @@ export default function LogIn({ setUser }: LogInProps) {
           password: '',
         })
         setLoading(false);
-      }
-    } catch (error: unknown) {
+      }else if(error.response && error.response.status === 404){ {
+        setCredentials({
+          isError: true,
+          errorMsg: 'No user found with that email',
+          email: '',
+          password: '',
+        })
+        setLoading(false);
+      }}}
       await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `log-in-error ${credentials.email}` });
     }
   };

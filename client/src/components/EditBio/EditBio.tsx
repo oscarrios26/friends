@@ -59,7 +59,6 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
           };
           s3.deleteObject(params, async function (error: unknown, data) {
             if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData._id });
-            else return data;
           })
         }
         const params2 = {

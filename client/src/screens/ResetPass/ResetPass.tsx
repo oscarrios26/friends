@@ -75,13 +75,11 @@ export default function ResetPass() {
               <div className="reset-pass">
                 <div className="error-div">{errorMsg}</div>
                 <p className="p-reset-pass">Reset Password</p>
-
-                <input type="password" className="reset-pass-text" placeholder="New Password" minLength={10} value={password} onChange={(e) => setPassword(e.target.value)} />
-                <input type="password" className="reset-pass-text" placeholder="Confirm Password" minLength={10} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                <input type="password" className="reset-pass-text" placeholder="New Password" minLength={10} value={password} required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" onChange={(e) => setPassword(e.target.value)} />
+                <input type="password" className="reset-pass-text" placeholder="Confirm Password" minLength={10} value={confirmPassword} required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" onChange={(e) => setConfirmPassword(e.target.value)} />
                 <button className="btn-reset">Submit</button>
               </div>
             </form>
-
       }
     </div>
   );

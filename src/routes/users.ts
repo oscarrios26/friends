@@ -13,7 +13,7 @@ router.put("/reset-password/:userId", controllers.resetPassword);
 router.get("/users", controllers.getUsers);
 router.get("/users/:id", controllers.getUser);
 router.get("/search/:first/:last/", controllers.getSearchUsers);
-router.get("/search-bar/:first/:last/", controllers.getSearchBar);
+router.get("/search-bar/:first?/:last?", controllers.getSearchBar);
 router.get("/friends-posts/:id", controllers.getFriendsPosts);
 router.get("/suggestions", controllers.getUserSuggestions);
 router.get("/friends/:id", controllers.getUserFriends);

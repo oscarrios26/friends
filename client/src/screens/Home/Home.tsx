@@ -81,10 +81,9 @@ export default function Home({ user, rerender }: HomeProps) {
     if (user && user._id) {
       const fetchPosts = async () => {
         try {
-          const userPicture = user.bio
-          setUserPicture(userPicture && userPicture.key ? userPicture.key : '')
+          const userPicture = user.bio.key
+          setUserPicture(userPicture ? userPicture : '')
           const friendsPosts = await getFriendsPosts(user._id);
-
           setPosts(friendsPosts)
           setLoading(false)
         }

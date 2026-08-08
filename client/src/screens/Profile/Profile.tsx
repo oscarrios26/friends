@@ -115,10 +115,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           userId: user._id
         })])
         if (resp) {
-          setAddBtn(true)
-          e.currentTarget.disabled = true
-          e.currentTarget.hidden = true
-          setRerender((prev) => !prev)
+          setAddBtn(false)
         }
       }
     } catch (error: unknown) {

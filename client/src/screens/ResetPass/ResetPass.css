@@ -33,11 +33,17 @@
 }
 
 .btn-reset {
-  padding: 0px 30px;
+  padding: 3px 30px;
+  background-color: blue;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  margin-top: 10px;
 }
 
 .btn-reset:hover {
   cursor: pointer;
+  background-color: darkblue;
 }
 
 .error-div {
