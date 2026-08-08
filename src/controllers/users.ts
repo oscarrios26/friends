@@ -338,7 +338,7 @@ export const createLink = async (req: Request, res: Response): Promise<void> => 
         from: process.env.EMAIL_USER,
         to: email,
         subject: 'Password Reset',
-        text: `Click the following link to reset your password: ${process.env.APP_URL || 'http://localhost:3001/'}reset-password/${user._id}/${token}`
+        text: `Click the following link to reset your password: ${process.env.FRONTEND_URL || 'http://localhost:3001/'}reset-password/${user._id}/${token}`
       };
 
       transporter.sendMail(mailOptions, (error, info) => {
