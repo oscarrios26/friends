@@ -29,12 +29,7 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
       const fetchUsers = async () => {
         try {
           if (!routerParams.first || !routerParams.last) return;
-          const searchResults = await getSearchUsers(routerParams.first, routerParams.last)
-          for (let j = 0; j < searchResults.length; j++) {
-            if (searchResults[j].followed && searchResults[j].followed.some((followed: { userId: string }) => followed.userId === user._id)) {
-              searchResults[j].followingStatus = true
-            }
-          }
+          const searchResults = await getSearchUsers(routerParams.first, routerParams.last, user._id);
           setUsers(searchResults)
 
         } catch (error: unknown) {

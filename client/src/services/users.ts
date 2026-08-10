@@ -79,9 +79,9 @@ export const getUser = async (id: string) => {
   }
 };
 
-export const getSearchUsers = async (first: string, last: string) => {
+export const getSearchUsers = async (first: string, last: string, id: string) => {
   try {
-    const response = await api.get(`/search/${first}/${last}`);
+    const response = await api.get(`/search/${first}/${last}/${id}`);
     return response.data;
   } catch (error) {
     throw error
@@ -111,9 +111,9 @@ export const getFriendsPosts = async (id: string) => {
   }
 };
 
-export const getUserSuggestions = async () => {
+export const getUserSuggestions = async (id: string) => {
   try {
-    const response = await api.get(`/suggestions`);
+    const response = await api.get(`/suggestions/${id}`);
     return response.data;
   } catch (error) {
     throw error

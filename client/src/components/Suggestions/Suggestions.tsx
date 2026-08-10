@@ -18,9 +18,7 @@ export default function Suggestions({ user }: SuggestionsProps) {
     if (user) {
       const fetchPosts = async () => {
         try {
-          const suggestions = await getUserSuggestions()
-          const userIndex = suggestions.findIndex((e: User) => e._id === user._id)
-          suggestions.splice(userIndex, 1)
+          const suggestions = await getUserSuggestions(user._id)
           setUserList(suggestions)
           setLoading(false)
         }

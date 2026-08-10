@@ -66,14 +66,23 @@ export const editPost = async (id: string, newPost: UpdatedPost) => {
   }
 };
 
-export const editLikes = async (id: string, newLike: string[]) => {
+export const triggerLike = async (id: string, newLike: string) => {
   try {
-    const response = await api.put(`/posts/likes/${id}`, newLike);
+    const response = await api.post(`/posts/likes/${id}`, { userId: newLike });
     return response.data;
   } catch (error) {
     throw error
   }
 };
+
+export const deleteLike = async (id: string) => {
+  try {
+    const response = await api.delete(`/posts/likes/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+}
 
 export const getAllPosts = async () => {
   try {
