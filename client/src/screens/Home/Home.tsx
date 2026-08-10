@@ -1,7 +1,7 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { editLikes } from "../../services/posts";
+import { triggerLike } from "../../services/posts";
 import { getUser, getFriendsPosts } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import PostForm from "../../components/PostForm/PostForm";
@@ -126,11 +126,8 @@ export default function Home({ user, rerender }: HomeProps) {
   const handleLikes = async (post: Post) => {
     try {
       if (user) {
-        if (!post.likes.includes(user._id)) {
-          const likes = [...post.likes, user._id]
-          await editLikes(post._id, likes)
+          await triggerLike(post._id, user._id)
           setTrigger(!trigger)
-        }
       }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
@@ -146,7 +143,7 @@ export default function Home({ user, rerender }: HomeProps) {
       <Layout user={null}>
         <div className="home-flex-container">
           <main className="home-card-container">
-            <div className="loader">Loading user profile information...</div>
+            <div className="loader">Loading ...</div>
           </main>
         </div>
       </Layout>

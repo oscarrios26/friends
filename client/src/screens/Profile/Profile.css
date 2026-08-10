@@ -246,6 +246,7 @@
   width: 50px;
   margin-left: 10px;
   border-radius: 30px;
+  object-fit: cover;
 }
 
 .profile-link-pic {

@@ -7,6 +7,7 @@ import random from "random-string-generator";
 import nodemailer from "nodemailer"
 import dotenv from 'dotenv'
 import type { Request, Response } from "express";
+import { Types } from 'mongoose';
 dotenv.config()
 
 const today = new Date();
@@ -233,8 +234,14 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
 
 export const getUserSuggestions = async (req: Request, res: Response): Promise<void> => {
   try {
+    const currentUserId = req.params.id; 
     const users = await User.aggregate([
-      { $sample: { size: 20 } },
+       { 
+        $match: { 
+          _id: { $ne: new Types.ObjectId(String(currentUserId)) } 
+        } 
+      },
+      { $sample: { size: 9 } },
       { $project: { password_digest: 0 } }
     ])
     res.status(200).json(users);
@@ -246,7 +253,8 @@ export const getUserSuggestions = async (req: Request, res: Response): Promise<v
 export const getUserFriends = async (req: Request, res: Response): Promise<void> => {
   try {
     const friends = await User.findById(req.params.id).select('following')
-    res.status(200).json(friends);
+    const users = await User.find({ _id: { $in: friends?.following.map(friend => friend.userId) } }).select('first_name last_name email bio')
+    res.status(200).json(users);
   } catch (error: unknown) {
     res.status(500).json({ error: (error as Error).message });
   }
@@ -270,6 +278,10 @@ export const getSearchUsers = async (req: Request, res: Response): Promise<void>
   try {
     const users = await User.find({ first_name: String(req.params.first), last_name: String(req.params.last) });
     if (users) {
+      for (const user of users) {
+        const boolean = user.followed.some((followed) => followed.userId === req.params.id);
+        user.followingStatus = boolean;
+      }
       res.status(200).json(users);
     } else {
       res.status(200).json(false)
@@ -338,7 +350,7 @@ export const createLink = async (req: Request, res: Response): Promise<void> => 
         from: process.env.EMAIL_USER,
         to: email,
         subject: 'Password Reset',
-        text: `Click the following link to reset your password: ${process.env.APP_URL || 'http://localhost:3001/'}reset-password/${user._id}/${token}`
+        text: `Click the following link to reset your password: ${process.env.FRONTEND_URL || 'http://localhost:3001/'}reset-password/${user._id}/${token}`
       };
 
       transporter.sendMail(mailOptions, (error, info) => {

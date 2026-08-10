@@ -38,20 +38,18 @@ const User = new Schema(
     },
     following: [
       {
-        first_name: String,
-        last_name: String,
-        profile_pic: String,
         userId: String,
       },
     ],
     followed: [
       {
-        first_name: String,
-        last_name: String,
-        profile_pic: String,
         userId: String,
       },
     ],
+    followingStatus: {
+      type: Boolean,
+      default: false,
+    },
     bio: {
       gender: { type: String },
       relationshipStatus: { type: String },

@@ -30,6 +30,7 @@ height: 100vh;
   height: 65px;
   width: 65px;
   border-radius: 30px;
+  object-fit: cover;
 }
 
 .search-username{

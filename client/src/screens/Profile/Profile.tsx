@@ -1,7 +1,7 @@
 import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts, editLikes, getComments, createComment } from "../../services/posts";
+import { getPosts, getComments, createComment, triggerLike } from "../../services/posts";
 import { getUser, updateFollowing, getFriend, updateFollowed } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import PostForm from "../../components/PostForm/PostForm";
@@ -83,18 +83,19 @@ export default function Profile({ user, setRerender }: ProfileProps) {
   }
 
   const handleLikes = async (post: Post) => {
-    try {
-      if (!user || !user._id) return;
-      if (!post.likes.includes(user._id)) {
-        const likes = [...post.likes, user._id]
-        await editLikes(post._id, likes)
-        setTrigger(!trigger)
+      try {
+        if (user) {
+            await triggerLike(post._id, user._id)
+            setTrigger(!trigger)
+        }
+      } catch (error: unknown) {
+        const userId = user ? user._id : '';
+        await errorLog({
+          error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          user_id: userId
+        });
       }
-    } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
-  }
 
   const handleAddFriend = async (e: React.MouseEvent<HTMLButtonElement>) => {
     try {

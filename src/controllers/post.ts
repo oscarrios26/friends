@@ -65,20 +65,38 @@ export const updatePost = async (req: Request, res: Response): Promise<Response>
   }
 };
 
-export const updateLikes = async (req: Request, res: Response): Promise<Response> => {
+export const toggleLike = async (req: Request, res: Response): Promise<Response> => {
   try {
-    if (await Post.findById(req.params.id)) {
-      const updatedPost = await Post.findByIdAndUpdate(req.params.id, { likes: req.body }, {
-        new: true,
-      });
-      return res.status(200).json(updatedPost);
-    } else {
-      return res.status(404).json({ message: `Post ${req.params.id} does not exist!` });
+    const { userId } = req.body; 
+    const postId = req.params.id;
+
+    const post = await Post.findById(postId);
+    if (!post) {
+      return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
+
+    const hasLiked = post.likes.includes(userId); 
+    
+    const updateOperator = hasLiked 
+      ? { $pull: { likes: userId } }      
+      : { $addToSet: { likes: userId } }; 
+
+    const updatedPost = await Post.findByIdAndUpdate(
+      postId, 
+      updateOperator, 
+      { new: true }
+    );
+
+    return res.status(200).json({
+      message: hasLiked ? "Like removed" : "Like added",
+      post: updatedPost
+    });
+
   } catch (error: unknown) {
     return res.status(500).json({ error: (error as Error).message });
   }
 };
+
 
 export const deletePost = async (req: Request, res: Response): Promise<Response> => {
   try {

@@ -4,14 +4,22 @@ import { useEffect, useState } from "react";
 import { getUserFriends } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import Layout from '../../components/Layout/Layout';
-import { type Following, type User } from '../../App';
+import {  type User } from '../../App';
 
 interface userProps {
   user: User | null;
 }
-
+interface friends {
+  first_name: string;
+  last_name: string;
+  email: string;
+  userId: string;
+  bio: {
+    key?: string;
+  }
+}
 export default function Friends({ user }: userProps) {
-  const [friends, setFriends] = useState<Following[]>([])
+  const [friends, setFriends] = useState<friends[]>([])
   const [trigger, setTrigger] = useState<boolean>(false)
   const routerParams = useParams<{ userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -21,7 +29,7 @@ export default function Friends({ user }: userProps) {
       if (!routerParams.userId) return;
       try {
         const friends = await getUserFriends(routerParams.userId)
-        setFriends(friends.following)
+        setFriends(friends)
         setTrigger(true)
       } catch (error: unknown) {
         const userId = user ? user._id : '';
@@ -47,10 +55,10 @@ export default function Friends({ user }: userProps) {
                 <h1 className='p-friends'>No friends</h1>
                 :
                 friends.map((friend) => (
-                  friend && friend.profile_pic ?
+                  friend.bio.key ?
                     <Link to={`/profile/${friend.userId}`} style={{ textDecoration: 'none' }} key={friend.userId}>
                       <div className='friend-div'>
-                        <img src={`${s3Url}/${friend.profile_pic}`} alt='avatar' className='user-friends' />
+                        <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
                         <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
                       </div>
                     </Link>
