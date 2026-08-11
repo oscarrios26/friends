@@ -6,6 +6,7 @@ import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
+import { heicTo } from 'heic-to';
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -65,15 +66,48 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
     }
   };
 
-  const handleInputFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setDisabledStyle({})
-    setValue(false)
-    if (e.target.files && e.target.files[0]) {
-      setSelectedImage(e.target.files[0]);
-      const file = e.target.files[0];
-      setS3file(file)
+  const handleCloseModal = () => {
+    setOpenModal(!openModal);
+    setPostMsg("");
+    setSelectedImage(null);
+    setImageUrl(null);
+    setS3file('');
+  }
+
+const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  setDisabledStyle({});
+  setValue(false);
+
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
+
+  if (isHeic) {
+    try {
+      const convertedBlob = await heicTo({
+        blob: file,
+        type: 'image/jpeg',
+        quality: 0.8
+      });
+
+      const convertedFile = new File(
+        [convertedBlob], 
+        file.name.replace(/\.heic$/i, '.jpg'), 
+        { type: 'image/jpeg' }
+      );
+
+      setSelectedImage(convertedFile);
+      setS3file(convertedFile);
+    } catch (error) {
+      await errorLog({ error_message: `An error occurred during HEIC conversion: ${(error as Error).message}`, user_id: userId });
     }
-  };
+  } else {
+    setSelectedImage(file);
+    setS3file(file);
+  }
+};
+
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -178,7 +212,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
       <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
         <form action="post" encType="multipart/form-data" onSubmit={handleSubmit}>
           <div className="post-form-container">
-            <p className="exit-create-modal" onClick={() => setOpenModal(!openModal)}>X</p>
+            <p className="exit-create-modal" onClick={() => handleCloseModal()}>X</p>
 
             <div className="post-div">
               <span className="post-title">Create Post</span>
@@ -206,7 +240,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
               <input
                 type="file"
                 id="file-input"
-                accept="image/*"
+                accept=".jpg, .jpeg, .png, .webp, .heic, image/jpeg, image/png, image/webp, image/heic"
                 name="myFile"
                 onChange={handleInputFile} />
               <button className="post-btn" style={disabledStyle} disabled={value}>{loading ? <TailSpin
