@@ -64,6 +64,7 @@ export default function Home({ user, rerender }: HomeProps) {
   const [posts, setPosts] = useState<Post[]>([]);
   const [trigger, setTrigger] = useState<boolean>(false);
   const [modal, setModal] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [modalPost, setModalPost] = useState<ModalPost>({
     first_name: '',
     last_name: '',
@@ -73,7 +74,6 @@ export default function Home({ user, rerender }: HomeProps) {
     profilePic: '',
     postId: ''
   });
-  const [loading, setLoading] = useState<boolean>(true);
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
 

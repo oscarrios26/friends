@@ -232,7 +232,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                 <>
                   <p>Gender: <span className="bio-data">{userData.bio.gender}</span></p>
                   <p>Relationship Status: <span className="bio-data">{userData.bio.relationshipStatus}</span></p>
-                  <p>From: <span className="bio-data">{userData.bio.city}, {userData.bio.state} {userData.bio.country}</span></p>
+                  <p>From: <span className="bio-data">{userData.bio.city} {userData.bio.state} {userData.bio.country}</span></p>
                 </>
                 :
                 null
