@@ -90,6 +90,7 @@
 
   .suggestion-users-profile {
     overflow-x: scroll;
+    height: 100%
   }
 
   .suggestion-p {
