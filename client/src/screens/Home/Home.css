@@ -197,6 +197,22 @@ color: red;
   margin-top: 10px;
 }
 
+.user-card{
+height: 60px;
+}
+
+.flex-username{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flex-username p,
+.flex-username .username p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
 
 .suggestion-div{
   overflow-x: scroll;
