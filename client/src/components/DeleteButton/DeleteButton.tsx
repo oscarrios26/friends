@@ -8,10 +8,10 @@ interface DeleteButtonProps {
   postId: string;
   setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
   s3Img: string | undefined;
-  user: User | null;
+  userId: string;
 }
 
-export default function DeleteButton({ postId, setTrigger, s3Img, user }: DeleteButtonProps) {
+export default function DeleteButton({ postId, setTrigger, s3Img, userId }: DeleteButtonProps) {
   const s3 = new AWS.S3({
     accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
     secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
@@ -34,8 +34,8 @@ export default function DeleteButton({ postId, setTrigger, s3Img, user }: Delete
         setTrigger((prev) => !prev)
       }
     } catch (error: unknown) {
-      if (user && user._id) {
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+      if (userId) {
+        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
       }
     }
   }

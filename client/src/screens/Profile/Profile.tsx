@@ -20,9 +20,8 @@ Modal.setAppElement("#root");
 
 interface ProfileProps {
   user: User | null;
-  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
-export default function Profile({ user, setRerender }: ProfileProps) {
+export default function Profile({ user }: ProfileProps) {
 
   const [userData, setUserData] = useState<User | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -49,11 +48,13 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         try {
           const profileUser = await getUser(routerParams.userId)
           setUserData(profileUser)
+          const dateFormat = profileUser.birthday.split('-')
+          const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
+          profileUser.birthday = formattedDate
           const postResp = await getPosts(routerParams.userId);
           setPosts(postResp.reverse())
           setRender(true)
           const following = await getFriend(user._id, routerParams.userId)
-
           if (!following) {
             setAddBtn(true)
           } else {
@@ -105,7 +106,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           first_name: userData.first_name,
           last_name: userData.last_name,
           profile_pic: userData.bio && userData.bio.key || '',
-          userId: userData._id
+          user_id: userData._id
 
         }
 
@@ -113,7 +114,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           first_name: user.first_name,
           last_name: user.last_name,
           profile_pic: user.bio && user.bio.key || '',
-          userId: user._id
+          user_id: user._id
         })])
         if (resp) {
           setAddBtn(false)
@@ -134,10 +135,10 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         last_name: last_name,
         post_msg: msg,
         date: date,
-        userId: userId,
-        profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+        user_id: userId,
+        profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
         comments: comments,
-        postId: postId
+        post_id: postId
       })
 
       setTrigger(!trigger)
@@ -159,8 +160,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
     const dateTime = date + "-" + time;
     try {
       const comment = {
-        userId: user._id,
-        postId: postId,
+        user_id: user._id,
+        post_id: postId,
         first_name: user.first_name,
         last_name: user.last_name,
         comment: commentText,
@@ -231,7 +232,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                 userData.bio ?
                 <>
                   <p>Gender: <span className="bio-data">{userData.bio.gender}</span></p>
-                  <p>Relationship Status: <span className="bio-data">{userData.bio.relationshipStatus}</span></p>
+                  <p>Relationship Status: <span className="bio-data">{userData.bio.relationship_status}</span></p>
                   <p>From: <span className="bio-data">{userData.bio.city} {userData.bio.state} {userData.bio.country}</span></p>
                 </>
                 :
@@ -295,8 +296,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                             <DeleteButton
                               postId={post._id}
                               setTrigger={setTrigger}
-                              s3Img={post.s3Img}
-                              user={user} />
+                              s3Img={post.s3_img}
+                              userId={user._id} />
                             <EditButton
                               postId={post._id}
                               post={post.post_msg}
@@ -312,9 +313,9 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                         <div className="post-msg-div">
                           {post.post_msg}
                         </div>
-                        {post.s3Img &&
+                        {post.s3_img &&
                           <div className="picture-div">
-                            <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post" />
+                            <img src={`${s3Url}/${post.s3_img}`} alt="post" className="image-post" />
                           </div>
                         }
                       </div>
@@ -323,7 +324,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                           <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                             <hr style={{ width: '95%' }} />
                             <div className="comments-sub-div">
-                              <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id, post.comments)}>
+                              <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id, post.comments)}>
                                 Commets
                               </span>
                               <button className="like-div" onClick={() => handleLikes(post)}>
@@ -343,8 +344,8 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           <span className="profile-span-pics">
             {
               posts.map((post) => (
-                post.s3Img &&
-                <img src={`${s3Url}/${post.s3Img}`} alt='post' className="user-pictures" onClick={() => handleClick(post && post.s3Img || '', post._id)} key={post._id} />
+                post.s3_img &&
+                <img src={`${s3Url}/${post.s3_img}`} alt='post' className="user-pictures" onClick={() => handleClick(post && post.s3_img || '', post._id)} key={post._id} />
               ))
             }
           </span>
@@ -375,13 +376,13 @@ export default function Profile({ user, setRerender }: ProfileProps) {
 
         <div className="parent-picture-div">
           {postComments.map((post) => (
-            <div key={post.postId} className="comment-picture-div">
+            <div key={post.post_id} className="comment-picture-div">
               <div className="picture-comment-container" >
                 {post.bio && post.bio.key ? <img src={`${s3Url}/${post.bio.key}`} alt={post.first_name} className="picture-comment-user" /> : <img
                   src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
                   alt="avatar"
                   className="picture-comment-user" />}
-                <Link to={`/profile/${post.userId}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
+                <Link to={`/profile/${post.user_id}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
                 <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
               </div>
               <div>

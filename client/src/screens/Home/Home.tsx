@@ -27,13 +27,13 @@ export interface ModalPost {
   date: string;
   bio?: User["bio"];
   comments?: Comment[];
-  userId: string;
-  profilePic: string;
-  postId: string;
+  user_id: string;
+  profile_pic: string;
+  post_id: string;
 }
 export interface Comment {
-  userId: string;
-  postId: string;
+  user_id: string;
+  post_id: string;
   first_name: string;
   last_name: string;
   comment: string;
@@ -44,12 +44,12 @@ export interface Comment {
 }
 export interface Post {
   _id: string;
-  userId: string;
+  user_id: string;
   first_name: string;
   last_name: string;
   post_msg: string;
   date: string;
-  s3Img?: string;
+  s3_img?: string;
   bio?: {
     key: string;
   };
@@ -70,9 +70,9 @@ export default function Home({ user, rerender }: HomeProps) {
     last_name: '',
     post_msg: '',
     date: '',
-    userId: '',
-    profilePic: '',
-    postId: ''
+    user_id: '',
+    profile_pic: '',
+    post_id: ''
   });
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -110,9 +110,9 @@ export default function Home({ user, rerender }: HomeProps) {
         last_name: last_name,
         post_msg: msg,
         date: date,
-        userId: userId,
-        profilePic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-        postId: postId
+        user_id: userId,
+        profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+        post_id: postId
       })
     } catch (error: unknown) {
       const userId = user ? user._id : '';
@@ -194,18 +194,18 @@ export default function Home({ user, rerender }: HomeProps) {
                         }
                       </div>
                       <div className="flex-username">
-                        <Link to={`/profile/${post.userId}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
+                        <Link to={`/profile/${post.user_id}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
                         <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                       </div>
                       {
-                        user._id === post.userId
+                        user._id === post.user_id
                           ?
                           <>
                             <DeleteButton
                               postId={post._id}
                               setTrigger={setTrigger}
-                              s3Img={post.s3Img ? post.s3Img : ''}
-                              user={user} />
+                              s3Img={post.s3_img ? post.s3_img : ''}
+                              userId={user._id} />
                             <EditButton
                               postId={post._id}
                               post={post.post_msg}
@@ -221,9 +221,9 @@ export default function Home({ user, rerender }: HomeProps) {
                       <div className="post-msg-div">
                         {post.post_msg}
                       </div>
-                      {post.s3Img &&
+                      {post.s3_img &&
                         <div className="picture-div">
-                          <img src={`${s3Url}/${post.s3Img}`} alt="post" className="image-post" />
+                          <img src={`${s3Url}/${post.s3_img}`} alt="post" className="image-post" />
                         </div>
                       }
                     </div>
@@ -232,7 +232,7 @@ export default function Home({ user, rerender }: HomeProps) {
                         <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                           <hr style={{ width: '95%' }} />
                           <div className="comments-sub-div">
-                            <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.userId, post._id)}>
+                            <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id)}>
                               Commets
                             </span>
                             <button className="like-div" onClick={() => handleLikes(post)} >

@@ -110,12 +110,12 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
                 <option value="non-binary">Non-Binary</option>
                 <option value="other">Other</option>
               </select>
-              <select id="relationshipStatus-select" className="edit-text" value={(userData && userData.bio && userData.bio.relationshipStatus) || ""} onChange={(e) => {
+              <select id="relationshipStatus-select" className="edit-text" value={(userData && userData.bio && userData.bio.relationship_status) || ""} onChange={(e) => {
                 setUserData((prev) => {
                   if (!prev) return null;
                   return {
                     ...prev,
-                    bio: { ...prev.bio, relationshipStatus: e.target.value }
+                    bio: { ...prev.bio, relationship_status: e.target.value }
                   };
                 });
               }}>

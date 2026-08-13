@@ -64,17 +64,17 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
             setLoading(true);
             const payload = await signUp(credentials) as PayloadCredentials;
             if (payload && payload._id) {
-              let defaultUser = await getUser(process.env.REACT_APP_DEFAULT_USER_ID as string || '6a335ee8b8acbe8e98275739')
+              let defaultUser = await getUser(process.env.REACT_APP_DEFAULT_USER_ID as string || '6a7d28f73ee97bb2d35f251f')
               const user = {
                 first_name: defaultUser.first_name,
                 last_name: defaultUser.last_name,
                 profile_pic: defaultUser.bio && defaultUser.bio.key,
-                userId: defaultUser._id
+                user_id: defaultUser._id
               }
               const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser._id, {
                 first_name: credentials.first_name,
                 last_name: credentials.last_name,
-                userId: payload._id,
+                user_id: payload._id,
                 profile_pic: ''
               })])
               if (resp) {

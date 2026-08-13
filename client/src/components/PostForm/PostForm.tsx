@@ -125,8 +125,8 @@ const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
           date: dateTime,
           first_name: firstName,
           last_name: lastName,
-          userId: userId,
-          s3Img: `${randomStr}/${dateTime}/${userId}`,
+          user_id: userId,
+          s3_img: `${randomStr}/${dateTime}/${userId}`,
         };
         const params = {
           Bucket: 'friends-pictures',
@@ -160,8 +160,8 @@ const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
           date: dateTime,
           first_name: firstName,
           last_name: lastName,
-          userId: userId,
-          s3Img: `${randomStr}/${dateTime}/${userId}`,
+          user_id: userId,
+          s3_img: `${randomStr}/${dateTime}/${userId}`,
           post_msg: ''
         };
         await createPost(postObject);
@@ -176,7 +176,7 @@ const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
           date: dateTime,
           first_name: firstName,
           last_name: lastName,
-          userId: userId
+          user_id: userId
         };
         await createPost(postObject);
         setPostMsg("");

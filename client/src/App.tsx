@@ -20,11 +20,11 @@ export interface Following {
   first_name: string;
   last_name: string;
   profile_pic: string;
-  userId: string;
+  user_id: string;
 }
 interface Bio {
   gender: string;
-  relationshipStatus: string;
+  relationship_status: string;
   country: string;
   state: string;
   city: string;
@@ -80,7 +80,7 @@ function App() {
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
         <Route path="/home" element={<Home user={user} rerender={rerender} />} />
-        <Route path="/profile/:userId" element={<Profile user={user} setRerender={setRerender}/>} />
+        <Route path="/profile/:userId" element={<Profile user={user} />} />
         <Route path="/search/:first/:last/:userId" element={<SearchUsers user={user} setRerender={setRerender} />} />
         <Route path="/profile/:userId/friends" element={<Friends user={user} />} />
         <Route path="/profile/:userId/photos" element={<Photos user={user} />} />

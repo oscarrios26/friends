@@ -13,7 +13,7 @@ interface LoginCredentials {
   password: string;
 }
 interface UserBio {
-  relationshipStatus?: string;
+  relationship_status?: string;
   country?: string;
   state?: string;
   city?: string;
@@ -23,13 +23,13 @@ interface Following {
   first_name: string;
   last_name: string;
   profile_pic: string;
-  userId: string;
+  user_id: string;
 }
 interface Followed {
   first_name: string;
   last_name: string;
   profile_pic: string;
-  userId: string;
+  user_id: string;
 }
 interface Email {
   email: string;

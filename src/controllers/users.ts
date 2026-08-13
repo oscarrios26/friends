@@ -141,11 +141,11 @@ export const getUser = async (req: Request, res: Response): Promise<void> => {
 export const getFriendsPosts = async (req: Request, res: Response): Promise<void> => {
   try {
     const user = await User.findById(req.params.id);
-    const myPosts = await Post.find({ userId: String(req.params.id) });
+    const myPosts = await Post.find({ user_id: String(req.params.id) });
     const friendsPosts = [...myPosts];
     if (user) {
       for (const friend of user.following) {
-        const posts = await Post.find({ userId: String(friend.userId) });
+        const posts = await Post.find({ user_id: String(friend.user_id) });
         friendsPosts.push(...posts);
 
       }
@@ -156,7 +156,7 @@ export const getFriendsPosts = async (req: Request, res: Response): Promise<void
       const arrayPost = [];
       for (const post of sortedPosts) {
         const userPost = post.toObject() as typeof post & { bio?: any };
-        const postUser = await User.findById(post.userId)
+        const postUser = await User.findById(post.user_id)
         if (postUser) {
           const userData = postUser.toJSON()
           userPost.bio = userData.bio
@@ -253,7 +253,7 @@ export const getUserSuggestions = async (req: Request, res: Response): Promise<v
 export const getUserFriends = async (req: Request, res: Response): Promise<void> => {
   try {
     const friends = await User.findById(req.params.id).select('following')
-    const users = await User.find({ _id: { $in: friends?.following.map(friend => friend.userId) } }).select('first_name last_name email bio')
+    const users = await User.find({ _id: { $in: friends?.following.map(friend => friend.user_id) } }).select('first_name last_name email bio')
     res.status(200).json(users);
   } catch (error: unknown) {
     res.status(500).json({ error: (error as Error).message });
@@ -264,7 +264,7 @@ export const getUserFriend = async (req: Request, res: Response): Promise<void> 
   try {
     const user = await User.findById(req.params.id);
     if (user) {
-      const boolean = user.following.some(user => user.userId === req.params.userId)
+      const boolean = user.following.some(user => user.user_id === req.params.userId)
       res.status(200).json(boolean);
     } else {
       res.status(200).json(false)
@@ -279,8 +279,8 @@ export const getSearchUsers = async (req: Request, res: Response): Promise<void>
     const users = await User.find({ first_name: String(req.params.first), last_name: String(req.params.last) });
     if (users) {
       for (const user of users) {
-        const boolean = user.followed.some((followed) => followed.userId === req.params.id);
-        user.followingStatus = boolean;
+        const boolean = user.followed.some((followed) => followed.user_id === req.params.id);
+        user.following_status = boolean;
       }
       res.status(200).json(users);
     } else {

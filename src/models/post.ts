@@ -7,8 +7,8 @@ const Post = new Schema(
 		date: { type: String, require: true },
 		first_name: { type: String, require: true },
 		last_name: { type: String, require: true },
-		userId: { type: String },
-		s3Img: { type: String },
+		user_id: { type: String },
+		s3_img: { type: String },
 		likes: [String],
 	},
 	{ timestamps: true }

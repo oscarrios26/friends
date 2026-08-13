@@ -13,7 +13,7 @@ interface friends {
   first_name: string;
   last_name: string;
   email: string;
-  userId: string;
+  user_id: string;
   bio: {
     key?: string;
   }
@@ -55,15 +55,15 @@ export default function Friends({ user }: userProps) {
                 <h1 className='p-friends'>No friends</h1>
                 :
                 friends.map((friend) => (
-                  friend.bio.key ?
-                    <Link to={`/profile/${friend.userId}`} style={{ textDecoration: 'none' }} key={friend.userId}>
+                  friend.bio && friend.bio.key ?
+                    <Link to={`/profile/${friend.user_id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
                       <div className='friend-div'>
                         <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
                         <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
                       </div>
                     </Link>
                     :
-                    <Link to={`/profile/${friend.userId}`} style={{ textDecoration: 'none' }} key={friend.userId}>
+                    <Link to={`/profile/${friend.user_id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
                       <div className='friend-div'>
                         <img
                           src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"

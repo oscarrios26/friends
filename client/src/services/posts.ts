@@ -5,13 +5,13 @@ interface Post {
   date: string;
   first_name: string;
   last_name: string;
-  userId: string;
-  s3Img?: string;
+  user_id: string;
+  s3_img?: string;
   likes?: string[];
 }
 interface Comment {
-  userId: string;
-  postId: string;
+  user_id: string;
+  post_id: string;
   first_name: string;
   last_name: string;
   comment: string;
@@ -68,7 +68,7 @@ export const editPost = async (id: string, newPost: UpdatedPost) => {
 
 export const triggerLike = async (id: string, newLike: string) => {
   try {
-    const response = await api.post(`/posts/likes/${id}`, { userId: newLike });
+    const response = await api.post(`/posts/likes/${id}`, { user_id: newLike });
     return response.data;
   } catch (error) {
     throw error
