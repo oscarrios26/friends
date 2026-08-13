@@ -27,8 +27,8 @@ export const getPost = async (req: Request, res: Response): Promise<Response> =>
 
 export const getPhotos = async (req: Request, res: Response): Promise<void> => {
   try {
-    const posts = await Post.find({ userId: `${req.params.id}` }).select(
-      's3Img -_id'
+    const posts = await Post.find({ user_id: `${req.params.id}` }).select(
+      's3_img _id'
     );
     res.status(200).json(posts);
   } catch (error: unknown) {
@@ -67,7 +67,7 @@ export const updatePost = async (req: Request, res: Response): Promise<Response>
 
 export const toggleLike = async (req: Request, res: Response): Promise<Response> => {
   try {
-    const { userId } = req.body; 
+    const { user_id } = req.body; 
     const postId = req.params.id;
 
     const post = await Post.findById(postId);
@@ -75,11 +75,11 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
       return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
 
-    const hasLiked = post.likes.includes(userId); 
+    const hasLiked = post.likes.includes(user_id); 
     
     const updateOperator = hasLiked 
-      ? { $pull: { likes: userId } }      
-      : { $addToSet: { likes: userId } }; 
+      ? { $pull: { likes: user_id } }      
+      : { $addToSet: { likes: user_id } }; 
 
     const updatedPost = await Post.findByIdAndUpdate(
       postId, 
@@ -117,7 +117,7 @@ export const getUserPosts = async (req: Request, res: Response): Promise<Respons
     if (typeof userId !== 'string') {
       return res.status(400).json({ message: "Invalid or missing userId parameter" });
     }
-    const posts = await Post.find({ userId: userId });
+    const posts = await Post.find({ user_id: userId });
     if (posts) {
       return res.status(200).json(posts);
     }
@@ -129,11 +129,11 @@ export const getUserPosts = async (req: Request, res: Response): Promise<Respons
 
 export const getComments = async (req: Request, res: Response): Promise<void> => {
   try {
-    const comments = await Comment.find({ postId: `${req.params.postId}` });
+    const comments = await Comment.find({ post_id: `${req.params.postId}` });
     const arrayComments = [];
     for (const comment of comments) {
       const userComment = comment.toJSON();
-      const commentUser = await User.findById(comment.userId)
+      const commentUser = await User.findById(comment.user_id)
       let bio = {}
       if (commentUser) {
         const userData = commentUser.toJSON();

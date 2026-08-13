@@ -12,7 +12,7 @@ const verifyPost = async function (req: Request, res: Response, next: NextFuncti
     const token = authHeader.split(" ")[1];
     if (token) {
       const user = jwt.verify(token, process.env.TOKEN_KEY!) as JwtPayload;
-      const userId = req.body.userId;
+      const userId = req.body.user_id;
       if (user._id === userId) {
         next();
       }
@@ -40,7 +40,7 @@ const verifyPut = async function (req: Request, res: Response, next: NextFunctio
         res.status(403).send("Unauthorized: Resource or user context not found");
         return;
       }
-      if (post[0] && post[0].userId === user._id) {
+      if (post[0] && post[0].user_id === user._id) {
         next();
       } else {
         res.status(403).send("Unauthorized");

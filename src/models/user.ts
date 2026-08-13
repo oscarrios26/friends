@@ -38,21 +38,21 @@ const User = new Schema(
     },
     following: [
       {
-        userId: String,
+        user_id: String,
       },
     ],
     followed: [
       {
-        userId: String,
+        user_id: String,
       },
     ],
-    followingStatus: {
+    following_status: {
       type: Boolean,
       default: false,
     },
     bio: {
       gender: { type: String },
-      relationshipStatus: { type: String },
+      relationship_status: { type: String },
       country: { type: String },
       state: { type: String },
       city: { type: String },

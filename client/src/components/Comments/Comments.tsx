@@ -28,10 +28,10 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    if (modalPost.userId) {
+    if (modalPost.user_id) {
       const fetchPosts = async () => {
         try {
-          const comments = await getComments(modalPost.postId)
+          const comments = await getComments(modalPost.post_id)
           setAllCommetns([...comments])
         }
         catch (error: unknown) {
@@ -40,7 +40,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
       }
       fetchPosts();
     }
-  }, [trigger, modalPost.userId, modalPost.postId, userId])
+  }, [trigger, modalPost.user_id, modalPost.post_id, userId])
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setCommentText(e.target.value)
@@ -63,8 +63,8 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
     if (commentText !== '') {
       try {
         const comment = {
-          userId: userId,
-          postId: modalPost.postId,
+          user_id: userId  ,
+          post_id: modalPost.post_id,
           first_name: modalPost.first_name,
           last_name: modalPost.last_name,
           comment: commentText,
@@ -92,7 +92,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
             <div className="comments-div">
               <div className="postInfo">
                 {
-                  modalPost.profilePic ? <img src={`${s3Url}/${modalPost.profilePic}`} alt="avatar" className="userPicModal" />
+                  modalPost.profile_pic ? <img src={`${s3Url}/${modalPost.profile_pic}`} alt="avatar" className="userPicModal" />
                     : <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
                 }
 
@@ -123,7 +123,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                 <hr style={{ width: '95%' }} />
                 {allComments &&
                   allComments.map((comment) => (
-                    <div key={comment.postId}>
+                    <div key={comment.post_id}>
                       <div className="post-comments" >
                         {comment.bio && comment.bio.key ?
                           <img className="user-pic" src={`${s3Url}/${comment.bio.key}`} alt="avatar" />
@@ -131,7 +131,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
                           <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic-comments" />
                         }
 
-                        <Link to={`/profile/${comment.userId}`} className="username">
+                        <Link to={`/profile/${comment.user_id}`} className="username">
                           <p>{comment.first_name} {comment.last_name}</p>
                         </Link>
                         <p className="moment">{moment(comment.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>

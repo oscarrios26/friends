@@ -12,7 +12,7 @@ interface PhotosProps {
   user: User | null;
 }
 interface Post {
-  s3Img: string;
+  s3_img: string;
 }
 
 export default function Photos({ user }: PhotosProps) {
@@ -58,11 +58,11 @@ export default function Photos({ user }: PhotosProps) {
           {
             render ?
 
-              posts[0] && posts[0].s3Img &&
-                posts[0].s3Img ?
+              posts[0] && posts[0].s3_img &&
+                posts[0].s3_img ?
                 posts.map((post) => (
-                  post.s3Img &&
-                  <img key={post.s3Img} src={`${s3Url}/${post.s3Img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3Img)} />
+                  post.s3_img &&
+                  <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3_img)} />
                 ))
                 :
                 <h1 className='p-friends'>No photos</h1>

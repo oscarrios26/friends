@@ -3,8 +3,8 @@ const Schema = mongoose.Schema;
 
 const Comment = new Schema(
 	{
-		userId: { type: String },
-		postId: { type: String },
+		user_id: { type: String },
+		post_id: { type: String },
 		first_name: { type: String },
 		last_name: { type: String },
 		comment: { type: String },

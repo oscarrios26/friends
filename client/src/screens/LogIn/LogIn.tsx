@@ -53,6 +53,11 @@ export default function LogIn({ setUser }: LogInProps) {
     setShowPassword(!showPassword);
   };
 
+  const closeModal = () => {
+    setModal(false);
+    setEmail('');
+  }
+
 
   const onSignIn = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -103,6 +108,14 @@ export default function LogIn({ setUser }: LogInProps) {
         }
       }
     } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        setLoading(false);
+        if (verificationRef.current) {
+          verificationRef.current.textContent = "*No user found with that email*"
+          verificationRef.current.style.color = "red"
+          verificationRef.current.style.fontSize = "18px"
+        }
+      }
       await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `reset-pass-error ${email}` });
     }
   };
@@ -157,8 +170,8 @@ export default function LogIn({ setUser }: LogInProps) {
         </div>
         <p className="forgot-password" onClick={() => setModal(!modal)}>forgot password?</p>
       </div>
-      <Modal isOpen={modal} className="password-modal" disableAutoFocus={true}>
-        <p className="exit-reset-modal" onClick={() => setModal(!modal)}>X</p>
+      <Modal isOpen={modal} className="password-modal" autoFocus={false}>
+        <p className="exit-reset-modal" onClick={() => closeModal()}>X</p>
         <p className="reset-pass-p" ref={verificationRef}>Reset Password</p>
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
           <div className="reset-pass-div" ref={divRef}>

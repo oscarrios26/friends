@@ -14,7 +14,7 @@ interface SearchUsersProps {
 }
 
 interface SearchResult extends User {
-  followingStatus?: boolean;
+  following_status?: boolean;
 }
 export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
   const [users, setUsers] = useState<SearchResult[]>([])
@@ -48,13 +48,13 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
         first_name: usr.first_name,
         last_name: usr.last_name,
         profile_pic: usr.bio && usr.bio.key || "",
-        userId: usr._id
+        user_id: usr._id
       }
       const resp = await Promise.all([updateFollowing(user._id, friend), updateFollowed(usr._id, {
         first_name: user.first_name,
         last_name: user.last_name,
         profile_pic: user.bio && user.bio.key || "",
-        userId: user._id
+        user_id: user._id
       })])
       if (resp) {
         setLoading(false)
@@ -89,7 +89,7 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
                   <div className="btn-div">
                     {
                       usr._id === user?._id ? null :
-                      usr.followingStatus ?
+                      usr.following_status ?
                         <button className="folowing-btn" disabled>Following</button>
                         :
                         <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
