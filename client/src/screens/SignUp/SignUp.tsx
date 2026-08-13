@@ -71,7 +71,7 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
                 profile_pic: defaultUser.bio && defaultUser.bio.key,
                 user_id: defaultUser._id
               }
-              const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser._id, {
+              const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser.user_id, {
                 first_name: credentials.first_name,
                 last_name: credentials.last_name,
                 user_id: payload._id,
