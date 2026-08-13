@@ -87,7 +87,6 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
           const friendsPosts = await getFriendsPosts(user._id);
           setPosts(friendsPosts)
           setLoading(false)
-          console.log('this is home');
         }
         catch (error: unknown) {
           await errorLog({

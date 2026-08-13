@@ -18,12 +18,6 @@ app.use(express.json());
 app.use(logger("dev"));
 app.use("/api", routes);
 
-// db.on("connected", () => {
-//   app.listen(PORT);
-// });
-
 db.on("connected", () => {
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on port ${PORT} and accessible on your local network.`);
-  });
+  app.listen(PORT);
 });
