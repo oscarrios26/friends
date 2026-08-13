@@ -64,7 +64,6 @@ function App() {
       try {
         const payload = await verifyUser();
         payload ? setUser(payload) : setUser(null);
-        console.log('this is payload', payload);
       } catch (error: unknown) {
         await errorLog({
           error_message: `An error occurred on verifyUser: ${error instanceof Error ? error.message : 'Unknown error'}`,
