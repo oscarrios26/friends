@@ -67,7 +67,7 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
   }
 
   return (
-    <Layout user={user}>
+    <Layout user={user} setRerender={setRerender} >
       <div className="parent-search">
         <div className="search-container">
           {users.map(usr => (

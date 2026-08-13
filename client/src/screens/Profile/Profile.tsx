@@ -20,8 +20,9 @@ Modal.setAppElement("#root");
 
 interface ProfileProps {
   user: User | null;
+  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
-export default function Profile({ user }: ProfileProps) {
+export default function Profile({ user, setRerender }: ProfileProps) {
 
   const [userData, setUserData] = useState<User | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -179,7 +180,7 @@ export default function Profile({ user }: ProfileProps) {
   }
 
   return (
-    <Layout user={user}>
+    <Layout user={user} setRerender={setRerender} >
       <div className="profile-flex-container">
         <aside className="profile-aside">
           <div className="profile-span">

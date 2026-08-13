@@ -18,6 +18,7 @@ Modal.setAppElement("#root");
 interface HomeProps {
   user: User | null;
   rerender: boolean;
+  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 export interface ModalPost {
   comment?: string;
@@ -59,7 +60,7 @@ export interface Post {
 
 
 
-export default function Home({ user, rerender }: HomeProps) {
+export default function Home({ user, rerender, setRerender }: HomeProps) {
   const [userPicture, setUserPicture] = useState<string>('')
   const [posts, setPosts] = useState<Post[]>([]);
   const [trigger, setTrigger] = useState<boolean>(false);
@@ -86,6 +87,7 @@ export default function Home({ user, rerender }: HomeProps) {
           const friendsPosts = await getFriendsPosts(user._id);
           setPosts(friendsPosts)
           setLoading(false)
+          console.log('this is home');
         }
         catch (error: unknown) {
           await errorLog({
@@ -140,7 +142,7 @@ export default function Home({ user, rerender }: HomeProps) {
 
   if (!user) {
     return (
-      <Layout user={null}>
+      <Layout user={null} setRerender={setRerender} >
         <div className="home-flex-container">
           <main className="home-card-container">
             <div className="loader">Loading ...</div>
@@ -151,7 +153,7 @@ export default function Home({ user, rerender }: HomeProps) {
   }
 
   return (
-    <Layout user={user}>
+    <Layout user={user} setRerender={setRerender}>
       <div className="home-flex-container">
         <aside className="friend-suggestions-div">
           <span className="suggestion-span">

@@ -11,6 +11,7 @@ Modal.setAppElement("#root");
 
 interface NavProps {
   user: User | null;
+  setRerender?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const authenticatedOptions = (
@@ -19,7 +20,7 @@ const authenticatedOptions = (
   </NavLink>
 );
 
-export default function Nav({ user }: NavProps) {
+export default function Nav({ user, setRerender }: NavProps) {
   const [searchUser, setSearchUser] = useState<User[]>([])
   const [text, setText] = useState<string>('')
   const [visibility, setVisibility] = useState<boolean>(false)
@@ -105,7 +106,7 @@ export default function Nav({ user }: NavProps) {
     <>
       <nav className="nav-container">
         <div className="home-container">
-          <NavLink to="/home" className="logo">
+          <NavLink to="/home" className="logo" onClick={()=>setRerender && setRerender((prev) => !prev)}>
             myFriends
           </NavLink>
           <div className="parent-search-div" style={parentSearchDiv}>
