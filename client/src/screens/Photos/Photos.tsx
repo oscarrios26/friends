@@ -10,16 +10,17 @@ Modal.setAppElement("#root");
 
 interface PhotosProps {
   user: User | null;
+  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 interface Post {
   s3_img: string;
 }
 
-export default function Photos({ user }: PhotosProps) {
+export default function Photos({ user, setRerender }: PhotosProps) {
   const [posts, setPosts] = useState<Post[]>([])
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [modalPic, setModalPic] = useState<string>('');
-  const [render, setRerender] = useState<boolean>(false);
+  const [trigger, setTrigger] = useState<boolean>(false);
 
   const routerParams = useParams<{ userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
@@ -29,7 +30,7 @@ export default function Photos({ user }: PhotosProps) {
       try {
         const postResp = await getPhotos(routerParams.userId || '');
         setPosts(postResp.reverse())
-        setRerender(true)
+        setTrigger(true)
       } catch (error: unknown) {
         const userId = user ? user._id : '';
         await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
@@ -46,7 +47,7 @@ export default function Photos({ user }: PhotosProps) {
 
 
   return (
-    <Layout user={user}>
+    <Layout user={user} setRerender={setRerender} >
       <div className='friends-container'>
         <Link to={`/profile/${routerParams.userId}`} className='link'>
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
@@ -56,7 +57,7 @@ export default function Photos({ user }: PhotosProps) {
 
         <div className='all-friends-div'>
           {
-            render ?
+            trigger ?
 
               posts[0] && posts[0].s3_img &&
                 posts[0].s3_img ?

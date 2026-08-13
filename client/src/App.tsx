@@ -64,6 +64,7 @@ function App() {
       try {
         const payload = await verifyUser();
         payload ? setUser(payload) : setUser(null);
+        console.log('this is payload', payload);
       } catch (error: unknown) {
         await errorLog({
           error_message: `An error occurred on verifyUser: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -79,11 +80,11 @@ function App() {
       <Routes>
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/home" element={<Home user={user} rerender={rerender} />} />
-        <Route path="/profile/:userId" element={<Profile user={user} />} />
+        <Route path="/home" element={<Home user={user} rerender={rerender} setRerender={setRerender} />} />
+        <Route path="/profile/:userId" element={<Profile user={user} setRerender={setRerender} />} />
         <Route path="/search/:first/:last/:userId" element={<SearchUsers user={user} setRerender={setRerender} />} />
-        <Route path="/profile/:userId/friends" element={<Friends user={user} />} />
-        <Route path="/profile/:userId/photos" element={<Photos user={user} />} />
+        <Route path="/profile/:userId/friends" element={<Friends user={user} setRerender={setRerender} />} />
+        <Route path="/profile/:userId/photos" element={<Photos user={user} setRerender={setRerender} />} />
         <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
         <Route path="/sign-out" element={<SignOut setUser={setUser} />} />
       </Routes>
