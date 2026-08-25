@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { getPosts, getComments, createComment, triggerLike } from "../../services/posts";
 import { getUser, updateFollowing, getFriend, updateFollowed } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
+import { TailSpin } from "react-loader-spinner";
+import type { User } from "../../App";
+import type { ModalPost, Post, Comment } from "../../screens/Home/Home";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -12,10 +15,7 @@ import EditBio from "../../components/EditBio/EditBio";
 import moment from "moment";
 import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions";
-import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
-import type { User } from "../../App";
-import type { ModalPost, Post, Comment } from "../../screens/Home/Home";
 Modal.setAppElement("#root");
 
 interface ProfileProps {
@@ -85,19 +85,19 @@ export default function Profile({ user, setRerender }: ProfileProps) {
   }
 
   const handleLikes = async (post: Post) => {
-      try {
-        if (user) {
-            await triggerLike(post._id, user._id)
-            setTrigger(!trigger)
-        }
-      } catch (error: unknown) {
-        const userId = user ? user._id : '';
-        await errorLog({
-          error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-          user_id: userId
-        });
+    try {
+      if (user) {
+        await triggerLike(post._id, user._id)
+        setTrigger(!trigger)
       }
+    } catch (error: unknown) {
+      const userId = user ? user._id : '';
+      await errorLog({
+        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: userId
+      });
     }
+  }
 
   const handleAddFriend = async (e: React.MouseEvent<HTMLButtonElement>) => {
     try {

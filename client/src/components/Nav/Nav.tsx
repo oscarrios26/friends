@@ -4,8 +4,8 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { getSearchBarUsers } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
-import Modal from "react-modal";
 import type { User } from "../../App";
+import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 
@@ -106,7 +106,7 @@ export default function Nav({ user, setRerender }: NavProps) {
     <>
       <nav className="nav-container">
         <div className="home-container">
-          <NavLink to="/home" className="logo" onClick={()=>setRerender && setRerender((prev) => !prev)}>
+          <NavLink to="/home" className="logo" onClick={() => setRerender && setRerender((prev) => !prev)}>
             myFriends
           </NavLink>
           <div className="parent-search-div" style={parentSearchDiv}>

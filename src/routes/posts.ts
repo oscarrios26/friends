@@ -1,6 +1,6 @@
 import { Router } from "express";
-import * as controllers from "../controllers/post.js";
 import { verifyPost, verifyPut } from "./helpers.js/isLoggedIn.js";
+import * as controllers from "../controllers/post.js";
 const router = Router();
 
 router.get("/posts/user/:userId", controllers.getUserPosts);

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import * as controllers from "../controllers/users.js";
 import { verifyUser } from "./helpers.js/isLoggedIn.js";
+import * as controllers from "../controllers/users.js";
 
 const router = Router();
 

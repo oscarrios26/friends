@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { editUser } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
+import type { User } from '../../App';
 import Modal from "react-modal";
 import AWS from 'aws-sdk'
-import type { User } from '../../App';
 Modal.setAppElement("#root");
 
 interface EditBioProps {

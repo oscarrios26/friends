@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import { createPost } from "../../services/posts";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
+import { heicTo } from 'heic-to';
 import AWS from 'aws-sdk'
 import randomstring from "randomstring";
-import { heicTo } from 'heic-to';
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -74,39 +74,39 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
     setS3file('');
   }
 
-const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-  setDisabledStyle({});
-  setValue(false);
+  const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setDisabledStyle({});
+    setValue(false);
 
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
 
-  const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
+    const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
 
-  if (isHeic) {
-    try {
-      const convertedBlob = await heicTo({
-        blob: file,
-        type: 'image/jpeg',
-        quality: 0.8
-      });
+    if (isHeic) {
+      try {
+        const convertedBlob = await heicTo({
+          blob: file,
+          type: 'image/jpeg',
+          quality: 0.8
+        });
 
-      const convertedFile = new File(
-        [convertedBlob], 
-        file.name.replace(/\.heic$/i, '.jpg'), 
-        { type: 'image/jpeg' }
-      );
+        const convertedFile = new File(
+          [convertedBlob],
+          file.name.replace(/\.heic$/i, '.jpg'),
+          { type: 'image/jpeg' }
+        );
 
-      setSelectedImage(convertedFile);
-      setS3file(convertedFile);
-    } catch (error) {
-      await errorLog({ error_message: `An error occurred during HEIC conversion: ${(error as Error).message}`, user_id: userId });
+        setSelectedImage(convertedFile);
+        setS3file(convertedFile);
+      } catch (error) {
+        await errorLog({ error_message: `An error occurred during HEIC conversion: ${(error as Error).message}`, user_id: userId });
+      }
+    } else {
+      setSelectedImage(file);
+      setS3file(file);
     }
-  } else {
-    setSelectedImage(file);
-    setS3file(file);
-  }
-};
+  };
 
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {

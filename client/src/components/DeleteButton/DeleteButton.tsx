@@ -2,7 +2,6 @@ import "./DeleteButton.css"
 import { deletePost } from "../../services/posts"
 import { errorLog } from "../../services/apiConfig";
 import AWS from 'aws-sdk'
-import type { User } from "../../App";
 
 interface DeleteButtonProps {
   postId: string;

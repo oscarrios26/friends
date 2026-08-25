@@ -5,8 +5,8 @@ import { useParams } from "react-router-dom";
 import { updateFollowing, updateFollowed, getSearchUsers } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
-import Layout from '../../components/Layout/Layout'
 import type { User } from "../../App";
+import Layout from '../../components/Layout/Layout'
 
 interface SearchUsersProps {
   user: User | null;
@@ -89,18 +89,18 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
                   <div className="btn-div">
                     {
                       usr._id === user?._id ? null :
-                      usr.following_status ?
-                        <button className="folowing-btn" disabled>Following</button>
-                        :
-                        <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
-                          height="19px"
-                          width="66px"
-                          color="red"
-                          ariaLabel="tail-spin-loading"
-                          radius="0"
-                          strokeWidth="4"
-                          visible={true} />
-                          : "Add friend"}</button>
+                        usr.following_status ?
+                          <button className="folowing-btn" disabled>Following</button>
+                          :
+                          <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
+                            height="19px"
+                            width="66px"
+                            color="red"
+                            ariaLabel="tail-spin-loading"
+                            radius="0"
+                            strokeWidth="4"
+                            visible={true} />
+                            : "Add friend"}</button>
                     }
                   </div>
                 </>
