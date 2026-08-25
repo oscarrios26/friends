@@ -3,14 +3,15 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getUserFriends } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
+import { type User } from '../../App';
 import Layout from '../../components/Layout/Layout';
-import {  type User } from '../../App';
 
 interface userProps {
   user: User | null;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 interface friends {
+  _id: string;
   first_name: string;
   last_name: string;
   email: string;
@@ -57,14 +58,14 @@ export default function Friends({ user, setRerender }: userProps) {
                 :
                 friends.map((friend) => (
                   friend.bio && friend.bio.key ?
-                    <Link to={`/profile/${friend.user_id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
+                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
                       <div className='friend-div'>
                         <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
                         <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
                       </div>
                     </Link>
                     :
-                    <Link to={`/profile/${friend.user_id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
+                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
                       <div className='friend-div'>
                         <img
                           src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"

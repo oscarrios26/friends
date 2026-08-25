@@ -3,9 +3,9 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getPhotos } from "../../services/posts";
 import { errorLog } from "../../services/apiConfig";
+import type { User } from '../../App';
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
-import type { User } from '../../App';
 Modal.setAppElement("#root");
 
 interface PhotosProps {

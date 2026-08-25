@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { triggerLike } from "../../services/posts";
 import { getUser, getFriendsPosts } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
+import type { User } from "../../App";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -12,7 +13,6 @@ import Suggestions from "../../components/Suggestions/Suggestions"
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
-import type { User } from "../../App";
 Modal.setAppElement("#root");
 
 interface HomeProps {
@@ -127,8 +127,8 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
   const handleLikes = async (post: Post) => {
     try {
       if (user) {
-          await triggerLike(post._id, user._id)
-          setTrigger(!trigger)
+        await triggerLike(post._id, user._id)
+        setTrigger(!trigger)
       }
     } catch (error: unknown) {
       const userId = user ? user._id : '';

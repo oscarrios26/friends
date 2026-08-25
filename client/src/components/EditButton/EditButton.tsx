@@ -3,8 +3,8 @@ import { useState } from "react";
 import { editPost } from "../../services/posts";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
-import Modal from "react-modal";
 import type { User } from "../../App";
+import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 interface EditButtonProps {
