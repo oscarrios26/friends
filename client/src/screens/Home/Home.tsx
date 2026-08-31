@@ -1,7 +1,6 @@
 import "./Home.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { triggerLike } from "../../services/posts";
 import { getUser, getFriendsPosts } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import type { User } from "../../App";
@@ -10,6 +9,7 @@ import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
 import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions"
+import Likes from "../../components/Likes/Likes";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
@@ -124,21 +124,6 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
     }
   }
 
-  const handleLikes = async (post: Post) => {
-    try {
-      if (user) {
-        await triggerLike(post._id, user._id)
-        setTrigger(!trigger)
-      }
-    } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({
-        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        user_id: userId
-      });
-    }
-  }
-
   if (!user) {
     return (
       <Layout user={null} setRerender={setRerender} >
@@ -236,10 +221,7 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
                             <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id)}>
                               Commets
                             </span>
-                            <button className="like-div" onClick={() => handleLikes(post)} >
-                              <i className="fa fa-thumbs-up"></i>
-                              {post.likes.length}
-                            </button>
+                            <Likes post={post} user={user} setTrigger={setTrigger} />
                           </div>
                         </div>
                       </>}
