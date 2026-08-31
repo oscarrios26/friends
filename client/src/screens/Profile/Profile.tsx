@@ -1,7 +1,7 @@
 import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getPosts, getComments, createComment, triggerLike } from "../../services/posts";
+import { getPosts, getComments, createComment } from "../../services/posts";
 import { getUser, updateFollowing, getFriend, updateFollowed } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
@@ -16,6 +16,7 @@ import moment from "moment";
 import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions";
 import Modal from "react-modal";
+import Likes from "../../components/Likes/Likes";
 Modal.setAppElement("#root");
 
 interface ProfileProps {
@@ -84,20 +85,6 @@ export default function Profile({ user, setRerender }: ProfileProps) {
     }
   }
 
-  const handleLikes = async (post: Post) => {
-    try {
-      if (user) {
-        await triggerLike(post._id, user._id)
-        setTrigger(!trigger)
-      }
-    } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({
-        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        user_id: userId
-      });
-    }
-  }
 
   const handleAddFriend = async (e: React.MouseEvent<HTMLButtonElement>) => {
     try {
@@ -328,10 +315,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                               <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id, post.comments)}>
                                 Commets
                               </span>
-                              <button className="like-div" onClick={() => handleLikes(post)}>
-                                <i className="fa fa-thumbs-up" ></i>
-                                <span>{post.likes.length}</span>
-                              </button>
+                              <Likes post={post} user={user} setTrigger={setTrigger} />
                             </div>
                           </div>
                         </>
