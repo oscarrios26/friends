@@ -58,6 +58,10 @@ const User = new Schema(
       city: { type: String },
       key: { type: String },
     },
+    refresh_token: {
+      type: String,
+      required: false,
+    },
   },
   { timestamps: true }
 );

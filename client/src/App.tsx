@@ -85,7 +85,7 @@ function App() {
         <Route path="/profile/:userId/friends" element={<Friends user={user} setRerender={setRerender} />} />
         <Route path="/profile/:userId/photos" element={<Photos user={user} setRerender={setRerender} />} />
         <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
-        <Route path="/sign-out" element={<SignOut setUser={setUser} />} />
+        <Route path="/sign-out" element={<SignOut setUser={setUser} user={user} />} />
       </Routes>
     </div>
   );

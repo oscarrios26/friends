@@ -6,7 +6,9 @@ const router = Router();
 
 router.post("/sign-up", controllers.signUp);
 router.post("/sign-in", controllers.signIn);
+router.post("/refresh", controllers.refreshTokens);
 router.get("/verify", controllers.verify);
+router.post('/logout', controllers.logout);
 router.post("/email-link", controllers.createLink);
 router.get("/auth-link/:userId/:token", controllers.authResetLink);
 router.put("/reset-password/:userId", controllers.resetPassword);

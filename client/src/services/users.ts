@@ -41,25 +41,39 @@ interface PasswordReset {
 export const signUp = async (credentials: Credentials) => {
   try {
     const resp = await api.post("/sign-up", credentials);
-    localStorage.setItem("token", resp.data.token);
-    const user = jwtDecode(resp.data.token);
+    const { accessToken } = resp.data;
+
+    localStorage.setItem("accessToken", accessToken);
+    const user = jwtDecode(accessToken);
     return user;
   } catch (error) {
-    throw error
+    throw error;
   }
 };
 
 export const signIn = async (loginCredentials: LoginCredentials) => {
   try {
     const resp = await api.post("/sign-in", loginCredentials);
-    const token = resp.data.token;
-    localStorage.setItem("token", token);
-    const user = jwtDecode(token);
+    const { accessToken } = resp.data;
+
+    localStorage.setItem("accessToken", accessToken);
+    const user = jwtDecode(accessToken);
     return user;
   } catch (error: unknown) {
-    throw error
+    throw error;
   }
 };
+
+
+export const logoutUser = async (): Promise<void> => {
+  try {
+    await api.post("/logout");
+    localStorage.removeItem("accessToken");
+  } catch (error) {
+    throw error;
+  }
+};
+
 
 export const getUsers = async () => {
   try {
@@ -194,12 +208,14 @@ export const verifyLink = async (userId: string, token: string) => {
 
 export const verifyUser = async () => {
   try {
-    const token = localStorage.getItem("token");
-    if (token) {
+    const accessToken = localStorage.getItem("accessToken");
+
+    if (accessToken) {
       const res = await api.get("/verify");
       return res.data;
     }
+    return null;
   } catch (error) {
-    throw error
+    throw error;
   }
 };

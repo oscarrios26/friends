@@ -62,28 +62,15 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
         if (+birthdayYear <= minimumYear) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
             setLoading(true);
-            const payload = await signUp(credentials) as PayloadCredentials;
-            if (payload && payload._id) {
-              let defaultUser = await getUser(process.env.REACT_APP_DEFAULT_USER_ID as string || '6a7d28f73ee97bb2d35f251f')
-              const user = {
-                first_name: defaultUser.first_name,
-                last_name: defaultUser.last_name,
-                profile_pic: defaultUser.bio && defaultUser.bio.key,
-                user_id: defaultUser._id
-              }
-              const resp = await Promise.all([updateFollowing(payload._id, user), updateFollowed(defaultUser._id, {
-                first_name: credentials.first_name,
-                last_name: credentials.last_name,
-                user_id: payload._id,
-                profile_pic: ''
-              })])
-              if (resp) {
-                setUser(payload);
-                setLoading(false);
-                setRerender(prev => !prev)
-                navigate("/home");
-              }
+            const resp = await signUp(credentials) as PayloadCredentials;
+            if (resp) {
+              const user = await getUser(resp._id);
+              setUser(user);
+              setLoading(false);
+              setRerender(prev => !prev)
+              navigate("/home");
             }
+
           } else {
             setLoading(true);
             setCredentials({
@@ -129,18 +116,19 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
       }
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 409) {
-      setLoading(true);
-      setCredentials({
-        isError: true,
-        errorMsg: "This email address has been taken. Do you already have an account?",
-        first_name: "",
-        last_name: "",
-        birthday: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-      });
-      setLoading(false);}
+        setLoading(true);
+        setCredentials({
+          isError: true,
+          errorMsg: "This email address has been taken. Do you already have an account?",
+          first_name: "",
+          last_name: "",
+          birthday: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+        });
+        setLoading(false);
+      }
       await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
     }
   }
