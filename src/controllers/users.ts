@@ -14,6 +14,47 @@ const today = new Date();
 const exp = new Date(today);
 exp.setDate(today.getDate() + 30);
 
+interface UserPayload {
+  _id: string;
+  first_name: string;
+  last_name: string;
+  birthday: string;
+  email: string;
+  roles?: string[];
+  following?: Following[] | null | undefined;
+  bio?: bio | null | undefined;
+}
+
+interface bio {
+  gender?: string;
+  relationship_status?: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  key?: string;
+}
+
+interface Following {
+  user_id: string | null | undefined;
+}
+
+const generateAccessToken = (user: UserPayload): string => {
+  return jwt.sign(user, process.env.ACCESS_TOKEN_SECRET!, { expiresIn: '15m' });
+};
+
+const generateRefreshToken = (user: UserPayload): string => {
+  const userId = user._id || user._id.toString();
+  return jwt.sign({ _id: userId }, process.env.REFRESH_TOKEN_SECRET!, { expiresIn: '7d' });
+};
+
+const setRefreshTokenCookie = (res: Response, token: string) => {
+  res.cookie('refreshToken', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+};
 
 export const signUp = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -24,6 +65,7 @@ export const signUp = async (req: Request, res: Response): Promise<void> => {
       return;
     }
     const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
+
     const user = new User({
       email,
       password_digest,
@@ -33,18 +75,45 @@ export const signUp = async (req: Request, res: Response): Promise<void> => {
     });
     if (user) {
       await user.save();
-      const payload = {
-        _id: user._id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        birthday: user.birthday,
-        email: user.email,
+
+      const defaultUserId = process.env.DEFAULT_USER_ID || process.env.REACT_APP_DEFAULT_USER_ID
+      const defaultUser = await User.findById(defaultUserId);
+
+      if (defaultUser) {
+        user.following.push({ user_id: defaultUser.id });
+        await user.save();
+        await User.findByIdAndUpdate(defaultUserId, {
+          $push: {
+            followed: {
+              user_id: user.id,
+              first_name: user.first_name,
+              last_name: user.last_name,
+            }
+          }
+        });
+      }
+
+      const payload: UserPayload = {
+        _id: user.id,
+        first_name: user.first_name || "",
+        last_name: user.last_name || "",
+        birthday: user.birthday || "",
+        email: user.email || "",
         roles: user.roles,
-        exp: Math.floor(exp.getTime() / 1000),
+        following: user.following && Array.isArray(user.following)
+          ? user.following.map((f: any) => ({ user_id: f.user_id }))
+          : undefined,
+        bio: (user.bio || undefined) as bio | undefined,
       };
 
-      const token = jwt.sign(payload, process.env.TOKEN_KEY!);
-      res.status(201).json({ token });
+      const accessToken = generateAccessToken(payload);
+      const refreshToken = generateRefreshToken(payload);
+
+      user.refresh_token = refreshToken;
+      await user.save();
+
+      setRefreshTokenCookie(res, refreshToken);
+      res.status(201).json({ accessToken });
     }
   } catch (error: unknown) {
     res.status(400).json({ error: (error as Error).message });
@@ -62,47 +131,97 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
       res.status(404).send("User not found");
       return;
     }
-    else if (await bcrypt.compare(password, user.password_digest)) {
-      const payload = {
-        _id: user._id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        birthday: user.birthday,
-        email: user.email,
-        roles: user.roles,
-        following: user.following,
-        bio: user.bio,
-        exp: Math.floor(exp.getTime() / 1000),
-      };
-
-      const token = jwt.sign(payload, process.env.TOKEN_KEY!);
-      res.status(200).json({ token });
-    } else {
-      res.status(401).send("Invalid Credentials");
+    const isPasswordValid = await bcrypt.compare(password, user.password_digest);
+    if (!isPasswordValid) {
+      res.status(401).json({ error: "Invalid Credentials" });
+      return;
     }
+
+    const payload: UserPayload = {
+      _id: user.id,
+      first_name: user.first_name || "",
+      last_name: user.last_name || "",
+      birthday: user.birthday || "",
+      email: user.email || "",
+      roles: user.roles,
+      following: user.following && Array.isArray(user.following)
+        ? user.following.map((f: any) => ({ user_id: f.user_id }))
+        : undefined,
+      bio: (user.bio || undefined) as bio | undefined,
+    };
+
+    const accessToken = generateAccessToken(payload);
+    const refreshToken = generateRefreshToken(payload);
+
+    user.refresh_token = refreshToken;
+    await user.save();
+
+    setRefreshTokenCookie(res, refreshToken);
+    res.status(200).json({ accessToken });
   } catch (error: unknown) {
     res.status(500).json({ error: (error as Error).message });
   }
 };
 
+export const refreshTokens = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const refreshToken = req.cookies.refreshToken;
+    if (!refreshToken) {
+      res.status(401).json({ error: "Refresh token missing" });
+      return;
+    }
+
+    const decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET!) as { _id: string };
+
+    const user = await User.findById(decoded._id);
+    if (!user || user.refresh_token !== refreshToken) {
+      res.status(403).json({ error: "Invalid or revoked refresh token" });
+      return;
+    }
+
+    const payload: UserPayload = {
+      _id: user.id,
+      first_name: user.first_name || "",
+      last_name: user.last_name || "",
+      birthday: user.birthday || "",
+      email: user.email || "",
+      roles: user.roles,
+      following: user.following && Array.isArray(user.following)
+        ? user.following.map((f: any) => ({ user_id: f.user_id }))
+        : undefined,
+      bio: (user.bio || undefined) as bio | undefined,
+    };
+
+    const newAccessToken = generateAccessToken(payload);
+    res.status(200).json({ accessToken: newAccessToken });
+  } catch (error) {
+    res.status(403).json({ error: "Token expired or altered" });
+  }
+};
+
+
 export const verify = async (req: Request, res: Response): Promise<void> => {
   try {
     const authHeader = req.headers.authorization;
-    if (!authHeader) {
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       res.status(401).json({ error: "No authorization token provided" });
       return;
     }
     const token = authHeader.split(" ")[1];
+
     if (token) {
-      const payload = jwt.verify(token, process.env.TOKEN_KEY!) as jwt.JwtPayload;
-      const user = await User.findOne({ email: payload.email }).select(
+      const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET!) as jwt.JwtPayload;
+      const user = await User.findById(decoded._id).select(
         "username email roles password_digest first_name last_name birthday following bio"
       );
+
       if (!user) {
-        res.status(401).send("Invalid Credentials");
+        res.status(401).json({ error: "User no longer exists" });
         return;
       }
-      const payload2 = {
+
+      const userPayload = {
         _id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
@@ -111,10 +230,36 @@ export const verify = async (req: Request, res: Response): Promise<void> => {
         roles: user.roles,
         following: user.following,
         bio: user.bio,
-        exp: Math.floor(exp.getTime() / 1000),
       };
-      res.status(200).json(payload2);
+
+      res.status(200).json(userPayload);
     }
+  } catch (error: unknown) {
+    const err = error as Error;
+    if (err.name === 'TokenExpiredError') {
+      res.status(401).json({ error: "Access token expired", code: "TOKEN_EXPIRED" });
+      return;
+    }
+    res.status(401).json({ error: "Invalid or altered access token" });
+  }
+};
+
+export const logout = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const refreshToken = req.cookies.refreshToken;
+    if (refreshToken) {
+      await User.findOneAndUpdate(
+        { refresh_token: refreshToken },
+        { $set: { refresh_token: null } }
+      );
+    }
+    res.clearCookie('refreshToken', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+    });
+
+    res.status(200).json({ message: "Successfully logged out" });
   } catch (error: unknown) {
     res.status(500).json({ error: (error as Error).message });
   }
@@ -190,7 +335,7 @@ export const updateFollowing = async (req: Request, res: Response): Promise<void
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id,
         { $push: { following: req.body } },
-        { returnDocument: 'after' }
+        { new: true }
       );
       res.status(200).json(user);
     } else {
@@ -206,7 +351,7 @@ export const updateFollowed = async (req: Request, res: Response): Promise<void>
     if (await User.findById(req.params.id)) {
       const user = await User.findByIdAndUpdate(req.params.id,
         { $push: { followed: req.body } },
-        { returnDocument: 'after' }
+        { new: true }
       );
       res.status(200).json(user);
     } else {
@@ -234,12 +379,12 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
 
 export const getUserSuggestions = async (req: Request, res: Response): Promise<void> => {
   try {
-    const currentUserId = req.params.id; 
+    const currentUserId = req.params.id;
     const users = await User.aggregate([
-       { 
-        $match: { 
-          _id: { $ne: new Types.ObjectId(String(currentUserId)) } 
-        } 
+      {
+        $match: {
+          _id: { $ne: new Types.ObjectId(String(currentUserId)) }
+        }
       },
       { $sample: { size: 9 } },
       { $project: { password_digest: 0 } }
@@ -305,7 +450,7 @@ export const getSearchBar = async (req: Request, res: Response): Promise<void> =
     if (firstParam.trim() !== '') {
       query.first_name = { $regex: new RegExp(`^${escapeRegExp(firstParam.trim())}`, 'i') };
     }
-    
+
     if (lastParam.trim() !== '') {
       query.last_name = { $regex: new RegExp(`^${escapeRegExp(lastParam.trim())}`, 'i') };
     }
