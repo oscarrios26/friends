@@ -76,7 +76,7 @@ export const signUp = async (req: Request, res: Response): Promise<void> => {
     if (user) {
       await user.save();
 
-      const defaultUserId = process.env.DEFAULT_USER_ID || process.env.REACT_APP_DEFAULT_USER_ID
+      const defaultUserId = process.env.DEFAULT_USER_ID || process.env.DEVELOPMENT_DEFAULT_USER_ID
       const defaultUser = await User.findById(defaultUserId);
 
       if (defaultUser) {
