@@ -31,11 +31,13 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
     if (modalPost.user_id) {
       const fetchPosts = async () => {
         try {
-          const comments = await getComments(modalPost.post_id)
-          setAllCommetns([...comments])
+          const resp = await getComments(modalPost.post_id)
+          if (resp) {
+            setAllCommetns([...resp])
+          }
         }
         catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+          await errorLog({ error_message: `An error occurred on Comments fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
         }
       }
       fetchPosts();
@@ -54,8 +56,9 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    setTrigger((prev) => !prev)
-    setBtn(false)
+    // setTrigger((prev) => !prev)
+    // setBtn(false)
+    console.log('ddldf')
     const today = new Date();
     const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
     const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
@@ -63,7 +66,7 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
     if (commentText !== '') {
       try {
         const comment = {
-          user_id: userId  ,
+          user_id: userId,
           post_id: modalPost.post_id,
           first_name: modalPost.first_name,
           last_name: modalPost.last_name,

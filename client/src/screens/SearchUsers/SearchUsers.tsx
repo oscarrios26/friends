@@ -17,11 +17,11 @@ interface SearchResult extends User {
   following_status?: boolean;
 }
 export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
+  const routerParams = useParams<{ first: string; last: string; userId: string }>();
+  const s3Url = process.env.REACT_APP_WS_PREFIX
+
   const [users, setUsers] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState<boolean>(false);
-  const routerParams = useParams<{ first: string; last: string; userId: string }>();
-
-  const s3Url = process.env.REACT_APP_WS_PREFIX
 
   useEffect(() => {
     if (!user || !user._id) return;
@@ -30,10 +30,11 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
         try {
           if (!routerParams.first || !routerParams.last) return;
           const searchResults = await getSearchUsers(routerParams.first, routerParams.last, user._id);
-          setUsers(searchResults)
-
+          if (searchResults) {
+            setUsers(searchResults)
+          }
         } catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+          await errorLog({ error_message: `An error occurred on SearchUsers fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
         }
       }
       fetchUsers()
@@ -62,7 +63,7 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
       }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on SearchUsers handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
@@ -73,7 +74,6 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
           {users.map(usr => (
             <div className="search-users-div" key={usr._id}>
               {
-
                 <>
                   <div className="user-avatar">
                     {
@@ -88,23 +88,22 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
                   </div>
                   <div className="btn-div">
                     {
-                      usr._id === user?._id ? null :
+                      usr._id !== user?._id &&
                         usr.following_status ?
-                          <button className="folowing-btn" disabled>Following</button>
-                          :
-                          <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
-                            height="19px"
-                            width="66px"
-                            color="red"
-                            ariaLabel="tail-spin-loading"
-                            radius="0"
-                            strokeWidth="4"
-                            visible={true} />
-                            : "Add friend"}</button>
+                        <button className="folowing-btn" disabled>Following</button>
+                        :
+                        <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
+                          height="19px"
+                          width="66px"
+                          color="red"
+                          ariaLabel="tail-spin-loading"
+                          radius="0"
+                          strokeWidth="4"
+                          visible={true} />
+                          : "Add friend"}</button>
                     }
                   </div>
                 </>
-
               }
             </div>
           ))}

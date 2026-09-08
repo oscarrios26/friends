@@ -85,12 +85,14 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
           const userPicture = user.bio.key
           setUserPicture(userPicture ? userPicture : '')
           const friendsPosts = await getFriendsPosts(user._id);
-          setPosts(friendsPosts)
-          setLoading(false)
+          if (friendsPosts) {
+            setPosts(friendsPosts)
+            setLoading(false)
+          }
         }
         catch (error: unknown) {
           await errorLog({
-            error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+            error_message: `An error occurred on Home fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`,
             user_id: user._id
           });
         }
@@ -105,20 +107,21 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
     try {
       setModal(!modal)
       const postUser = await getUser(userId)
-
-      setModalPost({
-        first_name: first_name,
-        last_name: last_name,
-        post_msg: msg,
-        date: date,
-        user_id: userId,
-        profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-        post_id: postId
-      })
+      if (postUser) {
+        setModalPost({
+          first_name: first_name,
+          last_name: last_name,
+          post_msg: msg,
+          date: date,
+          user_id: userId,
+          profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+          post_id: postId
+        })
+      }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
       await errorLog({
-        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        error_message: `An error occurred on Home handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`,
         user_id: userId
       });
     }
@@ -184,22 +187,19 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
                         <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                       </div>
                       {
-                        user._id === post.user_id
-                          ?
-                          <>
-                            <DeleteButton
-                              postId={post._id}
-                              setTrigger={setTrigger}
-                              s3Img={post.s3_img ? post.s3_img : ''}
-                              userId={user._id} />
-                            <EditButton
-                              postId={post._id}
-                              post={post.post_msg}
-                              setTrigger={setTrigger}
-                              user={user} />
-                          </>
-                          :
-                          null
+                        user._id === post.user_id &&
+                        <>
+                          <DeleteButton
+                            postId={post._id}
+                            setTrigger={setTrigger}
+                            s3Img={post.s3_img ? post.s3_img : ''}
+                            userId={user._id} />
+                          <EditButton
+                            postId={post._id}
+                            post={post.post_msg}
+                            setTrigger={setTrigger}
+                            user={user} />
+                        </>
                       }
                     </div>
                     <hr style={{ width: '95%' }} />

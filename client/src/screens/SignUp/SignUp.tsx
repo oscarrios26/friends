@@ -3,7 +3,7 @@ import axios from 'axios';
 import { type PayloadCredentials, type User } from "../../App";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { signUp, getUser, updateFollowing, updateFollowed } from "../../services/users";
+import { signUp, getUser } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -50,7 +50,6 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
     setShowPassword(!showPassword);
   };
 
-
   const onSignUp = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const date = new Date();
@@ -70,7 +69,6 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
               setRerender(prev => !prev)
               navigate("/home");
             }
-
           } else {
             setLoading(true);
             setCredentials({
@@ -129,7 +127,7 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
         });
         setLoading(false);
       }
-      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
+      await errorLog({ error_message: `An error occurred on SignUp onSignUp: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
     }
   }
 
@@ -138,7 +136,7 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
       <div className="form-container">
         <span className="sign-up-title">Sign up</span>
         <div className="credentials-error">
-          {credentials.isError === true ? <p>{credentials.errorMsg} </p> : ""}
+          {credentials.isError && <p>{credentials.errorMsg}</p>}
         </div>
         <form className="form-sign-up" onSubmit={onSignUp}>
           <input
@@ -169,7 +167,6 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
             size={30}
             onChange={handleChange}
           />
-
           <div className="password-div">
             <input
               type={showPassword ? 'text' : 'password'}
@@ -182,14 +179,12 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
               title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
               onChange={handleChange}
             />
-
             <span className="password-span"
               onClick={togglePasswordVisibility}
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
           </div>
-
           <input
             type={showPassword ? 'text' : 'password'}
             placeholder="Confirm Password"

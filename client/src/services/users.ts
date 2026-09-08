@@ -209,7 +209,6 @@ export const verifyLink = async (userId: string, token: string) => {
 export const verifyUser = async () => {
   try {
     const accessToken = localStorage.getItem("accessToken");
-
     if (accessToken) {
       const res = await api.get("/verify");
       return res.data;

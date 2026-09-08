@@ -49,22 +49,24 @@ export default function Profile({ user, setRerender }: ProfileProps) {
       const fetchPosts = async () => {
         try {
           const profileUser = await getUser(routerParams.userId)
-          setUserData(profileUser)
-          const dateFormat = profileUser.birthday.split('-')
-          const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
-          profileUser.birthday = formattedDate
-          const postResp = await getPosts(routerParams.userId);
-          setPosts(postResp.reverse())
-          setRender(true)
-          const following = await getFriend(user._id, routerParams.userId)
-          if (!following) {
-            setAddBtn(true)
-          } else {
-            setAddBtn(false)
+          if (profileUser) {
+            setUserData(profileUser)
+            const dateFormat = profileUser.birthday.split('-')
+            const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
+            profileUser.birthday = formattedDate
+            const postResp = await getPosts(routerParams.userId);
+            setPosts(postResp.reverse())
+            setRender(true)
+            const following = await getFriend(user._id, routerParams.userId)
+            if (!following) {
+              setAddBtn(true)
+            } else {
+              setAddBtn(false)
+            }
+            setLoading(false)
           }
-          setLoading(false)
         } catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+          await errorLog({ error_message: `An error occurred on Profile fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
         }
       }
       fetchPosts();
@@ -78,10 +80,12 @@ export default function Profile({ user, setRerender }: ProfileProps) {
     setModalPic(pic)
     try {
       const comments = await getComments(postId)
-      setPostComments([...comments])
+      if (comments) {
+        setPostComments([...comments])
+      }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
@@ -97,7 +101,6 @@ export default function Profile({ user, setRerender }: ProfileProps) {
           user_id: userData._id
 
         }
-
         const resp = await Promise.all([updateFollowing(user._id, friend), updateFollowed(userData._id, {
           first_name: user.first_name,
           last_name: user.last_name,
@@ -110,7 +113,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
       }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleAddFriend: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
@@ -118,25 +121,24 @@ export default function Profile({ user, setRerender }: ProfileProps) {
     try {
       setModal(!modal)
       const postUser = await getUser(userId)
-      setModalPost({
-        first_name: first_name,
-        last_name: last_name,
-        post_msg: msg,
-        date: date,
-        user_id: userId,
-        profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-        comments: comments,
-        post_id: postId
-      })
-
-      setTrigger(!trigger)
-
+      if (postUser) {
+        setModalPost({
+          first_name: first_name,
+          last_name: last_name,
+          post_msg: msg,
+          date: date,
+          user_id: userId,
+          profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+          comments: comments,
+          post_id: postId
+        })
+        setTrigger(!trigger)
+      }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
-
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -155,14 +157,16 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         comment: commentText,
         date: dateTime
       }
-      await createComment(comment)
-      setCommentText('')
-      setSpinner(false)
-      const comments = await getComments(postId)
-      setPostComments([...comments])
+      const resp = await createComment(comment)
+      if (resp) {
+        setCommentText('')
+        setSpinner(false)
+        const comments = await getComments(postId)
+        setPostComments([...comments])
+      }
     } catch (error: unknown) {
       const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 
@@ -193,45 +197,31 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                   </Link></>
               }
             </div>
-
-            {
-              user && user._id &&
-                routerParams.userId === user._id ?
-                '' :
-                addBtn ?
-                  <div className="add-btn-div">
-                    <button onClick={(e) => handleAddFriend(e)} className="add-friend-btn">Add Friend</button>
-                  </div>
-                  : ''
-            }
-
+            {user?._id !== routerParams.userId && addBtn && (
+              <div className="add-btn-div">
+                <button onClick={handleAddFriend} className="add-friend-btn">
+                  Add Friend
+                </button>
+              </div>
+            )}
             <h3 className="about-me">About Me</h3>
-
             <div className="user-bio-div">
               {
-                userData ?
-                  <><p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p><p>Birthday: <span className="bio-data">{userData.birthday}</span></p></>
-                  :
-                  ""
+                userData &&
+                <><p><span className="bio-data">{`${userData.first_name} ${userData.last_name}`}</span></p><p>Birthday: <span className="bio-data">{userData.birthday}</span></p></>
               }
-
-
               {userData &&
-                userData.bio ?
+                userData.bio &&
                 <>
                   <p>Gender: <span className="bio-data">{userData.bio.gender}</span></p>
                   <p>Relationship Status: <span className="bio-data">{userData.bio.relationship_status}</span></p>
                   <p>From: <span className="bio-data">{userData.bio.city} {userData.bio.state} {userData.bio.country}</span></p>
                 </>
-                :
-                null
               }
             </div>
-
             <div className="suggestions-div-profile-pc">
               <Suggestions user={user} />
             </div>
-
           </div>
         </aside>
         <main className="main-flex-container-profile" >
@@ -250,82 +240,69 @@ export default function Profile({ user, setRerender }: ProfileProps) {
               :
               <div className="user-profile-card"></div>
           }
-          {
-            render ?
-              !posts.length ?
-                <p className="user-feed">No Post</p>
-                :
-                loading ? <div className="loader"></div> :
-                  posts.map((post) => (
-                    <div className="card-home-profile" key={post._id}>
-                      <div className="user-card">
-                        <div>
-                          {userData && userData.bio &&
-                            userData.bio.key ?
-                            <img
-                              src={`${s3Url}/${userData.bio.key}`}
-                              alt="avatar"
-                              className="profile-pic" />
-                            :
-                            <img
-                              src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-                              alt="avatar"
-                              className="profile-pic" />
-                          }
-                        </div>
-                        <div className="flex-username">
-                          <p className="username">{userData?.first_name} {userData?.last_name}</p>
-                          <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
-                        </div>
-                        {user && user._id &&
-                          routerParams.userId === user._id
-                          ?
-                          <>
-                            <DeleteButton
-                              postId={post._id}
-                              setTrigger={setTrigger}
-                              s3Img={post.s3_img}
-                              userId={user._id} />
-                            <EditButton
-                              postId={post._id}
-                              post={post.post_msg}
-                              setTrigger={setTrigger}
-                              user={user} />
-                          </>
-                          :
-                          null
-                        }
-                      </div>
-                      <hr style={{ width: '95%' }} />
-                      <div className="msg-div">
-                        <div className="post-msg-div">
-                          {post.post_msg}
-                        </div>
-                        {post.s3_img &&
-                          <div className="picture-div">
-                            <img src={`${s3Url}/${post.s3_img}`} alt="post" className="image-post" />
-                          </div>
-                        }
-                      </div>
-                      {
-                        <>
-                          <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
-                            <hr style={{ width: '95%' }} />
-                            <div className="comments-sub-div">
-                              <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id, post.comments)}>
-                                Commets
-                              </span>
-                              <Likes post={post} user={user} setTrigger={setTrigger} />
-                            </div>
-                          </div>
-                        </>
-                      }
+          {render && (
+            <>
+              {loading && <div className="loader"></div>}
+              {!loading && posts.length === 0 && <p className="user-feed">No Post</p>}
+              {!loading && posts.map((post) => (
+                <div className="card-home-profile" key={post._id}>
+                  <div className="user-card">
+                    <div>
+                      <img
+                        src={userData?.bio?.key ? `${s3Url}/${userData.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"}
+                        alt="avatar"
+                        className="profile-pic"
+                      />
                     </div>
-                  )) : null}
+                    <div className="flex-username">
+                      <p className="username">{userData?.first_name} {userData?.last_name}</p>
+                      <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                    </div>
+                    {user?._id === routerParams.userId && (
+                      <>
+                        <DeleteButton
+                          postId={post._id}
+                          setTrigger={setTrigger}
+                          s3Img={post.s3_img}
+                          userId={user._id}
+                        />
+                        <EditButton
+                          postId={post._id}
+                          post={post.post_msg}
+                          setTrigger={setTrigger}
+                          user={user}
+                        />
+                      </>
+                    )}
+                  </div>
+                  <hr style={{ width: '95%' }} />
+                  <div className="msg-div">
+                    <div className="post-msg-div">{post.post_msg}</div>
+                    {post.s3_img && (
+                      <div className="picture-div">
+                        <img src={`${s3Url}/${post.s3_img}`} alt="post" className="image-post" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
+                    <hr style={{ width: '95%' }} />
+                    <div className="comments-sub-div">
+                      <span
+                        className="comments-link"
+                        onClick={() => handleComments(post.first_name, post.last_name, post.post_msg || '', post.date, post.user_id, post._id, post.comments)}
+                      >
+                        Comments
+                      </span>
+                      <Likes post={post} user={user} setTrigger={setTrigger} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
         </main>
         {modalPost && <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user?._id || ''} trigger={trigger} />}
         <aside className="profile-aside-pics">
-
           <span className="profile-span-pics">
             {
               posts.map((post) => (
@@ -337,12 +314,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
         </aside>
       </div>
       <Modal isOpen={openModal} className="modal-container-pc">
-
-
-
         <p className="close-pic" onClick={(prev) => setOpenModal(!prev)}>X</p>
-
-
         <img src={`${s3Url}/${modalPic}`} className="picture-modal-pc" alt="post" />
         <form action="POST" onSubmit={handleSubmit}>
           <div className="comment-text-div">
