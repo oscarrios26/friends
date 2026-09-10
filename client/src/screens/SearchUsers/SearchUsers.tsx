@@ -10,13 +10,14 @@ import Layout from '../../components/Layout/Layout'
 
 interface SearchUsersProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 interface SearchResult extends User {
   following_status?: boolean;
 }
-export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
+export default function SearchUsers({ user, setUser, setRerender }: SearchUsersProps) {
   const routerParams = useParams<{ first: string; last: string; userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
@@ -68,7 +69,7 @@ export default function SearchUsers({ user, setRerender }: SearchUsersProps) {
   }
 
   return (
-    <Layout user={user} setRerender={setRerender} >
+    <Layout user={user} setUser={setUser} setRerender={setRerender} >
       <div className="parent-search">
         <div className="search-container">
           {users.map(usr => (

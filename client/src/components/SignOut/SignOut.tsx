@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import './SignOut.css';
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../../services/users";
 import { type User } from "../../App";
@@ -8,22 +8,28 @@ interface SignOutProps {
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   user: User | null;
 }
+
 export default function SignOut({ setUser, user }: SignOutProps) {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const signOutUser = async () => {
-      try {
-        await logoutUser();
+  const handleSignOut = async () => {
+    try {
+      const resp = await logoutUser();
+      if (resp) {
         setUser(null);
         navigate("/");
-      } catch (error) {
-        const userId = user ? user._id : '';
-        await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
       }
-    };
-    signOutUser();
-  }, [setUser, navigate]);
+    } catch (error: unknown) {
+      const userId = user ? user._id : '';
+      await errorLog({
+        error_message: `An error occurred SignOut handleSignOut: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: userId
+      });
+    }
+  }
 
-  return null;
+  return (
+    <button onClick={handleSignOut} className="sign-out-btn">
+      Sign Out
+    </button>
+  )
 }

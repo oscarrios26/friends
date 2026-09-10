@@ -34,13 +34,15 @@ export default function EditButton({ postId, post, setTrigger, user }: EditButto
     setOpenModal(!openModal);
     try {
       setLoading(true)
-      const updatedPost = await editPost(postId, newPost);
-      setNewPost(updatedPost);
-      setTrigger((prev) => !prev);
-      setLoading(false)
+      const resp = await editPost(postId, newPost);
+      if (resp) {
+        setNewPost(resp);
+        setTrigger((prev) => !prev);
+        setLoading(false)
+      }
     } catch (error: unknown) {
       if (user) {
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+        await errorLog({ error_message: `An error occurred EditButton handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
       }
     }
   };

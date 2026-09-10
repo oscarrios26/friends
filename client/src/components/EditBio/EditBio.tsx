@@ -13,6 +13,12 @@ interface EditBioProps {
   setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+const s3 = new AWS.S3({
+  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
+  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
+  region: process.env.REACT_APP_REGION || ''
+});
+
 export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
   const [userData, setUserData] = useState<User | null>(null)
   const [profilePic, setProfilePic] = useState<File | ''>('')
@@ -25,11 +31,6 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
     }
   }, [mainUserData])
 
-  const s3 = new AWS.S3({
-    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-    region: process.env.REACT_APP_REGION || ''
-  });
 
   const handleEdit = () => {
     setModal(!modal)
@@ -57,19 +58,14 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
             Bucket: "friends-pictures",
             Key: `${mainUserData.bio.key}`
           };
-          s3.deleteObject(params, async function (error: unknown, data) {
-            if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData._id });
-          })
+          await s3.deleteObject(params).promise()
         }
         const params2 = {
           Bucket: 'friends-pictures',
           Key: `${userData.bio.key}`,
           Body: profilePic
         };
-        await s3.upload(params2, async function (error: unknown) {
-          if (error) await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserData._id });
-        }).promise()
-
+        await s3.upload(params2).promise()
         await editUser(mainUserData._id, { ...userData.bio })
       }
       else {
@@ -80,7 +76,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
       setLoading(false)
     } catch (error: unknown) {
       const userId = mainUserData ? mainUserData._id : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
     }
   }
 

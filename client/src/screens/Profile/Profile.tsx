@@ -21,9 +21,10 @@ Modal.setAppElement("#root");
 
 interface ProfileProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
-export default function Profile({ user, setRerender }: ProfileProps) {
+export default function Profile({ user, setUser, setRerender }: ProfileProps) {
 
   const [userData, setUserData] = useState<User | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -55,15 +56,17 @@ export default function Profile({ user, setRerender }: ProfileProps) {
             const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
             profileUser.birthday = formattedDate
             const postResp = await getPosts(routerParams.userId);
-            setPosts(postResp.reverse())
-            setRender(true)
-            const following = await getFriend(user._id, routerParams.userId)
-            if (!following) {
-              setAddBtn(true)
-            } else {
-              setAddBtn(false)
+            if (postResp) {
+              setPosts(postResp.reverse())
+              setRender(true)
+              const following = await getFriend(user._id, routerParams.userId)
+              if (!following) {
+                setAddBtn(true)
+              } else {
+                setAddBtn(false)
+              }
+              setLoading(false)
             }
-            setLoading(false)
           }
         } catch (error: unknown) {
           await errorLog({ error_message: `An error occurred on Profile fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
@@ -171,7 +174,7 @@ export default function Profile({ user, setRerender }: ProfileProps) {
   }
 
   return (
-    <Layout user={user} setRerender={setRerender} >
+    <Layout user={user} setUser={setUser} setRerender={setRerender} >
       <div className="profile-flex-container">
         <aside className="profile-aside">
           <div className="profile-span">
@@ -197,13 +200,16 @@ export default function Profile({ user, setRerender }: ProfileProps) {
                   </Link></>
               }
             </div>
-            {user?._id !== routerParams.userId && addBtn && (
+            {user?._id !== routerParams.userId && addBtn ? (
               <div className="add-btn-div">
                 <button onClick={handleAddFriend} className="add-friend-btn">
                   Add Friend
                 </button>
               </div>
+            ) : (
+              <div className="add-btn-div" style={{ visibility: 'hidden' }} />
             )}
+
             <h3 className="about-me">About Me</h3>
             <div className="user-bio-div">
               {

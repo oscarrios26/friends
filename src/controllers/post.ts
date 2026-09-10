@@ -67,7 +67,7 @@ export const updatePost = async (req: Request, res: Response): Promise<Response>
 
 export const toggleLike = async (req: Request, res: Response): Promise<Response> => {
   try {
-    const { user_id } = req.body; 
+    const { user_id } = req.body;
     const postId = req.params.id;
 
     const post = await Post.findById(postId);
@@ -75,15 +75,15 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
       return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
 
-    const hasLiked = post.likes.includes(user_id); 
-    
-    const updateOperator = hasLiked 
-      ? { $pull: { likes: user_id } }      
-      : { $addToSet: { likes: user_id } }; 
+    const hasLiked = post.likes.includes(user_id);
+
+    const updateOperator = hasLiked
+      ? { $pull: { likes: user_id } }
+      : { $addToSet: { likes: user_id } };
 
     const updatedPost = await Post.findByIdAndUpdate(
-      postId, 
-      updateOperator, 
+      postId,
+      updateOperator,
       { new: true }
     );
 
@@ -98,16 +98,23 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
 };
 
 
-export const deletePost = async (req: Request, res: Response): Promise<Response> => {
+export const deletePost = async (req: Request, res: Response): Promise<void> => {
   try {
+    console.log("Database deletion triggered for ID:", req.params.id);
+
     const { id } = req.params;
     const deleted = await Post.findByIdAndDelete(id);
+
     if (deleted) {
-      return res.status(200).send("Post deleted");
+      res.status(200).send("Post deleted");
+      return;
     }
-    throw new Error("Post not found");
+
+    res.status(404).json({ error: "Post not found" });
+    return;
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
+    res.status(500).json({ error: (error as Error).message });
+    return;
   }
 };
 

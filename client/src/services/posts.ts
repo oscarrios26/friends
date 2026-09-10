@@ -50,7 +50,7 @@ export const getPost = async (id: string) => {
 
 export const deletePost = async (id: string) => {
   try {
-    const response = await api.delete(`/posts/${id}`);
+    const response = await api.delete(`/posts-delete/${id}`);
     return response.data;
   } catch (error) {
     throw error

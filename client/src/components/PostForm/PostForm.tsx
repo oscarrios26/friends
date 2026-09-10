@@ -10,6 +10,13 @@ import randomstring from "randomstring";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
+const s3 = new AWS.S3({
+  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
+  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
+  region: process.env.REACT_APP_REGION || ''
+});
+
+
 interface PostFormProps {
   userId: string;
   setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
@@ -47,12 +54,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
     }
   }
 
-  const s3 = new AWS.S3({
-    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-    region: process.env.REACT_APP_REGION || ''
-  });
-
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setPostMsg(e.target.value);
     if (e.target.value === '') {
@@ -85,20 +86,21 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
 
     if (isHeic) {
       try {
-        const convertedBlob = await heicTo({
+        const resp = await heicTo({
           blob: file,
           type: 'image/jpeg',
           quality: 0.8
         });
+        if (resp) {
+          const convertedFile = new File(
+            [resp],
+            file.name.replace(/\.heic$/i, '.jpg'),
+            { type: 'image/jpeg' }
+          );
 
-        const convertedFile = new File(
-          [convertedBlob],
-          file.name.replace(/\.heic$/i, '.jpg'),
-          { type: 'image/jpeg' }
-        );
-
-        setSelectedImage(convertedFile);
-        setS3file(convertedFile);
+          setSelectedImage(convertedFile);
+          setS3file(convertedFile);
+        }
       } catch (error) {
         await errorLog({ error_message: `An error occurred during HEIC conversion: ${(error as Error).message}`, user_id: userId });
       }
@@ -133,16 +135,14 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, async function (error: unknown) {
-          if (error) {
-            await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
-          }
-        }).promise()
-        await createPost(postObject);
-        setPostMsg("");
-        setOpenModal(!openModal);
-        setTrigger((prev) => !prev);
-        setLoading(false)
+        await s3.upload(params).promise()
+        const resp = await createPost(postObject);
+        if (resp) {
+          setPostMsg("");
+          setOpenModal(!openModal);
+          setTrigger((prev) => !prev);
+          setLoading(false)
+        }
       }
       if (s3file && postMsg === '') {
         const params = {
@@ -150,11 +150,7 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           Key: `${randomStr}/${dateTime}/${userId}`,
           Body: s3file
         };
-        await s3.upload(params, async function (error: unknown) {
-          if (error) {
-            await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
-          }
-        }).promise()
+        await s3.upload(params).promise()
 
         const postObject = {
           date: dateTime,
@@ -164,11 +160,13 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           s3_img: `${randomStr}/${dateTime}/${userId}`,
           post_msg: ''
         };
-        await createPost(postObject);
-        setPostMsg("");
-        setOpenModal(!openModal);
-        setTrigger((prev) => !prev);
-        setLoading(false)
+        const resp = await createPost(postObject);
+        if (resp) {
+          setPostMsg("");
+          setOpenModal(!openModal);
+          setTrigger((prev) => !prev);
+          setLoading(false)
+        }
       }
       if (!s3file && postMsg) {
         const postObject = {
@@ -178,11 +176,13 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           last_name: lastName,
           user_id: userId
         };
-        await createPost(postObject);
-        setPostMsg("");
-        setOpenModal(!openModal);
-        setTrigger((prev) => !prev);
-        setLoading(false)
+        const resp = await createPost(postObject);
+        if (resp) {
+          setPostMsg("");
+          setOpenModal(!openModal);
+          setTrigger((prev) => !prev);
+          setLoading(false)
+        }
       }
       setSelectedImage(null)
       setImageUrl(null)

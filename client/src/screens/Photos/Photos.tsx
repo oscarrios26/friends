@@ -10,13 +10,14 @@ Modal.setAppElement("#root");
 
 interface PhotosProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 interface Post {
   s3_img: string;
 }
 
-export default function Photos({ user, setRerender }: PhotosProps) {
+export default function Photos({ user, setUser, setRerender }: PhotosProps) {
   const [posts, setPosts] = useState<Post[]>([])
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [modalPic, setModalPic] = useState<string>('');
@@ -47,7 +48,7 @@ export default function Photos({ user, setRerender }: PhotosProps) {
   }
 
   return (
-    <Layout user={user} setRerender={setRerender} >
+    <Layout user={user} setUser={setUser} setRerender={setRerender} >
       <div className='friends-container'>
         <Link to={`/profile/${routerParams.userId}`} className='link'>
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">

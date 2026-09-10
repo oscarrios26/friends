@@ -92,6 +92,10 @@ input:focus {
   width: 90px;
 }
 
+.comment-btn:disabled {
+  cursor: not-allowed;
+}
+
 .all-comments-div {
   width: 100%;
   height: 50%;

@@ -18,9 +18,11 @@ export default function Suggestions({ user }: SuggestionsProps) {
     if (user) {
       const fetchPosts = async () => {
         try {
-          const suggestions = await getUserSuggestions(user._id)
-          setUserList(suggestions)
-          setLoading(false)
+          const resp = await getUserSuggestions(user._id)
+          if (resp) {
+            setUserList(resp)
+            setLoading(false)
+          }
         }
         catch (error: unknown) {
           await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });

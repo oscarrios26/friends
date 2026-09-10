@@ -9,21 +9,19 @@ interface LikeProps {
     setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-
-
 export default function Likes({ post, user, setTrigger }: LikeProps) {
-
 
     const handleLikes = async () => {
         if (!post || !user) return;
-
         try {
-            await triggerLike(post._id, user._id);
-            setTrigger(prev => !prev)
+            const resp = await triggerLike(post._id, user._id);
+            if (resp) {
+                setTrigger(prev => !prev)
+            }
         } catch (error: unknown) {
             const userId = user ? user._id : '';
             await errorLog({
-                error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
+                error_message: `An error occurred Likes handleLikes: ${error instanceof Error ? error.message : 'Unknown error'}`,
                 user_id: userId
             });
         }

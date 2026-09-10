@@ -8,6 +8,7 @@ import Layout from '../../components/Layout/Layout';
 
 interface userProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 interface friends {
@@ -20,7 +21,7 @@ interface friends {
     key?: string;
   }
 }
-export default function Friends({ user, setRerender }: userProps) {
+export default function Friends({ user, setUser, setRerender }: userProps) {
   const [friends, setFriends] = useState<friends[]>([])
   const [trigger, setTrigger] = useState<boolean>(false)
   const routerParams = useParams<{ userId: string }>();
@@ -45,7 +46,7 @@ export default function Friends({ user, setRerender }: userProps) {
 
 
   return (
-    <Layout user={user} setRerender={setRerender} >
+    <Layout user={user} setUser={setUser} setRerender={setRerender} >
       <div className='friends-container'>
         <Link to={`/profile/${routerParams.userId}`} className='link'>
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
