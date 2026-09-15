@@ -39,7 +39,7 @@ interface Following {
 }
 
 const generateAccessToken = (user: UserPayload): string => {
-  return jwt.sign(user, process.env.ACCESS_TOKEN_SECRET!, { expiresIn: '15m' });
+  return jwt.sign(user, process.env.ACCESS_TOKEN_SECRET!, { expiresIn: '30m' });
 };
 
 const generateRefreshToken = (user: UserPayload): string => {
