@@ -7,7 +7,6 @@ import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
 import Profile from "./screens/Profile/Profile";
 import SearchUsers from "./screens/SearchUsers/SearchUsers";
-import SignOut from "./components/SignOut/SignOut";
 import Friends from "./screens/Friends/Friends";
 import Photos from "./screens/Photos/Photos";
 import ResetPass from "./screens/ResetPass/ResetPass";
