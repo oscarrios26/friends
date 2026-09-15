@@ -18,8 +18,8 @@ const corsOptions = {
   optionsSuccessStatus: 204
 };
 
-app.use(helmet());
 app.use(cors(corsOptions));
+app.use(helmet());
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger(IS_PRODUCTION ? 'combined' : 'dev'));
