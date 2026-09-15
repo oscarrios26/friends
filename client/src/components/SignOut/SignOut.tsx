@@ -11,6 +11,9 @@ interface SignOutProps {
 
 export default function SignOut({ setUser, user }: SignOutProps) {
   const navigate = useNavigate();
+
+  const currentUserId = user?._id;
+
   const handleSignOut = async () => {
     try {
       const resp = await logoutUser();
@@ -19,10 +22,9 @@ export default function SignOut({ setUser, user }: SignOutProps) {
         navigate("/");
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
       await errorLog({
         error_message: `An error occurred SignOut handleSignOut: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        user_id: userId
+        user_id: currentUserId || ''
       });
     }
   }

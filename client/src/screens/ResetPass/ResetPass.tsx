@@ -27,8 +27,7 @@ export default function ResetPass() {
           setExpired(false)
         }
       } catch (error: unknown) {
-        const id = userId ? userId : '';
-        await errorLog({ error_message: `An error occurred on ResetPass verification: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: id });
+        await errorLog({ error_message: `An error occurred on ResetPass verification: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId || '' });
         setLoading(false)
         setExpired(true)
       }
@@ -52,8 +51,7 @@ export default function ResetPass() {
         setErrorMsg("Password don't match")
       }
     } catch (error: unknown) {
-      const id = userId ? userId : '';
-      await errorLog({ error_message: `An error occurred on ResetPass handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: id });
+      await errorLog({ error_message: `An error occurred on ResetPass handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId || '' });
     }
   };
 

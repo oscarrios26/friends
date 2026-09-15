@@ -24,6 +24,7 @@ export default function Nav({ user, setUser, setRerender }: NavProps) {
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const navigate = useNavigate();
+  const currentUserId = user?._id;
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     try {
@@ -63,8 +64,7 @@ export default function Nav({ user, setUser, setRerender }: NavProps) {
         }
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: currentUserId || '' });
     }
   }
 

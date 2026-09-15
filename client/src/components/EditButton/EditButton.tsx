@@ -22,6 +22,8 @@ export default function EditButton({ postId, post, setTrigger, user }: EditButto
   const [newPost, setNewPost] = useState<NewPost>({ post_msg: post });
   const [loading, setLoading] = useState<boolean>(false);
 
+  const currentUserId = user?._id;
+
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const name = e.target.name as keyof NewPost;
     const value = e.target.value;
@@ -41,9 +43,7 @@ export default function EditButton({ postId, post, setTrigger, user }: EditButto
         setLoading(false)
       }
     } catch (error: unknown) {
-      if (user) {
-        await errorLog({ error_message: `An error occurred EditButton handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
-      }
+      await errorLog({ error_message: `An error occurred EditButton handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
     }
   };
 

@@ -26,22 +26,24 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
   const [allComments, setAllCommetns] = useState<ModalPost[]>([])
   const [loading, setLoading] = useState<boolean>(false);
 
+  const postId = modalPost.post_id;
+  const postOwnerId = modalPost.user_id;
+
   useEffect(() => {
-    if (modalPost.user_id) {
-      const fetchPosts = async () => {
-        try {
-          const resp = await getComments(modalPost.post_id)
-          if (resp) {
-            setAllCommetns([...resp])
-          }
-        }
-        catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred on Comments fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+    if (!postId || !postOwnerId || !modal) return;
+    const fetchPosts = async () => {
+      try {
+        const resp = await getComments(postId)
+        if (resp) {
+          setAllCommetns([...resp])
         }
       }
-      fetchPosts();
+      catch (error: unknown) {
+        await errorLog({ error_message: `An error occurred on Comments fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      }
     }
-  }, [trigger, modalPost.user_id, modalPost.post_id, userId])
+    fetchPosts();
+  }, [trigger, postId, postOwnerId, userId])
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setCommentText(e.target.value)

@@ -25,6 +25,7 @@ export default function Photos({ user, setUser, setRerender }: PhotosProps) {
 
   const routerParams = useParams<{ userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
+  const currentUserId = user?._id || '';
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -35,12 +36,11 @@ export default function Photos({ user, setUser, setRerender }: PhotosProps) {
           setTrigger(true)
         }
       } catch (error: unknown) {
-        const userId = user ? user._id : '';
-        await errorLog({ error_message: `An error occurred on Photos fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+        await errorLog({ error_message: `An error occurred on Photos fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId });
       }
     }
     fetchPosts();
-  }, [routerParams.userId, user?._id])
+  }, [routerParams.userId, currentUserId])
 
   const handleClick = async (pic: string) => {
     setOpenModal(!openModal)

@@ -27,6 +27,8 @@ export default function Friends({ user, setUser, setRerender }: userProps) {
   const routerParams = useParams<{ userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
+  const currentUserId = user?._id || '';
+
   useEffect(() => {
     const fetchUsers = async () => {
       if (!routerParams.userId) return;
@@ -37,12 +39,11 @@ export default function Friends({ user, setUser, setRerender }: userProps) {
           setTrigger(true)
         }
       } catch (error: unknown) {
-        const userId = user ? user._id : '';
-        await errorLog({ error_message: `An error occurred on Friends fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+        await errorLog({ error_message: `An error occurred on Friends fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId });
       }
     }
     fetchUsers()
-  }, [routerParams.userId, user])
+  }, [routerParams.userId, currentUserId])
 
 
   return (

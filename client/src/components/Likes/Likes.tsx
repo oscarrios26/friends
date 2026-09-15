@@ -11,18 +11,19 @@ interface LikeProps {
 
 export default function Likes({ post, user, setTrigger }: LikeProps) {
 
+    const currentUserId = user?._id;
+
     const handleLikes = async () => {
-        if (!post || !user) return;
+        if (!post || !currentUserId) return;
         try {
-            const resp = await triggerLike(post._id, user._id);
+            const resp = await triggerLike(post._id, currentUserId);
             if (resp) {
                 setTrigger(prev => !prev)
             }
         } catch (error: unknown) {
-            const userId = user ? user._id : '';
             await errorLog({
                 error_message: `An error occurred Likes handleLikes: ${error instanceof Error ? error.message : 'Unknown error'}`,
-                user_id: userId
+                user_id: currentUserId || ''
             });
         }
     }

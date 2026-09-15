@@ -25,11 +25,13 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
   const [modal, setModal] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false);
 
+  const mainUserId = mainUserData?._id;
+
   useEffect(() => {
     if (mainUserData) {
       setUserData(mainUserData)
     }
-  }, [mainUserData])
+  }, [mainUserId])
 
 
   const handleEdit = () => {
@@ -51,7 +53,7 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
     e.preventDefault();
     setLoading(true)
     try {
-      if (!mainUserData || !userData) return;
+      if (!mainUserId || !userData?._id) return;
       if (profilePic) {
         if (mainUserData.bio && mainUserData.bio.key) {
           const params = {
@@ -66,17 +68,16 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
           Body: profilePic
         };
         await s3.upload(params2).promise()
-        await editUser(mainUserData._id, { ...userData.bio })
+        await editUser(mainUserId, { ...userData.bio })
       }
       else {
-        await editUser(mainUserData._id, { ...userData.bio })
+        await editUser(mainUserId, { ...userData.bio })
       }
       setModal(!modal)
       setTrigger((prev) => !prev)
       setLoading(false)
     } catch (error: unknown) {
-      const userId = mainUserData ? mainUserData._id : '';
-      await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserId || '' });
     }
   }
 

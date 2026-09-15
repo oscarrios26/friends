@@ -44,37 +44,37 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
   const routerParams = useParams<string>() as { userId: string };
   const s3Url = process.env.REACT_APP_WS_PREFIX
 
+  const currentUserId = user?._id;
+
   useEffect(() => {
-    if (!user || !routerParams.userId) return;
-    if (user._id) {
-      const fetchPosts = async () => {
-        try {
-          const profileUser = await getUser(routerParams.userId)
-          if (profileUser) {
-            setUserData(profileUser)
-            const dateFormat = profileUser.birthday.split('-')
-            const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
-            profileUser.birthday = formattedDate
-            const postResp = await getPosts(routerParams.userId);
-            if (postResp) {
-              setPosts(postResp.reverse())
-              setRender(true)
-              const following = await getFriend(user._id, routerParams.userId)
-              if (!following) {
-                setAddBtn(true)
-              } else {
-                setAddBtn(false)
-              }
-              setLoading(false)
+    if (!currentUserId || !routerParams.userId) return;
+    const fetchPosts = async () => {
+      try {
+        const profileUser = await getUser(routerParams.userId)
+        if (profileUser) {
+          setUserData(profileUser)
+          const dateFormat = profileUser.birthday.split('-')
+          const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
+          profileUser.birthday = formattedDate
+          const postResp = await getPosts(routerParams.userId);
+          if (postResp) {
+            setPosts(postResp.reverse())
+            setRender(true)
+            const following = await getFriend(currentUserId, routerParams.userId)
+            if (!following) {
+              setAddBtn(true)
+            } else {
+              setAddBtn(false)
             }
+            setLoading(false)
           }
-        } catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred on Profile fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
         }
+      } catch (error: unknown) {
+        await errorLog({ error_message: `An error occurred on Profile fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
       }
-      fetchPosts();
     }
-  }, [routerParams.userId, trigger, user?._id]);
+    fetchPosts();
+  }, [routerParams.userId, trigger, currentUserId]);
 
 
   const handleClick = async (pic: string, postId: string) => {
@@ -87,8 +87,7 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
         setPostComments([...comments])
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred on Profile handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
   }
 
@@ -115,8 +114,7 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
         }
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred on Profile handleAddFriend: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleAddFriend: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
   }
 
@@ -138,8 +136,7 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
         setTrigger(!trigger)
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred on Profile handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
   }
 
@@ -168,8 +165,7 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
         setPostComments([...comments])
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred on Profile handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on Profile handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
   }
 

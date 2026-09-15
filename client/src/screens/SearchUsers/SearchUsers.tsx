@@ -20,31 +20,38 @@ interface SearchResult extends User {
 export default function SearchUsers({ user, setUser, setRerender }: SearchUsersProps) {
   const routerParams = useParams<{ first: string; last: string; userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
+  const currentUserId = user?._id;
+  const searchFirst = routerParams.first;
+  const searchLast = routerParams.last;
+
 
   const [users, setUsers] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    if (!user || !user._id) return;
-    if (user._id) {
-      const fetchUsers = async () => {
-        try {
-          if (!routerParams.first || !routerParams.last) return;
-          const searchResults = await getSearchUsers(routerParams.first, routerParams.last, user._id);
-          if (searchResults) {
-            setUsers(searchResults)
-          }
-        } catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred on SearchUsers fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+    if (!currentUserId || !searchFirst || !searchLast) return;
+
+    const fetchUsers = async () => {
+      try {
+        const searchResults = await getSearchUsers(searchFirst, searchLast, currentUserId);
+        if (searchResults) {
+          setUsers(searchResults);
         }
+      } catch (error: unknown) {
+        await errorLog({
+          error_message: `An error occurred on SearchUsers fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'
+            }`,
+          user_id: currentUserId
+        });
       }
-      fetchUsers()
-    }
-  }, [routerParams.userId, user, routerParams.first, routerParams.last])
+    };
+
+    fetchUsers();
+  }, [currentUserId, searchFirst, searchLast]);
 
   const handleClick = async (usr: User) => {
     try {
-      if (!user || !user._id) return;
+      if (!currentUserId || !user || !usr._id) return;
       setLoading(true)
       const friend = {
         first_name: usr.first_name,
@@ -52,19 +59,18 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
         profile_pic: usr.bio && usr.bio.key || "",
         user_id: usr._id
       }
-      const resp = await Promise.all([updateFollowing(user._id, friend), updateFollowed(usr._id, {
+      const resp = await Promise.all([updateFollowing(currentUserId, friend), updateFollowed(usr._id, {
         first_name: user.first_name,
         last_name: user.last_name,
         profile_pic: user.bio && user.bio.key || "",
-        user_id: user._id
+        user_id: currentUserId
       })])
       if (resp) {
         setLoading(false)
         setRerender((prev) => !prev)
       }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
-      await errorLog({ error_message: `An error occurred on SearchUsers handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+      await errorLog({ error_message: `An error occurred on SearchUsers handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
   }
 
