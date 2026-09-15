@@ -10,7 +10,7 @@ router.get("/photos/:id", controllers.getPhotos);
 router.post("/posts", verifyPost, controllers.createPost);
 router.put("/posts/:id", verifyPut, controllers.updatePost);
 router.post("/posts/likes/:id", controllers.toggleLike);
-router.delete("/posts/:id", verifyPut, controllers.deletePost);
+router.delete("/posts-delete/:id", controllers.deletePost);
 router.get("/posts/comments/:postId", controllers.getComments);
 router.get("/comments/:id", controllers.getComment);
 router.post("/comments", controllers.createComment);

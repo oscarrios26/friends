@@ -27,8 +27,7 @@ export default function ResetPass() {
           setExpired(false)
         }
       } catch (error: unknown) {
-        const id = userId ? userId : '';
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: id });
+        await errorLog({ error_message: `An error occurred on ResetPass verification: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId || '' });
         setLoading(false)
         setExpired(true)
       }
@@ -52,35 +51,50 @@ export default function ResetPass() {
         setErrorMsg("Password don't match")
       }
     } catch (error: unknown) {
-      const id = userId ? userId : '';
-      await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: id });
+      await errorLog({ error_message: `An error occurred on ResetPass handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId || '' });
     }
   };
 
+  if (loading) return null;
+
+  if (expired) {
+    return (
+      <div className="expired-msg reset-pass">
+        Link expired
+      </div>
+    );
+  }
 
   return (
-    <div className="parent-div">
-      {
-        loading ? ""
-          :
-          expired
-            ?
-
-            <div className="expired-msg reset-pass">
-              Link expired
-            </div>
-
-            :
-            <form action="POST" onSubmit={handleSubmit}>
-              <div className="reset-pass">
-                <div className="error-div">{errorMsg}</div>
-                <p className="p-reset-pass">Reset Password</p>
-                <input type="password" className="reset-pass-text" placeholder="New Password" minLength={10} value={password} required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" onChange={(e) => setPassword(e.target.value)} />
-                <input type="password" className="reset-pass-text" placeholder="Confirm Password" minLength={10} value={confirmPassword} required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" onChange={(e) => setConfirmPassword(e.target.value)} />
-                <button className="btn-reset">Submit</button>
-              </div>
-            </form>
-      }
-    </div>
+    <form action="POST" onSubmit={handleSubmit}>
+      <div className="reset-pass">
+        <div className="error-div">{errorMsg}</div>
+        <p className="p-reset-pass">Reset Password</p>
+        <input
+          type="password"
+          className="reset-pass-text"
+          placeholder="New Password"
+          minLength={10}
+          value={password}
+          required
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+          title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <input
+          type="password"
+          className="reset-pass-text"
+          placeholder="Confirm Password"
+          minLength={10}
+          value={confirmPassword}
+          required
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+          title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+          onChange={(e) => setConfirmPassword(e.target.value)}
+        />
+        <button className="btn-reset">Submit</button>
+      </div>
+    </form>
   );
+
 }

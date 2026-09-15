@@ -8,6 +8,7 @@ import Layout from '../../components/Layout/Layout';
 
 interface userProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
 interface friends {
@@ -20,30 +21,33 @@ interface friends {
     key?: string;
   }
 }
-export default function Friends({ user, setRerender }: userProps) {
+export default function Friends({ user, setUser, setRerender }: userProps) {
   const [friends, setFriends] = useState<friends[]>([])
   const [trigger, setTrigger] = useState<boolean>(false)
   const routerParams = useParams<{ userId: string }>();
   const s3Url = process.env.REACT_APP_WS_PREFIX
+
+  const currentUserId = user?._id || '';
 
   useEffect(() => {
     const fetchUsers = async () => {
       if (!routerParams.userId) return;
       try {
         const friends = await getUserFriends(routerParams.userId)
-        setFriends(friends)
-        setTrigger(true)
+        if (friends) {
+          setFriends(friends)
+          setTrigger(true)
+        }
       } catch (error: unknown) {
-        const userId = user ? user._id : '';
-        await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+        await errorLog({ error_message: `An error occurred on Friends fetchUsers: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId });
       }
     }
     fetchUsers()
-  }, [routerParams.userId, user])
+  }, [routerParams.userId, currentUserId])
 
 
   return (
-    <Layout user={user} setRerender={setRerender} >
+    <Layout user={user} setUser={setUser} setRerender={setRerender} >
       <div className='friends-container'>
         <Link to={`/profile/${routerParams.userId}`} className='link'>
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
@@ -52,32 +56,30 @@ export default function Friends({ user, setRerender }: userProps) {
         </Link>
         <div className='all-friends-div'>
           {
-            trigger ?
+            trigger &&
               !friends.length ?
-                <h1 className='p-friends'>No friends</h1>
-                :
-                friends.map((friend) => (
-                  friend.bio && friend.bio.key ?
-                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
-                      <div className='friend-div'>
-                        <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
-                        <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
-                      </div>
-                    </Link>
-                    :
-                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
-                      <div className='friend-div'>
-                        <img
-                          src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-                          alt="avatar"
-                          className='user-friends'
-                        />
-                        <div className='picture-name'><p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p> </div>
-
-                      </div>
-                    </Link>
-                )) :
-              ''
+              <h1 className='p-friends'>No friends</h1>
+              :
+              friends.map((friend) => (
+                friend.bio && friend.bio.key ?
+                  <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
+                    <div className='friend-div'>
+                      <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
+                      <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
+                    </div>
+                  </Link>
+                  :
+                  <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend.user_id}>
+                    <div className='friend-div'>
+                      <img
+                        src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+                        alt="avatar"
+                        className='user-friends'
+                      />
+                      <div className='picture-name'><p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p> </div>
+                    </div>
+                  </Link>
+              ))
           }
         </div>
       </div>

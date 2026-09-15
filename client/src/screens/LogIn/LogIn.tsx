@@ -1,6 +1,6 @@
 import "./LogIn.css";
 import axios from 'axios';
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signIn, createLink } from "../../services/users";
 import { errorLog } from "../../services/apiConfig";
@@ -35,12 +35,6 @@ export default function LogIn({ setUser }: LogInProps) {
     errorMsg: '',
   })
 
-  useEffect(() => {
-    const logOut = () => {
-      localStorage.removeItem("token");
-    }
-    logOut()
-  }, [])
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setCredentials({
@@ -92,7 +86,7 @@ export default function LogIn({ setUser }: LogInProps) {
           }
         }
       }
-      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `log-in-error ${credentials.email}` });
+      await errorLog({ error_message: `An error occurred on LogIn onSignIn: ${(error as Error).message}`, user_id: credentials.email });
     }
   };
 
@@ -119,7 +113,7 @@ export default function LogIn({ setUser }: LogInProps) {
           verificationRef.current.style.fontSize = "18px"
         }
       }
-      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: `reset-pass-error ${email}` });
+      await errorLog({ error_message: `An error occurred on LogIn handleSubmit: ${(error as Error).message}`, user_id: email });
     }
   };
 
@@ -150,7 +144,6 @@ export default function LogIn({ setUser }: LogInProps) {
               required
               onChange={handleChange}
             />
-
             <span className="password-log-in"
               onClick={togglePasswordVisibility}
             >

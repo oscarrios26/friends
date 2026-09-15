@@ -17,6 +17,7 @@ Modal.setAppElement("#root");
 
 interface HomeProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   rerender: boolean;
   setRerender: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -59,8 +60,7 @@ export interface Post {
 }
 
 
-
-export default function Home({ user, rerender, setRerender }: HomeProps) {
+export default function Home({ user, setUser, rerender, setRerender }: HomeProps) {
   const [userPicture, setUserPicture] = useState<string>('')
   const [posts, setPosts] = useState<Post[]>([]);
   const [trigger, setTrigger] = useState<boolean>(false);
@@ -77,27 +77,30 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
   });
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
+  const currentUserId = user?._id;
+  const userBioKey = user?.bio?.key;
 
   useEffect(() => {
-    if (user && user._id) {
-      const fetchPosts = async () => {
-        try {
-          const userPicture = user.bio.key
-          setUserPicture(userPicture ? userPicture : '')
+    const fetchPosts = async () => {
+      try {
+        if (currentUserId) {
+          setUserPicture(userBioKey || '')
           const friendsPosts = await getFriendsPosts(user._id);
-          setPosts(friendsPosts)
-          setLoading(false)
-        }
-        catch (error: unknown) {
-          await errorLog({
-            error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-            user_id: user._id
-          });
+          if (friendsPosts) {
+            setPosts(friendsPosts)
+            setLoading(false)
+          }
         }
       }
-      fetchPosts();
+      catch (error: unknown) {
+        await errorLog({
+          error_message: `An error occurred on Home fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || ''
+        });
+      }
     }
-  }, [user, trigger, rerender]);
+    fetchPosts();
+
+  }, [currentUserId, userBioKey, trigger, rerender]);
 
 
 
@@ -105,28 +108,28 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
     try {
       setModal(!modal)
       const postUser = await getUser(userId)
-
-      setModalPost({
-        first_name: first_name,
-        last_name: last_name,
-        post_msg: msg,
-        date: date,
-        user_id: userId,
-        profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-        post_id: postId
-      })
+      if (postUser) {
+        setModalPost({
+          first_name: first_name,
+          last_name: last_name,
+          post_msg: msg,
+          date: date,
+          user_id: userId,
+          profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
+          post_id: postId
+        })
+      }
     } catch (error: unknown) {
-      const userId = user ? user._id : '';
       await errorLog({
-        error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        user_id: userId
+        error_message: `An error occurred on Home handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: currentUserId || ''
       });
     }
   }
 
   if (!user) {
     return (
-      <Layout user={null} setRerender={setRerender} >
+      <Layout user={null} setUser={setUser} setRerender={setRerender} >
         <div className="home-flex-container">
           <main className="home-card-container">
             <div className="loader">Loading ...</div>
@@ -137,7 +140,7 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
   }
 
   return (
-    <Layout user={user} setRerender={setRerender}>
+    <Layout user={user} setUser={setUser} setRerender={setRerender}>
       <div className="home-flex-container">
         <aside className="friend-suggestions-div">
           <span className="suggestion-span">
@@ -184,22 +187,19 @@ export default function Home({ user, rerender, setRerender }: HomeProps) {
                         <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                       </div>
                       {
-                        user._id === post.user_id
-                          ?
-                          <>
-                            <DeleteButton
-                              postId={post._id}
-                              setTrigger={setTrigger}
-                              s3Img={post.s3_img ? post.s3_img : ''}
-                              userId={user._id} />
-                            <EditButton
-                              postId={post._id}
-                              post={post.post_msg}
-                              setTrigger={setTrigger}
-                              user={user} />
-                          </>
-                          :
-                          null
+                        user._id === post.user_id &&
+                        <>
+                          <DeleteButton
+                            postId={post._id}
+                            setTrigger={setTrigger}
+                            s3Img={post.s3_img ? post.s3_img : ''}
+                            userId={user._id} />
+                          <EditButton
+                            postId={post._id}
+                            post={post.post_msg}
+                            setTrigger={setTrigger}
+                            user={user} />
+                        </>
                       }
                     </div>
                     <hr style={{ width: '95%' }} />

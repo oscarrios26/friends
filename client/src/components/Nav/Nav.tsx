@@ -6,21 +6,15 @@ import { getSearchBarUsers } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
 import type { User } from "../../App";
 import Modal from "react-modal";
+import SignOut from "../SignOut/SignOut";
 Modal.setAppElement("#root");
-
 
 interface NavProps {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender?: React.Dispatch<React.SetStateAction<boolean>>;
 }
-
-const authenticatedOptions = (
-  <NavLink to="/sign-out" className="sign-out">
-    Sign Out
-  </NavLink>
-);
-
-export default function Nav({ user, setRerender }: NavProps) {
+export default function Nav({ user, setUser, setRerender }: NavProps) {
   const [searchUser, setSearchUser] = useState<User[]>([])
   const [text, setText] = useState<string>('')
   const [visibility, setVisibility] = useState<boolean>(false)
@@ -30,6 +24,7 @@ export default function Nav({ user, setRerender }: NavProps) {
 
   const s3Url = process.env.REACT_APP_WS_PREFIX
   const navigate = useNavigate();
+  const currentUserId = user?._id;
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     try {
@@ -45,30 +40,31 @@ export default function Nav({ user, setRerender }: NavProps) {
         const parts = userInput.trim().split(/\s+/)
         const firstName = parts[0] || ''
         const lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
-        const filteredUsers = await getSearchBarUsers(firstName, lastName)
-        users.push(...filteredUsers)
-        if (users.length) {
-          setSearchUser(users)
-          setVisibility(true)
-          setParentSearchDiv({
-            border: '5px solid white',
-            borderRadius: '10px 10px 0px 0px'
-          })
-          setNotFound('')
-        }
-        else {
-          setSearchUser([])
-          setNotFound('No results found.')
-          setVisibility(true)
-          setParentSearchDiv({
-            border: '5px solid white',
-            borderRadius: '10px 10px 0px 0px'
-          })
+        const resp = await getSearchBarUsers(firstName, lastName)
+        if (resp) {
+          users.push(...resp)
+          if (users.length) {
+            setSearchUser(users)
+            setVisibility(true)
+            setParentSearchDiv({
+              border: '5px solid white',
+              borderRadius: '10px 10px 0px 0px'
+            })
+            setNotFound('')
+          }
+          else {
+            setSearchUser([])
+            setNotFound('No results found.')
+            setVisibility(true)
+            setParentSearchDiv({
+              border: '5px solid white',
+              borderRadius: '10px 10px 0px 0px'
+            })
+          }
         }
       }
     } catch (error: unknown) {
-      if (user)
-        await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: user._id });
+      await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: currentUserId || '' });
     }
   }
 
@@ -124,7 +120,7 @@ export default function Nav({ user, setRerender }: NavProps) {
             </div>
           </div>
         </div>
-        {user && user ? authenticatedOptions : null}
+        {user && <SignOut setUser={setUser} user={user} />}
       </nav>
       <div className="phone-nav">
         <div className="topnav">
@@ -140,17 +136,15 @@ export default function Nav({ user, setRerender }: NavProps) {
             </a>
           </div>
           <div id="myLinks">
-            {user && user ? authenticatedOptions : null}
+            {user && <SignOut setUser={setUser} user={user} />}
           </div>
         </div>
         <Modal isOpen={openModal} className="modal-search">
-
           <div className="back-errow">
             <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16" onClick={handleClick}>
               <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
             </svg>
           </div>
-
           <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
           <div className={visibility ? "search-bar-div" : ''}>
             {searchUser && searchUser.map((user) => (

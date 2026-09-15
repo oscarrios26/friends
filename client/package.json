@@ -15,6 +15,7 @@
     "@types/node": "^26.0.0",
     "aws-sdk": "^2.1542.0",
     "axios": "^1.4.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "heic-to": "^1.5.2",
     "heic2any": "^0.0.4",
     "jwt-decode": "^3.1.2",

@@ -65,10 +65,11 @@ export const signIn = async (loginCredentials: LoginCredentials) => {
 };
 
 
-export const logoutUser = async (): Promise<void> => {
+export const logoutUser = async () => {
   try {
-    await api.post("/logout");
+    const responce = await api.post("/logout");
     localStorage.removeItem("accessToken");
+    return responce.data;
   } catch (error) {
     throw error;
   }
@@ -209,7 +210,6 @@ export const verifyLink = async (userId: string, token: string) => {
 export const verifyUser = async () => {
   try {
     const accessToken = localStorage.getItem("accessToken");
-
     if (accessToken) {
       const res = await api.get("/verify");
       return res.data;

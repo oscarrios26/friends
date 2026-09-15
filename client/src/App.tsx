@@ -7,7 +7,6 @@ import SignUp from "./screens/SignUp/SignUp";
 import Home from "./screens/Home/Home";
 import Profile from "./screens/Profile/Profile";
 import SearchUsers from "./screens/SearchUsers/SearchUsers";
-import SignOut from "./components/SignOut/SignOut";
 import Friends from "./screens/Friends/Friends";
 import Photos from "./screens/Photos/Photos";
 import ResetPass from "./screens/ResetPass/ResetPass";
@@ -79,13 +78,12 @@ function App() {
       <Routes>
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/home" element={<Home user={user} rerender={rerender} setRerender={setRerender} />} />
-        <Route path="/profile/:userId" element={<Profile user={user} setRerender={setRerender} />} />
-        <Route path="/search/:first/:last/:userId" element={<SearchUsers user={user} setRerender={setRerender} />} />
-        <Route path="/profile/:userId/friends" element={<Friends user={user} setRerender={setRerender} />} />
-        <Route path="/profile/:userId/photos" element={<Photos user={user} setRerender={setRerender} />} />
+        <Route path="/home" element={<Home user={user} setUser={setUser} rerender={rerender} setRerender={setRerender} />} />
+        <Route path="/profile/:userId" element={<Profile user={user} setUser={setUser} setRerender={setRerender} />} />
+        <Route path="/search/:first/:last/:userId" element={<SearchUsers setUser={setUser} user={user} setRerender={setRerender} />} />
+        <Route path="/profile/:userId/friends" element={<Friends user={user} setUser={setUser} setRerender={setRerender} />} />
+        <Route path="/profile/:userId/photos" element={<Photos user={user} setUser={setUser} setRerender={setRerender} />} />
         <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
-        <Route path="/sign-out" element={<SignOut setUser={setUser} user={user} />} />
       </Routes>
     </div>
   );

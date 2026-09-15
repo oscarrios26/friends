@@ -14,16 +14,20 @@ export default function Suggestions({ user }: SuggestionsProps) {
   const [userList, setUserList] = useState<User[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
+  const currentUserId = user?._id;
+
   useEffect(() => {
     if (user) {
       const fetchPosts = async () => {
         try {
-          const suggestions = await getUserSuggestions(user._id)
-          setUserList(suggestions)
-          setLoading(false)
+          const resp = await getUserSuggestions(currentUserId || '')
+          if (resp) {
+            setUserList(resp)
+            setLoading(false)
+          }
         }
         catch (error: unknown) {
-          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user._id });
+          await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
         }
       }
       fetchPosts();
