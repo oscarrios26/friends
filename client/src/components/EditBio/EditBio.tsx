@@ -67,7 +67,15 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
           Key: `${userData.bio.key}`,
           Body: profilePic
         };
-        await s3.upload(params2).promise()
+
+        s3.upload(params2, function (error: Error | null, data: any) {
+          if (error) {
+            console.error('Error uploading file:', error)
+          } else {
+            console.log('File uploaded successfully:', data);
+          }
+        });
+
         await editUser(mainUserId, { ...userData.bio })
       }
       else {
