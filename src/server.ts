@@ -18,8 +18,9 @@ const corsOptions = {
   optionsSuccessStatus: 204
 };
 
-app.use(helmet());
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger(IS_PRODUCTION ? 'combined' : 'dev'));
