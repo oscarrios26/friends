@@ -20,7 +20,7 @@ router.get("/friends-posts/:id", controllers.getFriendsPosts);
 router.get("/suggestions/:id", controllers.getUserSuggestions);
 router.get("/friends/:id", controllers.getUserFriends);
 router.get("/friends/:id/:userId", controllers.getUserFriend);
-router.put("/users/:id", verifyUser, controllers.updateBio);
+router.patch("/users/:id", controllers.updateBio);
 router.put("/users/following/:id", controllers.updateFollowing);
 router.put("/users/followed/:id", controllers.updateFollowed);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);

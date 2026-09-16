@@ -51,14 +51,23 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
     const fetchPosts = async () => {
       try {
         const profileUser = await getUser(routerParams.userId)
+        console.log('Profile user data:', profileUser);
         if (profileUser) {
-          setUserData(profileUser)
-          const dateFormat = profileUser.birthday.split('-')
-          const formattedDate = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`
-          profileUser.birthday = formattedDate
+
+          let formattedBirthday = '';
+          if (profileUser.birthday && profileUser.birthday.includes('-')) {
+            const dateFormat = profileUser.birthday.split('-');
+            formattedBirthday = `${dateFormat[1]}/${dateFormat[2]}/${dateFormat[0]}`;
+          } else {
+            formattedBirthday = profileUser.birthday || '';
+          }
+          setUserData({
+            ...profileUser,
+            birthday: formattedBirthday
+          });
           const postResp = await getPosts(routerParams.userId);
           if (postResp) {
-            setPosts(postResp.reverse())
+            setPosts([...postResp].reverse());
             setRender(true)
             const following = await getFriend(currentUserId, routerParams.userId)
             if (!following) {
@@ -185,7 +194,7 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
                   <Link to={`/profile/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
                     <p className="photos-p">Friends</p>
                   </Link>
-                  <EditBio mainUserData={userData} setTrigger={setTrigger} /></>
+                  <EditBio mainUserData={userData} setRerender={setRerender} setTrigger={setTrigger} /></>
                 :
                 <>
                   <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>

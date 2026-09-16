@@ -10,6 +10,7 @@ Modal.setAppElement("#root");
 
 interface EditBioProps {
   mainUserData: User | null;
+  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
   setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
@@ -19,7 +20,7 @@ const s3 = new AWS.S3({
   region: process.env.REACT_APP_REGION || ''
 });
 
-export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
+export default function EditBio({ mainUserData, setRerender, setTrigger }: EditBioProps) {
   const [userData, setUserData] = useState<User | null>(null)
   const [profilePic, setProfilePic] = useState<File | ''>('')
   const [modal, setModal] = useState<boolean>(false)
@@ -77,13 +78,16 @@ export default function EditBio({ mainUserData, setTrigger }: EditBioProps) {
         });
 
         await editUser(mainUserId, { ...userData.bio })
+
       }
       else {
         await editUser(mainUserId, { ...userData.bio })
       }
       setModal(!modal)
+      setRerender((prev) => !prev)
       setTrigger((prev) => !prev)
       setLoading(false)
+      console.log('User bio updated successfully');
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserId || '' });
     }
