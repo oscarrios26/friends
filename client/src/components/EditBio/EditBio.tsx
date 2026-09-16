@@ -76,9 +76,7 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
             console.log('File uploaded successfully:', data);
           }
         });
-
         await editUser(mainUserId, { ...userData.bio })
-
       }
       else {
         await editUser(mainUserId, { ...userData.bio })
@@ -87,7 +85,6 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
       setRerender((prev) => !prev)
       setTrigger((prev) => !prev)
       setLoading(false)
-      console.log('User bio updated successfully');
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserId || '' });
     }

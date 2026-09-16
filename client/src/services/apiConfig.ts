@@ -1,18 +1,13 @@
 import axios, { type InternalAxiosRequestConfig, type AxiosResponse } from 'axios';
 
-// const api = axios.create({
-//   baseURL:
-//     process.env.NODE_ENV === "production"
-//       ? `${process.env.REACT_APP_API}`
-//       : "http://localhost:3000/api",
-//   withCredentials: true,
-// });
-
-// Temporarily hardcode it to isolate environment variable issues
 const api = axios.create({
-  baseURL: "http://localhost:3000/api",
+  baseURL:
+    process.env.NODE_ENV === "production"
+      ? `${process.env.REACT_APP_API}`
+      : "http://localhost:3000/api",
   withCredentials: true,
 });
+
 
 api.interceptors.request.use(
   function (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig {
