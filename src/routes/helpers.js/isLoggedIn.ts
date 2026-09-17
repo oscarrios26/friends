@@ -73,9 +73,6 @@ export const verifyPut = async function (req: Request, res: Response, next: Next
 
 export const verifyUser = async function (req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    if (req.method === 'OPTIONS') {
-      return next();
-    }
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       res.status(401).json({ error: "No authorization token provided" });

@@ -155,7 +155,7 @@ export const getFriend = async (userId: string, friendId: string) => {
 
 export const editUser = async (id: string, body: UserBio) => {
   try {
-    const response = await api.patch(`/users/${id}`, body);
+    const response = await api.put(`/users/${id}`, body);
     return response.data;
   } catch (error) {
     throw error;
