@@ -27,7 +27,6 @@ export default function Likes({ post, user, setTrigger }: LikeProps) {
             });
         }
     }
-
     return (
         <div>
             <button className="like-div" onClick={() => handleLikes()}>
