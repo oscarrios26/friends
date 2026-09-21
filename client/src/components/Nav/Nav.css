@@ -65,6 +65,19 @@
   display: none;
 }
 
+.nav-container.reset-nav {
+  justify-content: space-between;
+  padding-left: 20vw;
+}
+
+
+.reset-nav {
+  color: white;
+  font-size: 2rem;
+  text-decoration: none;
+}
+
+
 @media(max-width: 430px) {
   .phone-nav {
     display: flex;

@@ -100,7 +100,6 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
 
 export const deletePost = async (req: Request, res: Response): Promise<void> => {
   try {
-    console.log("Database deletion triggered for ID:", req.params.id);
 
     const { id } = req.params;
     const deleted = await Post.findByIdAndDelete(id);

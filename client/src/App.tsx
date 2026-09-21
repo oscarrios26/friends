@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { verifyUser } from "./services/users";
 import { errorLog } from "./services/apiConfig";
@@ -57,33 +57,58 @@ export interface PayloadCredentials {
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [rerender, setRerender] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    let isCurrent = true;
     const fetchUser = async () => {
       try {
+        setLoading(true);
         const payload = await verifyUser();
-        payload ? setUser(payload) : setUser(null);
+        if (isCurrent) {
+          payload ? setUser(payload) : setUser(null);
+        }
       } catch (error: unknown) {
         await errorLog({
           error_message: `An error occurred on verifyUser: ${error instanceof Error ? error.message : 'Unknown error'}`,
           user_id: user ? user._id : '',
         });
+      } finally {
+        if (isCurrent) {
+          setLoading(false);
+        }
       }
     };
     fetchUser();
+    return () => {
+      isCurrent = false;
+    };
   }, [rerender]);
+
+  const ProtectedRoute = ({ user }: { user: User | null }) => {
+    if (loading) {
+      return <div className="loading-screen"></div>;
+    }
+    if (!user) {
+      return <Navigate to="/" replace />;
+    }
+    return <Outlet />;
+  };
 
   return (
     <div className="app">
       <Routes>
         <Route path="/" element={<LogIn setUser={setUser} />} />
         <Route path="/sign-up" element={<SignUp setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/home" element={<Home user={user} setUser={setUser} rerender={rerender} setRerender={setRerender} />} />
-        <Route path="/profile/:userId" element={<Profile user={user} setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/search/:first/:last/:userId" element={<SearchUsers setUser={setUser} user={user} setRerender={setRerender} />} />
-        <Route path="/profile/:userId/friends" element={<Friends user={user} setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/profile/:userId/photos" element={<Photos user={user} setUser={setUser} setRerender={setRerender} />} />
-        <Route path="/reset-password/:userId/:token" element={<ResetPass />} />
+        <Route path="/reset-password/:userId/:token" element={<ResetPass user={user} setUser={setUser} setRerender={setRerender} />} />
+        <Route element={<ProtectedRoute user={user} />}>
+          <Route path="/home" element={<Home user={user} setUser={setUser} rerender={rerender} setRerender={setRerender} />} />
+          <Route path="/profile/:userId" element={<Profile user={user} setUser={setUser} setRerender={setRerender} />} />
+          <Route path="/search/:first/:last/:userId" element={<SearchUsers setUser={setUser} user={user} setRerender={setRerender} />} />
+          <Route path="/profile/:userId/friends" element={<Friends user={user} setUser={setUser} setRerender={setRerender} />} />
+          <Route path="/profile/:userId/photos" element={<Photos user={user} setUser={setUser} setRerender={setRerender} />} />
+        </Route>
+        <Route path="*" element={<Navigate to={user && user._id ? "/home" : "/"} replace />} />
       </Routes>
     </div>
   );

@@ -27,6 +27,7 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
 
   const [users, setUsers] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState<boolean>(false);
+  const [trigger, setTrigger] = useState<boolean>(false);
 
   useEffect(() => {
     if (!currentUserId || !searchFirst || !searchLast) return;
@@ -47,7 +48,7 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
     };
 
     fetchUsers();
-  }, [currentUserId, searchFirst, searchLast]);
+  }, [currentUserId, searchFirst, searchLast, trigger]);
 
   const handleClick = async (usr: User) => {
     try {
@@ -67,11 +68,43 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
       })])
       if (resp) {
         setLoading(false)
-        setRerender((prev) => !prev)
+        setTrigger((prev) => !prev)
       }
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred on SearchUsers handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
     }
+  }
+
+
+  if (user?._id === routerParams.userId) {
+    return (
+      <Layout user={user} setUser={setUser} setRerender={setRerender} >
+        <div className="parent-search">
+          <div className="search-container">
+            <div className="search-users-div">
+              {
+                <>
+                  <div className="user-avatar">
+                    {
+                      user && user.bio && user.bio.key ?
+                        <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
+                        :
+                        <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
+                    }
+                    {user && <Link to={`/profile/${user._id}`}>
+                      <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
+                    </Link>}
+                  </div>
+                  <div className="btn-div">
+                    <button className="following-btn" disabled>Add friend</button>
+                  </div>
+                </>
+              }
+            </div>
+          </div>
+        </div>
+      </Layout>
+    )
   }
 
   return (
@@ -97,7 +130,7 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
                     {
                       usr._id !== user?._id &&
                         usr.following_status ?
-                        <button className="folowing-btn" disabled>Following</button>
+                        <button className="following-btn" disabled>Following</button>
                         :
                         <button className="add-friend-btn" onClick={() => handleClick(usr)}>{loading ? <TailSpin
                           height="19px"
