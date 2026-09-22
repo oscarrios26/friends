@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { editUser } from "../../services/users"
 import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
+import { heicTo } from 'heic-to';
 import type { User } from '../../App';
 import Modal from "react-modal";
 import AWS from 'aws-sdk'
@@ -25,6 +26,8 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
   const [profilePic, setProfilePic] = useState<File | ''>('')
   const [modal, setModal] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false);
+  const [converting, setConverting] = useState<boolean>(false);
+
 
   const mainUserId = mainUserData?._id;
 
@@ -39,50 +42,96 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
     setModal(!modal)
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let file = e.target.files?.[0];
-    if (file) {
-      setProfilePic(file)
-      userData &&
-        setUserData({
-          ...userData, bio: { ...userData.bio, key: file.name }
-        })
-    }
-  }
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
 
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
+    if (isHeic) {
+      setConverting(true);
+      try {
+        const resp = await heicTo({
+          blob: file,
+          type: 'image/jpeg',
+          quality: 0.8
+        });
+        if (resp) {
+          const convertedFile = new File(
+            [resp],
+            file.name.replace(/\.heic\$/i, '.jpg'),
+            { type: 'image/jpeg' }
+          );
+          setProfilePic(convertedFile);
+          if (userData) {
+            setUserData({
+              ...userData,
+              bio: { ...userData.bio, key: convertedFile.name }
+            });
+          }
+        }
+      } catch (error) {
+        await errorLog({
+          error_message: `An error occurred during HEIC conversion: ${(error as Error).message}`,
+          user_id: mainUserId || ""
+        });
+      } finally {
+        setConverting(false);
+      }
+    } else {
+      setProfilePic(file);
+      if (userData) {
+        setUserData({
+          ...userData,
+          bio: { ...userData.bio, key: file.name }
+        });
+      }
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true)
+    setLoading(true);
     try {
       if (!mainUserId || !userData?._id) return;
+      const explicitFileKey = profilePic ? profilePic.name : (userData.bio?.key || '');
+
       if (profilePic) {
-        if (mainUserData.bio && mainUserData.bio.key) {
+        if (mainUserData?.bio?.key) {
           const params = {
             Bucket: "friends-pictures",
             Key: `${mainUserData.bio.key}`
           };
-          await s3.deleteObject(params).promise()
+          await s3.deleteObject(params).promise();
         }
+
         const params2 = {
           Bucket: 'friends-pictures',
-          Key: `${userData.bio.key}`,
+          Key: explicitFileKey,
           Body: profilePic
         };
 
-        s3.upload(params2);
-        await editUser(mainUserId, { ...userData.bio })
+        await s3.upload(params2).promise();
       }
-      else {
-        await editUser(mainUserId, { ...userData.bio })
-      }
-      setModal(!modal)
-      setRerender((prev) => !prev)
-      setTrigger((prev) => !prev)
-      setLoading(false)
+
+      const updatedBioPayload = {
+        ...userData.bio,
+        key: explicitFileKey
+      };
+      await editUser(mainUserId, updatedBioPayload);
+
+      setModal(false);
+      setRerender((prev) => !prev);
+      setTrigger((prev) => !prev);
     } catch (error: unknown) {
-      await errorLog({ error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: mainUserId || '' });
+      await errorLog({
+        error_message: `An error occurred EditBio handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        user_id: mainUserId || ''
+      });
+    } finally {
+      setLoading(false);
     }
-  }
+  };
+
 
   return (
     <div>
@@ -148,16 +197,39 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
               <label htmlFor="files" className="profile-title edit-text">Profile Picture</label>
               <input id="files" type="file" accept="image/*" className="edit-text" name={(userData && userData.bio && userData.bio.key) || ""} onChange={handleFileChange}>
               </input>
-              <button className='bio-btn-submit'>{loading ? <TailSpin
-                height="15px"
-                width="75px"
-                color="red"
-                ariaLabel="tail-spin-loading"
-                radius="0"
-                strokeWidth="4"
-                visible={true} />
-                : "Submit"
-              }</button>
+              <button
+                type="submit"
+                className="bio-btn-submit"
+                disabled={loading || converting}
+              >
+                {converting ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+                    <TailSpin
+                      height="15px"
+                      width="15px"
+                      color="red"
+                      ariaLabel="tail-spin-loading"
+                      radius="0"
+                      strokeWidth="4"
+                      visible={true}
+                    />
+                    <span style={{ fontSize: '8px', fontWeight: '500' }}>Converting to jpeg...</span>
+                  </div>
+                ) : loading ? (
+                  <TailSpin
+                    height="15px"
+                    width="75px"
+                    color="red"
+                    ariaLabel="tail-spin-loading"
+                    radius="0"
+                    strokeWidth="4"
+                    visible={true}
+                  />
+                ) : (
+                  "Submit"
+                )}
+              </button>
+
             </div>
           </form>
         </div>
