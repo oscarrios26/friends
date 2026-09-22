@@ -13,8 +13,9 @@ interface NavProps {
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   setRerender?: React.Dispatch<React.SetStateAction<boolean>>;
+  resetNavCss?: boolean | undefined;
 }
-export default function Nav({ user, setUser, setRerender }: NavProps) {
+export default function Nav({ user, setUser, setRerender, resetNavCss }: NavProps) {
   const [searchUser, setSearchUser] = useState<User[]>([])
   const [text, setText] = useState<string>('')
   const [visibility, setVisibility] = useState<boolean>(false)
@@ -100,12 +101,12 @@ export default function Nav({ user, setUser, setRerender }: NavProps) {
 
   return (
     <>
-      <nav className="nav-container">
+      <nav className={`nav-container ${resetNavCss ? 'reset-nav' : ''}`}>
         <div className="home-container">
-          <NavLink to="/home" className="logo" onClick={() => setRerender && setRerender((prev) => !prev)}>
+          <NavLink to="/home" className={resetNavCss ? 'reset-nav' : "logo"} onClick={() => setRerender && setRerender((prev) => !prev)}>
             myFriends
           </NavLink>
-          <div className="parent-search-div" style={parentSearchDiv}>
+          {user && <div className="parent-search-div" style={parentSearchDiv}>
             <input type="text" className="search-bar" value={text} onChange={handleChange} />
             <div className={visibility ? "search-bar-div" : ''}>
               {searchUser && searchUser.map((user) => (
@@ -118,9 +119,9 @@ export default function Nav({ user, setUser, setRerender }: NavProps) {
               ))}
               {notFound}
             </div>
-          </div>
+          </div>}
         </div>
-        {user && <SignOut setUser={setUser} user={user} />}
+        {user && <div className="sign-out-div"> <SignOut setUser={setUser} user={user} /> </div>}
       </nav>
       <div className="phone-nav">
         <div className="topnav">

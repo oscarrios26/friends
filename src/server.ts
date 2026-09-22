@@ -46,7 +46,5 @@ app.use((err: HttpError, req: Request, res: Response, next: NextFunction): void 
 });
 
 db.once('connected', () => {
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running in ${IS_PRODUCTION ? 'production' : 'development'} mode on port ${PORT}`);
-  });
+  app.listen(PORT, '0.0.0.0');
 });

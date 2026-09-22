@@ -69,13 +69,7 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
           Body: profilePic
         };
 
-        s3.upload(params2, function (error: Error | null, data: any) {
-          if (error) {
-            console.error('Error uploading file:', error)
-          } else {
-            console.log('File uploaded successfully:', data);
-          }
-        });
+        s3.upload(params2);
         await editUser(mainUserId, { ...userData.bio })
       }
       else {

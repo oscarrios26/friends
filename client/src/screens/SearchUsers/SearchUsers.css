@@ -1,11 +1,11 @@
-.parent-search{
-display: flex;
-justify-content: center;
-align-items: center;
-height: 100vh;
+.parent-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
 }
 
-.search-container{
+.search-container {
   display: flex;
   flex-direction: column;
   width: 500px;
@@ -13,7 +13,7 @@ height: 100vh;
   padding: 10px;
 }
 
-.search-users-div{
+.search-users-div {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,27 +22,36 @@ height: 100vh;
   padding: 10px 5px;
 }
 
-.user-avatar{
+.user-avatar {
   display: flex;
 }
 
-.user-picture{
+.user-picture {
   height: 65px;
   width: 65px;
   border-radius: 30px;
   object-fit: cover;
 }
 
-.search-username{
+.search-username {
   padding-left: 10px;
 }
 
-.folowing-btn{
+.following-btn {
   margin: 10px;
   width: 100px;
 }
 
-.add-friend-btn{
+.following-btn:disabled {
+  background-color: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+
+
+
+.add-friend-btn {
   width: 100px;
   height: 20px;
   margin: 10px;
@@ -53,22 +62,23 @@ height: 100vh;
 
 
 
-@media screen and (max-width: 430px) { 
+@media screen and (max-width: 430px) {
 
-.parent-search{
-max-width: 100vw;
-}
-.search-container{
-  display: flex;
-  flex-direction: column;
-  height: 700px;
-  padding: 10px;
-  padding-top: 50px;
-}
+  .parent-search {
+    max-width: 100vw;
+  }
 
-.search-container{
-  box-shadow:none
-}
+  .search-container {
+    display: flex;
+    flex-direction: column;
+    height: 700px;
+    padding: 10px;
+    padding-top: 50px;
+  }
+
+  .search-container {
+    box-shadow: none
+  }
 
 
 }

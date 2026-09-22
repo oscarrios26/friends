@@ -58,8 +58,7 @@ export default function Photos({ user, setUser, setRerender }: PhotosProps) {
         <div className='all-friends-div'>
           {
             trigger &&
-              posts[0] && posts[0].s3_img &&
-              posts[0].s3_img ?
+              posts ?
               posts.map((post) => (
                 post.s3_img &&
                 <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3_img)} />

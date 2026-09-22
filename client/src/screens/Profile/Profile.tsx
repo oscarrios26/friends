@@ -51,7 +51,6 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
     const fetchPosts = async () => {
       try {
         const profileUser = await getUser(routerParams.userId)
-        console.log('Profile user data:', profileUser);
         if (profileUser) {
 
           let formattedBirthday = '';
