@@ -74,11 +74,12 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
             } else {
               setAddBtn(false)
             }
-            setLoading(false)
           }
         }
       } catch (error: unknown) {
         await errorLog({ error_message: `An error occurred on Profile fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
+      } finally {
+        setLoading(false)
       }
     }
     fetchPosts();
@@ -168,12 +169,14 @@ export default function Profile({ user, setUser, setRerender }: ProfileProps) {
       const resp = await createComment(comment)
       if (resp) {
         setCommentText('')
-        setSpinner(false)
+
         const comments = await getComments(postId)
         setPostComments([...comments])
       }
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred on Profile handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
+    } finally {
+      setSpinner(false)
     }
   }
 

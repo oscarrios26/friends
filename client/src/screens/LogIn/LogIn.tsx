@@ -52,7 +52,6 @@ export default function LogIn({ setUser }: LogInProps) {
     setEmail('');
   }
 
-
   const onSignIn = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
@@ -61,7 +60,6 @@ export default function LogIn({ setUser }: LogInProps) {
       if (payload) {
         setUser(payload);
         navigate("/home");
-        setLoading(false);
       }
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response) {
@@ -73,7 +71,6 @@ export default function LogIn({ setUser }: LogInProps) {
             email: '',
             password: '',
           })
-          setLoading(false);
         } else if (error.response && error.response.status === 404) {
           {
             setCredentials({
@@ -82,11 +79,12 @@ export default function LogIn({ setUser }: LogInProps) {
               email: '',
               password: '',
             })
-            setLoading(false);
           }
         }
       }
       await errorLog({ error_message: `An error occurred on LogIn onSignIn: ${(error as Error).message}`, user_id: credentials.email });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -96,7 +94,6 @@ export default function LogIn({ setUser }: LogInProps) {
       setLoading(true);
       const resp = await createLink({ email: email })
       if (resp) {
-        setLoading(false);
         if (verificationRef.current) {
           verificationRef.current.textContent = "Link Sent"
         }
@@ -106,7 +103,6 @@ export default function LogIn({ setUser }: LogInProps) {
       }
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
-        setLoading(false);
         if (verificationRef.current) {
           verificationRef.current.textContent = "*No user found with that email*"
           verificationRef.current.style.color = "red"
@@ -114,6 +110,8 @@ export default function LogIn({ setUser }: LogInProps) {
         }
       }
       await errorLog({ error_message: `An error occurred on LogIn handleSubmit: ${(error as Error).message}`, user_id: email });
+    } finally {
+      setLoading(false);
     }
   };
 

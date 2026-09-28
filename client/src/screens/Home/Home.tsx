@@ -88,7 +88,6 @@ export default function Home({ user, setUser, rerender, setRerender }: HomeProps
           const friendsPosts = await getFriendsPosts(user._id);
           if (friendsPosts) {
             setPosts(friendsPosts)
-            setLoading(false)
           }
         }
       }
@@ -96,6 +95,8 @@ export default function Home({ user, setUser, rerender, setRerender }: HomeProps
         await errorLog({
           error_message: `An error occurred on Home fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || ''
         });
+      } finally {
+        setLoading(false)
       }
     }
     fetchPosts();

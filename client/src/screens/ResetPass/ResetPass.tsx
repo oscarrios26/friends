@@ -27,19 +27,17 @@ export default function ResetPass({ user, setUser, setRerender }: ResetPassProps
         if (!userId || !token) return;
         const auth = await verifyLink(userId, token)
         if (auth === false) {
-          setLoading(false)
           setExpired(true)
         }
         else if (auth === true) {
-          setLoading(false)
           setExpired(false)
         }
       } catch (error: unknown) {
         await errorLog({ error_message: `An error occurred on ResetPass verification: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId || '' });
-        setLoading(false)
         setExpired(true)
       } finally {
         localStorage.removeItem("accessToken");
+        setLoading(false)
       }
     }
     verification();

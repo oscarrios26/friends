@@ -40,10 +40,11 @@ export default function EditButton({ postId, post, setTrigger, user }: EditButto
       if (resp) {
         setNewPost(resp);
         setTrigger((prev) => !prev);
-        setLoading(false)
       }
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred EditButton handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
+    } finally {
+      setLoading(false)
     }
   };
 
