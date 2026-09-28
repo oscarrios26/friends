@@ -67,11 +67,12 @@ export default function SearchUsers({ user, setUser, setRerender }: SearchUsersP
         user_id: currentUserId
       })])
       if (resp) {
-        setLoading(false)
         setTrigger((prev) => !prev)
       }
     } catch (error: unknown) {
       await errorLog({ error_message: `An error occurred on SearchUsers handleClick: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: user?._id || '' });
+    } finally {
+      setLoading(false)
     }
   }
 

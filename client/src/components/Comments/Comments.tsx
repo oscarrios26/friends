@@ -56,34 +56,34 @@ export default function Comments({ modal, modalPost, setTrigger, setModal, userI
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-
+    if (commentText.trim() === '') {
+      setBtn(true);
+      return;
+    }
     const today = new Date();
     const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
     const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
     const dateTime = date + "-" + time;
-    if (commentText !== '') {
-      try {
-        setLoading(true)
-        setBtn(false)
-        const comment = {
-          user_id: userId,
-          post_id: modalPost.post_id,
-          first_name: modalPost.first_name,
-          last_name: modalPost.last_name,
-          comment: commentText,
-          date: dateTime
-        }
-        setCommentText('')
-        const resp = await createComment(comment)
-        if (resp) {
-          setTrigger((prev) => !prev)
-          setLoading(false)
-        }
-      } catch (error: unknown) {
-        await errorLog({ error_message: `An error occurred on createComment handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+    try {
+      setLoading(true)
+      setBtn(false)
+      const comment = {
+        user_id: userId,
+        post_id: modalPost.post_id,
+        first_name: modalPost.first_name,
+        last_name: modalPost.last_name,
+        comment: commentText,
+        date: dateTime
       }
-    } else {
-      setBtn(true)
+      setCommentText('')
+      const resp = await createComment(comment)
+      if (resp) {
+        setTrigger((prev) => !prev)
+      }
+    } catch (error: unknown) {
+      await errorLog({ error_message: `An error occurred on createComment handleSubmit: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: userId });
+    } finally {
+      setLoading(false)
     }
   }
 

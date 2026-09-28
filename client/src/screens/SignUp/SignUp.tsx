@@ -57,20 +57,18 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
     const minimumYear = year - 13
     const birthdayYear = credentials.birthday.slice(0, 4)
     try {
+      setLoading(true)
       if (credentials.password === credentials.confirmPassword) {
         if (+birthdayYear <= minimumYear) {
           if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
-            setLoading(true);
             const resp = await signUp(credentials) as PayloadCredentials;
             if (resp) {
               const user = await getUser(resp._id);
               setUser(user);
-              setLoading(false);
               setRerender(prev => !prev)
               navigate("/home");
             }
           } else {
-            setLoading(true);
             setCredentials({
               isError: true,
               errorMsg: "Please enter a valid email address.",
@@ -81,11 +79,9 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
               password: "",
               confirmPassword: "",
             });
-            setLoading(false);
           }
         }
         else {
-          setLoading(true);
           setCredentials({
             isError: true,
             errorMsg: "You need to be at least 13 years old to create an account. ",
@@ -96,10 +92,8 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
             password: "",
             confirmPassword: "",
           });
-          setLoading(false);
         }
       } else {
-        setLoading(true);
         setCredentials({
           isError: true,
           errorMsg: "Password don't match. ",
@@ -110,11 +104,9 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
           password: "",
           confirmPassword: "",
         });
-        setLoading(false);
       }
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 409) {
-        setLoading(true);
         setCredentials({
           isError: true,
           errorMsg: "This email address has been taken. Do you already have an account?",
@@ -125,9 +117,10 @@ export default function SignUp({ setUser, setRerender }: SignUpProps) {
           password: "",
           confirmPassword: "",
         });
-        setLoading(false);
       }
       await errorLog({ error_message: `An error occurred on SignUp onSignUp: ${(error as Error).message}`, user_id: `sign-up-error ${credentials.email}` });
+    } finally {
+      setLoading(false)
     }
   }
 

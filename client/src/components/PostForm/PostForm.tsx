@@ -141,7 +141,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           setPostMsg("");
           setOpenModal(!openModal);
           setTrigger((prev) => !prev);
-          setLoading(false)
         }
       }
       if (s3file && postMsg === '') {
@@ -165,7 +164,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           setPostMsg("");
           setOpenModal(!openModal);
           setTrigger((prev) => !prev);
-          setLoading(false)
         }
       }
       if (!s3file && postMsg) {
@@ -181,7 +179,6 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
           setPostMsg("");
           setOpenModal(!openModal);
           setTrigger((prev) => !prev);
-          setLoading(false)
         }
       }
       setSelectedImage(null)
@@ -189,6 +186,8 @@ export default function PostForm({ userId, setTrigger, profilePic, firstName, la
       setS3file('')
     } catch (error) {
       await errorLog({ error_message: `An error occurred: ${(error as Error).message}`, user_id: userId });
+    } finally {
+      setLoading(false)
     }
   };
 

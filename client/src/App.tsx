@@ -63,7 +63,6 @@ function App() {
     let isCurrent = true;
     const fetchUser = async () => {
       try {
-        setLoading(true);
         const payload = await verifyUser();
         if (isCurrent) {
           payload ? setUser(payload) : setUser(null);

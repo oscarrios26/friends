@@ -23,11 +23,12 @@ export default function Suggestions({ user }: SuggestionsProps) {
           const resp = await getUserSuggestions(currentUserId || '')
           if (resp) {
             setUserList(resp)
-            setLoading(false)
           }
         }
         catch (error: unknown) {
           await errorLog({ error_message: `An error occurred: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || '' });
+        } finally {
+          setLoading(false)
         }
       }
       fetchPosts();
