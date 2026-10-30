@@ -5,13 +5,13 @@ const MONGODB_URI =
 
 mongoose.set('returnDocument', 'after')
 
-async function connectDB() {
+export async function connectDB() {
   try {
     await mongoose.connect(MONGODB_URI);
   } catch (error) {
-    process.exit(1);
+    throw error;
   }
 }
-connectDB();
+
 
 export default mongoose.connection;

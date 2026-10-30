@@ -6,8 +6,8 @@ const router = Router();
 
 router.post("/sign-up", controllers.signUp);
 router.post("/sign-in", controllers.signIn);
-router.post("/refresh", controllers.refreshTokens);
-router.get("/verify", controllers.verify);
+router.post("/refresh", verifyUser, controllers.refreshTokens);
+router.get("/verify", verifyUser, controllers.verify);
 router.post('/logout', controllers.logout);
 router.post("/email-link", controllers.createLink);
 router.get("/auth-link/:userId/:token", controllers.authResetLink);
@@ -21,9 +21,7 @@ router.get("/suggestions/:id", controllers.getUserSuggestions);
 router.get("/friends/:id", controllers.getUserFriends);
 router.get("/friends/:id/:userId", controllers.getUserFriend);
 router.put("/users/:id", verifyUser, controllers.updateBio);
-router.put("/users/following/:id", controllers.updateFollowing);
-router.put("/users/followed/:id", controllers.updateFollowed);
+router.put("/users/following/:id", verifyUser, controllers.updateFollowing);
 router.delete("/users/:id", verifyUser, controllers.deleteUser);
-router.post("/error-logs", controllers.createErrorLog);
 
 export default router;

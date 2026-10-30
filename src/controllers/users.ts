@@ -2,17 +2,35 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/user.js";
 import Post from "../models/post.js";
-import ErrorLogs from "../models/errorLogs.js";
-import random from "random-string-generator";
+import crypto from "crypto";
 import nodemailer from "nodemailer"
 import dotenv from 'dotenv'
 import type { Request, Response } from "express";
-import { Types } from 'mongoose';
+import mongoose, { Types } from "mongoose";
 dotenv.config()
 
 const today = new Date();
 const exp = new Date(today);
 exp.setDate(today.getDate() + 30);
+
+
+interface Bio {
+  gender: string | '';
+  relationship_status: string | '';
+  country: string | '';
+  state: string | '';
+  city: string | '';
+  key: string | '';
+}
+
+const initialValues: Bio = {
+  gender: '',
+  relationship_status: '',
+  country: '',
+  state: '',
+  city: '',
+  key: '',
+}
 
 interface UserPayload {
   _id: string;
@@ -21,22 +39,11 @@ interface UserPayload {
   birthday: string;
   email: string;
   roles?: string[];
-  following?: Following[] | null | undefined;
-  bio?: bio | null | undefined;
+  following: (string | Types.ObjectId)[];
+  bio: Bio
 }
 
-interface bio {
-  gender?: string;
-  relationship_status?: string;
-  country?: string;
-  state?: string;
-  city?: string;
-  key?: string;
-}
 
-interface Following {
-  user_id: string | null | undefined;
-}
 
 const generateAccessToken = (user: UserPayload): string => {
   return jwt.sign(user, process.env.ACCESS_TOKEN_SECRET!, { expiresIn: '30m' });
@@ -56,15 +63,17 @@ const setRefreshTokenCookie = (res: Response, token: string) => {
   });
 };
 
-export const signUp = async (req: Request, res: Response): Promise<void> => {
+export const signUp = async (req: Request, res: Response) => {
   try {
     const { email, password, first_name, last_name, birthday } = req.body;
+
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-      res.status(409).json({ error: 'Email is already registered.' });
-      return;
+      return res.status(409).json({ error: 'Email is already registered.' });
     }
-    const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
+
+    const saltRounds = process.env.SALT_ROUNDS
+    const password_digest = await bcrypt.hash(password, saltRounds);
 
     const user = new User({
       email,
@@ -72,65 +81,60 @@ export const signUp = async (req: Request, res: Response): Promise<void> => {
       first_name,
       last_name,
       birthday,
+      following: [],
+      followed: [],
+      bio: { ...initialValues }
     });
-    if (user) {
-      await user.save();
 
-      const defaultUserId = process.env.DEFAULT_USER_ID || process.env.DEVELOPMENT_DEFAULT_USER_ID
-      const defaultUser = await User.findById(defaultUserId);
+    const defaultUserId = process.env.DEFAULT_USER_ID || process.env.DEVELOPMENT_DEFAULT_USER_ID
+    const defaultUser = await User.findById(defaultUserId);
 
-      if (defaultUser) {
-        user.following.push({ user_id: defaultUser.id });
-        await user.save();
-        await User.findByIdAndUpdate(defaultUserId, {
-          $push: {
-            followed: {
-              user_id: user.id,
-              first_name: user.first_name,
-              last_name: user.last_name,
-            }
-          }
-        });
-      }
-
-      const payload: UserPayload = {
-        _id: user.id,
-        first_name: user.first_name || "",
-        last_name: user.last_name || "",
-        birthday: user.birthday || "",
-        email: user.email || "",
-        roles: user.roles,
-        following: user.following && Array.isArray(user.following)
-          ? user.following.map((f: any) => ({ user_id: f.user_id }))
-          : undefined,
-        bio: (user.bio || undefined) as bio | undefined,
-      };
-
-      const accessToken = generateAccessToken(payload);
-      const refreshToken = generateRefreshToken(payload);
-
-      user.refresh_token = refreshToken;
-      await user.save();
-
-      setRefreshTokenCookie(res, refreshToken);
-      res.status(201).json({ accessToken });
+    if (defaultUser) {
+      user.following.push(defaultUser._id);
+      await User.findByIdAndUpdate(defaultUserId, {
+        $push: {
+          followed: user._id
+        }
+      });
     }
+
+    const payload: UserPayload = {
+      _id: user.id,
+      first_name: user.first_name,
+      last_name: user.last_name,
+      birthday: user.birthday,
+      email: user.email,
+      roles: user.roles,
+      following: user.following,
+      bio: user.bio as Bio
+    };
+
+    const accessToken = generateAccessToken(payload);
+    const refreshToken = generateRefreshToken(payload);
+
+    user.refresh_token = refreshToken;
+    await user.save();
+
+    setRefreshTokenCookie(res, refreshToken);
+    res.status(201).json({ accessToken });
   } catch (error: unknown) {
     res.status(400).json({ error: (error as Error).message });
   }
 };
 
-export const signIn = async (req: Request, res: Response): Promise<void> => {
+export const signIn = async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
+
     const user = await User.findOne({ email: email }).select(
-      "username email roles password_digest first_name last_name birthday following bio"
+      "email password_digest first_name last_name birthday following bio"
     );
 
     if (!user) {
       res.status(404).send("User not found");
       return;
     }
+
     const isPasswordValid = await bcrypt.compare(password, user.password_digest);
     if (!isPasswordValid) {
       res.status(401).json({ error: "Invalid Credentials" });
@@ -139,15 +143,12 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
 
     const payload: UserPayload = {
       _id: user.id,
-      first_name: user.first_name || "",
-      last_name: user.last_name || "",
-      birthday: user.birthday || "",
-      email: user.email || "",
-      roles: user.roles,
-      following: user.following && Array.isArray(user.following)
-        ? user.following.map((f: any) => ({ user_id: f.user_id }))
-        : undefined,
-      bio: (user.bio || undefined) as bio | undefined,
+      first_name: user.first_name,
+      last_name: user.last_name,
+      birthday: user.birthday,
+      email: user.email,
+      following: user.following,
+      bio: user.bio as Bio,
     };
 
     const accessToken = generateAccessToken(payload);
@@ -163,7 +164,7 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const refreshTokens = async (req: Request, res: Response): Promise<void> => {
+export const refreshTokens = async (req: Request, res: Response) => {
   try {
     const refreshToken = req.cookies.refreshToken;
     if (!refreshToken) {
@@ -185,11 +186,8 @@ export const refreshTokens = async (req: Request, res: Response): Promise<void> 
       last_name: user.last_name || "",
       birthday: user.birthday || "",
       email: user.email || "",
-      roles: user.roles,
-      following: user.following && Array.isArray(user.following)
-        ? user.following.map((f: any) => ({ user_id: f.user_id }))
-        : undefined,
-      bio: (user.bio || undefined) as bio | undefined,
+      following: user.following,
+      bio: user.bio as Bio
     };
 
     const newAccessToken = generateAccessToken(payload);
@@ -200,7 +198,7 @@ export const refreshTokens = async (req: Request, res: Response): Promise<void> 
 };
 
 
-export const verify = async (req: Request, res: Response): Promise<void> => {
+export const verify = async (req: Request, res: Response) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -208,64 +206,83 @@ export const verify = async (req: Request, res: Response): Promise<void> => {
       res.status(401).json({ error: "No authorization token provided" });
       return;
     }
+
     const token = authHeader.split(" ")[1];
 
-    if (token) {
-      const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET!) as jwt.JwtPayload;
-      const user = await User.findById(decoded._id).select(
-        "username email roles password_digest first_name last_name birthday following bio"
-      );
-
-      if (!user) {
-        res.status(401).json({ error: "User no longer exists" });
-        return;
-      }
-
-      const userPayload = {
-        _id: user._id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        birthday: user.birthday,
-        email: user.email,
-        roles: user.roles,
-        following: user.following,
-        bio: user.bio,
-      };
-
-      res.status(200).json(userPayload);
-    }
-  } catch (error: unknown) {
-    const err = error as Error;
-    if (err.name === 'TokenExpiredError') {
-      res.status(401).json({ error: "Access token expired", code: "TOKEN_EXPIRED" });
+    if (!token) {
+      res.status(401).json({ error: "Malformed authorization token" });
       return;
     }
-    res.status(401).json({ error: "Invalid or altered access token" });
-  }
-};
 
-export const logout = async (req: Request, res: Response): Promise<void> => {
+    const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET) as jwt.JwtPayload;
+
+    const user = await User.findById(decoded._id).select(
+      "email roles first_name last_name birthday following bio"
+    );
+
+    if (!user) {
+      res.status(401).json({ error: "User no longer exists" });
+      return;
+    }
+
+    const userPayload = {
+      _id: user._id,
+      first_name: user.first_name,
+      last_name: user.last_name,
+      birthday: user.birthday,
+      email: user.email,
+      following: user.following,
+      bio: user.bio,
+    };
+
+    return res.status(200).json(userPayload);
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === 'TokenExpiredError') {
+      return res.status(401).json({ error: "Access token expired", code: "TOKEN_EXPIRED" });
+    }
+    if (err.name === "CastError") {
+      return res.status(401).json({ error: "Invalid or altered access token" });
+    }
+    return res.status(500).json({ error: err.message });
+  }
+}
+
+export const logout = async (req: Request, res: Response) => {
   try {
     const refreshToken = req.cookies.refreshToken;
-    if (refreshToken) {
-      await User.findOneAndUpdate(
-        { refresh_token: refreshToken },
-        { $set: { refresh_token: null } }
-      );
+
+    if (!refreshToken) {
+      res.clearCookie('refreshToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+      });
+      return res.status(200).json({ message: "Successfully logged out" });
     }
+
+    await User.findOneAndUpdate(
+      { refresh_token: refreshToken },
+      { $set: { refresh_token: '' } }
+    );
+
     res.clearCookie('refreshToken', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
     });
 
-    res.status(200).json({ message: "Successfully logged out" });
+    return res.status(200).json({ message: "Successfully logged out" });
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    return res.status(500).json({ error: (error as Error).message });
   }
 };
 
-export const getUsers = async (req: Request, res: Response): Promise<void> => {
+
+export const getUsers = async (req: Request, res: Response) => {
   try {
     const users = await User.find();
     res.status(200).json(users);
@@ -274,176 +291,356 @@ export const getUsers = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const getUser = async (req: Request, res: Response): Promise<void> => {
+
+export const getUser = async (req: Request, res: Response) => {
   try {
-    const user = await User.findById(req.params.id);
-    res.status(200).json(user);
+    const userId = req.params.id;
+
+    if (!userId) {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
+    }
+
+    const user = await User.findById(userId)
+
+    if (!user) {
+      return res.status(404).json({ message: `User ${userId} does not exist!` });
+    }
+
+    return res.status(200).json(user);
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const getFriendsPosts = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const user = await User.findById(req.params.id);
-    const myPosts = await Post.find({ user_id: String(req.params.id) });
-    const friendsPosts = [...myPosts];
-    if (user) {
-      for (const friend of user.following) {
-        const posts = await Post.find({ user_id: String(friend.user_id) });
-        friendsPosts.push(...posts);
 
+export const getFriendsPosts = async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.id;
+
+    if (!userId) {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
+    }
+
+    const user = await User.findById(userId).select("following");
+    if (!user) {
+      return res.status(404).json({ message: `User ${userId} does not exist!` });
+    }
+
+    const targetAuthorIds = [userId, ...user.following];
+
+    const timelineFeed = await Post.find({ user_id: { $in: targetAuthorIds } })
+      .populate("user_id", "first_name last_name bio")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json(timelineFeed);
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
+  }
+};
+
+
+export const updateBio = async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.id;
+
+    if (!userId) {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
+    }
+
+    const { gender, relationship_status, country, state, city } = req.body;
+
+    const bioUpdateData = {
+      gender,
+      relationship_status,
+      country,
+      state,
+      city
+    };
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      { $set: { bio: bioUpdateData } },
+      {
+        new: true,
+        runValidators: true
       }
-      const sortedPosts = friendsPosts.sort((a, b) => {
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-      });
+    );
 
-      const arrayPost = [];
-      for (const post of sortedPosts) {
-        const userPost = post.toObject() as typeof post & { bio?: any };
-        const postUser = await User.findById(post.user_id)
-        if (postUser) {
-          const userData = postUser.toJSON()
-          userPost.bio = userData.bio
-          arrayPost.push(userPost);
-        }
-      }
-      res.status(200).json(arrayPost);
+    if (!updatedUser) {
+      return res.status(404).json({ error: `User ${userId} does not exist!` });
     }
+
+    return res.status(200).json(updatedUser);
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const updateBio = async (req: Request, res: Response): Promise<void> => {
+
+export const updateFollowing = async (req: Request, res: Response) => {
   try {
-    if (await User.findById(req.params.id)) {
-      const user = await User.findByIdAndUpdate(req.params.id, { bio: req.body }, {
-        returnDocument: 'after'
-      });
-      res.status(200).json(user);
-    } else {
-      res.status(404).json({ error: `User ${req.params.id} does not exist!` });
+    const userId = req.params.id;
+    const { targetId } = req.body;
+
+    if (!userId || !targetId) {
+      return res.status(400).json({ error: "Both user ID and target ID parameters are required." });
     }
+
+    if (userId === targetId) {
+      return res.status(400).json({ error: "You cannot follow your own profile account." });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      { $addToSet: { following: targetId } },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ error: `User ${userId} does not exist!` });
+    }
+
+    const targetUser = await User.findByIdAndUpdate(
+      targetId,
+      { $addToSet: { followed: userId } },
+      { new: true }
+    );
+
+    if (!targetUser) {
+      await User.findByIdAndUpdate(userId, { $pull: { following: targetId } });
+      return res.status(404).json({ error: `The target user to follow does not exist.` });
+    }
+
+    return res.status(200).json(updatedUser);
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User parameters not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const updateFollowing = async (req: Request, res: Response): Promise<void> => {
+
+export const deleteUser = async (req: Request, res: Response) => {
   try {
-    if (await User.findById(req.params.id)) {
-      const user = await User.findByIdAndUpdate(req.params.id,
-        { $push: { following: req.body } },
-        { new: true }
-      );
-      res.status(200).json(user);
-    } else {
-      res.status(404).json({ error: `User ${req.params.id} does not exist!` });
-    }
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-};
+    const userId = req.params.id;
 
-export const updateFollowed = async (req: Request, res: Response): Promise<void> => {
-  try {
-    if (await User.findById(req.params.id)) {
-      const user = await User.findByIdAndUpdate(req.params.id,
-        { $push: { followed: req.body } },
-        { new: true }
-      );
-      res.status(200).json(user);
-    } else {
-      res.status(404).json({ error: `User ${req.params.id} does not exist!` });
+    if (!userId) {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
     }
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-};
 
-export const deleteUser = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { id } = req.params;
-    const deleted = await User.findByIdAndDelete(id);
-    if (deleted) {
-      res.status(200).send("User deleted");
-    } else {
-      res.status(404).send("User not found");
+    const deletedUser = await User.findByIdAndDelete(userId);
+
+    if (!deletedUser) {
+      return res.status(404).json({ error: "User not found" });
     }
+
+    await User.updateMany(
+      {},
+      { $pull: { following: userId, followed: userId } }
+    );
+
+    await Post.deleteMany({ user_id: userId });
+
+    return res.status(200).json({
+      message: "User and all associated profile connections successfully deleted",
+      id: userId
+    });
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
 
-export const getUserSuggestions = async (req: Request, res: Response): Promise<void> => {
+export const getUserSuggestions = async (req: Request, res: Response) => {
   try {
     const currentUserId = req.params.id;
-    const users = await User.aggregate([
+
+    if (!currentUserId || typeof currentUserId !== 'string') {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
+    }
+
+    const currentUser = await User.findById(currentUserId).select("following");
+    if (!currentUser) {
+      return res.status(404).json({ message: `User ${currentUserId} does not exist!` });
+    }
+
+    const excludedUserIds = [
+      new mongoose.Types.ObjectId(currentUserId),
+      ...currentUser.following
+    ];
+
+    const suggestions = await User.aggregate([
       {
         $match: {
-          _id: { $ne: new Types.ObjectId(String(currentUserId)) }
+          _id: { $nin: excludedUserIds }
         }
       },
       { $sample: { size: 9 } },
-      { $project: { password_digest: 0 } }
-    ])
-    res.status(200).json(users);
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-};
-
-export const getUserFriends = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const friends = await User.findById(req.params.id).select('following')
-    const users = await User.find({ _id: { $in: friends?.following.map(friend => friend.user_id) } }).select('first_name last_name email bio')
-    res.status(200).json(users);
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-};
-
-export const getUserFriend = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const user = await User.findById(req.params.id);
-    if (user) {
-      const boolean = user.following.some(user => user.user_id === req.params.userId)
-      res.status(200).json(boolean);
-    } else {
-      res.status(200).json(false)
-    }
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-};
-
-export const getSearchUsers = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const users = await User.find({ first_name: String(req.params.first), last_name: String(req.params.last) });
-    if (users) {
-      for (const user of users) {
-        const boolean = user.followed.some((followed) => followed.user_id === req.params.id);
-        user.following_status = boolean;
+      {
+        $project: {
+          _id: 1,
+          first_name: 1,
+          last_name: 1,
+          bio: 1,
+          createdAt: 1
+        }
       }
-      res.status(200).json(users);
-    } else {
-      res.status(200).json(false)
-    }
+    ]);
+
+    return res.status(200).json(suggestions);
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User parameters not found!" });
+    }
+    return res.status(500).json({ error: err.message });
   }
 };
 
-const escapeRegExp = (string: string): string => {
-  return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const getUserFriends = async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.id;
+    if (!userId || typeof userId !== 'string') {
+      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
+    }
+    const user = await User.findById(userId).populate({
+      path: "following",
+      select: "first_name last_name email bio"
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: `User ${userId} does not exist!` });
+    }
+
+    return res.status(200).json(user.following);
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User not found!" });
+    }
+    return res.status(500).json({ error: err.message });
+  }
 };
 
-export const getSearchBar = async (req: Request, res: Response): Promise<void> => {
+
+export const getUserFriend = async (req: Request, res: Response) => {
   try {
-    const firstParam = typeof req.params.first === 'string' ? req.params.first : '';
-    const lastParam = typeof req.params.last === 'string' ? req.params.last : '';
+    const userId = req.params.id;
+    const targetId = req.params.userId;
+
+    if (!userId || !targetId) {
+      return res.status(400).json({ error: "Both user ID and target ID parameters must be provided." });
+    }
+
+    const isFollowing = await User.exists({
+      _id: `${userId}`,
+      following: `${targetId}`
+    });
+
+    return res.status(200).json(!!isFollowing);
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User parameters not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
+  }
+};
+
+
+export const getSearchUsers = async (req: Request, res: Response) => {
+  try {
+    const firstName = req.params.first;
+    const lastName = req.params.last;
+    const currentUserId = req.params.id;
+
+    if (!firstName || !lastName || !currentUserId) {
+      return res.status(400).json({ error: "First name, last name, and current user ID parameters are required." });
+    }
+
+    const users = await User.find({
+      first_name: `${firstName}`,
+      last_name: `${lastName}`
+    }).select("first_name last_name email bio followed").lean();
+
+    if (users.length === 0) {
+      return res.status(200).json([]);
+    }
+
+    const updatedUsers = users.map((user) => {
+      const isFollowedByMe = user.followed.some(
+        (followerId) => String(followerId) === String(currentUserId)
+      );
+
+      return {
+        ...user,
+        following_status: isFollowedByMe,
+        followed: undefined
+      };
+    });
+
+    return res.status(200).json(updatedUsers);
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User or parameters not found!" });
+    }
+    return res.status(500).json({ error: err.message });
+  }
+};
+
+
+const escapeRegExp = (str: string): string => {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+};
+
+export const getSearchBar = async (req: Request, res: Response) => {
+  try {
+    const firstParam = typeof req.query.first === 'string' ? req.query.first : '';
+    const lastParam = typeof req.query.last === 'string' ? req.query.last : '';
 
     const query: any = {};
 
@@ -456,115 +653,153 @@ export const getSearchBar = async (req: Request, res: Response): Promise<void> =
     }
 
     if (Object.keys(query).length === 0) {
-      res.status(200).json([]);
-      return;
+      return res.status(200).json([]);
     }
 
-    const users = await User.find(query);
-    res.status(200).json(users);
+    const users = await User.find(query)
+      .select("first_name last_name bio email")
+      .limit(20);
+
+    return res.status(200).json(users);
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    return res.status(500).json({ error: (error as Error).message });
   }
 };
 
 
-
-export const createLink = async (req: Request, res: Response): Promise<void> => {
-  const { email } = req.body;
+export const createLink = async (req: Request, res: Response) => {
   try {
-    if (email) {
-      const token = random(30);
-      const user = await User.findOneAndUpdate(
-        { email: email },
-        { $set: { reset_token: token } },
-        { returnDocument: 'after', upsert: false }
-      );
-      if (!user) {
-        res.status(404).send('No user found with that email address');
-        return;
-      }
-      const transporter = nodemailer.createTransport({
-        host: process.env.EMAIL_HOST,
-        port: process.env.EMAIL_PORT,
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS,
-        },
-      } as nodemailer.TransportOptions);
-      const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: email,
-        subject: 'Password Reset',
-        text: `Click the following link to reset your password: ${process.env.FRONTEND_URL || 'http://localhost:3001'}/reset-password/${user._id}/${token}`
-      };
+    const { email } = req.body;
 
-      transporter.sendMail(mailOptions, (error, info) => {
-        if (error) {
-          res.status(500).send('Error sending email');
-        } else {
-          res.status(200).send('Check your email for instructions on resetting your password');
-        }
-      })
-
+    if (!email || typeof email !== "string") {
+      return res.status(400).json({ error: "A valid email address parameter must be provided." });
     }
-    else {
-      res.status(404).send('Email not found');
-    }
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-}
 
-export const authResetLink = async (req: Request, res: Response): Promise<void> => {
-  const { token, userId } = req.params;
-  try {
-    const user = await User.findOne({ _id: userId }).select("reset_token")
+    const token = crypto.randomBytes(20).toString("hex");
+
+    const user = await User.findOneAndUpdate(
+      { email: email.toLowerCase().trim() },
+      { $set: { reset_token: token } },
+      { new: true, runValidators: true }
+    );
+
     if (!user) {
-      res.status(401).send("Invalid Credentials");
-      return;
+      return res.status(404).json({ error: "No user found with that email address." });
     }
-    if (user.reset_token) {
-      if (user.reset_token === token) {
-        res.status(200).send(true);
-      } else {
-        res.status(200).send(false);
-      }
-    } else {
-      res.status(404).send('Invalid or expired token');
-    }
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-  }
 
-};
-
-export const resetPassword = async (req: Request, res: Response): Promise<void> => {
-  const { password } = req.body;
-  try {
-    const password_digest = await bcrypt.hash(password, Number(process.env.SALT_ROUNDS))
-
-    const user = await User.findByIdAndUpdate(req.params.userId, { password_digest: password_digest }, {
-      returnDocument: 'after',
+    const transporter = nodemailer.createTransport({
+      host: process.env.EMAIL_HOST || "",
+      port: Number(process.env.EMAIL_PORT) || 587,
+      secure: process.env.EMAIL_SECURE === "true",
+      auth: {
+        user: process.env.EMAIL_USER || "",
+        pass: process.env.EMAIL_PASS || "",
+      },
     });
-    if (user) {
-      res.status(200).send('Password successfully reseted');
-      await User.findByIdAndUpdate(req.params.userId, { reset_token: '' }, {
-        new: true,
-      });
+
+    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const mailOptions = {
+      from: process.env.EMAIL_USER || "",
+      to: email,
+      subject: "Password Reset Link Instructions",
+      text: `You requested a password reset. Click the link to complete the setup: \n\n ${frontendUrl}/reset-password/${user._id}/${token}`
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    return res.status(200).json({
+      message: "Check your email for instructions on resetting your password"
+    });
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.message.includes("auth")) {
+      return res.status(500).json({ error: "Email provider configuration error. Please contact support." });
     }
 
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    return res.status(500).json({ error: err.message });
   }
-
 };
 
-export const createErrorLog = async (req: Request, res: Response): Promise<void> => {
+
+export const authResetLink = async (req: Request, res: Response) => {
   try {
-    const errorLog = new ErrorLogs(req.body);
-    await errorLog.save();
-    res.status(201).json(errorLog);
+    const { token, userId } = req.params;
+
+    if (!token || !userId || typeof token !== "string" || typeof userId !== "string") {
+      return res.status(400).json({ valid: false, error: "Invalid parameters provided." });
+    }
+
+    const user = await User.findById(userId).select("+reset_token");
+
+    if (!user) {
+      return res.status(404).json({ valid: false, error: "Invalid or expired link token." });
+    }
+
+    if (!user.reset_token || user.reset_token !== token) {
+      return res.status(401).json({ valid: false, error: "Invalid or expired link token." });
+    }
+
+    return res.status(200).json({ valid: true });
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ valid: false, error: "Invalid link format." });
+    }
+
+    return res.status(500).json({ valid: false, error: err.message });
   }
 };
+
+
+export const resetPassword = async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.userId;
+    const { password } = req.body;
+
+    if (!userId || !password || typeof userId !== "string") {
+      return res.status(400).json({ error: "A valid user ID parameter and a new password are required." });
+    }
+
+    const saltRounds = Number(process.env.SALT_ROUNDS);
+    const password_digest = await bcrypt.hash(password, saltRounds);
+
+    const updatedUser = await User.findByIdAndUpdate(
+      `${userId}`,
+      {
+        $set: {
+          password_digest: password_digest,
+          reset_token: ""
+        }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ error: "User profile record not found" });
+    }
+
+    return res.status(200).json({ success: true, message: "Password successfully reset" });
+
+  } catch (error: unknown) {
+    const err = error as Error;
+
+    if (err.name === "CastError") {
+      return res.status(404).json({ error: "User not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
+  }
+};
+
+
+
+
+

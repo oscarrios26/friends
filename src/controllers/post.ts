@@ -1,9 +1,7 @@
 import Post from "../models/post.js";
-import User from "../models/user.js";
-import Comment from "../models/comments.js";
 import type { Request, Response } from 'express';
 
-export const getPosts = async (req: Request, res: Response): Promise<void> => {
+export const getPosts = async (req: Request, res: Response) => {
   try {
     const posts = await Post.find();
     res.status(200).json(posts);
@@ -12,31 +10,41 @@ export const getPosts = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const getPost = async (req: Request, res: Response): Promise<Response> => {
+export const getPost = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const post = await Post.findById(id);
-    if (post) {
-      return res.status(200).json(post);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found!" });
     }
-    return res.status(404).json({ message: "Post not found!" });
+    return res.status(200).json(post);
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post not found!" });
+    }
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const getPhotos = async (req: Request, res: Response): Promise<void> => {
+export const getPhotos = async (req: Request, res: Response) => {
   try {
-    const posts = await Post.find({ user_id: `${req.params.id}` }).select(
+    const userId = req.params.id;
+    const posts = await Post.find({ userId }).select(
       's3_img _id'
     );
     res.status(200).json(posts);
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const createPost = async (req: Request, res: Response): Promise<void> => {
+export const createPost = async (req: Request, res: Response) => {
   try {
     const post = new Post(req.body);
     await post.save();
@@ -46,26 +54,32 @@ export const createPost = async (req: Request, res: Response): Promise<void> => 
   }
 };
 
-export const updatePost = async (req: Request, res: Response): Promise<Response> => {
+export const updatePost = async (req: Request, res: Response) => {
   try {
-    if (await Post.findById(req.params.id)) {
-      const updatedPost = await Post.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        {
-          new: true,
-        }
-      );
-      return res.status(200).json(updatedPost);
-    } else {
-      return res.status(404).json({ message: `Post ${req.params.id} does not exist!` });
+    const postId = req.params.id;
+    const updatedPost = await Post.findByIdAndUpdate(
+      postId,
+      req.body,
+      {
+        new: true,
+      }
+    );
+    if (!updatedPost) {
+      return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
+    return res.status(200).json(updatedPost);
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
-  }
-};
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post not found!" });
+    }
 
-export const toggleLike = async (req: Request, res: Response): Promise<Response> => {
+    return res.status(500).json({ error: err.message });
+  }
+}
+
+
+export const toggleLike = async (req: Request, res: Response) => {
   try {
     const { user_id } = req.body;
     const postId = req.params.id;
@@ -74,7 +88,6 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
     if (!post) {
       return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
-
     const hasLiked = post.likes.includes(user_id);
 
     const updateOperator = hasLiked
@@ -93,88 +106,126 @@ export const toggleLike = async (req: Request, res: Response): Promise<Response>
     });
 
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post not found!" });
+    }
+    return res.status(500).json({ error: err.message });
   }
 };
 
 
-export const deletePost = async (req: Request, res: Response): Promise<void> => {
+export const deletePost = async (req: Request, res: Response) => {
   try {
 
     const { id } = req.params;
     const deleted = await Post.findByIdAndDelete(id);
 
-    if (deleted) {
-      res.status(200).send("Post deleted");
-      return;
+    if (!deleted) {
+      return res.status(404).json({ error: "Post not found" });
     }
 
-    res.status(404).json({ error: "Post not found" });
-    return;
+    return res.status(200).send("Post deleted");
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
-    return;
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post not found!" });
+    }
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const getUserPosts = async (req: Request, res: Response): Promise<Response> => {
+export const getUserPosts = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
+
     if (typeof userId !== 'string') {
       return res.status(400).json({ message: "Invalid or missing userId parameter" });
     }
+
     const posts = await Post.find({ user_id: userId });
-    if (posts) {
-      return res.status(200).json(posts);
+
+    if (!posts) {
+      return res.status(404).json({ message: "Post not found!" });
     }
-    return res.status(404).json({ message: "Post not found!" });
+
+    return res.status(200).json(posts);
+
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
-  }
-};
-
-export const getComments = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const comments = await Comment.find({ post_id: `${req.params.postId}` });
-    const arrayComments = [];
-    for (const comment of comments) {
-      const userComment = comment.toJSON();
-      const commentUser = await User.findById(comment.user_id)
-      let bio = {}
-      if (commentUser) {
-        const userData = commentUser.toJSON();
-        bio = userData.bio || "";
-      } else {
-        bio = "";
-      }
-
-      arrayComments.push({ ...userComment, bio: bio });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "User not found!" });
     }
-    res.status(200).json(arrayComments);
-  } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const getComment = async (req: Request, res: Response): Promise<Response> => {
+
+
+export const getComment = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
-    const comment = await Comment.findById(id);
-    if (comment) {
-      return res.status(200).json(comment);
+    const postId = req.params.id;
+    const commentId = req.params.commentId;
+
+    if (!postId || !commentId || typeof postId !== 'string' || typeof commentId !== 'string') {
+      return res.status(400).json({ error: "Both post ID and comment ID parameters must be provided." });
     }
-    return res.status(404).json({ message: "Post not found!" });
+
+    const post = await Post.findById(postId);
+    if (!post) {
+      return res.status(404).json({ message: `Post ${postId} does not exist!` });
+    }
+
+    const comment = post.comments.id(commentId);
+
+    if (!comment) {
+      return res.status(404).json({ message: "Comment not found!" });
+    }
+
+    return res.status(200).json(comment);
+
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post or comment not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
 
-export const createComment = async (req: Request, res: Response): Promise<Response> => {
+
+
+export const createComment = async (req: Request, res: Response) => {
   try {
-    const comment = new Comment(req.body);
-    await comment.save();
-    return res.status(201).json(comment);
+    const postId = req.params.id;
+
+    if (!postId || typeof postId !== 'string') {
+      return res.status(400).json({ error: "A valid post ID parameter must be provided." });
+    }
+
+    const post = await Post.findById(postId);
+    if (!post) {
+      return res.status(404).json({ message: `Post ${postId} does not exist!` });
+    }
+
+    const { user_id, comment_msg } = req.body;
+
+    post.comments.push({
+      user_id,
+      comment_msg
+    });
+
+    await post.save();
+
+    return res.status(201).json({ message: "Comment successfully added" });
   } catch (error: unknown) {
-    return res.status(500).json({ error: (error as Error).message });
+    const err = error as Error;
+    if (err.name === "CastError") {
+      return res.status(404).json({ message: "Post not found!" });
+    }
+
+    return res.status(500).json({ error: err.message });
   }
 };
+

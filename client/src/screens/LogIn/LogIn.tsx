@@ -2,17 +2,12 @@ import "./LogIn.css";
 import axios from 'axios';
 import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { signIn, createLink } from "../../services/users";
-import { errorLog } from "../../services/apiConfig";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { type User } from "../../App";
+import { useSignInMutation, useCreateLinkMutation } from "../../app/userApi";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
-interface LogInProps {
-  setUser: React.Dispatch<React.SetStateAction<User | null>>;
-}
 interface LoginCredentials {
   email: string;
   password: string;
@@ -20,20 +15,25 @@ interface LoginCredentials {
   errorMsg: string;
 }
 
-export default function LogIn({ setUser }: LogInProps) {
+const initialValues: LoginCredentials = {
+  email: '',
+  password: '',
+  isError: false,
+  errorMsg: '',
+}
+
+export default function LogIn() {
   const navigate = useNavigate();
+  const [signInTrigger, { isLoading }] = useSignInMutation();
+  const [createResetLinkTrigger, { isLoading: isSending }] = useCreateLinkMutation();
+
   const verificationRef = useRef<HTMLParagraphElement | null>(null);
   const divRef = useRef<HTMLDivElement | null>(null);
+
   const [modal, setModal] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
   const [email, setEmail] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [credentials, setCredentials] = useState<LoginCredentials>({
-    email: '',
-    password: '',
-    isError: false,
-    errorMsg: '',
-  })
+  const [credentials, setCredentials] = useState<LoginCredentials>(initialValues)
 
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,48 +51,44 @@ export default function LogIn({ setUser }: LogInProps) {
     setModal(false);
     setEmail('');
   }
-
-  const onSignIn = async (event: React.SubmitEvent<HTMLFormElement>) => {
+  const onSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      setLoading(true);
-      const payload = await signIn(credentials) as User;
-      if (payload) {
-        setUser(payload);
-        navigate("/home");
-      }
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error) && error.response) {
+      await signInTrigger(credentials).unwrap();
+      navigate("/home");
+    } catch (error: any) {
+      const status = error?.status;
+      const backendMessage = error?.data?.message;
 
-        if (error.response && error.response.status === 401) {
-          setCredentials({
-            isError: true,
-            errorMsg: 'Invalid Credentials',
-            email: '',
-            password: '',
-          })
-        } else if (error.response && error.response.status === 404) {
-          {
-            setCredentials({
-              isError: true,
-              errorMsg: 'No user found with that email',
-              email: '',
-              password: '',
-            })
-          }
-        }
+      if (status === 401) {
+        setCredentials({
+          isError: true,
+          errorMsg: 'Invalid Credentials',
+          email: '',
+          password: '',
+        });
+      } else if (status === 404) {
+        setCredentials({
+          isError: true,
+          errorMsg: 'No user found with that email',
+          email: '',
+          password: '',
+        });
+      } else {
+        setCredentials({
+          ...credentials,
+          isError: true,
+          errorMsg: backendMessage || 'An unexpected error occurred.',
+        });
       }
-      await errorLog({ error_message: `An error occurred on LogIn onSignIn: ${(error as Error).message}`, user_id: credentials.email });
-    } finally {
-      setLoading(false);
     }
   };
+
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      setLoading(true);
-      const resp = await createLink({ email: email })
+      const resp = await createResetLinkTrigger({ email: email })
       if (resp) {
         if (verificationRef.current) {
           verificationRef.current.textContent = "Link Sent"
@@ -109,9 +105,6 @@ export default function LogIn({ setUser }: LogInProps) {
           verificationRef.current.style.fontSize = "18px"
         }
       }
-      await errorLog({ error_message: `An error occurred on LogIn handleSubmit: ${(error as Error).message}`, user_id: email });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -148,7 +141,7 @@ export default function LogIn({ setUser }: LogInProps) {
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
           </div>
-          <button className="log-in-btn">{loading ? <TailSpin
+          <button className="log-in-btn">{isLoading ? <TailSpin
             height="19px"
             width="66px"
             color="red"
@@ -170,7 +163,7 @@ export default function LogIn({ setUser }: LogInProps) {
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
           <div className="reset-pass-div" ref={divRef}>
             <input type="text" placeholder="email" className="email-text" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="reset-pass-btn">{loading ? <TailSpin
+            <button className="reset-pass-btn">{isSending ? <TailSpin
               height="15px"
               width="45px"
               color="red"

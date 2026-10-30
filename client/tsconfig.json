@@ -1,7 +1,8 @@
 {
   "compileOnSave": false,
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "src/config.ts"
   ],
   "exclude": [
     "node_modules",
@@ -20,7 +21,8 @@
     "target": "esnext",
     "noEmit": true,
     "types": [
-      "node"
+      "node",
+      "vite/client"
     ],
     // For nodejs:
     // "lib": ["esnext"],

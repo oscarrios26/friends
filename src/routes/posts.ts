@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { verifyPost, verifyPut } from "./helpers.js/isLoggedIn.js";
+import { verifyUser } from "./helpers.js/isLoggedIn.js";
 import * as controllers from "../controllers/post.js";
 const router = Router();
 
@@ -7,12 +7,11 @@ router.get("/posts/user/:userId", controllers.getUserPosts);
 router.get("/posts", controllers.getPosts);
 router.get("/posts/:id", controllers.getPost);
 router.get("/photos/:id", controllers.getPhotos);
-router.post("/posts", verifyPost, controllers.createPost);
-router.put("/posts/:id", verifyPut, controllers.updatePost);
-router.post("/posts/likes/:id", controllers.toggleLike);
-router.delete("/posts-delete/:id", controllers.deletePost);
-router.get("/posts/comments/:postId", controllers.getComments);
+router.post("/posts", controllers.createPost);
+router.put("/posts/:id", verifyUser, controllers.updatePost);
+router.post("/posts/likes/:id", verifyUser, controllers.toggleLike);
+router.delete("/posts-delete/:id", verifyUser, controllers.deletePost);
 router.get("/comments/:id", controllers.getComment);
-router.post("/comments", controllers.createComment);
+router.post("/comments", verifyUser, controllers.createComment);
 
 export default router;

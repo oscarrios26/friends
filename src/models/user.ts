@@ -5,21 +5,24 @@ const User = new Schema(
   {
     first_name: {
       type: String,
-      require: true,
+      required: true,
+      trim: true,
     },
     last_name: {
       type: String,
-      require: true,
+      required: true,
+      trim: true,
     },
     birthday: {
       type: String,
-      require: true,
+      required: true,
     },
     email: {
       type: String,
       required: true,
       match: /.+\@.+\..+/,
       unique: true,
+      trim: true,
     },
     roles: {
       type: [String],
@@ -38,25 +41,23 @@ const User = new Schema(
     },
     following: [
       {
-        user_id: String,
+        type: Schema.Types.ObjectId,
+        ref: "users",
       },
     ],
     followed: [
       {
-        user_id: String,
+        type: Schema.Types.ObjectId,
+        ref: "users",
       },
     ],
-    following_status: {
-      type: Boolean,
-      default: false,
-    },
     bio: {
-      gender: { type: String },
-      relationship_status: { type: String },
-      country: { type: String },
-      state: { type: String },
-      city: { type: String },
-      key: { type: String },
+      gender: { type: String, trim: true },
+      relationship_status: { type: String, trim: true },
+      country: { type: String, trim: true },
+      state: { type: String, trim: true },
+      city: { type: String, trim: true },
+      key: { type: String, trim: true },
     },
     refresh_token: {
       type: String,
