@@ -50,24 +50,32 @@ export interface User {
 export interface Post {
     _id?: string;
     post_msg: string;
-    date: string;
-    first_name: string;
-    last_name: string;
-    user_id: string;
+    user?: {
+        _id: string;
+        first_name: string;
+        last_name: string;
+        bio: UserBio;
+    },
     s3_img?: string;
     likes?: string[];
-    bio?: UserBio
     comments?: Comment[]
+    createdAt?: string;
+    updatedAt?: string;
 }
+
 export interface Comment {
-    user_id: string;
-    post_id: string;
-    first_name: string;
-    last_name: string;
-    comment: string;
-    date: string;
-    bio?: UserBio
+    _id: string;
+    user: User;
+    comment_msg: string;
+    createdAt: string;
 }
+export interface CreateCommentPayload {
+    postId: string;
+    comment_msg: string;
+    user: string;
+}
+
+
 export interface UpdatedPost {
     post_msg: string;
 }
@@ -255,7 +263,7 @@ export const userApi = createApi({
             query: ({ userId, password }) => ({
                 url: `/reset-password/${userId}`,
                 method: "PUT",
-                body: password,
+                body: { password },
             }),
         }),
 
@@ -341,22 +349,23 @@ export const userApi = createApi({
         // Comments
 
         getComments: builder.query<Comment[], string>({
-            query: (commentId) => `/posts/comments/${commentId}`,
-            providesTags: (result, error, commentId) => [{ type: "Comments", id: commentId }],
-        }),
-
-        getComment: builder.query<Comment, string>({
             query: (id) => `/comments/${id}`,
             providesTags: (result, error, id) => [{ type: "Comments", id }],
         }),
-        createComment: builder.mutation<Comment, Comment>({
-            query: (comment) => ({
+
+
+        createComment: builder.mutation<Comment, CreateCommentPayload>({
+            query: ({ postId, comment_msg, user }) => ({
                 url: "/comments",
                 method: "POST",
-                body: comment,
+                body: { comment_msg, user, postId },
             }),
-            invalidatesTags: (result, error, arg) => [{ type: "Comments", id: arg.post_id }],
+            invalidatesTags: (result, error, arg) => [
+                { type: "Comments", id: arg.postId },
+                "Posts",
+            ],
         }),
+
     }),
 });
 
@@ -426,7 +435,6 @@ export const {
     useGetCommentsQuery,
     useLazyGetCommentsQuery,
 
-    useGetCommentQuery,
 
     useCreateCommentMutation,
 } = userApi;

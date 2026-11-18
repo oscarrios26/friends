@@ -8,7 +8,7 @@ interface SuggestionsProps {
 }
 
 export default function Suggestions({ user }: SuggestionsProps) {
-    const { data: posts = [], isLoading } = useGetUserSuggestionsQuery(user?._id || '')
+    const { data: users = [], isLoading } = useGetUserSuggestionsQuery(user?._id || '')
 
     return (
         <div className="friends-div">
@@ -16,7 +16,7 @@ export default function Suggestions({ user }: SuggestionsProps) {
             <div className="suggestion-users-profile">
                 {isLoading ?
                     <div className="loader"></div> :
-                    posts.map(user => (
+                    users.map(user => (
                         <Link to={`/profile/${user._id}`} className="users-links" key={user._id}>
                             <div className="users-div">
                                 {user.bio && user.bio.key ? <img src={`${s3Url}/${user.bio.key}`} alt={user.first_name} className="users-pics" /> :

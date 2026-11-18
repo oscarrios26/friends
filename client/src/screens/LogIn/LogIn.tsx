@@ -1,6 +1,5 @@
 import "./LogIn.css";
-import axios from 'axios';
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -27,13 +26,13 @@ export default function LogIn() {
   const [signInTrigger, { isLoading }] = useSignInMutation();
   const [createResetLinkTrigger, { isLoading: isSending }] = useCreateLinkMutation();
 
-  const verificationRef = useRef<HTMLParagraphElement | null>(null);
-  const divRef = useRef<HTMLDivElement | null>(null);
 
   const [modal, setModal] = useState<boolean>(false);
   const [email, setEmail] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [credentials, setCredentials] = useState<LoginCredentials>(initialValues)
+  const [errorMsg, setErrorMsg] = useState<string>('');
+
 
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -44,67 +43,49 @@ export default function LogIn() {
   }
 
   const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
+    setShowPassword(prevState => !prevState);
   };
 
   const closeModal = () => {
-    setModal(false);
+    setModal((prev) => !prev);
     setEmail('');
   }
+
+  const ERROR_MESSAGES: Record<number, string> = {
+    401: "Invalid Credentials",
+    404: "No user found with that email",
+  };
+
   const onSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setErrorMsg("");
+
     try {
       await signInTrigger(credentials).unwrap();
       navigate("/home");
-    } catch (error: any) {
-      const status = error?.status;
-      const backendMessage = error?.data?.message;
-
-      if (status === 401) {
-        setCredentials({
-          isError: true,
-          errorMsg: 'Invalid Credentials',
-          email: '',
-          password: '',
-        });
-      } else if (status === 404) {
-        setCredentials({
-          isError: true,
-          errorMsg: 'No user found with that email',
-          email: '',
-          password: '',
-        });
-      } else {
-        setCredentials({
-          ...credentials,
-          isError: true,
-          errorMsg: backendMessage || 'An unexpected error occurred.',
-        });
-      }
+    } catch (err: any) {
+      const status = err?.originalStatus ?? err?.status;
+      setErrorMsg(ERROR_MESSAGES[status] || err?.data?.message || "An unexpected error occurred.");
+      setCredentials((prev) => ({ ...prev, password: "" }));
+      // Sentry.captureException(error);
     }
   };
 
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setErrorMsg("");
     try {
-      const resp = await createResetLinkTrigger({ email: email })
-      if (resp) {
-        if (verificationRef.current) {
-          verificationRef.current.textContent = "Link Sent"
-        }
-        if (divRef.current) {
-          divRef.current.remove()
-        }
-      }
+      await createResetLinkTrigger({ email: email }).unwrap();
+      setEmail('');
     } catch (error: unknown) {
-      if (axios.isAxiosError(error) && error.response?.status === 404) {
-        if (verificationRef.current) {
-          verificationRef.current.textContent = "*No user found with that email*"
-          verificationRef.current.style.color = "red"
-          verificationRef.current.style.fontSize = "18px"
-        }
-      }
+      const err = error as { data?: { message?: string }, status?: number };
+      setErrorMsg(
+        err.status === 404
+          ? "*No user found with that email*"
+          : err?.data?.message || "Something went wrong."
+      );
+      // Sentry.captureException(error);
     }
   };
 
@@ -114,7 +95,7 @@ export default function LogIn() {
     <div className="log-in-container">
       <div className="flex-form-container">
         <span className="log-in-title">Log in</span>
-        {credentials.isError === true ? <span className="error-msg">{credentials.errorMsg}</span> : <span className="error-msg"></span>}
+        {errorMsg && <span className="error-msg">{errorMsg}</span>}
         <form className="log-in-form" onSubmit={onSignIn}>
           <input
             type="email"
@@ -157,11 +138,17 @@ export default function LogIn() {
         </div>
         <p className="forgot-password" onClick={() => setModal(!modal)}>forgot password?</p>
       </div>
+
       <Modal isOpen={modal} className="password-modal" autoFocus={false}>
         <p className="exit-reset-modal" onClick={() => closeModal()}>X</p>
-        <p className="reset-pass-p" ref={verificationRef}>Reset Password</p>
+        <div className="error-msg-div">
+          <p className="reset-pass-p" style={errorMsg ? { color: "red", fontSize: "18px" } : undefined}>
+            {isSending ? "Link Sent" : errorMsg || "Reset Password"}
+          </p>
+        </div>
+
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
-          <div className="reset-pass-div" ref={divRef}>
+          <div className="reset-pass-div">
             <input type="text" placeholder="email" className="email-text" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <button className="reset-pass-btn">{isSending ? <TailSpin
               height="15px"
@@ -172,7 +159,8 @@ export default function LogIn() {
               strokeWidth="4"
               visible={true} />
               : "Submit"
-            }</button>
+            }
+            </button>
           </div>
         </form>
       </Modal>

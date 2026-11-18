@@ -3,7 +3,7 @@ const Schema = mongoose.Schema;
 
 const CommentSchema = new Schema(
 	{
-		user_id: {
+		user: {
 			type: Schema.Types.ObjectId,
 			ref: "users",
 			required: true,
@@ -20,10 +20,10 @@ const CommentSchema = new Schema(
 const Post = new Schema(
 	{
 		post_msg: { type: String, trim: true },
-		user_id: {
+		user: {
 			type: Schema.Types.ObjectId,
 			ref: "users",
-			required: true
+			required: true,
 		},
 		s3_img: { type: String, trim: true },
 		likes: [
@@ -37,4 +37,5 @@ const Post = new Schema(
 	{ timestamps: true }
 );
 
+export const Comment = mongoose.model("comments", CommentSchema);
 export default mongoose.model("posts", Post);

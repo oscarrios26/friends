@@ -1,13 +1,5 @@
 {
   "compileOnSave": false,
-  "include": [
-    "src/**/*",
-    "src/config.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ],
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
@@ -51,4 +43,12 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
+  "include": [
+    "src/**/*",
+    "src/config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
 }

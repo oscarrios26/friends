@@ -72,7 +72,7 @@ export const signUp = async (req: Request, res: Response) => {
       return res.status(409).json({ error: 'Email is already registered.' });
     }
 
-    const saltRounds = process.env.SALT_ROUNDS
+    const saltRounds = parseInt(process.env.SALT_ROUNDS as string);
     const password_digest = await bcrypt.hash(password, saltRounds);
 
     const user = new User({
@@ -319,38 +319,40 @@ export const getUser = async (req: Request, res: Response) => {
   }
 };
 
-
 export const getFriendsPosts = async (req: Request, res: Response) => {
   try {
-    const userId = req.params.id;
+    const user = await User.findById(req.params.id).select("following").lean();
 
-    if (!userId) {
-      return res.status(400).json({ error: "A valid user ID parameter must be provided." });
-    }
-
-    const user = await User.findById(userId).select("following");
     if (!user) {
-      return res.status(404).json({ message: `User ${userId} does not exist!` });
+      return res.status(404).json({ message: "User not found!" });
     }
 
-    const targetAuthorIds = [userId, ...user.following];
+    const friendObjectIds = (user.following || [])
+      .map((item: any) => (item?.user_id ? item.user_id.toString() : item.toString()))
+      .filter((id: string) => Types.ObjectId.isValid(id))
+      .map((id: string) => new Types.ObjectId(id));
 
-    const timelineFeed = await Post.find({ user_id: { $in: targetAuthorIds } })
-      .populate("user_id", "first_name last_name bio")
-      .sort({ createdAt: -1 });
 
-    return res.status(200).json(timelineFeed);
+    const friendsPosts = await Post.find({
+      user: { $in: friendObjectIds },
+    })
+      .populate("user", "first_name last_name bio")
+      .sort({ createdAt: -1 })
+      .lean();
 
+    return res.status(200).json(friendsPosts);
   } catch (error: unknown) {
     const err = error as Error;
 
     if (err.name === "CastError") {
-      return res.status(404).json({ message: "User not found!" });
+      return res.status(404).json({ message: "Invalid user ID!" });
     }
 
     return res.status(500).json({ error: err.message });
   }
 };
+
+
 
 
 export const updateBio = async (req: Request, res: Response) => {
@@ -760,7 +762,6 @@ export const resetPassword = async (req: Request, res: Response) => {
   try {
     const userId = req.params.userId;
     const { password } = req.body;
-
     if (!userId || !password || typeof userId !== "string") {
       return res.status(400).json({ error: "A valid user ID parameter and a new password are required." });
     }

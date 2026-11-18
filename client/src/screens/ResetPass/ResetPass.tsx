@@ -4,40 +4,55 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useVerifyLinkQuery, useUpdatePasswordMutation } from "../../app/userApi"
 import { skipToken } from '@reduxjs/toolkit/query';
 import Layout from "../../components/Layout/Layout";
+import * as Sentry from "@sentry/react";
 
 
 export default function ResetPass() {
     const navigate = useNavigate();
     const { token, userId } = useParams<{ token: string; userId: string }>();
 
-    const { data: isValid } = useVerifyLinkQuery(userId && token ? { userId, token } : skipToken);
+    const { data: isValid, isLoading } = useVerifyLinkQuery(userId && token ? { userId, token } : skipToken);
     const [updateUserPassword] = useUpdatePasswordMutation();
 
     const [password, setPassword] = useState<string>('')
     const [confirmPassword, setConfirmPassword] = useState<string>('')
     const [errorMsg, setErrorMsg] = useState<string>('')
 
+    window.localStorage.removeItem("accessToken");
+
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         try {
             if (!userId) return;
+            if (password !== confirmPassword) {
+                setErrorMsg("Passwords don't match");
+                return;
+            }
             if (password === confirmPassword) {
                 const resp = await updateUserPassword({ userId, password })
                 if (resp) {
                     navigate("/");
                 }
-            } else if (password !== confirmPassword) {
-                setErrorMsg("Password don't match")
             }
         } catch (error: unknown) {
+            // Sentry.captureException(error);
         }
     };
 
+    if (isLoading) {
+        return (
+            <Layout resetPass={true}>
+                <div className="expired-msg">
+                    Loading...
+                </div>
+            </Layout>
+        );
+    }
 
     if (!isValid) {
         return (
-            <Layout>
+            <Layout resetPass={true}>
                 <div className="expired-msg">
                     Link expired
                 </div>
@@ -46,7 +61,7 @@ export default function ResetPass() {
     }
 
     return (
-        <Layout>
+        <Layout resetPass={true}>
             <main className="auth-container">
                 <form action="POST" onSubmit={handleSubmit}>
                     <div className="reset-pass">

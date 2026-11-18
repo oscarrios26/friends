@@ -105,6 +105,11 @@
 
 .reset-pass-p {
   font-size: 25px;
+
+}
+
+.error-msg-div {
+  min-height: 80px;
 }
 
 .reset-pass-div {

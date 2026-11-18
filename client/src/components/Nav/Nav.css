@@ -9,6 +9,18 @@
   z-index: 4;
 }
 
+.reset-pass-container {
+  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  width: 100vw;
+  height: 50px;
+  display: flex;
+  justify-content: start;
+  align-items: flex-end;
+  padding-left: 15vw;
+  position: fixed;
+  z-index: 4;
+}
+
 .home-container {
   z-index: 0;
   position: relative;
@@ -23,6 +35,8 @@
   font-size: 2rem;
   text-decoration: none;
 }
+
+
 
 .search-bar-div {
   background-color: white;

@@ -4,62 +4,44 @@ import { Link } from "react-router-dom";
 import { useGetCommentsQuery, useCreateCommentMutation, type Comment } from "../../app/userApi"
 import { s3Url } from "../../config";
 import { TailSpin } from "react-loader-spinner";
-import { type ModalPost } from "../../screens/Home/Home";
+import { type Post } from "../../app/userApi";
 import moment from "moment";
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 interface CommentsProps {
     modal: boolean;
-    modalPost: ModalPost
+    modalPost: Post
     setModal: React.Dispatch<React.SetStateAction<boolean>>;
     userId: string;
 }
 
+
 export default function Comments({ modal, modalPost, setModal, userId }: CommentsProps) {
-    const { data: comments = [], isLoading } = useGetCommentsQuery(modalPost.post_id, { skip: !modalPost.post_id });
-    const [triggerCreateComment] = useCreateCommentMutation()
+    const { data: comments = [], isLoading } = useGetCommentsQuery(modalPost._id, { skip: !modalPost._id });
+    const [triggerCreateComment, { isLoading: isSubmitting }] = useCreateCommentMutation()
 
     const [commentText, setCommentText] = useState<string>('')
-    const [btn, setBtn] = useState<boolean>(false)
-    const [loading, setLoading] = useState<boolean>(false);
 
 
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setCommentText(e.target.value)
-        if (e.target.value === '') {
-            setBtn(true)
-        } else {
-            setBtn(false)
-        }
     }
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if (commentText.trim() === '') {
-            setBtn(true);
-            return;
-        }
-        const today = new Date();
-        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        const dateTime = date + "-" + time;
+        if (commentText.trim() === '') return;
         try {
-            setLoading(true)
-            setBtn(false)
             const comment = {
-                user_id: userId,
-                post_id: modalPost.post_id,
-                first_name: modalPost.first_name,
-                last_name: modalPost.last_name,
-                comment: commentText,
-                date: dateTime
+                postId: modalPost._id,
+                user: userId,
+                comment_msg: commentText,
             }
             setCommentText('')
             await triggerCreateComment(comment)
         } catch (error: unknown) {
-            setLoading(false)
+            // Sentry.captureException(error);
         }
     }
 
@@ -72,11 +54,11 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                         <div className="comments-div">
                             <div className="postInfo">
                                 {
-                                    modalPost.profile_pic ? <img src={`${s3Url}/${modalPost.profile_pic}`} alt="avatar" className="userPicModal" />
+                                    modalPost.user.bio.key ? <img src={`${s3Url}/${modalPost.user.bio.key}`} alt="avatar" className="userPicModal" />
                                         : <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
                                 }
-                                <h3>{modalPost.first_name} {modalPost.last_name}</h3>
-                                <p className="comment-moment">{moment(modalPost.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                                <h3>{modalPost.user.first_name} {modalPost.user.last_name}</h3>
+                                <p className="comment-moment">{moment(modalPost.createdAt).fromNow()}</p>
                             </div>
                             <div className="postValue">
                                 <p>{modalPost.post_msg}</p>
@@ -87,7 +69,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                                     placeholder="Comment"
                                     value={commentText}
                                     onChange={handleChange} />
-                                <button disabled={btn} className="comment-btn">{loading ? <TailSpin
+                                <button className="comment-btn">{isSubmitting ? <TailSpin
                                     height="20px"
                                     width="46px"
                                     color="red"
@@ -99,23 +81,36 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                             </div>
                             <div className="all-comments-div">
                                 <hr style={{ width: '95%' }} />
-                                {comments &&
-                                    comments.map((comment: Comment) => (
-                                        <div key={comment.post_id}>
-                                            <div className="post-comments" >
-                                                {comment.bio && comment.bio.key ?
-                                                    <img className="user-pic" src={`${s3Url}/${comment.bio.key}`} alt="avatar" />
-                                                    :
-                                                    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic-comments" />
-                                                }
-                                                <Link to={`/profile/${comment.user_id}`} className="username">
-                                                    <p>{comment.first_name} {comment.last_name}</p>
-                                                </Link>
-                                                <p className="moment">{moment(comment.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                                {
+                                    isLoading ? <div className="loading-spinner-comments">
+                                        <TailSpin
+                                            height="40px"
+                                            width="40px"
+                                            color="red"
+                                            ariaLabel="tail-spin-loading"
+                                            radius="0"
+                                            strokeWidth="4"
+                                            visible={true}
+                                        />
+                                    </div>
+                                        :
+                                        comments.map((comment: Comment) => (
+                                            <div key={comment._id}>
+                                                <div className="post-comments" >
+                                                    {comment.user.bio && comment.user.bio.key ?
+                                                        <img className="user-pic" src={`${s3Url}/${comment.user.bio.key}`} alt="avatar" />
+                                                        :
+                                                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic-comments" />
+                                                    }
+                                                    <Link to={`/profile/${comment.user._id}`} className="username">
+                                                        <p>{comment.user.first_name} {comment.user.last_name}</p>
+                                                    </Link>
+                                                    <p className="moment">{moment(comment.createdAt).fromNow()}</p>
+
+                                                </div>
+                                                <p>{comment.comment_msg}</p>
                                             </div>
-                                            <p>{comment.comment}</p>
-                                        </div>
-                                    ))
+                                        ))
                                 }
                             </div>
                         </div>

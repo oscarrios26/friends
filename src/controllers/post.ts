@@ -1,4 +1,4 @@
-import Post from "../models/post.js";
+import Post, { Comment } from "../models/post.js";
 import type { Request, Response } from 'express';
 
 export const getPosts = async (req: Request, res: Response) => {
@@ -162,21 +162,24 @@ export const getUserPosts = async (req: Request, res: Response) => {
 
 
 
-export const getComment = async (req: Request, res: Response) => {
+export const getComments = async (req: Request, res: Response) => {
   try {
     const postId = req.params.id;
-    const commentId = req.params.commentId;
 
-    if (!postId || !commentId || typeof postId !== 'string' || typeof commentId !== 'string') {
-      return res.status(400).json({ error: "Both post ID and comment ID parameters must be provided." });
+    if (!postId || typeof postId !== 'string') {
+      return res.status(400).json({ error: "Post ID parameter must be provided." });
     }
 
-    const post = await Post.findById(postId);
+    const post = await Post.findById(postId)
+      .select("comments")
+      .populate("comments.user", "first_name last_name bio")
+      .lean();
+
     if (!post) {
       return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
 
-    const comment = post.comments.id(commentId);
+    const comment = post.comments;
 
     if (!comment) {
       return res.status(404).json({ message: "Comment not found!" });
@@ -198,25 +201,22 @@ export const getComment = async (req: Request, res: Response) => {
 
 export const createComment = async (req: Request, res: Response) => {
   try {
-    const postId = req.params.id;
-
-    if (!postId || typeof postId !== 'string') {
-      return res.status(400).json({ error: "A valid post ID parameter must be provided." });
-    }
+    const { user, comment_msg, postId } = req.body;
 
     const post = await Post.findById(postId);
     if (!post) {
       return res.status(404).json({ message: `Post ${postId} does not exist!` });
     }
 
-    const { user_id, comment_msg } = req.body;
-
     post.comments.push({
-      user_id,
-      comment_msg
+      user: user,
+      comment_msg: comment_msg
     });
 
     await post.save();
+
+    const comment = new Comment(req.body);
+    await comment.save();
 
     return res.status(201).json({ message: "Comment successfully added" });
   } catch (error: unknown) {

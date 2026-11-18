@@ -1,5 +1,4 @@
 import "./SignUp.css";
-import axios from 'axios';
 import { useSignUpMutation } from "../../app/userApi"
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -13,8 +12,6 @@ interface SignUpCredentials {
     email: string;
     password: string;
     confirmPassword: string;
-    isError: boolean;
-    errorMsg: string;
 }
 
 const initialValures: SignUpCredentials = {
@@ -24,15 +21,25 @@ const initialValures: SignUpCredentials = {
     email: "",
     password: "",
     confirmPassword: "",
-    isError: false,
-    errorMsg: "",
 }
+
+interface errorMessage {
+    message: string;
+    isError: boolean;
+}
+
+const initialErrorMessage: errorMessage = {
+    message: "",
+    isError: false,
+}
+
 export default function SignUp() {
     const navigate = useNavigate();
     const [signUp, { isLoading }] = useSignUpMutation();
 
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const [credentials, setCredentials] = useState<SignUpCredentials>(initialValures);
+    const [errorMsg, setErrorMsg] = useState<errorMessage>(initialErrorMessage);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setCredentials({
@@ -42,82 +49,53 @@ export default function SignUp() {
     };
 
     const togglePasswordVisibility = () => {
-        setShowPassword(!showPassword);
+        setShowPassword((prev) => !prev);
     };
 
-    const onSignUp = async (event: React.SubmitEvent<HTMLFormElement>) => {
+    const onSignUp = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const date = new Date();
-        const year = date.getFullYear();
-        const minimumYear = year - 13
-        const birthdayYear = credentials.birthday.slice(0, 4)
+        setErrorMsg(initialErrorMessage);
+
+        if (credentials.password !== credentials.confirmPassword) {
+            setErrorMsg({ message: "Passwords don't match.", isError: true });
+            return;
+        }
+
+        const minimumYear = new Date().getFullYear() - 13;
+        const birthdayYear = Number(credentials.birthday.slice(0, 4));
+        if (!birthdayYear || birthdayYear > minimumYear) {
+            setErrorMsg({ message: "You need to be at least 13 years old to create an account.", isError: true });
+            return;
+        }
+
         try {
-            if (credentials.password === credentials.confirmPassword) {
-                if (+birthdayYear <= minimumYear) {
-                    if (credentials.email.includes('@') && credentials.email.includes('.', credentials.email.length - 4)) {
-                        const resp = await signUp(credentials)
-                        if (resp) {
-                            navigate("/home");
-                        }
-                    } else {
-                        setCredentials({
-                            isError: true,
-                            errorMsg: "Please enter a valid email address.",
-                            first_name: "",
-                            last_name: "",
-                            birthday: "",
-                            email: "",
-                            password: "",
-                            confirmPassword: "",
-                        });
-                    }
-                }
-                else {
-                    setCredentials({
-                        isError: true,
-                        errorMsg: "You need to be at least 13 years old to create an account. ",
-                        first_name: "",
-                        last_name: "",
-                        birthday: "",
-                        email: "",
-                        password: "",
-                        confirmPassword: "",
-                    });
-                }
-            } else {
-                setCredentials({
-                    isError: true,
-                    errorMsg: "Password don't match. ",
-                    first_name: "",
-                    last_name: "",
-                    birthday: "",
-                    email: "",
-                    password: "",
-                    confirmPassword: "",
-                });
-            }
+            const { confirmPassword, ...payload } = credentials;
+            await signUp(payload).unwrap();
+            navigate("/home");
         } catch (error: unknown) {
-            if (axios.isAxiosError(error) && error.response?.status === 409) {
-                setCredentials({
+            const err = error as { data?: { message?: string }, status?: number };
+            if (err.status === 409) {
+                setErrorMsg({
+                    message: "This email address has been taken. Do you already have an account?",
                     isError: true,
-                    errorMsg: "This email address has been taken. Do you already have an account?",
-                    first_name: "",
-                    last_name: "",
-                    birthday: "",
-                    email: "",
-                    password: "",
-                    confirmPassword: "",
+                });
+            } else {
+                setErrorMsg({
+                    message: "Something went wrong. Please try again.",
+                    isError: true,
                 });
             }
+            // Sentry.captureException(error);
         }
     }
+
 
     return (
         <div className="sign-up-container">
             <div className="form-container">
                 <span className="sign-up-title">Sign up</span>
                 <div className="credentials-error">
-                    {credentials.isError && <p>{credentials.errorMsg}</p>}
+                    {errorMsg.isError && <p>{errorMsg.message}</p>}
                 </div>
                 <form className="form-sign-up" onSubmit={onSignUp}>
                     <input
@@ -198,9 +176,10 @@ export default function SignUp() {
                     </button>
                 </form>
                 <div className="sign-in-div">
-                    Aready have an account? <Link to={"/"} className="log-in-link">Log in</Link>
+                    Already have an account? <Link to={"/"} className="log-in-link">Log in</Link>
                 </div>
             </div>
         </div>
     );
 }
+

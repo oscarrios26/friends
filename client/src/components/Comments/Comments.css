@@ -126,6 +126,16 @@ input:focus {
   border-radius: 100%;
 }
 
+.loading-spinner-comments {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 120px;
+  padding: 20px 0;
+}
+
+
 
 @media screen and (max-width: 430px) {
   .comments-modal-div {

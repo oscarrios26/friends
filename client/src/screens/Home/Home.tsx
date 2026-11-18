@@ -2,8 +2,8 @@ import "./Home.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { s3Url } from "../../config";
-import { useVerifyUserQuery, useGetFriendsPostsQuery, useLazyGetUserQuery, type Comment } from "../../app/userApi";
-import type { User } from "../../app//userApi";
+import { useVerifyUserQuery, useGetFriendsPostsQuery } from "../../app/userApi";
+import type { Post } from "../../app//userApi";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -18,52 +18,44 @@ import * as Sentry from "@sentry/react";
 
 Modal.setAppElement("#root");
 
-export interface ModalPost {
-  first_name: string;
-  last_name: string;
-  post_msg: string;
-  date: string;
-  bio?: User["bio"];
-  user_id: string;
-  profile_pic: string;
-  post_id: string;
-}
-
-const initialValues: ModalPost = {
-  first_name: '',
-  last_name: '',
-  post_msg: '',
-  date: '',
-  user_id: '',
-  profile_pic: '',
-  post_id: '',
-}
+const initialValues: Post = {
+  _id: "",
+  post_msg: "",
+  user: {
+    _id: "",
+    first_name: "",
+    last_name: "",
+    bio: {
+      gender: "",
+      relationship_status: "",
+      country: "",
+      state: "",
+      city: "",
+      key: "",
+    },
+  },
+  s3_img: "",
+  likes: [],
+  comments: [],
+  createdAt: "",
+  updatedAt: "",
+};
 
 export default function Home() {
-  const { data: user } = useVerifyUserQuery();
-  const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id || '', { skip: !user?._id, });
-  const [triggerGetUser] = useLazyGetUserQuery();
-
-  const userPicture = user?.bio?.key || '';
+  const { data: user, isLoading: isUserLoading } = useVerifyUserQuery();
+  console.log(user)
+  const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id || "", { skip: !user?._id });
 
   const [modal, setModal] = useState<boolean>(false);
-  const [modalPost, setModalPost] = useState<ModalPost>(initialValues)
+  const [modalPost, setModalPost] = useState<Post>(initialValues)
 
-  const handleComments = async (first_name: string, last_name: string, msg: string, date: string, userId: string, postId: string) => {
+  const handleComments = async (post: Post) => {
     try {
       setModal(!modal)
-      const postUser = await triggerGetUser(userId).unwrap();
-      if (postUser) {
-        setModalPost({
-          first_name: first_name,
-          last_name: last_name,
-          post_msg: msg,
-          date: date,
-          user_id: userId,
-          profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-          post_id: postId
-        })
-      }
+      setModalPost({
+        ...post
+      })
+
     } catch (error: unknown) {
       // Sentry.captureException(error);
     }
@@ -71,12 +63,12 @@ export default function Home() {
 
 
 
-  if (!user) {
+  if (isUserLoading || !user) {
     return (
       <Layout>
         <div className="home-flex-container">
           <main className="home-card-container">
-            <div className="loader">Loading ...</div>
+            <div className="loader-home">Loading ...</div>
           </main>
         </div>
       </Layout>
@@ -96,10 +88,7 @@ export default function Home() {
         <main className="home-card-container">
           <div className="home-postform">
             <PostForm
-              userId={user._id}
-              firstName={user.first_name}
-              lastName={user.last_name}
-              profilePic={userPicture}
+              user={user}
             />
           </div>
           {
@@ -115,9 +104,9 @@ export default function Home() {
                     <div className="user-card">
                       <div>
                         {
-                          post.bio && post.bio.key ?
+                          post.user.bio && post.user.bio.key ?
                             <img
-                              src={`${s3Url}/${post.bio.key}`}
+                              src={`${s3Url}/${post.user.bio.key}`}
                               alt="avatar"
                               className="profile-pic" />
                             :
@@ -125,11 +114,11 @@ export default function Home() {
                         }
                       </div>
                       <div className="flex-username">
-                        <Link to={`/profile/${post.user_id}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
-                        <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                        <Link to={`/profile/${post.user._id}`} className="username"><p >{post.user.first_name} {post.user.last_name}</p></Link>
+                        <p className="timestamp">{moment(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                       </div>
                       {
-                        user._id === post.user_id &&
+                        user._id === post.user._id &&
                         <>
                           <DeleteButton
                             postId={post._id || ""}
@@ -158,7 +147,7 @@ export default function Home() {
                         <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                           <hr style={{ width: '95%' }} />
                           <div className="comments-sub-div">
-                            <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id || '')}>
+                            <span className="comments-link" onClick={() => handleComments(post)}>
                               Commets
                             </span>
                             <Likes post={post} user={user} />

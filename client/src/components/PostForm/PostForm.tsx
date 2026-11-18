@@ -10,22 +10,25 @@ import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 interface PostFormProps {
-    userId: string;
-    profilePic: string;
-    firstName: string;
-    lastName: string;
+    user: {
+        _id: string;
+        first_name: string;
+        last_name: string;
+        bio: {
+            key: string;
+        };
+    }
 }
 
-export default function PostForm({ userId, profilePic, firstName, lastName }: PostFormProps) {
-    const [triggerCreatePost] = useCreatePostMutation()
+export default function PostForm({ user: { _id, bio: { key }, first_name, last_name } }: PostFormProps) {
+
+    const [triggerCreatePost, { isLoading }] = useCreatePostMutation()
+
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [postMsg, setPostMsg] = useState<string>("");
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [s3file, setS3file] = useState<File | "">("");
-    const [value, setValue] = useState<boolean>(true);
-    const [disabledStyle, setDisabledStyle] = useState<React.CSSProperties>({});
-    const [loading, setLoading] = useState<boolean>(false);
 
     useEffect(() => {
         if (selectedImage) {
@@ -101,7 +104,6 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setLoading(true)
         setValue(true)
         const today = new Date();
         const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
@@ -113,14 +115,14 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
                 const postObject = {
                     post_msg: postMsg,
                     date: dateTime,
-                    first_name: firstName,
-                    last_name: lastName,
-                    user_id: userId,
-                    s3_img: `${randomStr}/${dateTime}/${userId}`,
+                    first_name: first_name,
+                    last_name: last_name,
+                    user_id: _id,
+                    s3_img: `${randomStr}/${dateTime}/${_id}`,
                 };
                 const params = {
                     Bucket: 'friends-pictures',
-                    Key: `${randomStr}/${dateTime}/${userId}`,
+                    Key: `${randomStr}/${dateTime}/${_id}`,
                     Body: s3file
                 };
                 await s3.upload(params).promise()
@@ -133,17 +135,17 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
             if (s3file && postMsg === '') {
                 const params = {
                     Bucket: 'friends-pictures',
-                    Key: `${randomStr}/${dateTime}/${userId}`,
+                    Key: `${randomStr}/${dateTime}/${_id}`,
                     Body: s3file
                 };
                 await s3.upload(params).promise()
 
                 const postObject = {
                     date: dateTime,
-                    first_name: firstName,
-                    last_name: lastName,
-                    user_id: userId,
-                    s3_img: `${randomStr}/${dateTime}/${userId}`,
+                    first_name: first_name,
+                    last_name: last_name,
+                    user_id: _id,
+                    s3_img: `${randomStr}/${dateTime}/${_id}`,
                     post_msg: ''
                 };
                 const resp = await triggerCreatePost(postObject);
@@ -156,9 +158,9 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
                 const postObject = {
                     post_msg: postMsg,
                     date: dateTime,
-                    first_name: firstName,
-                    last_name: lastName,
-                    user_id: userId
+                    first_name: first_name,
+                    last_name: last_name,
+                    user_id: _id
                 };
                 const resp = await triggerCreatePost(postObject);
                 if (resp) {
@@ -170,8 +172,6 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
             setImageUrl(null)
             setS3file('')
         } catch (error) {
-        } finally {
-            setLoading(false)
         }
     };
 
@@ -179,12 +179,12 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
         <div>
             <div className="input-post-container">
                 {
-                    profilePic ?
-                        <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                            <img src={`${s3Url}/${profilePic}`} alt="avatar" className="profile-picture" />
+                    key ?
+                        <Link to={`/profile/${_id}`} className="profile-link" style={{ textDecoration: 'none' }}>
+                            <img src={`${s3Url}/${key}`} alt="avatar" className="profile-picture" />
                         </Link>
                         :
-                        <Link to={`/profile/${userId}`} className="profile-link" style={{ textDecoration: 'none' }}>
+                        <Link to={`/profile/${_id}`} className="profile-link" style={{ textDecoration: 'none' }}>
                             <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
                         </Link>
                 }
@@ -192,6 +192,7 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
                     className="share-button"
                     onClick={hadleClick} >Share...</button>
             </div>
+
             <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
                 <form action="post" encType="multipart/form-data" onSubmit={handleSubmit}>
                     <div className="post-form-container">
@@ -226,7 +227,7 @@ export default function PostForm({ userId, profilePic, firstName, lastName }: Po
                                 accept=".jpg, .jpeg, .png, .webp, .heic, image/jpeg, image/png, image/webp, image/heic"
                                 name="myFile"
                                 onChange={handleInputFile} />
-                            <button className="post-btn" style={disabledStyle} disabled={value}>{loading ? <TailSpin
+                            <button className="post-btn">{isLoading ? <TailSpin
                                 height="20px"
                                 width="46px"
                                 color="red"

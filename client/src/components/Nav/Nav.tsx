@@ -9,7 +9,7 @@ import Modal from "react-modal";
 import SignOut from "../SignOut/SignOut";
 Modal.setAppElement("#root");
 
-export default function Nav() {
+export default function Nav({ resetPass }: { resetPass?: boolean }) {
     const [triggerSearch, { isLoading }] = useLazyGetSearchBarUsersQuery();
     const navigate = useNavigate()
 
@@ -96,7 +96,7 @@ export default function Nav() {
 
     return (
         <>
-            <nav className={`nav-container `}>
+            <nav className={resetPass ? "reset-pass-container" : "nav-container"}>
                 <div className="home-container">
                     <NavLink to="/home" className={"logo"}>
                         myFriends
