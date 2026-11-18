@@ -63,6 +63,12 @@ export interface Post {
     updatedAt?: string;
 }
 
+export interface CreatePostPayload {
+    post_msg: string;
+    user: string;
+    s3_img?: string;
+}
+
 export interface Comment {
     _id: string;
     user: User;
@@ -298,7 +304,7 @@ export const userApi = createApi({
             providesTags: (result, error, id) => [{ type: "Posts", id }],
         }),
 
-        createPost: builder.mutation<Post, Post>({
+        createPost: builder.mutation<CreatePostPayload, CreatePostPayload>({
             query: (post) => ({
                 url: "/posts",
                 method: "POST",

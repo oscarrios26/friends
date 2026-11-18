@@ -15,7 +15,7 @@ interface PostFormProps {
         first_name: string;
         last_name: string;
         bio: {
-            key: string;
+            key?: string;
         };
     }
 }
@@ -38,25 +38,11 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
 
 
     const hadleClick = () => {
-        setOpenModal(!openModal)
-        if (postMsg === '' && selectedImage === null) {
-            setDisabledStyle({
-                opacity: '.1'
-            })
-        }
+        setOpenModal((prev) => !prev);
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setPostMsg(e.target.value);
-        if (e.target.value === '') {
-            setDisabledStyle({
-                opacity: '.1'
-            })
-            setValue(true)
-        } else {
-            setDisabledStyle({})
-            setValue(false)
-        }
     };
 
     const handleCloseModal = () => {
@@ -68,8 +54,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
     }
 
     const handleInputFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        setDisabledStyle({});
-        setValue(false);
+
 
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -104,7 +89,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setValue(true)
+        if (postMsg === '' && s3file === '') return;
         const today = new Date();
         const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
         const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
@@ -114,10 +99,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
             if (s3file && postMsg) {
                 const postObject = {
                     post_msg: postMsg,
-                    date: dateTime,
-                    first_name: first_name,
-                    last_name: last_name,
-                    user_id: _id,
+                    user: _id,
                     s3_img: `${randomStr}/${dateTime}/${_id}`,
                 };
                 const params = {
@@ -129,7 +111,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
                 const resp = await triggerCreatePost(postObject);
                 if (resp) {
                     setPostMsg("");
-                    setOpenModal(!openModal);
+                    setOpenModal((prev) => !prev);
                 }
             }
             if (s3file && postMsg === '') {
@@ -141,31 +123,25 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
                 await s3.upload(params).promise()
 
                 const postObject = {
-                    date: dateTime,
-                    first_name: first_name,
-                    last_name: last_name,
-                    user_id: _id,
+                    user: _id,
                     s3_img: `${randomStr}/${dateTime}/${_id}`,
                     post_msg: ''
                 };
                 const resp = await triggerCreatePost(postObject);
                 if (resp) {
                     setPostMsg("");
-                    setOpenModal(!openModal);
+                    setOpenModal((prev) => !prev);
                 }
             }
             if (!s3file && postMsg) {
                 const postObject = {
                     post_msg: postMsg,
-                    date: dateTime,
-                    first_name: first_name,
-                    last_name: last_name,
-                    user_id: _id
+                    user: _id,
                 };
                 const resp = await triggerCreatePost(postObject);
                 if (resp) {
                     setPostMsg("");
-                    setOpenModal(!openModal);
+                    setOpenModal((prev) => !prev);
                 }
             }
             setSelectedImage(null)

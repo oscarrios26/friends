@@ -43,9 +43,7 @@ const initialValues: Post = {
 
 export default function Home() {
   const { data: user, isLoading: isUserLoading } = useVerifyUserQuery();
-  console.log(user)
   const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id || "", { skip: !user?._id });
-
   const [modal, setModal] = useState<boolean>(false);
   const [modalPost, setModalPost] = useState<Post>(initialValues)
 
@@ -100,6 +98,7 @@ export default function Home() {
                 <div className="loader"></div>
                 :
                 posts.map((post) => (
+                  post.user &&
                   <div className="card-home" key={post._id}>
                     <div className="user-card">
                       <div>
@@ -115,7 +114,10 @@ export default function Home() {
                       </div>
                       <div className="flex-username">
                         <Link to={`/profile/${post.user._id}`} className="username"><p >{post.user.first_name} {post.user.last_name}</p></Link>
-                        <p className="timestamp">{moment(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                        <p className="timestamp">
+                          {moment.utc(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}
+                        </p>
+
                       </div>
                       {
                         user._id === post.user._id &&

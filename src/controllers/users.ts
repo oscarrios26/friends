@@ -334,7 +334,7 @@ export const getFriendsPosts = async (req: Request, res: Response) => {
 
 
     const friendsPosts = await Post.find({
-      user: { $in: friendObjectIds },
+      user: { $in: [user._id, ...friendObjectIds] },
     })
       .populate("user", "first_name last_name bio")
       .sort({ createdAt: -1 })
