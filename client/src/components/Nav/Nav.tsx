@@ -1,5 +1,5 @@
 import "./Nav.css";
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useVerifyUserQuery, useLazyGetSearchBarUsersQuery } from "../../app/userApi";
@@ -10,87 +10,89 @@ import SignOut from "../SignOut/SignOut";
 Modal.setAppElement("#root");
 
 export default function Nav({ resetPass }: { resetPass?: boolean }) {
-    const [triggerSearch, { isLoading }] = useLazyGetSearchBarUsersQuery();
     const navigate = useNavigate()
+    const searchDivRef = useRef<HTMLDivElement>(null);
 
     const { data: user } = useVerifyUserQuery();
+    const [triggerSearch, { isLoading }] = useLazyGetSearchBarUsersQuery();
+
+
+
     const [searchUser, setSearchUser] = useState<User[]>([])
     const [text, setText] = useState<string>('')
     const [visibility, setVisibility] = useState<boolean>(false)
     const [notFound, setNotFound] = useState<string>('')
     const [parentSearchDiv, setParentSearchDiv] = useState<React.CSSProperties>({})
     const [openModal, setOpenModal] = useState<boolean>(false);
+    const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target as Node;
+            if (searchDivRef.current && !searchDivRef.current.contains(target)) {
+                setVisibility(false);
+                setSearchUser([]);
+                setText("");
+                setNotFound("");
+                setParentSearchDiv({});
+            }
+        };
+
+        document.addEventListener("click", handleClickOutside);
+        return () => document.removeEventListener("click", handleClickOutside);
+    }, []);
+
 
 
 
     const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         try {
-            const userInput = e.target.value
-            setText(userInput)
-            if (userInput === '') {
-                setVisibility(false)
-                setSearchUser([])
-                setNotFound('')
-                setParentSearchDiv({})
+            const userInput = e.target.value;
+            setText(userInput);
+
+            if (userInput.trim() === "") {
+                setVisibility(false);
+                setSearchUser([]);
+                setNotFound("");
+                setParentSearchDiv({});
             } else {
-                const users = []
-                const parts = userInput.trim().split(/\s+/)
-                const firstName = parts[0] || ''
-                const lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
+                const parts = userInput.trim().split(/\s+/);
+                const firstName = parts[0] || "";
+                const lastName = parts.length > 1 ? parts.slice(1).join(" ").toLowerCase() : "";
+
                 const resp = await triggerSearch({ first: firstName }).unwrap();
+                console.log("Search response:", resp);
                 if (resp) {
-                    users.push(...resp)
+                    const users = lastName ? resp.filter((user) => user.last_name?.toLowerCase().includes(lastName)) : resp;
+                    setVisibility(true);
+                    setParentSearchDiv({
+                        border: "5px solid white",
+                        borderRadius: "10px 10px 0px 0px",
+                    });
+
                     if (users.length) {
-                        setSearchUser(users)
-                        setVisibility(true)
-                        setParentSearchDiv({
-                            border: '5px solid white',
-                            borderRadius: '10px 10px 0px 0px'
-                        })
-                        setNotFound('')
-                    }
-                    else {
-                        setSearchUser([])
-                        setNotFound('No results found.')
-                        setVisibility(true)
-                        setParentSearchDiv({
-                            border: '5px solid white',
-                            borderRadius: '10px 10px 0px 0px'
-                        })
+                        setSearchUser(users);
+                        setNotFound("");
+                    } else {
+                        setSearchUser([]);
+                        setNotFound("No results found.");
                     }
                 }
             }
         } catch (error: unknown) {
-        }
-    }
 
-    const searchDiv = document.querySelector('.parent-search-div')
-
-    document.addEventListener('click', (e: MouseEvent) => {
-        const target = e.target as HTMLElement;
-        if (searchDiv && !searchDiv.contains(target)) {
-            setVisibility(false)
-            setSearchUser([])
-            setText('')
-            setNotFound('')
-            setParentSearchDiv({})
         }
-    })
+    };
 
-    function myFunction(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
-        e.preventDefault()
-        const x = document.getElementById("myLinks");
-        if (x) {
-            if (x.style.display === "block") {
-                x.style.display = "none";
-            } else {
-                x.style.display = "block";
-            }
-        }
-    }
+
+
+    const toggleMenu = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        setMenuOpen((prev) => !prev);
+    };
 
     const handleClick = () => {
-        setOpenModal(!openModal)
+        setOpenModal((prev) => !prev)
         navigate("/home")
     }
 
@@ -101,7 +103,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                     <NavLink to="/home" className={"logo"}>
                         myFriends
                     </NavLink>
-                    {user && <div className="parent-search-div" style={parentSearchDiv}>
+                    {user && <div ref={searchDivRef} className="parent-search-div" style={parentSearchDiv}>
                         <input type="text" className="search-bar" value={text} onChange={handleChange} />
                         <div className={visibility ? "search-bar-div" : ''}>
                             {searchUser && searchUser.map((user) => (
@@ -118,20 +120,21 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                 </div>
                 {user && <div className="sign-out-div"> <SignOut /> </div>}
             </nav>
+
             <div className="phone-nav">
                 <div className="topnav">
                     <div>
                         <div className="nav-title-div">
                             <a href="/home"><p className="nav-name">myFriends</p></a>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" className="bi bi-search" viewBox="0 0 16 16" onClick={() => setOpenModal(!openModal)}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" className="bi bi-search" viewBox="0 0 16 16" onClick={() => setOpenModal((prev) => !prev)}>
                                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                             </svg>
                         </div>
-                        <a href="/" className="icon" onClick={(e) => myFunction(e)}>
+                        <a href="/" className="icon" onClick={toggleMenu}>
                             <i className="fa fa-bars"></i>
                         </a>
                     </div>
-                    <div id="myLinks">
+                    <div id="myLinks" style={{ display: menuOpen ? "block" : "none" }}>
                         {user && <SignOut />}
                     </div>
                 </div>

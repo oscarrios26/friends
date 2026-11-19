@@ -6,7 +6,7 @@ import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 interface EditButtonProps {
-    postId: string;
+    postId: string | undefined;
     post: string;
 }
 interface NewPost {
@@ -28,25 +28,25 @@ export default function EditButton({ postId, post }: EditButtonProps) {
     };
 
     const handleClick = async () => {
-        setOpenModal(!openModal);
+        if (!postId) return;
+        setOpenModal((prev) => !prev);
         try {
             const resp = await triggerEditPost({ id: postId, newPost: newPost }).unwrap();
             if (resp) {
                 setNewPost(resp);
             }
         } catch (error: unknown) {
-        } finally {
         }
     };
 
     return (
         <div>
-            <button className="edit-button" onClick={() => setOpenModal(!openModal)}>
+            <button className="edit-button" onClick={() => setOpenModal((prev) => !prev)}>
                 <i className="fa fa-edit"></i>
             </button>
             <Modal isOpen={openModal} className="modal-container">
                 <div className="edit-form-container">
-                    <p className="exit-edit-modal" onClick={() => setOpenModal(!openModal)}>X</p>
+                    <p className="exit-edit-modal" onClick={() => setOpenModal((prev) => !prev)}>X</p>
                     <div className="post-div">
                         <span className="edit-post-title">Edit Post</span>
                         <hr style={{ width: "95%" }} />

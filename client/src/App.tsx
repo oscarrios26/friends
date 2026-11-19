@@ -18,17 +18,14 @@ interface ProtectedRouteProps {
 const ProtectedRoute = ({ authenticatedUser, isLoading }: ProtectedRouteProps) => {
   const hasToken = !!localStorage.getItem("accessToken");
 
-  if (isLoading) {
-    return <div className="loading-screen"></div>;
+  if (!hasToken) {
+    return <Navigate to="/" replace />;
   }
 
   if (hasToken && !authenticatedUser) {
     return <div className="loading-screen"></div>;
   }
 
-  if (!authenticatedUser && !hasToken) {
-    return <Navigate to="/" replace />;
-  }
 
   return <Outlet />;
 };

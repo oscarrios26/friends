@@ -207,12 +207,16 @@ export const userApi = createApi({
             query: ({ first, last, id }) => `/search/${first}/${last}/${id}`,
         }),
 
-        getSearchBarUsers: builder.query<User[], { first: string }>({
-            query: ({ first }) => {
-                let url = `/search-bar/${encodeURIComponent(first)}`;
-                return url;
+        getSearchBarUsers: builder.query<User[], { first: string; last?: string }>({
+            query: ({ first, last }) => {
+                const params = new URLSearchParams();
+                if (first.trim()) params.append("first", first.trim());
+                if (last?.trim()) params.append("last", last.trim());
+
+                return `/search-bar?${params.toString()}`;
             },
         }),
+
 
         getUserSuggestions: builder.query<User[], string>({
             query: (id) => `/suggestions/${id}`,
@@ -319,7 +323,7 @@ export const userApi = createApi({
                 method: "PUT",
                 body: newPost,
             }),
-            invalidatesTags: (result, error, { id }) => [{ type: "Posts", id }],
+            invalidatesTags: ["Posts"],
         }),
 
         deletePost: builder.mutation<any, string>({
@@ -336,15 +340,7 @@ export const userApi = createApi({
                 method: "POST",
                 body: { user_id },
             }),
-            invalidatesTags: (result, error, { id }) => [{ type: "Posts", id }],
-        }),
-
-        deleteLike: builder.mutation<any, string>({
-            query: (id) => ({
-                url: `/posts/likes/${id}`,
-                method: "DELETE",
-            }),
-            invalidatesTags: (result, error, id) => [{ type: "Posts", id }],
+            invalidatesTags: ["Posts"]
         }),
 
         getPhotos: builder.query<Post[], string>({
@@ -433,8 +429,6 @@ export const {
     useDeletePostMutation,
 
     useTriggerLikeMutation,
-
-    useDeleteLikeMutation,
 
     useGetPhotosQuery,
 

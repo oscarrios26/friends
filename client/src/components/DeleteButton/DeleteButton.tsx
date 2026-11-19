@@ -3,13 +3,15 @@ import { useDeletePostMutation } from "../../app/userApi"
 import { s3 } from "../../config";
 
 interface DeleteButtonProps {
-    postId: string;
+    postId: string | undefined;
     s3Img: string | undefined;
 }
 
 export default function DeleteButton({ postId, s3Img }: DeleteButtonProps) {
     const [triggerDeletePost] = useDeletePostMutation()
+
     const handleClick = async () => {
+        if (!postId) return;
         try {
             if (s3Img) {
                 const resp = await triggerDeletePost(postId)
@@ -20,7 +22,6 @@ export default function DeleteButton({ postId, s3Img }: DeleteButtonProps) {
                     };
                     await s3.deleteObject(params).promise()
                 }
-
             }
             else {
                 await triggerDeletePost(postId)

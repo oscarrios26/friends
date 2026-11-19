@@ -20,8 +20,9 @@ Modal.setAppElement("#root");
 
 
 export default function Profile() {
-    const { data: user } = useVerifyUserQuery();
     const routerParams = useParams<string>() as { userId: string };
+
+    const { data: user } = useVerifyUserQuery();
     const { data: userData } = useGetUserQuery(routerParams.userId, { skip: !user?._id, });
     const { data: posts = [], isLoading } = useGetUserPostsQuery(routerParams.userId, { skip: !routerParams.userId });
     const { data: isFollowing = false } = useGetFriendQuery({ userId: user?._id || '', friendId: routerParams.userId || '' }, { skip: !user?._id || !routerParams.userId });
@@ -174,10 +175,7 @@ export default function Profile() {
                             ?
                             <div className="post-form-div-profile">
                                 <PostForm
-                                    userId={routerParams.userId}
-                                    firstName={user.first_name}
-                                    lastName={user.last_name}
-                                    profilePic={userData && userData.bio && userData.bio.key ? userData.bio.key : ''}
+                                    user={user}
                                 />
                             </div>
                             :

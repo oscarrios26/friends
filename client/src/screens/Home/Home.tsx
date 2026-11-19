@@ -123,11 +123,11 @@ export default function Home() {
                         user._id === post.user._id &&
                         <>
                           <DeleteButton
-                            postId={post._id || ""}
-                            s3Img={post.s3_img || ""}
+                            postId={post._id}
+                            s3Img={post.s3_img}
                           />
                           <EditButton
-                            postId={post._id || ""}
+                            postId={post._id}
                             post={post.post_msg}
                           />
                         </>

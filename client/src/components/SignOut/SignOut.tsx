@@ -9,12 +9,10 @@ export default function SignOut() {
 
     const handleSignOut = async () => {
         try {
-            const resp = await logoutUser().unwrap();
+            await logoutUser().unwrap();
+            localStorage.removeItem("accessToken");
             navigate("/");
         } catch (error: unknown) {
-        } finally {
-            localStorage.removeItem("accessToken");
-            navigate("/", { replace: true });
         }
     }
 

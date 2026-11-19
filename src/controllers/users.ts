@@ -635,23 +635,29 @@ export const getSearchUsers = async (req: Request, res: Response) => {
 };
 
 
+
+
 const escapeRegExp = (str: string): string => {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 };
 
 export const getSearchBar = async (req: Request, res: Response) => {
   try {
-    const firstParam = typeof req.query.first === 'string' ? req.query.first : '';
-    const lastParam = typeof req.query.last === 'string' ? req.query.last : '';
+    const firstParam = typeof req.query.first === "string" ? req.query.first : "";
+    const lastParam = typeof req.query.last === "string" ? req.query.last : "";
 
-    const query: any = {};
+    const query: Record<string, unknown> = {};
 
-    if (firstParam.trim() !== '') {
-      query.first_name = { $regex: new RegExp(`^${escapeRegExp(firstParam.trim())}`, 'i') };
+    if (firstParam.trim() !== "") {
+      query.first_name = {
+        $regex: new RegExp(`^${escapeRegExp(firstParam.trim())}`, "i"),
+      };
     }
 
-    if (lastParam.trim() !== '') {
-      query.last_name = { $regex: new RegExp(`^${escapeRegExp(lastParam.trim())}`, 'i') };
+    if (lastParam.trim() !== "") {
+      query.last_name = {
+        $regex: new RegExp(`^${escapeRegExp(lastParam.trim())}`, "i"),
+      };
     }
 
     if (Object.keys(query).length === 0) {
@@ -660,10 +666,10 @@ export const getSearchBar = async (req: Request, res: Response) => {
 
     const users = await User.find(query)
       .select("first_name last_name bio email")
-      .limit(20);
+      .limit(20)
+      .lean();
 
     return res.status(200).json(users);
-
   } catch (error: unknown) {
     return res.status(500).json({ error: (error as Error).message });
   }

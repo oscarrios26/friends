@@ -7,18 +7,20 @@ import { TailSpin } from "react-loader-spinner";
 import { type Post } from "../../app/userApi";
 import moment from "moment";
 import Modal from "react-modal";
+import { skipToken } from "@reduxjs/toolkit/query/react";
 Modal.setAppElement("#root");
 
 interface CommentsProps {
     modal: boolean;
-    modalPost: Post
+    modalPost: Post | undefined;
     setModal: React.Dispatch<React.SetStateAction<boolean>>;
     userId: string;
 }
 
 
 export default function Comments({ modal, modalPost, setModal, userId }: CommentsProps) {
-    const { data: comments = [], isLoading } = useGetCommentsQuery(modalPost._id, { skip: !modalPost._id });
+
+    const { data: comments = [], isLoading } = useGetCommentsQuery(modalPost?._id ?? skipToken);
     const [triggerCreateComment, { isLoading: isSubmitting }] = useCreateCommentMutation()
 
     const [commentText, setCommentText] = useState<string>('')
@@ -31,10 +33,10 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if (commentText.trim() === '') return;
+        if (commentText.trim() === "" || !modalPost?._id) return;
         try {
             const comment = {
-                postId: modalPost._id,
+                postId: modalPost?._id,
                 user: userId,
                 comment_msg: commentText,
             }
@@ -45,6 +47,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
         }
     }
 
+
     return (
         <div>
             <Modal isOpen={modal} className="modal-comment">
@@ -54,14 +57,14 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                         <div className="comments-div">
                             <div className="postInfo">
                                 {
-                                    modalPost.user.bio.key ? <img src={`${s3Url}/${modalPost.user.bio.key}`} alt="avatar" className="userPicModal" />
+                                    modalPost?.user?.bio?.key ? <img src={`${s3Url}/${modalPost?.user?.bio?.key}`} alt="avatar" className="userPicModal" />
                                         : <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
                                 }
-                                <h3>{modalPost.user.first_name} {modalPost.user.last_name}</h3>
-                                <p className="comment-moment">{moment(modalPost.createdAt).fromNow()}</p>
+                                <h3>{modalPost?.user?.first_name} {modalPost?.user?.last_name}</h3>
+                                <p className="comment-moment">{moment(modalPost?.createdAt).fromNow()}</p>
                             </div>
                             <div className="postValue">
-                                <p>{modalPost.post_msg}</p>
+                                <p>{modalPost?.post_msg}</p>
                             </div>
                             <div className="comment-div">
                                 <textarea

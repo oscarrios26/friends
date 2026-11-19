@@ -90,21 +90,17 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (postMsg === '' && s3file === '') return;
-        const today = new Date();
-        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        const dateTime = date + "-" + time;
         const randomStr = randomstring.generate(20);
         try {
             if (s3file && postMsg) {
                 const postObject = {
                     post_msg: postMsg,
                     user: _id,
-                    s3_img: `${randomStr}/${dateTime}/${_id}`,
+                    s3_img: `${randomStr}/${_id}`,
                 };
                 const params = {
                     Bucket: 'friends-pictures',
-                    Key: `${randomStr}/${dateTime}/${_id}`,
+                    Key: `${randomStr}/${_id}`,
                     Body: s3file
                 };
                 await s3.upload(params).promise()
@@ -117,14 +113,14 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
             if (s3file && postMsg === '') {
                 const params = {
                     Bucket: 'friends-pictures',
-                    Key: `${randomStr}/${dateTime}/${_id}`,
+                    Key: `${randomStr}/${_id}`,
                     Body: s3file
                 };
                 await s3.upload(params).promise()
 
                 const postObject = {
                     user: _id,
-                    s3_img: `${randomStr}/${dateTime}/${_id}`,
+                    s3_img: `${randomStr}/${_id}`,
                     post_msg: ''
                 };
                 const resp = await triggerCreatePost(postObject);
