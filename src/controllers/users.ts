@@ -9,10 +9,6 @@ import type { Request, Response } from "express";
 import mongoose, { Types } from "mongoose";
 dotenv.config()
 
-const today = new Date();
-const exp = new Date(today);
-exp.setDate(today.getDate() + 30);
-
 
 interface Bio {
   gender: string | '';

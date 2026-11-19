@@ -67,9 +67,9 @@ const User = new Schema(
 );
 
 User.virtual("posts", {
-  ref: "posts",        // Matches mongoose.model("posts", Post)
-  localField: "_id",   // User's _id
-  foreignField: "user_id", // Field on Post that stores the User's _id
+  ref: "posts",
+  localField: "_id",
+  foreignField: "user",
 });
 
 export default mongoose.model("users", User);
