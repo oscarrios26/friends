@@ -44,6 +44,7 @@ export interface User {
     birthday: string;
     email: string;
     following?: Following[];
+    following_status?: boolean;
     bio: UserBio;
     exp: number;
 }
@@ -238,7 +239,7 @@ export const userApi = createApi({
                 method: "PUT",
                 body,
             }),
-            invalidatesTags: (result, error, { id }) => [{ type: "User", id }],
+            invalidatesTags: ["User"],
         }),
 
         updateFollowing: builder.mutation<any, { id: string; targetId: string }>({

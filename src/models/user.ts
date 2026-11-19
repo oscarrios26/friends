@@ -54,7 +54,6 @@ const User = new Schema(
     bio: {
       gender: { type: String, trim: true },
       relationship_status: { type: String, trim: true },
-      country: { type: String, trim: true },
       state: { type: String, trim: true },
       city: { type: String, trim: true },
       key: { type: String, trim: true },

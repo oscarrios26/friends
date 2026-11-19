@@ -1,9 +1,10 @@
 import "./SearchUsers.css"
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import { useVerifyUserQuery, useGetSearchUsersQuery } from "../../app/userApi";
+import { useVerifyUserQuery, useGetSearchUsersQuery, useUpdateFollowingMutation } from "../../app/userApi";
 import { TailSpin } from "react-loader-spinner";
 import type { User } from "../../app/userApi"
+import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout'
 
 
@@ -17,7 +18,7 @@ export default function SearchUsers() {
 
     const { data: users = [], refetch } = useGetSearchUsersQuery({ first: searchFirst, last: searchLast, id: currentUserId }, { skip: !searchFirst && !searchLast });
 
-    // const [followUser, { isLoading: isFollowLoading }] = useUpdateFollowedMutation();
+    const [followUser, { isLoading: isFollowLoading }] = useUpdateFollowingMutation();
 
 
     const handleClick = async (usr: User) => {
@@ -25,8 +26,7 @@ export default function SearchUsers() {
             if (!currentUserId || !user || !usr._id) return;
             const resp = await followUser({
                 id: currentUserId,
-                currentUser: user,
-                targetUser: usr,
+                targetId: usr._id,
             }).unwrap();
             if (resp) {
                 refetch()
@@ -35,37 +35,6 @@ export default function SearchUsers() {
         }
     }
 
-
-    if (user?._id === routerParams.userId) {
-        return (
-            <Layout >
-                <div className="parent-search">
-                    <div className="search-container">
-                        <div className="search-users-div">
-                            {
-                                <>
-                                    <div className="user-avatar">
-                                        {
-                                            user && user.bio && user.bio.key ?
-                                                <img src={`${s3Url}/${user.bio.key}`} alt="avatar" className="user-picture" />
-                                                :
-                                                <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
-                                        }
-                                        {user && <Link to={`/profile/${user._id}`}>
-                                            <p className="search-username">{`${user.first_name} ${user.last_name}`}</p>
-                                        </Link>}
-                                    </div>
-                                    <div className="btn-div">
-                                        <button className="following-btn" disabled>Add friend</button>
-                                    </div>
-                                </>
-                            }
-                        </div>
-                    </div>
-                </div>
-            </Layout>
-        )
-    }
 
     return (
         <Layout >
@@ -88,8 +57,7 @@ export default function SearchUsers() {
                                     </div>
                                     <div className="btn-div">
                                         {
-                                            usr._id !== user?._id &&
-                                                usr.following_status ?
+                                            usr.following_status ?
                                                 <button className="following-btn" disabled>Following</button>
                                                 :
                                                 <button className="add-friend-btn" onClick={() => handleClick(usr)}>{isFollowLoading ? <TailSpin

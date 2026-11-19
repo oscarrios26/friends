@@ -363,14 +363,14 @@ export const updateBio = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "A valid user ID parameter must be provided." });
     }
 
-    const { gender, relationship_status, country, state, city } = req.body;
+    const { gender, relationship_status, state, city, key } = req.body;
 
     const bioUpdateData = {
       gender,
       relationship_status,
-      country,
       state,
-      city
+      city,
+      key
     };
 
     const updatedUser = await User.findByIdAndUpdate(
@@ -602,6 +602,7 @@ export const getSearchUsers = async (req: Request, res: Response) => {
     }
 
     const users = await User.find({
+      _id: { $ne: currentUserId },
       first_name: `${firstName}`,
       last_name: `${lastName}`
     }).select("first_name last_name email bio followed").lean();

@@ -8,81 +8,56 @@ import Modal from "react-modal";
 Modal.setAppElement("#root");
 
 interface EditBioProps {
-    mainUserData: User | null;
-    setRerender: React.Dispatch<React.SetStateAction<boolean>>;
-    setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
+    mainUserData?: User | undefined;
 }
 
-export default function EditBio({ mainUserData, setRerender, setTrigger }: EditBioProps) {
+export default function EditBio({ mainUserData }: EditBioProps) {
 
-    const [triggerEditUser] = useEditUserMutation()
+    const [triggerEditUser, { isLoading }] = useEditUserMutation()
+
     const [userData, setUserData] = useState<User | null>(null)
     const [profilePic, setProfilePic] = useState<File | ''>('')
     const [modal, setModal] = useState<boolean>(false)
-    const [loading, setLoading] = useState<boolean>(false);
-    const [converting, setConverting] = useState<boolean>(false);
-
-
-    const mainUserId = mainUserData?._id;
 
     useEffect(() => {
         if (mainUserData) {
             setUserData(mainUserData)
         }
-    }, [mainUserId])
+    }, [mainUserData])
 
 
     const handleEdit = () => {
-        setModal(!modal)
+        setModal((prev) => !prev)
     }
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        setProfilePic(file);
 
-        const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
-        if (isHeic) {
-            setConverting(true);
-            try {
-                const resp = await heicTo({
-                    blob: file,
-                    type: 'image/jpeg',
-                    quality: 0.8
-                });
-                if (resp) {
-                    const convertedFile = new File(
-                        [resp],
-                        file.name.replace(/\.heic\$/i, '.jpg'),
-                        { type: 'image/jpeg' }
-                    );
-                    setProfilePic(convertedFile);
-                    if (userData) {
-                        setUserData({
-                            ...userData,
-                            bio: { ...userData.bio, key: convertedFile.name }
-                        });
-                    }
-                }
-            } catch (error) {
-            } finally {
-                setConverting(false);
-            }
-        } else {
-            setProfilePic(file);
-            if (userData) {
-                setUserData({
-                    ...userData,
-                    bio: { ...userData.bio, key: file.name }
-                });
-            }
+        if (userData) {
+            setUserData({
+                ...userData,
+                bio: { ...userData.bio, key: file.name }
+            });
         }
+
     };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        if (userData) {
+            setUserData({
+                ...userData,
+                bio: { ...userData.bio, [name]: value }
+            });
+        }
+    }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setLoading(true);
         try {
-            if (!mainUserId || !userData?._id) return;
+            if (!userData) return;
             const explicitFileKey = profilePic ? profilePic.name : (userData.bio?.key || '');
 
             if (profilePic) {
@@ -107,14 +82,10 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
                 ...userData.bio,
                 key: explicitFileKey
             };
-            await triggerEditUser({ id: mainUserId, body: updatedBioPayload });
+            await triggerEditUser({ id: userData._id, body: updatedBioPayload }).unwrap();
 
             setModal(false);
-            setRerender((prev) => !prev);
-            setTrigger((prev) => !prev);
         } catch (error: unknown) {
-        } finally {
-            setLoading(false);
         }
     };
 
@@ -125,35 +96,19 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
             <Modal isOpen={modal} disableAutoFocus="true" className="modal-container">
                 <div className="bio-modal-container">
                     <div className="close-modal-div">
-                        <p className="close-bio-btn" onClick={() => setModal(!modal)}>X</p>
+                        <p className="close-bio-btn" onClick={() => setModal((prev) => !prev)}>X</p>
                     </div>
                     <form onSubmit={handleSubmit}>
                         <div className="form-div-bio">
                             <p>Bio</p>
-                            <select id="gender-select" className="edit-text" value={(userData && userData.bio && userData.bio.gender) || ""} onChange={(e) => {
-                                setUserData((prev) => {
-                                    if (!prev) return null;
-                                    return {
-                                        ...prev,
-                                        bio: { ...prev.bio, gender: e.target.value }
-                                    };
-                                });
-                            }} >
+                            <select id="gender-select" className="edit-text" value={(userData?.bio?.gender) || ""} name="gender" onChange={(e) => handleChange(e)} >
                                 <option value="">--Gender--</option>
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
                                 <option value="non-binary">Non-Binary</option>
                                 <option value="other">Other</option>
                             </select>
-                            <select id="relationshipStatus-select" className="edit-text" value={(userData && userData.bio && userData.bio.relationship_status) || ""} onChange={(e) => {
-                                setUserData((prev) => {
-                                    if (!prev) return null;
-                                    return {
-                                        ...prev,
-                                        bio: { ...prev.bio, relationship_status: e.target.value }
-                                    };
-                                });
-                            }}>
+                            <select id="relationshipStatus-select" className="edit-text" value={(userData?.bio?.relationship_status) || ""} name="relationship_status" onChange={(e) => { handleChange(e) }}>
                                 <option value="">--Relationship Status--</option>
                                 <option value="single">Single</option>
                                 <option value="In a relationship">In a relationship</option>
@@ -162,46 +117,16 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
                                 <option value="separated">Separated</option>
                                 <option value="widowed">Widowed</option>
                             </select>
-                            <input type="text" className="State edit-text" placeholder="State" onChange={(e) => {
-                                setUserData((prev) => {
-                                    if (!prev) return null;
-                                    return {
-                                        ...prev,
-                                        bio: { ...prev.bio, state: e.target.value }
-                                    };
-                                });
-                            }} />
-                            <input type="text" className="City edit-text" placeholder="City" onChange={(e) => {
-                                setUserData((prev) => {
-                                    if (!prev) return null;
-                                    return {
-                                        ...prev,
-                                        bio: { ...prev.bio, city: e.target.value }
-                                    };
-                                });
-                            }} />
+                            <input type="text" className="State edit-text" placeholder="State" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
+                            <input type="text" className="City edit-text" placeholder="City" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />
                             <label htmlFor="files" className="profile-title edit-text">Profile Picture</label>
-                            <input id="files" type="file" accept="image/*" className="edit-text" name={(userData && userData.bio && userData.bio.key) || ""} onChange={handleFileChange}>
-                            </input>
+                            <input id="files" type="file" accept="image/*" className="edit-text" name={(userData?.bio?.key) || ""} onChange={(e) => { handleFileChange(e) }} />
                             <button
                                 type="submit"
                                 className="bio-btn-submit"
-                                disabled={loading || converting}
+                                disabled={isLoading}
                             >
-                                {converting ? (
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-                                        <TailSpin
-                                            height="15px"
-                                            width="15px"
-                                            color="red"
-                                            ariaLabel="tail-spin-loading"
-                                            radius="0"
-                                            strokeWidth="4"
-                                            visible={true}
-                                        />
-                                        <span style={{ fontSize: '8px', fontWeight: '500' }}>Converting to jpeg...</span>
-                                    </div>
-                                ) : loading ? (
+                                {isLoading ? (
                                     <TailSpin
                                         height="15px"
                                         width="75px"
@@ -219,7 +144,7 @@ export default function EditBio({ mainUserData, setRerender, setTrigger }: EditB
                         </div>
                     </form>
                 </div>
-            </Modal>
-        </div>
+            </Modal >
+        </div >
     )
 }
