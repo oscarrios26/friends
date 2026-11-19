@@ -18,7 +18,7 @@ import * as Sentry from "@sentry/react";
 
 Modal.setAppElement("#root");
 
-const initialValues: Post = {
+export const initialValues: Post = {
   _id: "",
   post_msg: "",
   user: {

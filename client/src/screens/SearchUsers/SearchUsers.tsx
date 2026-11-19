@@ -1,7 +1,7 @@
 import "./SearchUsers.css"
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import { useVerifyUserQuery, useGetSearchUsersQuery, useUpdateFollowedMutation } from "../../app/userApi";
+import { useVerifyUserQuery, useGetSearchUsersQuery } from "../../app/userApi";
 import { TailSpin } from "react-loader-spinner";
 import type { User } from "../../app/userApi"
 import Layout from '../../components/Layout/Layout'
@@ -17,7 +17,7 @@ export default function SearchUsers() {
 
     const { data: users = [], refetch } = useGetSearchUsersQuery({ first: searchFirst, last: searchLast, id: currentUserId }, { skip: !searchFirst && !searchLast });
 
-    const [followUser, { isLoading: isFollowLoading }] = useUpdateFollowedMutation();
+    // const [followUser, { isLoading: isFollowLoading }] = useUpdateFollowedMutation();
 
 
     const handleClick = async (usr: User) => {

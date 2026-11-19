@@ -30,10 +30,20 @@ export const getPost = async (req: Request, res: Response) => {
 export const getPhotos = async (req: Request, res: Response) => {
   try {
     const userId = req.params.id;
-    const posts = await Post.find({ userId }).select(
-      's3_img _id'
-    );
-    res.status(200).json(posts);
+
+    if (!userId) {
+      return res.status(400).json({ message: "User ID parameter is required." });
+    }
+
+    const posts = await Post.find({
+      user: userId,
+      s3_img: { $exists: true, $nin: [null, ""] },
+    })
+      .select("s3_img _id")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return res.status(200).json(posts);
   } catch (error: unknown) {
     const err = error as Error;
     if (err.name === "CastError") {
@@ -43,6 +53,7 @@ export const getPhotos = async (req: Request, res: Response) => {
     return res.status(500).json({ error: err.message });
   }
 };
+
 
 export const createPost = async (req: Request, res: Response) => {
   try {
@@ -139,18 +150,18 @@ export const getUserPosts = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    if (typeof userId !== 'string') {
-      return res.status(400).json({ message: "Invalid or missing userId parameter" });
+    if (!userId || typeof userId !== "string") {
+      return res
+        .status(400)
+        .json({ message: "Invalid or missing userId parameter" });
     }
 
-    const posts = await Post.find({ user_id: userId });
-
-    if (!posts) {
-      return res.status(404).json({ message: "Post not found!" });
-    }
+    const posts = await Post.find({ user: userId })
+      .populate("user", "first_name last_name bio")
+      .sort({ createdAt: -1 })
+      .lean();
 
     return res.status(200).json(posts);
-
   } catch (error: unknown) {
     const err = error as Error;
     if (err.name === "CastError") {
@@ -159,6 +170,7 @@ export const getUserPosts = async (req: Request, res: Response) => {
     return res.status(500).json({ error: err.message });
   }
 };
+
 
 
 

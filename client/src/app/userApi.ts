@@ -241,24 +241,14 @@ export const userApi = createApi({
             invalidatesTags: (result, error, { id }) => [{ type: "User", id }],
         }),
 
-        updateFollowing: builder.mutation<any, { id: string; following: Following }>({
-            query: ({ id, following }) => ({
+        updateFollowing: builder.mutation<any, { id: string; targetId: string }>({
+            query: ({ id, targetId }) => ({
                 url: `/users/following/${id}`,
                 method: "PUT",
-                body: following,
+                body: { targetId },
             }),
             invalidatesTags: ["Friends"],
         }),
-
-        updateFollowed: builder.mutation<any, { id: string; followed: Followed }>({
-            query: ({ id, followed }) => ({
-                url: `/users/followed/${id}`,
-                method: "PUT",
-                body: followed,
-            }),
-            invalidatesTags: ["Friends"],
-        }),
-
 
 
         createLink: builder.mutation<any, Email>({
@@ -403,7 +393,6 @@ export const {
 
     useUpdateFollowingMutation,
 
-    useUpdateFollowedMutation,
     useCreateLinkMutation,
 
     useUpdatePasswordMutation,

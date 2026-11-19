@@ -574,7 +574,7 @@ export const getUserFriend = async (req: Request, res: Response) => {
 
     const isFollowing = await User.exists({
       _id: `${userId}`,
-      following: `${targetId}`
+      following: `${targetId}`,
     });
 
     return res.status(200).json(!!isFollowing);

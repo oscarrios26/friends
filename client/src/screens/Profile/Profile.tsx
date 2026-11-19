@@ -2,10 +2,8 @@ import "./Profile.css";
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { s3Url } from "../../config";
-import { type Comment } from "../../app/userApi";
-import { useVerifyUserQuery, useGetUserQuery, useGetUserPostsQuery, useGetFriendQuery, useLazyGetCommentsQuery, useUpdateFollowedMutation, useLazyGetUserQuery, useCreateCommentMutation } from "../../app/userApi";
+import { useVerifyUserQuery, useGetUserQuery, useGetUserPostsQuery, useGetFriendQuery, useLazyGetCommentsQuery, useCreateCommentMutation, useUpdateFollowingMutation, type Comment, type Post, } from "../../app/userApi";
 import { TailSpin } from "react-loader-spinner";
-import type { ModalPost } from "../../screens/Home/Home";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -16,6 +14,7 @@ import Comments from "../../components/Comments/Comments";
 import Suggestions from "../../components/Suggestions/Suggestions";
 import Modal from "react-modal";
 import Likes from "../../components/Likes/Likes";
+import { initialValues } from "../Home/Home";
 Modal.setAppElement("#root");
 
 
@@ -25,20 +24,17 @@ export default function Profile() {
     const { data: user } = useVerifyUserQuery();
     const { data: userData } = useGetUserQuery(routerParams.userId, { skip: !user?._id, });
     const { data: posts = [], isLoading } = useGetUserPostsQuery(routerParams.userId, { skip: !routerParams.userId });
-    const { data: isFollowing = false } = useGetFriendQuery({ userId: user?._id || '', friendId: routerParams.userId || '' }, { skip: !user?._id || !routerParams.userId });
+    const { data: isFollowing = false, isLoading: isFollowingLoading } = useGetFriendQuery({ userId: user?._id || '', friendId: routerParams.userId || '' }, { skip: !user?._id || !routerParams.userId });
     const [fetchComments, { data: userComments = [] }] = useLazyGetCommentsQuery();
-    const [followUser] = useUpdateFollowedMutation();
-    const [triggerGetUser] = useLazyGetUserQuery();
-    const [createComment] = useCreateCommentMutation();
+    const [updateFollowing] = useUpdateFollowingMutation();
+    const [createComment, { isLoading: isCreatingComment }] = useCreateCommentMutation();
 
-    const [trigger, setTrigger] = useState<boolean>(false);
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [modalPic, setModalPic] = useState<string>('');
-    const [modalPost, setModalPost] = useState<ModalPost | null>(null);
+    const [modalPost, setModalPost] = useState<Post | null>(initialValues);
     const [commentText, setCommentText] = useState<string>('')
     const [postId, setPostId] = useState<string>('')
     const [modal, setModal] = useState<boolean>(false);
-    const [spinner, setSpinner] = useState<boolean>(false);
 
 
     const handleClick = async (pic: string, postId: string) => {
@@ -52,35 +48,26 @@ export default function Profile() {
     }
 
 
-    const handleAddFriend = async (e: React.MouseEvent<HTMLButtonElement>) => {
-        try {
-            if (!user || !user._id) return;
-            if (userData && user?._id) {
-                await followUser({
-                    id: user._id,
-                    followed: userData,
-                }).unwrap();
-            }
-        } catch (error: unknown) {
-        }
-    }
+    const handleAddFriend = async () => {
+        if (!user?._id || !userData?._id) return;
 
-    const handleComments = async (first_name: string, last_name: string, msg: string, date: string, userId: string, postId: string) => {
         try {
-            setModal(!modal)
-            const postUser = await triggerGetUser(userId).unwrap();
-            if (postUser) {
-                setModalPost({
-                    first_name: first_name,
-                    last_name: last_name,
-                    post_msg: msg,
-                    date: date,
-                    user_id: userId,
-                    profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-                    post_id: postId
-                })
-                setTrigger(!trigger)
-            }
+            await updateFollowing({
+                id: user._id,
+                targetId: userData._id,
+            }).unwrap();
+        } catch (error: unknown) {
+            console.error("Failed to follow user:", error);
+        }
+    };
+
+    const handleComments = async (post: Post) => {
+        try {
+            setModal((prev) => !prev)
+            setModalPost({
+                ...post
+            })
+
         } catch (error: unknown) {
         }
     }
@@ -88,27 +75,17 @@ export default function Profile() {
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         if (!user || !user._id) return;
-        setSpinner(true)
-        const today = new Date();
-        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        const dateTime = date + "-" + time;
         try {
             const comment = {
-                user_id: user._id,
-                post_id: postId,
-                first_name: user.first_name,
-                last_name: user.last_name,
-                comment: commentText,
-                date: dateTime
+                user: user._id,
+                postId: postId,
+                comment_msg: commentText,
             }
             const resp = await createComment(comment).unwrap();
             if (resp) {
                 setCommentText('')
             }
         } catch (error: unknown) {
-        } finally {
-            setSpinner(false)
         }
     }
 
@@ -128,7 +105,7 @@ export default function Profile() {
                                     <Link to={`/profile/${routerParams.userId}/friends`} style={{ textDecoration: 'none' }}>
                                         <p className="photos-p">Friends</p>
                                     </Link>
-                                    <EditBio mainUserData={userData} setTrigger={setTrigger} /></>
+                                    <EditBio mainUserData={userData} /></>
                                 :
                                 <>
                                     <Link to={`/profile/${routerParams.userId}/photos`} style={{ textDecoration: 'none' }}>
@@ -139,15 +116,17 @@ export default function Profile() {
                                     </Link></>
                             }
                         </div>
-                        {user?._id !== routerParams.userId && isFollowing ? (
-                            <div className="add-btn-div">
-                                <button onClick={handleAddFriend} className="add-friend-btn">
-                                    Add Friend
-                                </button>
-                            </div>
-                        ) : (
-                            <div className="add-btn-div" style={{ visibility: 'hidden' }} />
-                        )}
+                        {
+                            isFollowingLoading ? <div className="add-btn-div" style={{ visibility: 'hidden' }} /> :
+                                user?._id !== routerParams.userId && !isFollowing ? (
+                                    <div className="add-btn-div">
+                                        <button onClick={handleAddFriend} className="add-friend-btn">
+                                            Add Friend
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="add-btn-div" style={{ visibility: 'hidden' }} />
+                                )}
 
                         <h3 className="about-me">About Me</h3>
                         <div className="user-bio-div">
@@ -197,7 +176,7 @@ export default function Profile() {
                                         </div>
                                         <div className="flex-username">
                                             <p className="username">{userData?.first_name} {userData?.last_name}</p>
-                                            <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                                            <p className="timestamp"> {moment.utc(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                                         </div>
                                         {user?._id === routerParams.userId && (
                                             <>
@@ -226,7 +205,7 @@ export default function Profile() {
                                         <div className="comments-sub-div">
                                             <span
                                                 className="comments-link"
-                                                onClick={() => handleComments(post.first_name, post.last_name, post.post_msg || '', post.date, post.user_id, post._id || '')}>
+                                                onClick={() => handleComments(post)}>
                                                 Comments
                                             </span>
                                             <Likes post={post} user={user} />
@@ -255,7 +234,7 @@ export default function Profile() {
                 <form action="POST" onSubmit={handleSubmit}>
                     <div className="comment-text-div">
                         <input type="text" placeholder="Comment" className="comment-text" value={commentText} onChange={(e) => setCommentText(e.target.value)} />
-                        <button className="comment-btn-pc">{spinner ? <TailSpin
+                        <button className="comment-btn-pc">{isCreatingComment ? <TailSpin
                             height="20px"
                             width="46px"
                             color="red"
@@ -269,17 +248,17 @@ export default function Profile() {
 
                 <div className="parent-picture-div">
                     {userComments.map((post: Comment) => (
-                        <div key={post.post_id} className="comment-picture-div">
+                        <div key={post._id} className="comment-picture-div">
                             <div className="picture-comment-container" >
-                                {post.bio && post.bio.key ? <img src={`${s3Url}/${post.bio.key}`} alt={post.first_name} className="picture-comment-user" /> : <img
+                                {post.user.bio && post.user.bio.key ? <img src={`${s3Url}/${post.user.bio.key}`} alt={post.user.bio.key} className="picture-comment-user" /> : <img
                                     src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
                                     alt="avatar"
                                     className="picture-comment-user" />}
-                                <Link to={`/profile/${post.user_id}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.first_name} {post.last_name}</p></Link>
-                                <p className="moment">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                                <Link to={`/profile/${post.user._id}`} className="profile-link-pic" onClick={(prev) => setOpenModal(!prev)}><p>{post.user.first_name} {post.user.last_name}</p></Link>
+                                <p className="moment">{moment.utc(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
                             </div>
                             <div>
-                                <p className="post-comment-pic">{post.comment}</p>
+                                <p className="post-comment-pic">{post.comment_msg}</p>
                             </div>
                         </div>
                     ))}

@@ -10,6 +10,7 @@ Modal.setAppElement("#root");
 export default function Photos() {
     const routerParams = useParams<{ userId: string }>();
     const { data: photos = [], isLoading } = useGetPhotosQuery(routerParams.userId || '', { skip: !routerParams.userId });
+    console.log("photos", photos)
 
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [modalPic, setModalPic] = useState<string>('');
