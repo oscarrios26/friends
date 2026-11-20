@@ -4,6 +4,8 @@ import { useEditUserMutation, type User } from "../../app/userApi"
 import { s3 } from "../../config";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
+import { heicTo } from 'heic-to';
+
 Modal.setAppElement("#root");
 
 interface EditBioProps {
@@ -17,6 +19,8 @@ export default function EditBio({ mainUserData }: EditBioProps) {
     const [userData, setUserData] = useState<User | null>(null)
     const [profilePic, setProfilePic] = useState<File | ''>('')
     const [modal, setModal] = useState<boolean>(false)
+    const [isConverting, setIsConverting] = useState(false);
+
 
     useEffect(() => {
         if (mainUserData) {
@@ -28,20 +32,52 @@ export default function EditBio({ mainUserData }: EditBioProps) {
     const handleEdit = () => {
         setModal((prev) => !prev)
     }
-
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        setProfilePic(file);
 
-        if (userData) {
-            setUserData({
-                ...userData,
-                bio: { ...userData.bio, key: file.name }
-            });
+        const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
+
+        if (isHeic) {
+            setIsConverting(true);
+            try {
+                const resp = await heicTo({
+                    blob: file,
+                    type: 'image/jpeg',
+                    quality: 0.8
+                });
+                if (resp) {
+                    const convertedFile = new File(
+                        [resp],
+                        file.name.replace(/\.heic$/i, '.jpg'),
+                        { type: 'image/jpeg' }
+                    );
+
+                    setProfilePic(convertedFile);
+
+                    if (userData) {
+                        setUserData({
+                            ...userData,
+                            bio: { ...userData.bio, key: convertedFile.name }
+                        });
+                    }
+                }
+            } catch (error) {
+            } finally {
+                setIsConverting(false);
+            }
+        } else {
+            setProfilePic(file);
+
+            if (userData) {
+                setUserData({
+                    ...userData,
+                    bio: { ...userData.bio, key: file.name }
+                });
+            }
         }
-
     };
+
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -123,9 +159,9 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                             <button
                                 type="submit"
                                 className="bio-btn-submit"
-                                disabled={isLoading}
+                                disabled={isLoading || isConverting}
                             >
-                                {isLoading ? (
+                                {isLoading || isConverting ? (
                                     <TailSpin
                                         height="15px"
                                         width="75px"
@@ -139,7 +175,6 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                                     "Submit"
                                 )}
                             </button>
-
                         </div>
                     </form>
                 </div>

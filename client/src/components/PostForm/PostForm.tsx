@@ -29,6 +29,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [s3file, setS3file] = useState<File | "">("");
+    const [isConverting, setIsConverting] = useState(false);
 
     useEffect(() => {
         if (selectedImage) {
@@ -62,6 +63,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
         const isHeic = file.name.toLowerCase().endsWith('.heic') || file.type === 'image/heic';
 
         if (isHeic) {
+            setIsConverting(true);
             try {
                 const resp = await heicTo({
                     blob: file,
@@ -79,6 +81,8 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                     setS3file(convertedFile);
                 }
             } catch (error) {
+            } finally {
+                setIsConverting(false);
             }
         } else {
             setSelectedImage(file);
@@ -199,15 +203,26 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                                 accept=".jpg, .jpeg, .png, .webp, .heic, image/jpeg, image/png, image/webp, image/heic"
                                 name="myFile"
                                 onChange={handleInputFile} />
-                            <button className="post-btn">{isLoading ? <TailSpin
-                                height="20px"
-                                width="46px"
-                                color="red"
-                                ariaLabel="tail-spin-loading"
-                                radius="0"
-                                strokeWidth="4"
-                                visible={true} />
-                                : "Post"}</button>
+                            <button
+                                className="post-btn"
+                                disabled={isLoading || isConverting}
+                            >
+                                {isLoading || isConverting ? (
+                                    <TailSpin
+                                        height="20px"
+                                        width="46px"
+                                        color="red"
+                                        ariaLabel="tail-spin-loading"
+                                        radius="0"
+                                        strokeWidth="4"
+                                        visible={true}
+                                    />
+                                ) : (
+                                    "Post"
+                                )}
+                            </button>
+
+
                         </div>
                     </div>
                 </form>
