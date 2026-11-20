@@ -85,7 +85,7 @@ export default function Home() {
             isLoading ?
               <div className="loader"></div>
               :
-              !user.following?.length && !posts
+              !user.following?.length && !posts.length
                 ?
                 <p className="user-followers"> No followers to show. Please add.</p>
                 :
