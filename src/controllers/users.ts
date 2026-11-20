@@ -82,17 +82,17 @@ export const signUp = async (req: Request, res: Response) => {
       bio: { ...initialValues }
     });
 
-    const defaultUserId = process.env.DEFAULT_USER_ID || process.env.DEVELOPMENT_DEFAULT_USER_ID
-    const defaultUser = await User.findById(defaultUserId);
+    // const defaultUserId = process.env.DEFAULT_USER_ID || process.env.DEVELOPMENT_DEFAULT_USER_ID
+    // const defaultUser = await User.findById(defaultUserId);
 
-    if (defaultUser) {
-      user.following.push(defaultUser._id);
-      await User.findByIdAndUpdate(defaultUserId, {
-        $push: {
-          followed: user._id
-        }
-      });
-    }
+    // if (defaultUser) {
+    //   user.following.push(defaultUser._id);
+    //   await User.findByIdAndUpdate(defaultUserId, {
+    //     $push: {
+    //       followed: user._id
+    //     }
+    //   });
+    // }
 
     const payload: UserPayload = {
       _id: user.id,

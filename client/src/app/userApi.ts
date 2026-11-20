@@ -92,9 +92,10 @@ export interface LogoutResponse {
 }
 
 
-const baseUrl = import.meta.env.NODE_ENV === "production"
-    ? `${import.meta.env.VITE_API}`
+const baseUrl = import.meta.env.PROD
+    ? import.meta.env.VITE_API
     : "http://localhost:3000/api";
+
 
 const baseQuery = fetchBaseQuery({
     baseUrl,
