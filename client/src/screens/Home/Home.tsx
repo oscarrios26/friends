@@ -1,9 +1,9 @@
 import "./Home.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getUser, getFriendsPosts } from "../../services/users";
-import { errorLog } from "../../services/apiConfig";
-import type { User } from "../../App";
+import { s3Url } from "../../config";
+import { useVerifyUserQuery, useGetFriendsPostsQuery } from "../../app/userApi";
+import type { Post } from "../../app//userApi";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
@@ -13,127 +13,54 @@ import Likes from "../../components/Likes/Likes";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
+import { skipToken } from "@reduxjs/toolkit/query/react";
 Modal.setAppElement("#root");
 
-interface HomeProps {
-  user: User | null;
-  setUser: React.Dispatch<React.SetStateAction<User | null>>;
-  rerender: boolean;
-  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
-}
-export interface ModalPost {
-  comment?: string;
-  first_name: string;
-  last_name: string;
-  post_msg: string;
-  date: string;
-  bio?: User["bio"];
-  comments?: Comment[];
-  user_id: string;
-  profile_pic: string;
-  post_id: string;
-}
-export interface Comment {
-  user_id: string;
-  post_id: string;
-  first_name: string;
-  last_name: string;
-  comment: string;
-  date: string;
-  bio?: {
-    key: string;
-  };
-}
-export interface Post {
-  _id: string;
-  user_id: string;
-  first_name: string;
-  last_name: string;
-  post_msg: string;
-  date: string;
-  s3_img?: string;
-  bio?: {
-    key: string;
-  };
-  likes: string[];
-  comments: Comment[];
-}
+export const initialValues: Post = {
+  _id: "",
+  post_msg: "",
+  user: {
+    _id: "",
+    first_name: "",
+    last_name: "",
+    bio: {
+      gender: "",
+      relationship_status: "",
+      country: "",
+      state: "",
+      city: "",
+      key: "",
+    },
+  },
+  s3_img: "",
+  likes: [],
+  comments: [],
+  createdAt: "",
+  updatedAt: "",
+};
 
+export default function Home() {
+  const { data: user, isLoading: isUserLoading } = useVerifyUserQuery();
+  const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id ?? skipToken);
 
-export default function Home({ user, setUser, rerender, setRerender }: HomeProps) {
-  const [userPicture, setUserPicture] = useState<string>('')
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [trigger, setTrigger] = useState<boolean>(false);
   const [modal, setModal] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [modalPost, setModalPost] = useState<ModalPost>({
-    first_name: '',
-    last_name: '',
-    post_msg: '',
-    date: '',
-    user_id: '',
-    profile_pic: '',
-    post_id: ''
-  });
+  const [modalPost, setModalPost] = useState<Post>(initialValues)
 
-  const s3Url = process.env.REACT_APP_WS_PREFIX
-  const currentUserId = user?._id;
-  const userBioKey = user?.bio?.key;
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        if (currentUserId) {
-          setUserPicture(userBioKey || '')
-          const friendsPosts = await getFriendsPosts(user._id);
-          if (friendsPosts) {
-            setPosts(friendsPosts)
-          }
-        }
-      }
-      catch (error: unknown) {
-        await errorLog({
-          error_message: `An error occurred on Home fetchPosts: ${error instanceof Error ? error.message : 'Unknown error'}`, user_id: currentUserId || ''
-        });
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchPosts();
-
-  }, [currentUserId, userBioKey, trigger, rerender]);
-
-
-
-  const handleComments = async (first_name: string, last_name: string, msg: string, date: string, userId: string, postId: string) => {
-    try {
-      setModal(!modal)
-      const postUser = await getUser(userId)
-      if (postUser) {
-        setModalPost({
-          first_name: first_name,
-          last_name: last_name,
-          post_msg: msg,
-          date: date,
-          user_id: userId,
-          profile_pic: postUser.bio && postUser.bio.key ? postUser.bio.key : '',
-          post_id: postId
-        })
-      }
-    } catch (error: unknown) {
-      await errorLog({
-        error_message: `An error occurred on Home handleComments: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        user_id: currentUserId || ''
-      });
-    }
+  const handleComments = (post: Post) => {
+    setModal((prev) => !prev);
+    setModalPost({
+      ...post
+    })
   }
 
-  if (!user) {
+
+
+  if (isUserLoading || !user) {
     return (
-      <Layout user={null} setUser={setUser} setRerender={setRerender} >
+      <Layout>
         <div className="home-flex-container">
           <main className="home-card-container">
-            <div className="loader">Loading ...</div>
+            <div className="loader-home">Loading ...</div>
           </main>
         </div>
       </Layout>
@@ -141,7 +68,7 @@ export default function Home({ user, setUser, rerender, setRerender }: HomeProps
   }
 
   return (
-    <Layout user={user} setUser={setUser} setRerender={setRerender}>
+    <Layout>
       <div className="home-flex-container">
         <aside className="friend-suggestions-div">
           <span className="suggestion-span">
@@ -152,54 +79,49 @@ export default function Home({ user, setUser, rerender, setRerender }: HomeProps
         </aside>
         <main className="home-card-container">
           <div className="home-postform">
-            <PostForm
-              userId={user._id}
-              firstName={user.first_name}
-              lastName={user.last_name}
-              setTrigger={setTrigger}
-              profilePic={userPicture}
-            />
+            <PostForm user={user} />
           </div>
-
           {
-            user.following && !user.following.length && !posts
-              ?
-              <p className="user-followers"> No followers to show. Please add.</p>
+            isLoading ?
+              <div className="loader"></div>
               :
-              loading ?
-                <div className="loader"></div>
+              !user.following?.length && !posts
+                ?
+                <p className="user-followers"> No followers to show. Please add.</p>
                 :
                 posts.map((post) => (
+                  post.user &&
                   <div className="card-home" key={post._id}>
                     <div className="user-card">
                       <div>
                         {
-                          post.bio && post.bio.key ?
+                          post.user.bio && post.user.bio.key ?
                             <img
-                              src={`${s3Url}/${post.bio.key}`}
+                              src={`${s3Url}/${post.user.bio.key}`}
                               alt="avatar"
                               className="profile-pic" />
                             :
-                            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
+                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-pic" />
                         }
                       </div>
                       <div className="flex-username">
-                        <Link to={`/profile/${post.user_id}`} className="username"><p >{post.first_name} {post.last_name}</p></Link>
-                        <p className="timestamp">{moment(post.date, "YYYY-MM-DD-HH:mm:ss").fromNow()}</p>
+                        <Link to={`/profile/${post.user._id}`} className="username"><p >{post.user.first_name} {post.user.last_name}</p></Link>
+                        <p className="timestamp">
+                          {moment.utc(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}
+                        </p>
+
                       </div>
                       {
-                        user._id === post.user_id &&
+                        user._id === post.user._id &&
                         <>
                           <DeleteButton
                             postId={post._id}
-                            setTrigger={setTrigger}
-                            s3Img={post.s3_img ? post.s3_img : ''}
-                            userId={user._id} />
+                            s3Img={post.s3_img}
+                          />
                           <EditButton
                             postId={post._id}
                             post={post.post_msg}
-                            setTrigger={setTrigger}
-                            user={user} />
+                          />
                         </>
                       }
                     </div>
@@ -219,16 +141,16 @@ export default function Home({ user, setUser, rerender, setRerender }: HomeProps
                         <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
                           <hr style={{ width: '95%' }} />
                           <div className="comments-sub-div">
-                            <span className="comments-link" onClick={() => handleComments(post.first_name, post.last_name, post.post_msg ? post.post_msg : '', post.date, post.user_id, post._id)}>
+                            <span className="comments-link" onClick={() => handleComments(post)}>
                               Commets
                             </span>
-                            <Likes post={post} user={user} setTrigger={setTrigger} />
+                            <Likes post={post} user={user} />
                           </div>
                         </div>
                       </>}
                   </div>
                 ))}
-          <Comments modal={modal} modalPost={modalPost} setTrigger={setTrigger} setModal={setModal} userId={user._id} trigger={trigger} />
+          <Comments modal={modal} modalPost={modalPost} setModal={setModal} userId={user._id} />
         </main>
         <aside className="rigth-aside"></aside>
       </div>

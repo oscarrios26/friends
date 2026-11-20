@@ -1,18 +1,14 @@
-import type { User } from "../../App";
 import Nav from "../Nav/Nav";
 
 interface LayoutProps {
-  user: User | null;
-  children: React.ReactNode;
-  setRerender: React.Dispatch<React.SetStateAction<boolean>>;
-  setUser: React.Dispatch<React.SetStateAction<User | null>>;
-  resetNavCss?: boolean | undefined
+    children: React.ReactNode;
+    resetPass?: boolean;
 }
-export default function Layout({ user, setUser, children, setRerender, resetNavCss }: LayoutProps) {
-  return (
-    <div>
-      <Nav user={user} setUser={setUser} setRerender={setRerender} resetNavCss={resetNavCss} />
-      <div className="layout-div">{children}</div>
-    </div>
-  );
+export default function Layout({ children, resetPass = false }: LayoutProps) {
+    return (
+        <div>
+            <Nav resetPass={resetPass} />
+            <div className="layout-div">{children}</div>
+        </div>
+    );
 }

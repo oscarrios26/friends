@@ -1,37 +1,26 @@
-import { triggerLike } from "../../services/posts";
-import { errorLog } from "../../services/apiConfig"
-import type { Post } from "../../screens/Home/Home"
-import type { User } from "../../App"
+import { useTriggerLikeMutation } from "../../app/userApi";
+import type { Post, User } from "../../app/userApi"
 
 interface LikeProps {
-    user: User | null;
-    post: Post | null;
-    setTrigger: React.Dispatch<React.SetStateAction<boolean>>;
+    user: User | undefined
+    post: Post | undefined;
 }
 
-export default function Likes({ post, user, setTrigger }: LikeProps) {
-
-    const currentUserId = user?._id;
+export default function Likes({ post, user }: LikeProps) {
+    const [triggerLikes] = useTriggerLikeMutation()
 
     const handleLikes = async () => {
-        if (!post || !currentUserId) return;
+        if (!post?._id || !user) return;
         try {
-            const resp = await triggerLike(post._id, currentUserId);
-            if (resp) {
-                setTrigger(prev => !prev)
-            }
+            await triggerLikes({ id: post._id, user_id: user._id });
         } catch (error: unknown) {
-            await errorLog({
-                error_message: `An error occurred Likes handleLikes: ${error instanceof Error ? error.message : 'Unknown error'}`,
-                user_id: currentUserId || ''
-            });
         }
     }
     return (
         <div>
             <button className="like-div" onClick={() => handleLikes()}>
                 <i className="fa fa-thumbs-up"></i>
-                {(post && post.likes.length) ?? 0}
+                {(post && post.likes?.length) ?? 0}
             </button>
         </div>
     );
