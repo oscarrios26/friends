@@ -137,7 +137,7 @@ export default function LogIn() {
         <p className="forgot-password" onClick={() => setModal((prev) => !prev)}>forgot password?</p>
       </div>
 
-      <Modal isOpen={modal} className="password-modal" autoFocus={false}>
+      <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} className="password-modal" autoFocus={false}>
         <p className="exit-reset-modal" onClick={() => closeModal()}>X</p>
         <div className="error-msg-div">
           <p className="reset-pass-p" style={errorMsg ? { color: "red", fontSize: "18px" } : undefined}>

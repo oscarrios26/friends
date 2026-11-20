@@ -44,7 +44,7 @@ export default function EditButton({ postId, post }: EditButtonProps) {
             <button className="edit-button" onClick={() => setOpenModal((prev) => !prev)}>
                 <i className="fa fa-edit"></i>
             </button>
-            <Modal isOpen={openModal} className="modal-container">
+            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className="modal-container">
                 <div className="edit-form-container">
                     <p className="exit-edit-modal" onClick={() => setOpenModal((prev) => !prev)}>X</p>
                     <div className="post-div">

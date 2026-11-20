@@ -1,10 +1,8 @@
 import "./Nav.css";
 import { useState, useEffect, useRef } from "react"
-import { NavLink, useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
-import { useVerifyUserQuery, useLazyGetSearchBarUsersQuery } from "../../app/userApi";
+import { NavLink, useNavigate, Link } from "react-router-dom";
+import { useVerifyUserQuery, useLazyGetSearchBarUsersQuery, type User } from "../../app/userApi";
 import { s3Url } from "../../config";
-import type { User } from "../../app/userApi"
 import Modal from "react-modal";
 import SignOut from "../SignOut/SignOut";
 Modal.setAppElement("#root");
@@ -14,7 +12,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
     const searchDivRef = useRef<HTMLDivElement>(null);
 
     const { data: user } = useVerifyUserQuery();
-    const [triggerSearch, { isLoading }] = useLazyGetSearchBarUsersQuery();
+    const [triggerSearch] = useLazyGetSearchBarUsersQuery();
 
 
 
@@ -68,7 +66,6 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                         border: "5px solid white",
                         borderRadius: "10px 10px 0px 0px",
                     });
-
                     if (users.length) {
                         setSearchUser(users);
                         setNotFound("");
@@ -109,7 +106,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                                 <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
                                     <div className="search-thumbnail">
                                         <p>{`${user.first_name} ${user.last_name}`}</p>
-                                        <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
+                                        <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : `${import.meta.env.VITE_PROFILE_IMAGE}`} alt={user.first_name} className="user-search-pic" />
                                     </div>
                                 </Link>
                             ))}
@@ -149,7 +146,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                             <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
                                 <div className="search-thumbnail">
                                     <p>{`${user.first_name} ${user.last_name}`}</p>
-                                    <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"} alt={user.first_name} className="user-search-pic" />
+                                    <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : `${import.meta.env.VITE_PROFILE_IMAGE}`} alt={user.first_name} className="user-search-pic" />
                                 </div>
                             </Link>
                         ))}

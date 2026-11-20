@@ -24,7 +24,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
     const [triggerCreateComment, { isLoading: isSubmitting }] = useCreateCommentMutation()
 
     const [commentText, setCommentText] = useState<string>('')
-
+    if (!modalPost) return null;
 
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -33,10 +33,10 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if (commentText.trim() === "" || !modalPost?._id || !userId) return;
+        if (commentText.trim() === "" || !modalPost._id || !userId) return;
         try {
             const comment = {
-                postId: modalPost?._id,
+                postId: modalPost._id,
                 user: userId,
                 comment_msg: commentText,
             }
@@ -50,21 +50,21 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
 
     return (
         <div>
-            <Modal isOpen={modal} className="modal-comment">
+            <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} className="modal-comment">
                 <form action="POST" onSubmit={handleSubmit}>
                     <div className="comments-modal-div">
-                        <div className="exit"><p onClick={(prev) => setModal(!prev)}>X</p></div>
+                        <div className="exit"><p onClick={(prev) => setModal((prev) => !prev)}>X</p></div>
                         <div className="comments-div">
                             <div className="postInfo">
                                 {
-                                    modalPost?.user?.bio?.key ? <img src={`${s3Url}/${modalPost?.user?.bio?.key}`} alt="avatar" className="userPicModal" />
-                                        : <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
+                                    modalPost.user?.bio.key ? <img src={`${s3Url}/${modalPost.user?.bio.key}`} alt="avatar" className="userPicModal" />
+                                        : <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-pic" />
                                 }
-                                <h3>{modalPost?.user?.first_name} {modalPost?.user?.last_name}</h3>
-                                <p className="comment-moment">{moment(modalPost?.createdAt).fromNow()}</p>
+                                <h3>{modalPost.user?.first_name} {modalPost.user?.last_name}</h3>
+                                <p className="comment-moment">{moment(modalPost.createdAt).fromNow()}</p>
                             </div>
                             <div className="postValue">
-                                <p>{modalPost?.post_msg}</p>
+                                <p>{modalPost.post_msg}</p>
                             </div>
                             <div className="comment-div">
                                 <textarea
@@ -103,7 +103,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                                                     {comment.user.bio && comment.user.bio.key ?
                                                         <img className="user-pic" src={`${s3Url}/${comment.user.bio.key}`} alt="avatar" />
                                                         :
-                                                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic-comments" />
+                                                        <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-pic-comments" />
                                                     }
                                                     <Link to={`/profile/${comment.user._id}`} className="username">
                                                         <p>{comment.user.first_name} {comment.user.last_name}</p>

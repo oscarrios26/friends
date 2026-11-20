@@ -20,7 +20,7 @@ interface PostFormProps {
     }
 }
 
-export default function PostForm({ user: { _id, bio: { key }, first_name, last_name } }: PostFormProps) {
+export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps) {
 
     const [triggerCreatePost, { isLoading }] = useCreatePostMutation()
 
@@ -157,7 +157,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
                         </Link>
                         :
                         <Link to={`/profile/${_id}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-picture" />
+                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-picture" />
                         </Link>
                 }
                 <button
@@ -165,7 +165,7 @@ export default function PostForm({ user: { _id, bio: { key }, first_name, last_n
                     onClick={hadleClick} >Share...</button>
             </div>
 
-            <Modal isOpen={openModal} className="modal-container" autoFocus={false}>
+            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className="modal-container" autoFocus={false}>
                 <form action="post" encType="multipart/form-data" onSubmit={handleSubmit}>
                     <div className="post-form-container">
                         <p className="exit-create-modal" onClick={() => handleCloseModal()}>X</p>

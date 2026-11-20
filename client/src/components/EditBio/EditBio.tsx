@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useEditUserMutation, type User } from "../../app/userApi"
 import { s3 } from "../../config";
 import { TailSpin } from "react-loader-spinner";
-import { heicTo } from 'heic-to';
 import Modal from "react-modal";
 Modal.setAppElement("#root");
 
@@ -93,7 +92,7 @@ export default function EditBio({ mainUserData }: EditBioProps) {
     return (
         <div>
             <button onClick={handleEdit} className='bio-btn'><i className="fa fa-edit edit-profile-bio"></i></button>
-            <Modal isOpen={modal} disableAutoFocus="true" className="modal-container">
+            <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} disableAutoFocus="true" className="modal-container">
                 <div className="bio-modal-container">
                     <div className="close-modal-div">
                         <p className="close-bio-btn" onClick={() => setModal((prev) => !prev)}>X</p>

@@ -1,7 +1,6 @@
 import { useTriggerLikeMutation } from "../../app/userApi";
 import type { Post, User } from "../../app/userApi"
 
-
 interface LikeProps {
     user: User | undefined
     post: Post | undefined;
