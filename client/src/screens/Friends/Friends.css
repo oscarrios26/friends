@@ -1,11 +1,12 @@
-.friends-container{
+.friends-container {
   display: flex;
   flex-direction: column;
   max-width: 900px;
   min-height: 100vh;
   margin: 0 auto;
 }
-.all-friends-div{
+
+.all-friends-div {
   display: flex;
   flex-wrap: wrap;
   align-content: center;
@@ -16,7 +17,8 @@
   margin-top: 70px;
   justify-content: center;
 }
-.friend-div{
+
+.friend-div {
   display: flex;
   flex-direction: column;
   align-content: flex-start;
@@ -24,53 +26,56 @@
   text-decoration: none;
   margin: 5px;
 }
-.user-friends{
+
+.user-friends {
   width: 150px;
   height: 150px;
   border-radius: 0px;
   object-fit: cover;
 }
 
-.p-friends{
-  font-family:'Times New Roman', Times, serif;
+.p-friends {
+  font-family: 'Times New Roman', Times, serif;
   color: gray;
   margin: 0 auto;
 }
 
-.friend-name{
+.friend-name {
   text-decoration: none;
   color: black;
 }
 
-.friend-name:hover{
+.friend-name:hover {
   text-decoration: underline;
 }
 
-.bi-arrow-left-circle{
+.bi-arrow-left-circle {
   margin-top: 80px;
 
 }
-.link{
+
+.link {
   width: 30px;
   height: 30px;
 }
 
+
 @media screen and (max-width: 430px) {
- .all-friends-div{
-  display: flex;
-  justify-content: center;
- }
+  .all-friends-div {
+    display: flex;
+    justify-content: center;
+  }
 
-.bi-arrow-left-circle{
-  margin-top: 80px;
-  margin-left: 30px;
-}
+  .bi-arrow-left-circle {
+    margin-top: 80px;
+    margin-left: 30px;
+  }
 
-.picture-name{
-  height: 30px;
-}
+  .picture-name {
+    height: 30px;
+  }
 
-.friend-name{
-  font-size: 15px;
-}
+  .friend-name {
+    font-size: 15px;
+  }
 }

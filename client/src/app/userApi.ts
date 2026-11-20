@@ -204,9 +204,12 @@ export const userApi = createApi({
             providesTags: (result, error, id) => [{ type: "User", id }],
         }),
 
-        getSearchUsers: builder.query<User[], { first: string; last: string; id: string }>({
-            query: ({ first, last, id }) => `/search/${first}/${last}/${id}`,
+        getSearchUsers: builder.query<User[], { searchFirst: string; searchLast: string; currentUserId: string }>({
+            query: ({ searchFirst, searchLast, currentUserId }) =>
+                `/search/${encodeURIComponent(searchFirst)}/${encodeURIComponent(searchLast)}/${currentUserId}`,
+            providesTags: ["Friends"],
         }),
+
 
         getSearchBarUsers: builder.query<User[], { first: string; last?: string }>({
             query: ({ first, last }) => {
@@ -228,7 +231,7 @@ export const userApi = createApi({
             providesTags: (result, error, id) => [{ type: "Friends", id }],
         }),
 
-        getFriend: builder.query<any, { userId: string; friendId: string }>({
+        getFriend: builder.query<boolean, { userId: string; friendId: string }>({
             query: ({ userId, friendId }) => `/friends/${userId}/${friendId}`,
             providesTags: ["Friends"],
         }),
@@ -242,7 +245,7 @@ export const userApi = createApi({
             invalidatesTags: ["User"],
         }),
 
-        updateFollowing: builder.mutation<any, { id: string; targetId: string }>({
+        updateFollowing: builder.mutation<User, { id: string; targetId: string }>({
             query: ({ id, targetId }) => ({
                 url: `/users/following/${id}`,
                 method: "PUT",
@@ -252,7 +255,7 @@ export const userApi = createApi({
         }),
 
 
-        createLink: builder.mutation<any, Email>({
+        createLink: builder.mutation<{ message: string }, Email>({
             query: (email) => ({
                 url: "/email-link",
                 method: "POST",
@@ -260,7 +263,7 @@ export const userApi = createApi({
             }),
         }),
 
-        updatePassword: builder.mutation<any, { userId: string; password: string }>({
+        updatePassword: builder.mutation<{ success: boolean; message: string }, { userId: string; password: string }>({
             query: ({ userId, password }) => ({
                 url: `/reset-password/${userId}`,
                 method: "PUT",
@@ -268,7 +271,7 @@ export const userApi = createApi({
             }),
         }),
 
-        verifyLink: builder.query<any, { userId: string; token: string }>({
+        verifyLink: builder.query<{ valid: boolean }, { userId: string; token: string }>({
             query: ({ userId, token }) => `/auth-link/${userId}/${token}`,
         }),
 
@@ -317,7 +320,7 @@ export const userApi = createApi({
             invalidatesTags: ["Posts"],
         }),
 
-        deletePost: builder.mutation<any, string>({
+        deletePost: builder.mutation<string, string>({
             query: (id) => ({
                 url: `/posts-delete/${id}`,
                 method: "DELETE",
@@ -325,7 +328,7 @@ export const userApi = createApi({
             invalidatesTags: ["Posts", "Photos"],
         }),
 
-        triggerLike: builder.mutation<any, { id: string; user_id: string }>({
+        triggerLike: builder.mutation<{ message: string; post: Post }, { id: string; user_id: string }>({
             query: ({ id, user_id }) => ({
                 url: `/posts/likes/${id}`,
                 method: "POST",

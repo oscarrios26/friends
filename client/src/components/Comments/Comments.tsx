@@ -14,7 +14,7 @@ interface CommentsProps {
     modal: boolean;
     modalPost: Post | undefined;
     setModal: React.Dispatch<React.SetStateAction<boolean>>;
-    userId: string;
+    userId?: string | undefined;
 }
 
 
@@ -33,7 +33,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if (commentText.trim() === "" || !modalPost?._id) return;
+        if (commentText.trim() === "" || !modalPost?._id || !userId) return;
         try {
             const comment = {
                 postId: modalPost?._id,

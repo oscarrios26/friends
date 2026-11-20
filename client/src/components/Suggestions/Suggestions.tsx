@@ -4,7 +4,7 @@ import { useGetUserSuggestionsQuery, type User } from "../../app/userApi";
 import { s3Url } from "../../config";
 
 interface SuggestionsProps {
-    user: User | null;
+    user?: User | undefined;
 }
 
 export default function Suggestions({ user }: SuggestionsProps) {
@@ -15,7 +15,7 @@ export default function Suggestions({ user }: SuggestionsProps) {
             <div className="suggestion-p">Friend Suggestionss</div>
             <div className="suggestion-users-profile">
                 {isLoading ?
-                    <div className="loader"></div> :
+                    null :
                     users.map(user => (
                         <Link to={`/profile/${user._id}`} className="users-links" key={user._id}>
                             <div className="users-div">

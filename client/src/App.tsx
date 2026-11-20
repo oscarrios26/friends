@@ -22,10 +22,9 @@ const ProtectedRoute = ({ authenticatedUser, isLoading }: ProtectedRouteProps) =
     return <Navigate to="/" replace />;
   }
 
-  if (hasToken && !authenticatedUser) {
+  if (hasToken && !authenticatedUser && isLoading) {
     return <div className="loading-screen"></div>;
   }
-
 
   return <Outlet />;
 };

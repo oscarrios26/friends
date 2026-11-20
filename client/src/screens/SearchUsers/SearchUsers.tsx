@@ -6,18 +6,17 @@ import { TailSpin } from "react-loader-spinner";
 import type { User } from "../../app/userApi"
 import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout'
-
+import { skipToken } from "@reduxjs/toolkit/query/react";
 
 export default function SearchUsers() {
     const { data: user } = useVerifyUserQuery();
 
-    const routerParams = useParams<{ first: string; last: string; userId: string }>();
+    const routerParams = useParams<{ first: string; last: string; }>();
     const currentUserId = user?._id || '';
     const searchFirst = routerParams.first || '';
     const searchLast = routerParams.last || '';
 
-    const { data: users = [], refetch } = useGetSearchUsersQuery({ first: searchFirst, last: searchLast, id: currentUserId }, { skip: !searchFirst && !searchLast });
-
+    const { data: users = [], refetch } = useGetSearchUsersQuery(searchFirst && searchLast && currentUserId ? { searchFirst, searchLast, currentUserId } : skipToken);
     const [followUser, { isLoading: isFollowLoading }] = useUpdateFollowingMutation();
 
 
@@ -49,7 +48,7 @@ export default function SearchUsers() {
                                             usr.bio && usr.bio.key ?
                                                 <img src={`${s3Url}/${usr.bio.key}`} alt="avatar" className="user-picture" />
                                                 :
-                                                <img src={`https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png`} alt="avatar" className="user-picture" />
+                                                <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="user-picture" />
                                         }
                                         <Link to={`/profile/${usr._id}`}>
                                             <p className="search-username">{`${usr.first_name} ${usr.last_name}`}</p>

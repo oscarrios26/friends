@@ -43,7 +43,7 @@ export default function LogIn() {
   }
 
   const togglePasswordVisibility = () => {
-    setShowPassword(prevState => !prevState);
+    setShowPassword(prev => !prev);
   };
 
   const closeModal = () => {
@@ -51,7 +51,7 @@ export default function LogIn() {
     setEmail('');
   }
 
-  const ERROR_MESSAGES: Record<number, string> = {
+  const errorMessage: Record<number, string> = {
     401: "Invalid Credentials",
     404: "No user found with that email",
   };
@@ -65,9 +65,8 @@ export default function LogIn() {
       navigate("/home");
     } catch (err: any) {
       const status = err?.originalStatus ?? err?.status;
-      setErrorMsg(ERROR_MESSAGES[status] || err?.data?.message || "An unexpected error occurred.");
+      setErrorMsg(errorMessage[status] || err?.data?.message || "An unexpected error occurred.");
       setCredentials((prev) => ({ ...prev, password: "" }));
-      // Sentry.captureException(error);
     }
   };
 
@@ -85,7 +84,6 @@ export default function LogIn() {
           ? "*No user found with that email*"
           : err?.data?.message || "Something went wrong."
       );
-      // Sentry.captureException(error);
     }
   };
 
@@ -136,7 +134,7 @@ export default function LogIn() {
         <div className="sign-up-div">
           Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
         </div>
-        <p className="forgot-password" onClick={() => setModal(!modal)}>forgot password?</p>
+        <p className="forgot-password" onClick={() => setModal((prev) => !prev)}>forgot password?</p>
       </div>
 
       <Modal isOpen={modal} className="password-modal" autoFocus={false}>

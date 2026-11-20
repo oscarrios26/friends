@@ -61,7 +61,6 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                 const lastName = parts.length > 1 ? parts.slice(1).join(" ").toLowerCase() : "";
 
                 const resp = await triggerSearch({ first: firstName }).unwrap();
-                console.log("Search response:", resp);
                 if (resp) {
                     const users = lastName ? resp.filter((user) => user.last_name?.toLowerCase().includes(lastName)) : resp;
                     setVisibility(true);

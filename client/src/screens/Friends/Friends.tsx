@@ -3,10 +3,11 @@ import { useParams, Link } from "react-router-dom";
 import { useGetUserFriendsQuery, type User } from "../../app/userApi";
 import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout';
+import { skipToken } from '@reduxjs/toolkit/query/react';
 
 export default function Friends() {
     const routerParams = useParams<{ userId: string }>();
-    const { data: friends = [], isLoading } = useGetUserFriendsQuery(routerParams.userId || '', { skip: !routerParams.userId, });
+    const { data: friends = [], isLoading } = useGetUserFriendsQuery(routerParams.userId ?? skipToken);
 
     return (
         <Layout >
@@ -17,31 +18,34 @@ export default function Friends() {
                     </svg>
                 </Link>
                 <div className='all-friends-div'>
+
                     {
-                        isLoading &&
-                            !friends.length ?
-                            <h1 className='p-friends'>No friends</h1>
+                        isLoading ?
+                            null
                             :
-                            friends.map((friend: User) => (
-                                friend.bio && friend.bio.key ?
-                                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend._id}>
-                                        <div className='friend-div'>
-                                            <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
-                                            <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
-                                        </div>
-                                    </Link>
-                                    :
-                                    <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend._id}>
-                                        <div className='friend-div'>
-                                            <img
-                                                src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-                                                alt="avatar"
-                                                className='user-friends'
-                                            />
-                                            <div className='picture-name'><p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p> </div>
-                                        </div>
-                                    </Link>
-                            ))
+                            !friends.length ?
+                                <h1 className='p-friends'>No friends</h1>
+                                :
+                                friends.map((friend: User) => (
+                                    friend.bio && friend.bio.key ?
+                                        <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend._id}>
+                                            <div className='friend-div'>
+                                                <img src={`${s3Url}/${friend.bio.key}`} alt='avatar' className='user-friends' />
+                                                <div className='picture-name'> <p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p></div>
+                                            </div>
+                                        </Link>
+                                        :
+                                        <Link to={`/profile/${friend._id}`} style={{ textDecoration: 'none' }} key={friend._id}>
+                                            <div className='friend-div'>
+                                                <img
+                                                    src={`${import.meta.env.VITE_PROFILE_IMAGE}`}
+                                                    alt="avatar"
+                                                    className='user-friends'
+                                                />
+                                                <div className='picture-name'><p className='friend-name'>{`${friend.first_name} ${friend.last_name}`}</p> </div>
+                                            </div>
+                                        </Link>
+                                ))
                     }
                 </div>
             </div>

@@ -13,9 +13,7 @@ import Likes from "../../components/Likes/Likes";
 import Layout from "../../components/Layout/Layout";
 import moment from "moment";
 import Modal from "react-modal";
-import * as Sentry from "@sentry/react";
-
-
+import { skipToken } from "@reduxjs/toolkit/query/react";
 Modal.setAppElement("#root");
 
 export const initialValues: Post = {
@@ -43,20 +41,16 @@ export const initialValues: Post = {
 
 export default function Home() {
   const { data: user, isLoading: isUserLoading } = useVerifyUserQuery();
-  const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id || "", { skip: !user?._id });
+  const { data: posts = [], isLoading } = useGetFriendsPostsQuery(user?._id ?? skipToken);
+
   const [modal, setModal] = useState<boolean>(false);
   const [modalPost, setModalPost] = useState<Post>(initialValues)
 
-  const handleComments = async (post: Post) => {
-    try {
-      setModal(!modal)
-      setModalPost({
-        ...post
-      })
-
-    } catch (error: unknown) {
-      // Sentry.captureException(error);
-    }
+  const handleComments = (post: Post) => {
+    setModal((prev) => !prev);
+    setModalPost({
+      ...post
+    })
   }
 
 
@@ -85,17 +79,15 @@ export default function Home() {
         </aside>
         <main className="home-card-container">
           <div className="home-postform">
-            <PostForm
-              user={user}
-            />
+            <PostForm user={user} />
           </div>
           {
-            user.following && !user.following.length && !posts
-              ?
-              <p className="user-followers"> No followers to show. Please add.</p>
+            isLoading ?
+              <div className="loader"></div>
               :
-              isLoading ?
-                <div className="loader"></div>
+              !user.following?.length && !posts
+                ?
+                <p className="user-followers"> No followers to show. Please add.</p>
                 :
                 posts.map((post) => (
                   post.user &&
@@ -109,7 +101,7 @@ export default function Home() {
                               alt="avatar"
                               className="profile-pic" />
                             :
-                            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" alt="avatar" className="profile-pic" />
+                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-pic" />
                         }
                       </div>
                       <div className="flex-username">

@@ -5,19 +5,19 @@ import { useGetPhotosQuery } from "../../app/userApi";
 import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
+import { skipToken } from '@reduxjs/toolkit/query/react';
 Modal.setAppElement("#root");
 
 export default function Photos() {
     const routerParams = useParams<{ userId: string }>();
-    const { data: photos = [], isLoading } = useGetPhotosQuery(routerParams.userId || '', { skip: !routerParams.userId });
-    console.log("photos", photos)
+    const { data: photos = [], isLoading } = useGetPhotosQuery(routerParams.userId ?? skipToken);
 
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [modalPic, setModalPic] = useState<string>('');
 
 
     const handleClick = (pic: string) => {
-        setOpenModal(true);
+        setOpenModal((prev) => !prev);
         setModalPic(pic);
     }
 
@@ -32,7 +32,7 @@ export default function Photos() {
                 <div className='all-friends-div'>
                     {
                         isLoading ? (
-                            <div className="photos-loading-placeholder" style={{ color: 'transparent' }}></div>
+                            <div className="loader"></div>
                         ) : photos.length ? (
                             photos.map((post) => (
                                 post.s3_img &&
@@ -47,11 +47,10 @@ export default function Photos() {
 
             <Modal
                 isOpen={openModal}
-                onRequestClose={() => setOpenModal(false)}
-                className="modal-container-pictures"
-            >
+                onRequestClose={() => setOpenModal((prev) => !prev)}
+                className="modal-container-pictures">
                 <div className="photos-modal-div">
-                    <p className="close-pic-btn" onClick={() => setOpenModal(false)}>X</p>
+                    <p className="close-pic-btn" onClick={() => setOpenModal((prev) => !prev)}>X</p>
                     <div className="picture-modal-div">
                         {modalPic && <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />}
                     </div>

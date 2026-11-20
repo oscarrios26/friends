@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import * as Sentry from "@sentry/react";
 
 interface SignUpCredentials {
     first_name: string;
@@ -85,7 +86,7 @@ export default function SignUp() {
                     isError: true,
                 });
             }
-            // Sentry.captureException(error);
+            Sentry.captureException(error);
         }
     }
 
