@@ -2,7 +2,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 16px;
+  box-sizing: border-box;
   background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
 }
 
@@ -10,16 +13,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: rgb(0, 0, 0, .1);
-  border: 2px solid white;
-  border-radius: 10px;
-  width: 400px;
-  height: 600px;
+  width: 100%;
+  max-width: 400px;
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+  box-sizing: border-box;
 }
 
 .sign-up-title {
   font-size: 3.2rem;
-  margin-top: 30px;
+  margin-top: 0;
+  margin-bottom: 0;
   font-family: 'Times New Roman', Times, serif;
   color: white;
 }
@@ -27,38 +32,77 @@
 .credentials-error {
   text-align: center;
   color: red;
-  min-height: 70px;
+  min-height: 50px;
+  margin: 4px 0;
 }
 
 .form-sign-up {
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
+  gap: 12px;
 }
 
-.sign-up-text {
-  padding: 2px 5px;
+.sign-up-text,
+.input-date {
+  width: 100%;
+  height: 36px;
+  padding: 4px 10px;
   line-height: 20px;
-  font-size: 1.2rem;
-  margin: 10px;
+  font-size: 16px;
   border: 1.5px solid black;
+  border-radius: 0;
+  background-color: white;
+  color: black;
+  font-family: inherit;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.password-div {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-div>input {
+  width: 100%;
+  padding-right: 38px;
+}
+
+.password-span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
 }
 
 .input-date {
-  padding: 2px 5px;
-  line-height: 20px;
-  font-size: 1.2rem;
-  margin: 10px;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
+.input-date::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 0;
+  height: 100%;
+  line-height: 26px;
+}
 
-input[type=date]:invalid {
-  color: grey
+input[type="date"]:invalid {
+  color: grey;
 }
 
 .input-date:invalid::before {
   content: attr(placeholder);
-  color: grey;
+  color: rgba(128, 128, 128, 0.739);
   margin-right: auto;
 }
 
@@ -70,11 +114,12 @@ input[type=date]:invalid {
 .sign-up-btn {
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 120px;
-  height: 25px;
-  margin: 0 auto;
+  height: 32px;
+  margin: 6px auto 0;
   border-radius: 5px;
-  margin-top: 10px;
+  border: none;
   background-color: white;
   color: black;
   font-size: 1rem;
@@ -82,7 +127,7 @@ input[type=date]:invalid {
 }
 
 .sign-in-div {
-  margin-top: 20px;
+  margin-top: 15px;
   color: white;
 }
 
@@ -91,112 +136,28 @@ input[type=date]:invalid {
   font-style: italic;
 }
 
-.password-div>input {
-  width: 267px;
-}
-
-.password-div {
-  padding-bottom: -20px;
-  height: 47px;
-}
-
-.password-span {
-  position: relative;
-  right: -250px;
-  top: -65%;
-  cursor: pointer
-}
-
-@media (min-width: 768px) and (max-width: 1366px) {
-  .input-date {
-    appearance: none;
-    box-sizing: border-box;
-    width: calc(100% - 20px);
-    height: 36px;
-    padding: 2px 8px;
-    margin: 10px;
-    border: 1.5px solid black;
-    border-radius: 0;
-    background-color: white;
-    color: black;
-    font-family: inherit;
-    font-size: 1.2rem;
-    line-height: 20px;
-  }
-
-  .input-date::-webkit-date-and-time-value {
-    text-align: left;
-    min-height: 0;
-    height: 100%;
-    line-height: 28px;
-  }
-
-}
-
-
-@media (max-width: 430px) {
-  .sign-up-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100vw;
-    min-height: 100dvh;
-  }
-
+@media (min-width: 480px) {
   .form-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: transparent;
-    box-shadow: none;
-    border: none;
-  }
-
-  .sign-up-btn {
-    margin: 0 auto;
-    border-radius: 5px;
-    margin-top: 10px;
-    background-color: white;
-    color: black;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  .sign-in-div {
-    margin-top: 0px;
-    color: white;
-    margin-top: 15px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 2px solid white;
+    border-radius: 10px;
+    min-height: 600px;
+    padding-bottom: 24px;
   }
 
   .sign-up-title {
-    margin-top: 0px;
+    margin-top: 30px;
   }
 
   .credentials-error {
-    min-height: 50px;
-  }
-
-  input[type=date] {
-    text-align: right;
-  }
-
-  input[type="date"]:before {
-    color: rgba(128, 128, 128, 0.739);
-    content: attr(placeholder) !important;
-  }
-
-  .input-date {
-    padding: 3px 5px;
-    line-height: 20px;
-    font-size: 1.2rem;
-    margin: 10px;
-    border: 1.5px solid black;
+    min-height: 70px;
   }
 
   .password-span {
-    position: relative;
-    right: -250px;
-    top: -37px;
-    font-size: 25px;
+    font-size: 16px;
+  }
+
+  .sign-in-div {
+    margin-top: 20px;
   }
 }

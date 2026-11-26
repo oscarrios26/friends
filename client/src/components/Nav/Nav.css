@@ -1,231 +1,236 @@
 .nav-container {
-  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
-  width: 100vw;
-  height: 50px;
+  display: none;
+}
+
+.phone-nav {
   display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
+  width: 100%;
   position: fixed;
-  z-index: 4;
+  top: 0;
+  left: 0;
+  z-index: 100;
 }
 
-.search-wrapper {
+.topnav {
+  display: block;
   position: relative;
-  width: 200px;
-  flex-shrink: 0;
-  background-color: transparent;
-  align-self: center;
+  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  width: 100%;
+  height: 55px;
 }
 
-.search-bar {
-  font-size: 16px;
-  /* Prevents mobile Safari/Chrome from zooming in on tap */
-  width: 200px;
-  height: 28px;
-  padding: 4px 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.nav-title-div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 55px;
+  padding-right: 52px;
   box-sizing: border-box;
+}
+
+.nav-name {
+  font-size: 28px;
+  margin: 0;
+  line-height: 1;
+}
+
+.topnav #myLinks {
+  display: none;
+  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  padding: 8px 0 12px;
+}
+
+.topnav a {
+  color: white;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  display: block;
+}
+
+.topnav a.icon {
+  width: 44px;
+  height: 55px;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.fa-bars {
+  margin: 0 auto;
+}
+
+.search-icon-btn {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.modal-search {
+  background-color: white;
+  width: 100%;
+  height: 100dvh;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   outline: none;
 }
 
+.back-errow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.back-btn {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.search-bar,
+.search-bar:focus,
+.search-bar:active {
+  font-size: 16px;
+  width: 100%;
+  height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  outline: none;
+  transform: none;
+}
 
 .search-bar:focus {
   border-color: #5b96e9;
-  /* Now only the color changes—zero resizing */
 }
-
-
-
 
 .search-bar-div {
   background-color: white;
-  border-radius: 0px 0px 10px 10px;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
   width: 100%;
+  flex: 1;
+  padding-top: 16px;
   box-sizing: border-box;
-  max-height: 400px;
-  z-index: 10;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  padding-top: 5px;
   overflow-y: auto;
 }
-
-
-
-.reset-pass-container {
-  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
-  width: 100vw;
-  height: 50px;
-  display: flex;
-  justify-content: start;
-  align-items: flex-end;
-  padding-left: 15vw;
-  position: fixed;
-  z-index: 4;
-}
-
-.home-container {
-  z-index: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  width: 400px;
-}
-
-.logo {
-  color: white;
-  font-size: 2rem;
-  text-decoration: none;
-}
-
-
 
 .search-thumbnail {
   display: flex;
   justify-content: space-between;
-  padding: 0px 5px;
+  align-items: center;
+  padding: 8px 12px;
 }
 
 .user-search-pic {
   width: 40px;
   height: 40px;
-  border-radius: 20px;
+  border-radius: 50%;
   object-fit: cover;
 }
 
-.topnav {
-  display: none;
+.not-found-div {
+  text-align: center;
+  padding-top: 60px;
+  color: #666;
 }
 
-.modal-search {
-  display: none;
+.reset-pass-container {
+  background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 16px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
 }
 
+@media (min-width: 768px) {
 
-.search-icon-btn {
-  border: none;
-  background-color: transparent;
-}
-
-
-
-@media(max-width: 430px) {
-  .phone-nav {
-    display: flex;
+  .phone-nav,
+  .topnav,
+  .modal-search {
+    display: none;
   }
 
   .nav-container {
-    display: none;
-  }
-
-  .topnav {
-    display: block;
     background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
-    width: 100vw;
-    height: 55px;
-  }
-
-  .topnav #myLinks {
-    display: none;
-    background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
-    margin: 0px;
-    margin-top: -15px;
-  }
-
-  .topnav a {
-    color: white;
-    padding: 0px 16px;
-    text-decoration: none;
-    font-size: 17px;
-    display: block;
-  }
-
-  .topnav a.icon {
-    width: 30px;
-    background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
+    width: 100%;
+    height: 50px;
     display: flex;
+    justify-content: space-around;
     align-items: center;
-    position: absolute;
-    right: 0;
+    position: fixed;
     top: 0;
-    height: 55px;
+    left: 0;
+    z-index: 100;
   }
 
-  .fa-bars {
-    margin: 0 auto;
-  }
-
-
-  .nav-name {
-    font-size: 30px;
-    margin: 0;
-    padding-top: 20px;
-  }
-
-  .nav-title-div {
+  .home-container {
+    position: relative;
     display: flex;
-    align-items: baseline;
-    gap: 100px;
-    height: 70px;
-    width: 100%;
-  }
-
-
-  .modal-search {
-    background-color: white;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 30px;
+    width: 400px;
   }
 
+  .logo {
+    color: white;
+    font-size: 2rem;
+    text-decoration: none;
+  }
+
+  .search-wrapper {
+    position: relative;
+    width: 200px;
+    flex-shrink: 0;
+    background-color: transparent;
+  }
+
+  .search-bar,
+  .search-bar:focus,
+  .search-bar:active {
+    width: 200px;
+    height: 28px;
+    padding: 4px 8px;
+    border-width: 1px;
+    border-radius: 5px;
+  }
 
   .search-bar-div {
-
-    background-color: white;
-    border-radius: 0px 0px 10px 10px;
-    box-shadow: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
-    height: 100%;
-    z-index: 1;
-    position: unset;
-    right: 0px;
+    flex: none;
+    max-height: 400px;
     padding-top: 5px;
-    overflow-y: scroll;
-    padding-top: 20px;
-
+    border-radius: 0px 0px 10px 10px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    z-index: 10;
   }
 
   .search-thumbnail {
-    display: flex;
-    justify-content: space-between;
-    padding: 0px 15px;
+    padding: 4px 8px;
   }
 
-  .user-search-pic {
-    width: 40px;
-    height: 40px;
+  .reset-pass-container {
+    padding-left: 15vw;
   }
-
-
-  .not-found-div {
-    text-align: center;
-    padding-top: 100px;
-  }
-
-  .back-errow {
-    width: 100%;
-  }
-
-  .back-btn {
-    border: none;
-    background-color: transparent;
-    margin-top: 30px;
-  }
-
 }

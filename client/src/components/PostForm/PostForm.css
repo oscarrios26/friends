@@ -1,8 +1,12 @@
 .input-post-container {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 14px;
   margin: 0 auto;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
 .profile-link {
@@ -11,27 +15,21 @@
   color: black;
 }
 
-.profile-link:hover {
-  cursor: pointer;
-}
-
 .profile-picture {
-  width: 60px;
-  height: 60px;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .share-button {
-  font-size: 35px;
+  font-size: 28px;
   display: flex;
   align-items: center;
   background-color: white;
   border: none;
-  color: grey
-}
-
-.share-button:hover {
+  color: grey;
   cursor: pointer;
 }
 
@@ -39,46 +37,53 @@
   border: 1px solid #101213;
   background-color: white;
   border-radius: 12px;
-  width: 400px;
+  width: 92%;
+  max-width: 360px;
   min-height: 250px;
-  max-height: 600px;
+  max-height: 85dvh;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%)
+  transform: translate(-50%, -50%);
+  outline: none;
+  z-index: 1000;
 }
 
 .exit-create-modal {
-  position: relative;
-  top: -25px;
-  left: 187px;
-  font-size: 25px;
+  align-self: flex-end;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1;
   font-family: 'Times New Roman', Times, serif;
   cursor: pointer;
   color: black;
 }
 
-.post-div {
+.post-form-container .post-div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 95%;
-  margin-top: -50px;
+  width: 100%;
+  margin-top: 0;
 }
 
 .post-title {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 600;
+  margin: 4px 0 8px;
 }
 
 .post-textarea {
-  font-size: 20px;
-  min-width: 95%;
-  height: 100px;
+  font-family: inherit;
+  font-size: 16px;
+  width: 95%;
+  height: 75px;
   margin-bottom: 10px;
   border: none;
   outline: none;
@@ -86,8 +91,8 @@
 }
 
 .img-container {
-  width: 250px;
-  height: 250px;
+  width: 200px;
+  height: 200px;
   margin-bottom: 15px;
 }
 
@@ -103,7 +108,7 @@
   justify-content: space-around;
   align-items: center;
   width: 95%;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 #file-input {
@@ -115,17 +120,53 @@ i.gg-image {
 }
 
 .post-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100px;
-  height: 30px;
+  height: 32px;
   background-color: blue;
   font-size: 1rem;
   color: white;
+  border: none;
   border-radius: 1000px;
   cursor: pointer;
 }
 
-.post-btn:hover {
-  opacity: 0.5;
+@media (min-width: 480px) {
+  .input-post-container {
+    gap: 20px;
+    padding: 0;
+  }
+
+  .profile-picture {
+    width: 60px;
+    height: 60px;
+  }
+
+  .share-button {
+    font-size: 35px;
+  }
+
+  .post-form-container {
+    width: 400px;
+    max-width: 400px;
+    max-height: 600px;
+  }
+
+  .post-title {
+    font-size: 30px;
+  }
+
+  .post-textarea {
+    font-size: 20px;
+    height: 100px;
+  }
+
+  .img-container {
+    width: 250px;
+    height: 250px;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1366px) {
@@ -135,36 +176,15 @@ i.gg-image {
   }
 }
 
+@media (hover: hover) {
 
-@media screen and (max-width: 430px) {
-  .post-form-container {
-    width: 350px;
-    max-height: 550px;
-  }
-
-  .img-container {
-    width: 200px;
-  }
-
-  .post-textarea {
-    height: 70px;
-    min-width: 95%;
-    border: none;
-    outline: none;
-    resize: none;
-  }
-
-  .preview-image {
-    height: 200px;
-  }
-
-  .exit-create-modal {
-    position: relative;
-    top: -25px;
-    left: 162px;
-    font-size: 25px;
-    font-family: 'Times New Roman', Times, serif;
+  .profile-link:hover,
+  .share-button:hover {
     cursor: pointer;
-    color: black;
+  }
+
+  .post-btn:hover,
+  .exit-create-modal:hover {
+    opacity: 0.6;
   }
 }

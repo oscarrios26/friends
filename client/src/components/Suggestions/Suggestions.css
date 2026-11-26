@@ -1,38 +1,31 @@
 .friends-div {
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   justify-content: center;
-  overflow-x: scroll;
+  width: 100%;
+  overflow-x: auto;
 }
 
 .suggestion-p {
   display: flex;
   justify-content: center;
   color: grey;
-  font-size: 20px;
-  margin-bottom: 10px;
+  font-size: 16px;
+  margin: 0 0 8px;
 }
 
 .suggestion-users-profile {
   display: flex;
-  height: 165px;
-  overflow-x: scroll;
-}
-
-.user-names {
-  width: 120px;
-  height: 30px;
-  text-align: center;
-  overflow-x: scroll;
-  white-space: nowrap;
+  gap: 6px;
+  height: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .users-links {
   text-decoration: none;
-}
-
-.users-links:hover {
-  text-decoration: underline;
+  flex-shrink: 0;
 }
 
 .users-div {
@@ -43,11 +36,23 @@
 }
 
 .users-pics {
-  border-radius: 0%;
-  width: 133px;
+  border-radius: 6px;
+  width: 120px;
+  height: 120px;
   padding: 3px;
-  height: 130px;
+  box-sizing: border-box;
   object-fit: cover;
+}
+
+.user-names {
+  width: 114px;
+  height: 26px;
+  margin: 2px 0 0;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .loader {
@@ -80,22 +85,30 @@
   }
 }
 
-
-
-@media screen and (max-width: 430px) {
-  .friends-div {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
+@media (min-width: 480px) {
+  .suggestion-p {
+    font-size: 20px;
+    margin-bottom: 10px;
   }
 
   .suggestion-users-profile {
-    overflow-x: scroll;
-    height: 100%
+    height: 165px;
   }
 
-  .suggestion-p {
+  .users-pics {
+    width: 133px;
+    height: 130px;
+  }
+
+  .user-names {
+    width: 120px;
+    height: 30px;
     font-size: 16px;
   }
+}
 
+@media (hover: hover) {
+  .users-links:hover {
+    text-decoration: underline;
+  }
 }
