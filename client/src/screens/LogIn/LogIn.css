@@ -156,6 +156,23 @@
   margin: 0 auto;
 }
 
+.password-div .sign-in-text {
+  width: 100%;
+  padding-right: 38px;
+  box-sizing: border-box;
+}
+
+.password-log-in {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #333;
+}
+
 .password-div {
   position: relative;
   width: 100%;
@@ -178,6 +195,7 @@
   align-items: center;
   cursor: pointer;
   color: #333;
+  font-size: 20px;
 }
 
 @media (min-width: 480px) {
@@ -197,7 +215,6 @@
   }
 
   .password-log-in {
-    top: -60%;
     font-size: 16px;
   }
 
@@ -206,6 +223,7 @@
     height: 300px;
   }
 }
+
 
 @media (hover: hover) {
   .forgot-password:hover {

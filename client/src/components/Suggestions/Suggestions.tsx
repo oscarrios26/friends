@@ -13,7 +13,7 @@ export default function Suggestions({ user }: SuggestionsProps) {
 
     return (
         <div className="friends-div">
-            <div className="suggestion-p">Friend Suggestionss</div>
+            <div className="suggestion-p">Friend Suggestions</div>
             <div className="suggestion-users-profile">
                 {isLoading ?
                     null :

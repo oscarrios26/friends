@@ -27,7 +27,7 @@ export default function Photos() {
             <div className='friends-container'>
                 <Link to={`/profile/${routerParams.userId}`} className='link'>
                     <button type="button" className="back-btn" aria-label="Go back">
-                        <BsArrowLeftCircle size={30} />
+                        <BsArrowLeftCircle size={30} color="#1d4ed8" />
                     </button>
                 </Link>
                 <div className='all-friends-div'>

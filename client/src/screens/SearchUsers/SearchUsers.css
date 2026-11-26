@@ -67,13 +67,27 @@
 
 @media (min-width: 768px) {
   .parent-search {
-    align-items: center;
-    padding: 0;
+    align-items: flex-start;
+    padding: 85px 24px 32px;
   }
 
   .search-container {
-    height: 700px;
-    padding-top: 10px;
+    max-width: 620px;
+    height: auto;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 16px 20px;
+    margin-top: 20px;
+    background-color: #fff;
+  }
+
+  .search-users-div {
+    padding: 12px 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .search-users-div:last-child {
+    border-bottom: none;
   }
 
   .user-picture {
@@ -81,9 +95,58 @@
     width: 65px;
   }
 
+  .search-username {
+    font-size: 1.05rem;
+    padding-left: 14px;
+  }
+
+  .following-btn,
+  .add-friend-btn {
+    width: 110px;
+    height: 32px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+  .search-container {
+    margin-top: 70px;
+  }
+}
+
+
+@media (min-width: 1025px) {
+  .parent-search {
+    align-items: center;
+    padding: 0;
+  }
+
+  .search-container {
+    max-width: 500px;
+    height: 700px;
+    max-height: none;
+    overflow-y: visible;
+    padding: 10px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .search-users-div {
+    padding: 10px 5px;
+    border-bottom: none;
+  }
+
+  .search-username {
+    font-size: 1rem;
+    padding-left: 10px;
+  }
+
   .following-btn,
   .add-friend-btn {
     width: 100px;
+    height: 28px;
     margin: 10px;
   }
 }

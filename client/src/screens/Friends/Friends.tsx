@@ -14,7 +14,7 @@ export default function Friends() {
         <Layout >
             <div className='friends-container'>
                 <Link to={`/profile/${routerParams.userId}`} className='link'>
-                    <BsArrowLeftCircle size={30} />
+                    <BsArrowLeftCircle size={30} color="#1d4ed8" />
                 </Link>
                 <div className='all-friends-div'>
 
