@@ -8,11 +8,11 @@ import { store } from "../src/app/store";
 import { BrowserRouter as Router } from "react-router-dom";
 import * as Sentry from "@sentry/react";
 
-// Sentry.init({
-//   dsn: import.meta.env.VITE_SENTRY_DSN,
-//   integrations: [],
-//   tracesSampleRate: 0,
-// });
+Sentry.init({
+  dsn: import.meta.env.VITE_SENTRY_DSN,
+  integrations: [],
+  tracesSampleRate: 0,
+});
 
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 root.render(

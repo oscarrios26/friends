@@ -8,6 +8,7 @@ import { type Post } from "../../app/userApi";
 import moment from "moment";
 import Modal from "react-modal";
 import { skipToken } from "@reduxjs/toolkit/query/react";
+import * as Sentry from "@sentry/react";
 Modal.setAppElement("#root");
 
 interface CommentsProps {
@@ -20,7 +21,8 @@ interface CommentsProps {
 
 export default function Comments({ modal, modalPost, setModal, userId }: CommentsProps) {
 
-    const { data: comments = [], isLoading } = useGetCommentsQuery(modalPost?._id ?? skipToken);
+    const { data: comments = [], isLoading } = useGetCommentsQuery(modal && modalPost?._id ? modalPost._id : skipToken);
+
     const [triggerCreateComment, { isLoading: isSubmitting }] = useCreateCommentMutation()
 
     const [commentText, setCommentText] = useState<string>('')
@@ -43,7 +45,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
             setCommentText('')
             await triggerCreateComment(comment)
         } catch (error: unknown) {
-            // Sentry.captureException(error);
+            Sentry.captureException(error);
         }
     }
 
@@ -53,7 +55,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
             <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} className="modal-comment">
                 <form action="POST" onSubmit={handleSubmit}>
                     <div className="comments-modal-div">
-                        <div className="exit"><p onClick={(prev) => setModal((prev) => !prev)}>X</p></div>
+                        <div className="exit"><p onClick={() => setModal((prev) => !prev)}>X</p></div>
                         <div className="comments-div">
                             <div className="postInfo">
                                 {
@@ -70,6 +72,7 @@ export default function Comments({ modal, modalPost, setModal, userId }: Comment
                                 <textarea
                                     className="comment-textarea"
                                     placeholder="Comment"
+                                    aria-label="Create Comment"
                                     value={commentText}
                                     onChange={handleChange} />
                                 <button className="comment-btn">{isSubmitting ? <TailSpin

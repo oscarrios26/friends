@@ -1,16 +1,19 @@
-.delete-post-btn{
+.delete-post-btn {
   border: none;
-  background-color: #fff;
+  background-color: transparent;
   color: black;
-}
-
-.delete-post-btn:hover{
-  opacity: 0.5;
+  font-size: 15px;
   cursor: pointer;
 }
 
-@media screen and (max-width: 430px) {
-  .delete-post-btn{
-    font-size: 15px;
+@media (min-width: 480px) {
+  .delete-post-btn {
+    font-size: 13px;
+  }
+}
+
+@media (hover: hover) {
+  .delete-post-btn:hover {
+    opacity: 0.5;
   }
 }

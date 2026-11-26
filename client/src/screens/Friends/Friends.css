@@ -1,37 +1,43 @@
 .friends-container {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-width: 900px;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
 .all-friends-div {
   display: flex;
   flex-wrap: wrap;
-  align-content: center;
-  width: 90%;
-  height: 100%;
-  margin: 0 auto;
-  overflow-y: scroll;
-  margin-top: 70px;
   justify-content: center;
+  align-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 24px auto 40px;
+  overflow-y: auto;
 }
 
 .friend-div {
   display: flex;
   flex-direction: column;
-  align-content: flex-start;
   align-items: center;
   text-decoration: none;
-  margin: 5px;
 }
 
 .user-friends {
-  width: 150px;
-  height: 150px;
-  border-radius: 0px;
+  width: 140px;
+  height: 140px;
+  border-radius: 6px;
   object-fit: cover;
+}
+
+.picture-name {
+  height: 30px;
+  display: flex;
+  align-items: center;
 }
 
 .p-friends {
@@ -43,39 +49,48 @@
 .friend-name {
   text-decoration: none;
   color: black;
-}
-
-.friend-name:hover {
-  text-decoration: underline;
-}
-
-.bi-arrow-left-circle {
-  margin-top: 80px;
-
+  font-size: 15px;
 }
 
 .link {
   width: 30px;
   height: 30px;
+  margin-top: 80px;
+  margin-left: 16px;
 }
 
+@media (min-width: 480px) {
+  .friends-container {
+    padding: 0 24px;
+  }
 
-@media screen and (max-width: 430px) {
   .all-friends-div {
-    display: flex;
-    justify-content: center;
+    width: 90%;
+    margin-top: 40px;
   }
 
-  .bi-arrow-left-circle {
-    margin-top: 80px;
-    margin-left: 30px;
-  }
-
-  .picture-name {
-    height: 30px;
+  .user-friends {
+    width: 150px;
+    height: 150px;
   }
 
   .friend-name {
-    font-size: 15px;
+    font-size: 16px;
+  }
+
+  .link {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .all-friends-div {
+    margin-top: 70px;
+  }
+}
+
+@media (hover: hover) {
+  .friend-name:hover {
+    text-decoration: underline;
   }
 }

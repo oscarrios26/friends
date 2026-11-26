@@ -5,6 +5,7 @@ import { useGetPhotosQuery } from "../../app/userApi";
 import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout';
 import Modal from "react-modal";
+import { BsArrowLeftCircle } from "react-icons/bs";
 import { skipToken } from '@reduxjs/toolkit/query/react';
 Modal.setAppElement("#root");
 
@@ -25,9 +26,9 @@ export default function Photos() {
         <Layout>
             <div className='friends-container'>
                 <Link to={`/profile/${routerParams.userId}`} className='link'>
-                    <svg xmlns="http://w3.org" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16">
-                        <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
-                    </svg>
+                    <button type="button" className="back-btn" aria-label="Go back">
+                        <BsArrowLeftCircle size={30} color="#1d4ed8" />
+                    </button>
                 </Link>
                 <div className='all-friends-div'>
                     {
@@ -36,7 +37,7 @@ export default function Photos() {
                         ) : photos.length ? (
                             photos.map((post) => (
                                 post.s3_img &&
-                                <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className="user-pictures" onClick={() => handleClick(post.s3_img || '')} />
+                                <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className="user-pictures-page" onClick={() => handleClick(post.s3_img || '')} />
                             ))
                         ) : (
                             <h1 className='p-friends'>No photos</h1>

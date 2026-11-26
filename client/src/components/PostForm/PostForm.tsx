@@ -1,12 +1,14 @@
 import "./PostForm.css";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { useCreatePostMutation } from "../../app/userApi";
 import { s3, s3Url } from "../../config";
 import { TailSpin } from "react-loader-spinner";
 import { heicTo } from 'heic-to';
 import randomstring from "randomstring";
 import Modal from "react-modal";
+import * as Sentry from "@sentry/react";
+
 Modal.setAppElement("#root");
 
 interface PostFormProps {
@@ -23,6 +25,7 @@ interface PostFormProps {
 export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps) {
 
     const [triggerCreatePost, { isLoading }] = useCreatePostMutation()
+    const postTextareaId = useId();
 
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [postMsg, setPostMsg] = useState<string>("");
@@ -30,6 +33,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [s3file, setS3file] = useState<File | "">("");
     const [isConverting, setIsConverting] = useState(false);
+
 
     useEffect(() => {
         if (selectedImage) {
@@ -81,6 +85,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                     setS3file(convertedFile);
                 }
             } catch (error) {
+                Sentry.captureException(error);
             } finally {
                 setIsConverting(false);
             }
@@ -148,6 +153,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
             setImageUrl(null)
             setS3file('')
         } catch (error) {
+            Sentry.captureException(error);
         }
     };
 
@@ -175,9 +181,12 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                         <p className="exit-create-modal" onClick={() => handleCloseModal()}>X</p>
 
                         <div className="post-div">
-                            <span className="post-title">Create Post</span>
+                            <label htmlFor={postTextareaId} className="post-title">
+                                Create Post
+                            </label>
                             <hr style={{ width: "95%" }} />
                             <textarea
+                                id={postTextareaId}
                                 className="post-textarea"
                                 value={postMsg}
                                 name="post_msg"
@@ -194,12 +203,13 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                             )}
                         </div>
                         <div className="btn-container">
-                            <label htmlFor="file-input">
+                            <label htmlFor='file-input' >
                                 <i className="gg-image"></i>
                             </label>
                             <input
                                 type="file"
-                                id="file-input"
+                                id='file-input'
+                                aria-label="image"
                                 accept=".jpg, .jpeg, .png, .webp, .heic, image/jpeg, image/png, image/webp, image/heic"
                                 name="myFile"
                                 onChange={handleInputFile} />
@@ -210,7 +220,7 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
                                 {isLoading || isConverting ? (
                                     <TailSpin
                                         height="20px"
-                                        width="46px"
+                                        width="80px"
                                         color="red"
                                         ariaLabel="tail-spin-loading"
                                         radius="0"

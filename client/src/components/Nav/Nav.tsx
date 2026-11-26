@@ -1,38 +1,40 @@
 import "./Nav.css";
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { useVerifyUserQuery, useLazyGetSearchBarUsersQuery, type User } from "../../app/userApi";
 import { s3Url } from "../../config";
+import { BsSearch, BsArrowLeftCircle, BsX } from "react-icons/bs";
 import Modal from "react-modal";
 import SignOut from "../SignOut/SignOut";
+import * as Sentry from "@sentry/react";
+
 Modal.setAppElement("#root");
 
 export default function Nav({ resetPass }: { resetPass?: boolean }) {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
     const searchDivRef = useRef<HTMLDivElement>(null);
 
     const { data: user } = useVerifyUserQuery();
     const [triggerSearch] = useLazyGetSearchBarUsersQuery();
 
-
-
-    const [searchUser, setSearchUser] = useState<User[]>([])
-    const [text, setText] = useState<string>('')
-    const [visibility, setVisibility] = useState<boolean>(false)
-    const [notFound, setNotFound] = useState<string>('')
-    const [parentSearchDiv, setParentSearchDiv] = useState<React.CSSProperties>({})
+    const [searchUser, setSearchUser] = useState<User[]>([]);
+    const [text, setText] = useState<string>("");
+    const [visibility, setVisibility] = useState<boolean>(false);
+    const [notFound, setNotFound] = useState<string>("");
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
+    const clearSearch = () => {
+        setVisibility(false);
+        setSearchUser([]);
+        setText("");
+        setNotFound("");
+    };
+
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
-            const target = e.target as Node;
-            if (searchDivRef.current && !searchDivRef.current.contains(target)) {
-                setVisibility(false);
-                setSearchUser([]);
-                setText("");
-                setNotFound("");
-                setParentSearchDiv({});
+            if (searchDivRef.current && !searchDivRef.current.contains(e.target as Node)) {
+                clearSearch();
             }
         };
 
@@ -40,120 +42,210 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
         return () => document.removeEventListener("click", handleClickOutside);
     }, []);
 
-
-
-
     const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         try {
             const userInput = e.target.value;
             setText(userInput);
 
             if (userInput.trim() === "") {
-                setVisibility(false);
-                setSearchUser([]);
-                setNotFound("");
-                setParentSearchDiv({});
-            } else {
-                const parts = userInput.trim().split(/\s+/);
-                const firstName = parts[0] || "";
-                const lastName = parts.length > 1 ? parts.slice(1).join(" ").toLowerCase() : "";
+                clearSearch();
+                return;
+            }
 
-                const resp = await triggerSearch({ first: firstName }).unwrap();
-                if (resp) {
-                    const users = lastName ? resp.filter((user) => user.last_name?.toLowerCase().includes(lastName)) : resp;
-                    setVisibility(true);
-                    setParentSearchDiv({
-                        border: "5px solid white",
-                        borderRadius: "10px 10px 0px 0px",
-                    });
-                    if (users.length) {
-                        setSearchUser(users);
-                        setNotFound("");
-                    } else {
-                        setSearchUser([]);
-                        setNotFound("No results found.");
-                    }
+            const parts = userInput.trim().split(/\s+/);
+            const firstName = parts[0] || "";
+            const lastName = parts.length > 1 ? parts.slice(1).join(" ").toLowerCase() : "";
+
+            const resp = await triggerSearch({ first: firstName }).unwrap();
+            if (resp) {
+                const users = lastName
+                    ? resp.filter((u) => u.last_name?.toLowerCase().includes(lastName))
+                    : resp;
+
+                setVisibility(true);
+                if (users.length) {
+                    setSearchUser(users);
+                    setNotFound("");
+                } else {
+                    setSearchUser([]);
+                    setNotFound("No results found.");
                 }
             }
         } catch (error: unknown) {
-
+            Sentry.captureException(error);
         }
     };
 
-
-
-    const toggleMenu = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const toggleMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         setMenuOpen((prev) => !prev);
     };
 
-    const handleClick = () => {
-        setOpenModal((prev) => !prev)
-        navigate("/home")
-    }
+    const handleCloseMobileSearch = () => {
+        setOpenModal(false);
+        clearSearch();
+        navigate("/home");
+    };
 
     return (
         <>
+            {/* =========================================
+          DESKTOP & TABLET NAVBAR (768px+)
+         ========================================= */}
             <nav className={resetPass ? "reset-pass-container" : "nav-container"}>
-                <div className="home-container">
-                    <NavLink to="/home" className={"logo"}>
-                        myFriends
-                    </NavLink>
-                    {user && <div ref={searchDivRef} className="parent-search-div" style={parentSearchDiv}>
-                        <input type="text" className="search-bar" value={text} onChange={handleChange} />
-                        <div className={visibility ? "search-bar-div" : ''}>
-                            {searchUser && searchUser.map((user) => (
-                                <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
-                                    <div className="search-thumbnail">
-                                        <p>{`${user.first_name} ${user.last_name}`}</p>
-                                        <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : `${import.meta.env.VITE_PROFILE_IMAGE}`} alt={user.first_name} className="user-search-pic" />
+                <div className="nav-inner">
+                    <div className="home-container">
+                        <NavLink to="/home" className="logo">
+                            myFriends
+                        </NavLink>
+
+                        {user && (
+                            <div ref={searchDivRef} className="nav-search-container">
+                                <div className="nav-search-box">
+                                    <BsSearch className="nav-search-icon" size={14} />
+                                    <input
+                                        type="text"
+                                        className="nav-search-input"
+                                        placeholder="Search people..."
+                                        aria-label="Search people"
+                                        value={text}
+                                        onChange={handleChange}
+                                    />
+                                    {text && (
+                                        <button
+                                            type="button"
+                                            className="nav-search-clear"
+                                            onClick={clearSearch}
+                                            aria-label="Clear search"
+                                        >
+                                            <BsX size={18} />
+                                        </button>
+                                    )}
+                                </div>
+
+                                {visibility && (
+                                    <div className="nav-search-dropdown">
+                                        {searchUser.map((u) => (
+                                            <Link
+                                                to={`/search/${u.first_name}/${u.last_name}/${u._id}`}
+                                                key={u._id}
+                                                className="nav-search-item"
+                                                onClick={clearSearch}
+                                            >
+                                                <img
+                                                    src={
+                                                        u.bio?.key
+                                                            ? `${s3Url}/${u.bio.key}`
+                                                            : `${import.meta.env.VITE_PROFILE_IMAGE}`
+                                                    }
+                                                    alt={u.first_name}
+                                                    className="nav-search-avatar"
+                                                />
+                                                <span className="nav-search-name">{`${u.first_name} ${u.last_name}`}</span>
+                                            </Link>
+                                        ))}
+                                        {notFound && <p className="nav-search-empty">{notFound}</p>}
                                     </div>
-                                </Link>
-                            ))}
-                            {notFound}
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    {user && (
+                        <div className="nav-actions">
+                            <SignOut />
                         </div>
-                    </div>}
+                    )}
                 </div>
-                {user && <div className="sign-out-div"> <SignOut /> </div>}
             </nav>
 
-            <div className="phone-nav">
+            {/* =========================================
+          PHONE NAVBAR (0px - 767px)
+         ========================================= */}
+            <header className="phone-nav">
                 <div className="topnav">
-                    <div>
-                        <div className="nav-title-div">
-                            <a href="/home"><p className="nav-name">myFriends</p></a>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" className="bi bi-search" viewBox="0 0 16 16" onClick={() => setOpenModal((prev) => !prev)}>
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-                            </svg>
+                    <div className="nav-title-div">
+                        <Link to="/home" className="nav-name-link">
+                            <p className="nav-name">myFriends</p>
+                        </Link>
+
+                        <div className="phone-nav-icons">
+                            {user && (
+                                <button
+                                    type="button"
+                                    className="search-icon-btn"
+                                    aria-label="Open search"
+                                    onClick={() => setOpenModal(true)}
+                                >
+                                    <BsSearch size={19} color="white" />
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                className="hamburger-btn"
+                                aria-label="Toggle menu"
+                                onClick={toggleMenu}
+                            >
+                                <i className="fa fa-bars"></i>
+                            </button>
                         </div>
-                        <a href="/" className="icon" onClick={toggleMenu}>
-                            <i className="fa fa-bars"></i>
-                        </a>
                     </div>
-                    <div id="myLinks" style={{ display: menuOpen ? "block" : "none" }}>
-                        {user && <SignOut />}
-                    </div>
+
+                    {menuOpen && (
+                        <div id="myLinks" className="phone-dropdown-menu">
+                            {user && <SignOut />}
+                        </div>
+                    )}
                 </div>
-                <Modal isOpen={openModal} className="modal-search">
+
+                <Modal isOpen={openModal} className="modal-search" overlayClassName="modal-search-overlay">
                     <div className="back-errow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-arrow-left-circle" viewBox="0 0 16 16" onClick={handleClick}>
-                            <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
-                        </svg>
+                        <button
+                            type="button"
+                            className="back-btn"
+                            onClick={handleCloseMobileSearch}
+                            aria-label="Go back"
+                        >
+                            <BsArrowLeftCircle size={28} color="#001859" />
+                        </button>
+                        <input
+                            type="text"
+                            className="mobile-search-input"
+                            value={text}
+                            aria-label="Search people"
+                            onChange={handleChange}
+                            placeholder="Search for people..."
+                            autoFocus
+                        />
                     </div>
-                    <input type="text" className="search-bar" value={text} onChange={handleChange} placeholder="Search For People" autoFocus />
-                    <div className={visibility ? "search-bar-div" : ''}>
-                        {searchUser && searchUser.map((user) => (
-                            <Link to={`/search/${user.first_name}/${user.last_name}/${user._id}`} key={user._id}>
-                                <div className="search-thumbnail">
-                                    <p>{`${user.first_name} ${user.last_name}`}</p>
-                                    <img src={user.bio && user.bio.key ? `${s3Url}/${user.bio.key}` : `${import.meta.env.VITE_PROFILE_IMAGE}`} alt={user.first_name} className="user-search-pic" />
-                                </div>
+
+                    <div className="mobile-search-results">
+                        {searchUser.map((u) => (
+                            <Link
+                                to={`/search/${u.first_name}/${u.last_name}/${u._id}`}
+                                key={u._id}
+                                className="nav-search-item"
+                                onClick={() => {
+                                    setOpenModal(false);
+                                    clearSearch();
+                                }}
+                            >
+                                <img
+                                    src={
+                                        u.bio?.key
+                                            ? `${s3Url}/${u.bio.key}`
+                                            : `${import.meta.env.VITE_PROFILE_IMAGE}`
+                                    }
+                                    alt={u.first_name}
+                                    className="nav-search-avatar"
+                                />
+                                <span className="nav-search-name">{`${u.first_name} ${u.last_name}`}</span>
                             </Link>
                         ))}
-                        <div className="not-found-div">{notFound}</div>
+                        {notFound && <p className="not-found-div">{notFound}</p>}
                     </div>
                 </Modal>
-            </div>
+            </header>
         </>
     );
 }

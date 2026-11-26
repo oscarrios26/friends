@@ -1,6 +1,7 @@
 import "./DeleteButton.css"
 import { useDeletePostMutation } from "../../app/userApi"
 import { s3 } from "../../config";
+import * as Sentry from "@sentry/react";
 
 interface DeleteButtonProps {
     postId: string | undefined;
@@ -27,6 +28,7 @@ export default function DeleteButton({ postId, s3Img }: DeleteButtonProps) {
                 await triggerDeletePost(postId)
             }
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     }
 
