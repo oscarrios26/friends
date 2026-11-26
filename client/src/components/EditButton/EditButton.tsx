@@ -1,8 +1,9 @@
 import "./EditButton.css";
-import { useState } from "react";
+import { useState, useId } from "react";
 import { useEditPostMutation } from "../../app/userApi";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
+import * as Sentry from "@sentry/react";
 Modal.setAppElement("#root");
 
 interface EditButtonProps {
@@ -15,6 +16,7 @@ interface NewPost {
 
 export default function EditButton({ postId, post }: EditButtonProps) {
     const [triggerEditPost, { isLoading }] = useEditPostMutation()
+    const textareaId = useId();
 
     const [openModal, setOpenModal] = useState<boolean>(false);
     const [newPost, setNewPost] = useState<NewPost>({ post_msg: post });
@@ -36,6 +38,7 @@ export default function EditButton({ postId, post }: EditButtonProps) {
                 setNewPost(resp);
             }
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     };
 
@@ -48,10 +51,18 @@ export default function EditButton({ postId, post }: EditButtonProps) {
                 <div className="edit-form-container">
                     <p className="exit-edit-modal" onClick={() => setOpenModal((prev) => !prev)}>X</p>
                     <div className="post-div">
-                        <span className="edit-post-title">Edit Post</span>
+                        <label htmlFor={textareaId} className="edit-post-title">
+                            Edit Post
+                        </label>
                         <hr style={{ width: "95%" }} />
                         <textarea
+                            id={textareaId}
                             className="edit-textarea"
+                            autoFocus={true}
+                            onFocus={(e) => {
+                                const length = e.currentTarget.value.length;
+                                e.currentTarget.setSelectionRange(length, length);
+                            }}
                             value={newPost.post_msg}
                             name="post_msg"
                             onChange={handleChange}

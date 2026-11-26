@@ -49,14 +49,10 @@
   text-decoration: underline;
 }
 
-.bi-arrow-left-circle {
-  margin-top: 80px;
-
-}
-
 .link {
   width: 30px;
   height: 30px;
+  margin-top: 80px;
 }
 
 
@@ -66,16 +62,15 @@
     justify-content: center;
   }
 
-  .bi-arrow-left-circle {
-    margin-top: 80px;
-    margin-left: 30px;
-  }
-
   .picture-name {
     height: 30px;
   }
 
   .friend-name {
     font-size: 15px;
+  }
+
+  .link {
+    margin-left: 50px;
   }
 }

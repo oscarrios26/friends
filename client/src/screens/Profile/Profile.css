@@ -285,6 +285,115 @@
   margin-top: 60px;
 }
 
+@media (min-width: 768px) and (max-width: 1366px) {
+
+  .profile-flex-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .profile-aside {
+    flex: 0 1 28%;
+    min-width: 0;
+    margin-top: 90px;
+    margin-right: 0;
+  }
+
+  .main-flex-container-profile {
+    flex: 0 1 42%;
+    max-width: 440px;
+    min-width: 0;
+    margin-bottom: 80px;
+  }
+
+  .profile-aside-pics {
+    flex: 0 1 28%;
+    min-width: 0;
+    margin-top: 90px;
+    margin-left: 0;
+  }
+
+
+  .profile-span {
+    width: 100%;
+    height: auto;
+    min-height: 480px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .user-bio-div {
+    height: auto;
+    min-height: 120px;
+  }
+
+
+
+  .post-form-div-profile,
+  .user-profile-card {
+    margin-top: 90px;
+  }
+
+  .card-home-profile {
+    margin-top: 24px;
+  }
+
+  .flex-username {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .flex-username p,
+  .flex-username .username p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.3;
+  }
+
+  .image-post {
+    max-height: 300px;
+  }
+
+
+  .profile-span-pics {
+    width: 100%;
+    height: 480px;
+    padding: 10px;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+
+  .user-pictures {
+    width: calc(45% - 4px);
+    height: 105px;
+  }
+
+  .modal-container-pc {
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+    max-height: 85dvh;
+    margin-top: 60px;
+    padding-bottom: 16px;
+  }
+
+  .close-pic {
+    margin-left: 40px;
+  }
+
+  .comment-text {
+    font-size: 16px;
+  }
+}
+
+
 @media screen and (max-width: 430px) {
   .profile-flex-container {
     display: flex;

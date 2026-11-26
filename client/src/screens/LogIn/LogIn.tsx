@@ -5,6 +5,7 @@ import { TailSpin } from "react-loader-spinner";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useSignInMutation, useCreateLinkMutation } from "../../app/userApi";
 import Modal from "react-modal";
+import * as Sentry from "@sentry/react";
 Modal.setAppElement("#root");
 
 interface LoginCredentials {
@@ -67,6 +68,7 @@ export default function LogIn() {
       const status = err?.originalStatus ?? err?.status;
       setErrorMsg(errorMessage[status] || err?.data?.message || "An unexpected error occurred.");
       setCredentials((prev) => ({ ...prev, password: "" }));
+      Sentry.captureException(err);
     }
   };
 
@@ -84,6 +86,7 @@ export default function LogIn() {
           ? "*No user found with that email*"
           : err?.data?.message || "Something went wrong."
       );
+      Sentry.captureException(error);
     }
   };
 
@@ -98,6 +101,7 @@ export default function LogIn() {
           <input
             type="email"
             placeholder="Email"
+            aria-label="Email"
             className="sign-in-text"
             value={credentials.email}
             name="email"
@@ -108,6 +112,7 @@ export default function LogIn() {
             <input
               type={showPassword ? 'text' : 'password'}
               placeholder="Password"
+              aria-label="Password"
               className="sign-in-text"
               value={credentials.password}
               name="password"
@@ -147,7 +152,7 @@ export default function LogIn() {
 
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
           <div className="reset-pass-div">
-            <input type="text" placeholder="email" className="email-text" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input type="text" placeholder="email" className="email-text" aria-label="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <button className="reset-pass-btn">{isSending ? <TailSpin
               height="15px"
               width="45px"

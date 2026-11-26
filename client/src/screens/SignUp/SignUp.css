@@ -51,8 +51,20 @@
   margin: 10px;
 }
 
+
 input[type=date]:invalid {
   color: grey
+}
+
+.input-date:invalid::before {
+  content: attr(placeholder);
+  color: grey;
+  margin-right: auto;
+}
+
+.input-date:focus::before,
+.input-date:valid::before {
+  content: "";
 }
 
 .sign-up-btn {
@@ -94,6 +106,33 @@ input[type=date]:invalid {
   top: -65%;
   cursor: pointer
 }
+
+@media (min-width: 768px) and (max-width: 1366px) {
+  .input-date {
+    appearance: none;
+    box-sizing: border-box;
+    width: calc(100% - 20px);
+    height: 36px;
+    padding: 2px 8px;
+    margin: 10px;
+    border: 1.5px solid black;
+    border-radius: 0;
+    background-color: white;
+    color: black;
+    font-family: inherit;
+    font-size: 1.2rem;
+    line-height: 20px;
+  }
+
+  .input-date::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 0;
+    height: 100%;
+    line-height: 28px;
+  }
+
+}
+
 
 @media (max-width: 430px) {
   .sign-up-container {
@@ -147,11 +186,11 @@ input[type=date]:invalid {
   }
 
   .input-date {
-    padding: 2px 5px;
-    font-size: 1.1rem;
+    padding: 3px 5px;
+    line-height: 20px;
+    font-size: 1.2rem;
     margin: 10px;
     border: 1.5px solid black;
-    width: 260px;
   }
 
   .password-span {

@@ -102,6 +102,7 @@ export default function SignUp() {
                     <input
                         type="text"
                         placeholder="First Name"
+                        aria-label="First Name"
                         className="sign-up-text"
                         value={credentials.first_name}
                         name="first_name"
@@ -111,6 +112,7 @@ export default function SignUp() {
                     <input
                         type="text"
                         placeholder="Last Name"
+                        aria-label="Last Name"
                         className="sign-up-text"
                         value={credentials.last_name}
                         name="last_name"
@@ -120,6 +122,7 @@ export default function SignUp() {
                     <input
                         type="email"
                         placeholder="Email"
+                        aria-label="Email"
                         className="sign-up-text"
                         value={credentials.email}
                         name="email"
@@ -132,6 +135,7 @@ export default function SignUp() {
                             type={showPassword ? 'text' : 'password'}
                             placeholder="Password"
                             className="sign-up-text"
+                            aria-label="Password"
                             value={credentials.password}
                             name="password"
                             required
@@ -149,6 +153,7 @@ export default function SignUp() {
                         type={showPassword ? 'text' : 'password'}
                         placeholder="Confirm Password"
                         className="sign-up-text"
+                        aria-label="Confirm Password"
                         value={credentials.confirmPassword}
                         name="confirmPassword"
                         required
@@ -157,14 +162,20 @@ export default function SignUp() {
                         onChange={handleChange}
                     />
                     <input
-                        type="date"
+                        type={credentials.birthday ? "date" : "text"}
+                        onFocus={(e) => (e.currentTarget.type = "date")}
+                        onBlur={(e) => {
+                            if (!e.currentTarget.value) e.currentTarget.type = "text";
+                        }}
                         placeholder="Birthday"
-                        className="input-date"
+                        aria-label="Birthday"
+                        className="sign-up-text input-date"
                         value={credentials.birthday}
                         name="birthday"
                         required
                         onChange={handleChange}
                     />
+
                     <button className="sign-up-btn">{isLoading ? <TailSpin
                         height="19px"
                         width="66px"

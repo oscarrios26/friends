@@ -1,6 +1,7 @@
 import './SignOut.css';
 import { useNavigate } from "react-router-dom";
 import { useLogoutUserMutation } from "../../app/userApi";
+import * as Sentry from "@sentry/react";
 
 export default function SignOut() {
     const navigate = useNavigate();
@@ -13,6 +14,7 @@ export default function SignOut() {
             localStorage.removeItem("accessToken");
             navigate("/");
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     }
 

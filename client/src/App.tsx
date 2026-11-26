@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet, useLocation, matchPath } from "react-router-dom";
+import { skipToken } from "@reduxjs/toolkit/query";
 import { useVerifyUserQuery, type User } from "./app/userApi";
 import LogIn from "./screens/LogIn/LogIn";
 import SignUp from "./screens/SignUp/SignUp";
@@ -31,7 +32,21 @@ const ProtectedRoute = ({ authenticatedUser, isLoading }: ProtectedRouteProps) =
 
 
 function App() {
-  const { data: currentUser, isLoading } = useVerifyUserQuery();
+  const { pathname } = useLocation();
+
+  const PROTECTED_PATHS = [
+    "/home",
+    "/profile/:userId",
+    "/search/:first/:last/:userId",
+    "/profile/:userId/friends",
+    "/profile/:userId/photos",
+  ];
+
+  const isProtectedRoute = PROTECTED_PATHS.some((pattern) =>
+    matchPath(pattern, pathname)
+  );
+
+  const { data: currentUser, isLoading } = useVerifyUserQuery(isProtectedRoute ? undefined : skipToken);
 
   return (
     <div className="app">

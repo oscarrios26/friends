@@ -43,6 +43,42 @@
    background-color: white;
  }
 
+ .back-btn {
+   background-color: transparent;
+   border: none;
+ }
+
+ .user-pictures-page {
+   width: 250px;
+   height: 200px;
+   padding: 5px;
+   box-sizing: border-box;
+   object-fit: cover;
+   border-radius: 8px;
+ }
+
+
+ @media (min-width: 768px) and (max-width: 1366px) {
+   .pictures-modal {
+     object-fit: contain;
+     height: 500px;
+     margin-top: -40px;
+     width: 550px;
+     border-radius: 1px;
+   }
+
+   .photos-modal-div {
+     display: flex;
+     flex-direction: column;
+     width: 50%;
+     height: 80%
+   }
+
+   .close-pic-btn {
+     margin-left: 20px;
+   }
+ }
+
  @media screen and (max-width: 430px) {
    .user-pictures {
      width: 150px;
@@ -61,12 +97,18 @@
    .picture-modal-div {
      display: flex;
      flex-direction: column;
-     width: 100%;
-     height: 500px;
-     margin-top: 60px;
    }
 
    .close-pic-btn {
-     display: none;
+     color: white;
+     margin-top: 80px;
+     top: -60px;
+     left: 190px;
+     background-color: black;
+
+   }
+
+   .back-btn {
+     margin-left: 50px;
    }
  }

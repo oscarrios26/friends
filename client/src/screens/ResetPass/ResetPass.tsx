@@ -36,7 +36,7 @@ export default function ResetPass() {
                 }
             }
         } catch (error: unknown) {
-            // Sentry.captureException(error);
+            Sentry.captureException(error);
         }
     };
 
@@ -70,6 +70,7 @@ export default function ResetPass() {
                         <input
                             type="password"
                             className="reset-pass-text"
+                            aria-label="Password"
                             placeholder="New Password"
                             minLength={10}
                             value={password}
@@ -81,6 +82,7 @@ export default function ResetPass() {
                         <input
                             type="password"
                             className="reset-pass-text"
+                            aria-label="Confirm Password"
                             placeholder="Confirm Password"
                             minLength={10}
                             value={confirmPassword}

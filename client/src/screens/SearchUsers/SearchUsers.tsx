@@ -7,6 +7,7 @@ import type { User } from "../../app/userApi"
 import { s3Url } from "../../config";
 import Layout from '../../components/Layout/Layout'
 import { skipToken } from "@reduxjs/toolkit/query/react";
+import * as Sentry from "@sentry/react";
 
 export default function SearchUsers() {
     const { data: user } = useVerifyUserQuery();
@@ -31,6 +32,7 @@ export default function SearchUsers() {
                 refetch()
             }
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     }
 

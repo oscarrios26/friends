@@ -16,6 +16,7 @@ import Modal from "react-modal";
 import Likes from "../../components/Likes/Likes";
 import { initialValues } from "../Home/Home";
 import { skipToken } from "@reduxjs/toolkit/query/react";
+import * as Sentry from "@sentry/react";
 Modal.setAppElement("#root");
 
 
@@ -46,6 +47,7 @@ export default function Profile() {
         try {
             await fetchComments(postId).unwrap();
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     }
 
@@ -59,6 +61,7 @@ export default function Profile() {
                 targetId: userData._id,
             }).unwrap();
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     };
 
@@ -83,6 +86,7 @@ export default function Profile() {
                 setCommentText('')
             }
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     }
 

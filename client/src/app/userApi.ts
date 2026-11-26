@@ -94,7 +94,7 @@ export interface LogoutResponse {
 
 const baseUrl = import.meta.env.PROD
     ? import.meta.env.VITE_API
-    : "http://localhost:3000/api";
+    : `http://${window.location.hostname}:3000/api`;
 
 
 const baseQuery = fetchBaseQuery({

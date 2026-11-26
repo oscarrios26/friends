@@ -1,11 +1,11 @@
 import './EditBio.css'
-import { useEffect, useState } from "react";
+import { useEffect, useState, useId } from "react";
 import { useEditUserMutation, type User } from "../../app/userApi"
 import { s3 } from "../../config";
 import { TailSpin } from "react-loader-spinner";
 import Modal from "react-modal";
 import { heicTo } from 'heic-to';
-
+import * as Sentry from "@sentry/react";
 Modal.setAppElement("#root");
 
 interface EditBioProps {
@@ -20,7 +20,7 @@ export default function EditBio({ mainUserData }: EditBioProps) {
     const [profilePic, setProfilePic] = useState<File | ''>('')
     const [modal, setModal] = useState<boolean>(false)
     const [isConverting, setIsConverting] = useState(false);
-
+    const fileInputId = useId();
 
     useEffect(() => {
         if (mainUserData) {
@@ -63,6 +63,7 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                     }
                 }
             } catch (error) {
+                Sentry.captureException(error);
             } finally {
                 setIsConverting(false);
             }
@@ -121,6 +122,7 @@ export default function EditBio({ mainUserData }: EditBioProps) {
 
             setModal(false);
         } catch (error: unknown) {
+            Sentry.captureException(error);
         }
     };
 
@@ -152,9 +154,9 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                                 <option value="separated">Separated</option>
                                 <option value="widowed">Widowed</option>
                             </select>
-                            <input type="text" className="State edit-text" placeholder="State" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
-                            <input type="text" className="City edit-text" placeholder="City" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />
-                            <label htmlFor="files" className="profile-title edit-text">Profile Picture</label>
+                            <input type="text" className="State edit-text" placeholder="State" aria-label="state" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
+                            <input type="text" className="City edit-text" placeholder="City" aria-label="city" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />
+                            <label htmlFor={fileInputId} className="profile-title edit-text">Profile Picture</label>
                             <input id="files" type="file" accept="image/*" className="edit-text" name={(userData?.bio?.key) || ""} onChange={(e) => { handleFileChange(e) }} />
                             <button
                                 type="submit"

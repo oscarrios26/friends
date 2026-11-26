@@ -169,6 +169,82 @@
 }
 
 
+@media (min-width: 768px) and (max-width: 1366px) {
+  .home-flex-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .friend-suggestions-div {
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 680px;
+    margin-top: 90px;
+    margin-right: 0;
+    flex: 0;
+  }
+
+  .suggestion-span {
+    width: 100%;
+    height: 230px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .suggestion-div {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .home-card-container {
+    width: 100%;
+    max-width: 680px;
+    margin-right: 0;
+    margin-bottom: 40px;
+    flex: 0;
+  }
+
+  .home-postform {
+    margin-top: 30px;
+  }
+
+  .card-home {
+    margin-top: 24px;
+  }
+
+  .flex-username {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .flex-username p,
+  .flex-username .username p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.3;
+  }
+
+  .image-post {
+    height: 450px;
+  }
+
+  .rigth-aside {
+    width: 100%;
+    max-width: 680px;
+    min-width: 0;
+    flex: 0;
+    margin-bottom: 60px;
+  }
+
+  .user-followers {
+    margin-top: 20px;
+  }
+}
+
 @media (max-width: 430px) {
   .home-flex-container {
     flex-direction: column;
