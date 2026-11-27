@@ -89,9 +89,6 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
 
     return (
         <>
-            {/* =========================================
-          DESKTOP & TABLET NAVBAR (768px+)
-         ========================================= */}
             <nav className={resetPass ? "reset-pass-container" : "nav-container"}>
                 <div className="nav-inner">
                     <div className="home-container">
@@ -158,10 +155,6 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                     )}
                 </div>
             </nav>
-
-            {/* =========================================
-          PHONE NAVBAR (0px - 767px)
-         ========================================= */}
             <header className="phone-nav">
                 <div className="topnav">
                     <div className="nav-title-div">
