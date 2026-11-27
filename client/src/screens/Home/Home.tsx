@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { s3Url } from "../../config";
 import { useVerifyUserQuery, useGetFriendsPostsQuery } from "../../app/userApi";
-import type { Post } from "../../app//userApi";
+import type { Post } from "../../app/userApi";
 import PostForm from "../../components/PostForm/PostForm";
 import DeleteButton from "../../components/DeleteButton/DeleteButton";
 import EditButton from "../../components/EditButton/EditButton";
