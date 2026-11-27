@@ -164,7 +164,7 @@ export default function Profile() {
                     {isLoading ? (
                         <div className="loader"></div>
                     ) : posts.length === 0 ? (
-                        <p className="user-feed">No Post</p>
+                        <p className="user-feed">No Posts</p>
                     ) : (
                         posts.map((post) => (
                             <div className="card-home-profile" key={post._id}>

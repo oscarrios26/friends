@@ -152,7 +152,6 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                                 <option value="married">Married</option>
                                 <option value="divorced">Divorced</option>
                                 <option value="separated">Separated</option>
-                                <option value="widowed">Widowed</option>
                             </select>
                             <input type="text" className="State edit-text" placeholder="State" aria-label="state" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
                             <input type="text" className="City edit-text" placeholder="City" aria-label="city" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />

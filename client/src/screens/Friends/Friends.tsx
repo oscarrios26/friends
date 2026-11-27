@@ -17,7 +17,6 @@ export default function Friends() {
                     <BsArrowLeftCircle size={30} color="#1d4ed8" />
                 </Link>
                 <div className='all-friends-div'>
-
                     {
                         isLoading ?
                             null
