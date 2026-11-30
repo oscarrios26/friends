@@ -1,4 +1,4 @@
-import "./ResetPass.css";
+import styles from './ResetPass.module.css';
 import { useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
 import { useVerifyLinkQuery, useUpdatePasswordMutation } from "../../app/userApi"
@@ -43,7 +43,7 @@ export default function ResetPass() {
     if (isLoading) {
         return (
             <Layout resetPass={true}>
-                <div className="expired-msg">
+                <div className={styles["expired-msg"]}>
                     Loading...
                 </div>
             </Layout>
@@ -53,7 +53,7 @@ export default function ResetPass() {
     if (!isValid) {
         return (
             <Layout resetPass={true}>
-                <div className="expired-msg">
+                <div className={styles["expired-msg"]}>
                     Link expired
                 </div>
             </Layout>
@@ -62,14 +62,14 @@ export default function ResetPass() {
 
     return (
         <Layout resetPass={true}>
-            <main className="auth-container">
+            <main className={styles["auth-container"]}>
                 <form action="POST" onSubmit={handleSubmit}>
-                    <div className="reset-pass">
-                        <div className="error-div">{errorMsg}</div>
-                        <p className="p-reset-pass">Reset Password</p>
+                    <div className={styles["reset-pass"]}>
+                        <div className={styles["error-div"]}>{errorMsg}</div>
+                        <p className={styles["p-reset-pass"]}>Reset Password</p>
                         <input
                             type="password"
-                            className="reset-pass-text"
+                            className={styles["reset-pass-text"]}
                             aria-label="Password"
                             placeholder="New Password"
                             minLength={10}
@@ -81,7 +81,7 @@ export default function ResetPass() {
                         />
                         <input
                             type="password"
-                            className="reset-pass-text"
+                            className={styles["reset-pass-text"]}
                             aria-label="Confirm Password"
                             placeholder="Confirm Password"
                             minLength={10}
@@ -91,11 +91,10 @@ export default function ResetPass() {
                             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
                             onChange={(e) => setConfirmPassword(e.target.value)}
                         />
-                        <button className="btn-reset">Submit</button>
+                        <button className={styles["btn-reset"]}>Submit</button>
                     </div>
                 </form>
             </main>
         </Layout>
     );
-
 }

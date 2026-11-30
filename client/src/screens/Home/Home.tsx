@@ -1,4 +1,4 @@
-import "./Home.css";
+import styles from './Home.module.css'
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { s3Url } from "../../config";
@@ -58,9 +58,9 @@ export default function Home() {
   if (isUserLoading || !user) {
     return (
       <Layout>
-        <div className="home-flex-container">
-          <main className="home-card-container">
-            <div className="loader-home">Loading ...</div>
+        <div className={styles["home-flex-container"]}>
+          <main className={styles["home-card-container"]}>
+            <div className={styles["loader-home"]}>Loading ...</div>
           </main>
         </div>
       </Layout>
@@ -69,16 +69,16 @@ export default function Home() {
 
   return (
     <Layout>
-      <div className="home-flex-container">
-        <aside className="friend-suggestions-div">
-          <span className="suggestion-span">
-            <div className="suggestion-div">
+      <div className={styles["home-flex-container"]}>
+        <aside className={styles["friend-suggestions-div"]}>
+          <span className={styles["suggestion-span"]}>
+            <div className={styles["suggestion-div"]}>
               <Suggestions user={user} />
             </div>
           </span>
         </aside>
-        <main className="home-card-container">
-          <div className="home-postform">
+        <main className={styles["home-card-container"]}>
+          <div className={styles["home-postform"]}>
             <PostForm user={user} />
           </div>
           {
@@ -87,26 +87,26 @@ export default function Home() {
               :
               !user.following?.length && !posts.length
                 ?
-                <p className="user-followers"> No followers to show. Please add.</p>
+                <p className={styles["user-followers"]}> No followers to show. Please add.</p>
                 :
                 posts.map((post) => (
                   post.user &&
-                  <div className="card-home" key={post._id}>
-                    <div className="user-card">
+                  <div className={styles["card-home"]} key={post._id}>
+                    <div className={styles["user-card"]}>
                       <div>
                         {
                           post.user.bio && post.user.bio.key ?
                             <img
                               src={`${s3Url}/${post.user.bio.key}`}
                               alt="avatar"
-                              className="profile-pic" />
+                              className={styles["profile-pic"]} />
                             :
-                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-pic" />
+                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className={styles["profile-pic"]} />
                         }
                       </div>
-                      <div className="flex-username">
-                        <Link to={`/profile/${post.user._id}`} className="username"><p >{post.user.first_name} {post.user.last_name}</p></Link>
-                        <p className="timestamp">
+                      <div className={styles["flex-username"]}>
+                        <Link to={`/profile/${post.user._id}`} className={styles.username}><p >{post.user.first_name} {post.user.last_name}</p></Link>
+                        <p className={styles.timestamp}>
                           {moment.utc(post.createdAt, "YYYY-MM-DD-HH:mm:ss").fromNow()}
                         </p>
 
@@ -125,23 +125,23 @@ export default function Home() {
                         </>
                       }
                     </div>
-                    <hr style={{ width: '95%' }} />
-                    <div className="msg-div">
-                      <div className="post-msg-div">
+                    <hr style={{ width: '100%' }} />
+                    <div className={styles["msg-div"]}>
+                      <div className={styles["post-msg-div"]}>
                         {post.post_msg}
                       </div>
                       {post.s3_img &&
-                        <div className="picture-div">
-                          <img src={`${s3Url}/${post.s3_img}`} alt="post" className="image-post" />
+                        <div className={styles["picture-div"]}>
+                          <img src={`${s3Url}/${post.s3_img}`} alt="post" className={styles["image-post"]} />
                         </div>
                       }
                     </div>
                     {
                       <>
-                        <div className="comments-div-no-pic" style={{ marginTop: '80px' }}>
-                          <hr style={{ width: '95%' }} />
-                          <div className="comments-sub-div">
-                            <span className="comments-link" onClick={() => handleComments(post)}>
+                        <div className={styles["comments-div-no-pic"]} style={{ marginTop: '80px' }}>
+                          <hr style={{ width: '100%' }} />
+                          <div className={styles["comments-sub-div"]}>
+                            <span className={styles["comments-link"]} onClick={() => handleComments(post)}>
                               Commets
                             </span>
                             <Likes post={post} user={user} />
@@ -152,9 +152,10 @@ export default function Home() {
                 ))}
           <Comments modal={modal} modalPost={modalPost} setModal={setModal} userId={user._id} />
         </main>
-        <aside className="rigth-aside"></aside>
+        <aside className={styles["rigth-aside"]}></aside>
       </div>
     </Layout>
   );
+
 }
 

@@ -1,4 +1,4 @@
-import './Photos.css'
+import styles from './Photos.module.css';
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { useGetPhotosQuery } from "../../app/userApi";
@@ -24,23 +24,23 @@ export default function Photos() {
 
     return (
         <Layout>
-            <div className='friends-container'>
-                <Link to={`/profile/${routerParams.userId}`} className='link'>
-                    <button type="button" className="back-btn" aria-label="Go back">
+            <div className={styles['friends-container']}>
+                <Link to={`/profile/${routerParams.userId}`} className={styles.link}>
+                    <button type="button" className={styles['back-btn']} aria-label="Go back">
                         <BsArrowLeftCircle size={30} color="#1d4ed8" />
                     </button>
                 </Link>
-                <div className='all-friends-div'>
+                <div className={styles['all-friends-div']}>
                     {
                         isLoading ? (
                             <div className="loader"></div>
                         ) : photos.length ? (
                             photos.map((post) => (
                                 post.s3_img &&
-                                <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className="user-pictures-page" onClick={() => handleClick(post.s3_img || '')} />
+                                <img key={post.s3_img} src={`${s3Url}/${post.s3_img}`} alt='avatar' className={styles['user-pictures-page']} onClick={() => handleClick(post.s3_img || '')} />
                             ))
                         ) : (
-                            <h1 className='p-friends'>No photos</h1>
+                            <h1 className={styles['p-friends']}>No photos</h1>
                         )
                     }
                 </div>
@@ -49,14 +49,15 @@ export default function Photos() {
             <Modal
                 isOpen={openModal}
                 onRequestClose={() => setOpenModal((prev) => !prev)}
-                className="modal-container-pictures">
-                <div className="photos-modal-div">
-                    <p className="close-pic-btn" onClick={() => setOpenModal((prev) => !prev)}>X</p>
-                    <div className="picture-modal-div">
-                        {modalPic && <img src={`${s3Url}/${modalPic}`} className="pictures-modal" alt="avatar" />}
+                className={styles['modal-container-pictures']}>
+                <div className={styles['photos-modal-div']}>
+                    <p className={styles['close-pic-btn']} onClick={() => setOpenModal((prev) => !prev)}>X</p>
+                    <div className={styles['picture-modal-div']}>
+                        {modalPic && <img src={`${s3Url}/${modalPic}`} className={styles['pictures-modal']} alt="avatar" />}
                     </div>
                 </div>
             </Modal>
         </Layout>
     )
+
 }

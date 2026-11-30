@@ -1,4 +1,4 @@
-import "./Nav.css";
+import styles from './Nav.module.css';
 import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { useVerifyUserQuery, useLazyGetSearchBarUsersQuery, type User } from "../../app/userApi";
@@ -89,20 +89,20 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
 
     return (
         <>
-            <nav className={resetPass ? "reset-pass-container" : "nav-container"}>
-                <div className="nav-inner">
-                    <div className="home-container">
-                        <NavLink to="/home" className="logo">
+            <nav className={resetPass ? styles["reset-pass-container"] : styles["nav-container"]}>
+                <div className={styles["nav-inner"]}>
+                    <div className={styles["home-container"]}>
+                        <NavLink to="/home" className={styles.logo}>
                             myFriends
                         </NavLink>
 
                         {user && (
-                            <div ref={searchDivRef} className="nav-search-container">
-                                <div className="nav-search-box">
-                                    <BsSearch className="nav-search-icon" size={14} />
+                            <div ref={searchDivRef} className={styles["nav-search-container"]}>
+                                <div className={styles["nav-search-box"]}>
+                                    <BsSearch className={styles["nav-search-icon"]} size={14} />
                                     <input
                                         type="text"
-                                        className="nav-search-input"
+                                        className={styles["nav-search-input"]}
                                         placeholder="Search people..."
                                         aria-label="Search people"
                                         value={text}
@@ -111,7 +111,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                                     {text && (
                                         <button
                                             type="button"
-                                            className="nav-search-clear"
+                                            className={styles["nav-search-clear"]}
                                             onClick={clearSearch}
                                             aria-label="Clear search"
                                         >
@@ -121,12 +121,12 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                                 </div>
 
                                 {visibility && (
-                                    <div className="nav-search-dropdown">
+                                    <div className={styles["nav-search-dropdown"]}>
                                         {searchUser.map((u) => (
                                             <Link
                                                 to={`/search/${u.first_name}/${u.last_name}/${u._id}`}
                                                 key={u._id}
-                                                className="nav-search-item"
+                                                className={styles["nav-search-item"]}
                                                 onClick={clearSearch}
                                             >
                                                 <img
@@ -136,12 +136,12 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                                                             : `${import.meta.env.VITE_PROFILE_IMAGE}`
                                                     }
                                                     alt={u.first_name}
-                                                    className="nav-search-avatar"
+                                                    className={styles["nav-search-avatar"]}
                                                 />
-                                                <span className="nav-search-name">{`${u.first_name} ${u.last_name}`}</span>
+                                                <span className={styles["nav-search-name"]}>{`${u.first_name} ${u.last_name}`}</span>
                                             </Link>
                                         ))}
-                                        {notFound && <p className="nav-search-empty">{notFound}</p>}
+                                        {notFound && <p className={styles["nav-search-empty"]}>{notFound}</p>}
                                     </div>
                                 )}
                             </div>
@@ -149,24 +149,24 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                     </div>
 
                     {user && (
-                        <div className="nav-actions">
+                        <div className={styles["nav-actions"]}>
                             <SignOut />
                         </div>
                     )}
                 </div>
             </nav>
-            <header className="phone-nav">
-                <div className="topnav">
-                    <div className="nav-title-div">
-                        <Link to="/home" className="nav-name-link">
-                            <p className="nav-name">myFriends</p>
+            <header className={styles["phone-nav"]}>
+                <div className={styles.topnav}>
+                    <div className={styles["nav-title-div"]}>
+                        <Link to="/home" className={styles["nav-name-link"]}>
+                            <p className={styles["nav-name"]}>myFriends</p>
                         </Link>
 
-                        <div className="phone-nav-icons">
+                        <div className={styles["phone-nav-icons"]}>
                             {user && (
                                 <button
                                     type="button"
-                                    className="search-icon-btn"
+                                    className={styles["search-icon-btn"]}
                                     aria-label="Open search"
                                     onClick={() => setOpenModal(true)}
                                 >
@@ -175,7 +175,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                             )}
                             <button
                                 type="button"
-                                className="hamburger-btn"
+                                className={styles["hamburger-btn"]}
                                 aria-label="Toggle menu"
                                 onClick={toggleMenu}
                             >
@@ -185,17 +185,17 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                     </div>
 
                     {menuOpen && (
-                        <div id="myLinks" className="phone-dropdown-menu">
+                        <div id="myLinks" className={styles["phone-dropdown-menu"]}>
                             {user && <SignOut />}
                         </div>
                     )}
                 </div>
 
-                <Modal isOpen={openModal} className="modal-search" overlayClassName="modal-search-overlay">
-                    <div className="back-errow">
+                <Modal isOpen={openModal} className={styles["modal-search"]} overlayClassName={styles["modal-search-overlay"]}>
+                    <div className={styles["back-errow"]}>
                         <button
                             type="button"
-                            className="back-btn"
+                            className={styles["back-btn"]}
                             onClick={handleCloseMobileSearch}
                             aria-label="Go back"
                         >
@@ -203,7 +203,7 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                         </button>
                         <input
                             type="text"
-                            className="mobile-search-input"
+                            className={styles["mobile-search-input"]}
                             value={text}
                             aria-label="Search people"
                             onChange={handleChange}
@@ -212,12 +212,12 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                         />
                     </div>
 
-                    <div className="mobile-search-results">
+                    <div className={styles["mobile-search-results"]}>
                         {searchUser.map((u) => (
                             <Link
                                 to={`/search/${u.first_name}/${u.last_name}/${u._id}`}
                                 key={u._id}
-                                className="nav-search-item"
+                                className={styles["nav-search-item"]}
                                 onClick={() => {
                                     setOpenModal(false);
                                     clearSearch();
@@ -230,15 +230,16 @@ export default function Nav({ resetPass }: { resetPass?: boolean }) {
                                             : `${import.meta.env.VITE_PROFILE_IMAGE}`
                                     }
                                     alt={u.first_name}
-                                    className="nav-search-avatar"
+                                    className={styles["nav-search-avatar"]}
                                 />
-                                <span className="nav-search-name">{`${u.first_name} ${u.last_name}`}</span>
+                                <span className={styles["nav-search-name"]}>{`${u.first_name} ${u.last_name}`}</span>
                             </Link>
                         ))}
-                        {notFound && <p className="not-found-div">{notFound}</p>}
+                        {notFound && <p className={styles["not-found-div"]}>{notFound}</p>}
                     </div>
                 </Modal>
             </header>
         </>
     );
+
 }

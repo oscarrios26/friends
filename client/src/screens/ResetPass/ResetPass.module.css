@@ -71,6 +71,13 @@
   .expired-msg {
     font-size: 30px;
   }
+
+  .reset-pass-text {
+    width: 100%;
+    padding: 4px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
 }
 
 @media (hover: hover) {

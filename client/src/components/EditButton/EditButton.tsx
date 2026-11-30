@@ -1,4 +1,4 @@
-import "./EditButton.css";
+import styles from './EditButton.module.css';
 import { useState, useId } from "react";
 import { useEditPostMutation } from "../../app/userApi";
 import { TailSpin } from "react-loader-spinner";
@@ -44,20 +44,20 @@ export default function EditButton({ postId, post }: EditButtonProps) {
 
     return (
         <div>
-            <button className="edit-button" onClick={() => setOpenModal((prev) => !prev)}>
+            <button className={styles["edit-button"]} onClick={() => setOpenModal((prev) => !prev)}>
                 <i className="fa fa-edit"></i>
             </button>
-            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className="modal-container">
-                <div className="edit-form-container">
-                    <p className="exit-edit-modal" onClick={() => setOpenModal((prev) => !prev)}>X</p>
-                    <div className="post-div">
-                        <label htmlFor={textareaId} className="edit-post-title">
+            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className={styles["modal-container"]}>
+                <div className={styles["edit-form-container"]}>
+                    <p className={styles["exit-edit-modal"]} onClick={() => setOpenModal((prev) => !prev)}>X</p>
+                    <div className={styles["post-div"]}>
+                        <label htmlFor={textareaId} className={styles["edit-post-title"]}>
                             Edit Post
                         </label>
                         <hr style={{ width: "95%" }} />
                         <textarea
                             id={textareaId}
-                            className="edit-textarea"
+                            className={styles["edit-textarea"]}
                             autoFocus={true}
                             onFocus={(e) => {
                                 const length = e.currentTarget.value.length;
@@ -67,7 +67,7 @@ export default function EditButton({ postId, post }: EditButtonProps) {
                             name="post_msg"
                             onChange={handleChange}
                         />
-                        <button className="edit-btn" onClick={handleClick}>
+                        <button className={styles["edit-btn"]} onClick={handleClick}>
                             {isLoading ? <TailSpin
                                 height="20px"
                                 width="46px"
@@ -83,4 +83,5 @@ export default function EditButton({ postId, post }: EditButtonProps) {
             </Modal>
         </div>
     );
+
 }

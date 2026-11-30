@@ -84,6 +84,7 @@
   font-size: 16px;
   width: 95%;
   height: 75px;
+  padding: 10px;
   margin-bottom: 10px;
   border: none;
   outline: none;
@@ -111,11 +112,11 @@
   margin-bottom: 6px;
 }
 
-#file-input {
+.file-input {
   display: none;
 }
 
-i.gg-image {
+.file-label {
   cursor: pointer;
 }
 
@@ -132,6 +133,7 @@ i.gg-image {
   border-radius: 1000px;
   cursor: pointer;
 }
+
 
 @media (min-width: 480px) {
   .input-post-container {
@@ -161,12 +163,18 @@ i.gg-image {
   .post-textarea {
     font-size: 20px;
     height: 100px;
+    padding: 10px;
   }
 
   .img-container {
     width: 250px;
     height: 250px;
   }
+
+  .modal-container {
+    outline: none;
+  }
+
 }
 
 @media (min-width: 768px) and (max-width: 1366px) {

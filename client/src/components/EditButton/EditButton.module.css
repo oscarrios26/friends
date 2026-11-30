@@ -68,6 +68,7 @@
   height: 110px;
   width: 95%;
   border: none;
+  padding: 5px;
   outline: none;
   resize: none;
   font-family: inherit;
@@ -107,6 +108,11 @@
   .edit-textarea {
     font-size: 20px;
   }
+
+  .modal-container {
+    outline: none;
+  }
+
 }
 
 @media (hover: hover) {

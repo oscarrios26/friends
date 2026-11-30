@@ -1,4 +1,4 @@
-import "./PostForm.css";
+import styles from './PostForm.module.css';
 import { Link } from "react-router-dom";
 import { useState, useEffect, useId } from "react";
 import { useCreatePostMutation } from "../../app/userApi";
@@ -159,62 +159,65 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
 
     return (
         <div>
-            <div className="input-post-container">
+            <div className={styles["input-post-container"]}>
                 {
                     key ?
-                        <Link to={`/profile/${_id}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                            <img src={`${s3Url}/${key}`} alt="avatar" className="profile-picture" />
+                        <Link to={`/profile/${_id}`} className={styles["profile-link"]} style={{ textDecoration: 'none' }}>
+                            <img src={`${s3Url}/${key}`} alt="avatar" className={styles["profile-picture"]} />
                         </Link>
                         :
-                        <Link to={`/profile/${_id}`} className="profile-link" style={{ textDecoration: 'none' }}>
-                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="profile-picture" />
+                        <Link to={`/profile/${_id}`} className={styles["profile-link"]} style={{ textDecoration: 'none' }}>
+                            <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className={styles["profile-picture"]} />
                         </Link>
                 }
                 <button
-                    className="share-button"
+                    className={styles["share-button"]}
                     onClick={hadleClick} >Share...</button>
             </div>
 
-            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className="modal-container" autoFocus={false}>
+            <Modal isOpen={openModal} onRequestClose={() => setOpenModal((prev) => !prev)} className={styles["modal-container"]} autoFocus={false}>
                 <form action="post" encType="multipart/form-data" onSubmit={handleSubmit}>
-                    <div className="post-form-container">
-                        <p className="exit-create-modal" onClick={() => handleCloseModal()}>X</p>
+                    <div className={styles["post-form-container"]}>
+                        <p className={styles["exit-create-modal"]} onClick={() => handleCloseModal()}>X</p>
 
-                        <div className="post-div">
-                            <label htmlFor={postTextareaId} className="post-title">
+                        <div className={styles["post-div"]}>
+                            <label htmlFor={postTextareaId} className={styles["post-title"]}>
                                 Create Post
                             </label>
                             <hr style={{ width: "95%" }} />
                             <textarea
                                 id={postTextareaId}
-                                className="post-textarea"
+                                className={styles["post-textarea"]}
                                 value={postMsg}
                                 name="post_msg"
                                 autoFocus={true}
                                 onChange={handleChange}
                             />
                         </div>
-                        <div className="img-container">
+                        <div className={styles["img-container"]}>
                             {imageUrl && selectedImage && (
                                 <img
-                                    className="preview-image"
+                                    className={styles["preview-image"]}
                                     src={imageUrl}
                                     alt={selectedImage.name} />
                             )}
                         </div>
-                        <div className="btn-container">
-                            <label htmlFor='file-input' >
+                        <div className={styles["btn-container"]}>
+                            <label htmlFor='file-input' className={styles["file-label"]}>
                                 <i className="gg-image"></i>
                             </label>
                             <input
                                 type="file"
                                 id='file-input'
+                                className={styles["file-input"]}
                                 aria-label="image"
                                 accept=".jpg, .jpeg, .png, .webp, .heic, image/jpeg, image/png, image/webp, image/heic"
                                 name="myFile"
-                                onChange={handleInputFile} />
+                                onChange={handleInputFile}
+                            />
+
                             <button
-                                className="post-btn"
+                                className={styles["post-btn"]}
                                 disabled={isLoading || isConverting}
                             >
                                 {isLoading || isConverting ? (
@@ -239,4 +242,5 @@ export default function PostForm({ user: { _id, bio: { key } } }: PostFormProps)
             </Modal>
         </div>
     );
+
 }
