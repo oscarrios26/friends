@@ -1,4 +1,4 @@
-import "./SearchUsers.css"
+import styles from './SearchUsers.module.css';
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { useVerifyUserQuery, useGetSearchUsersQuery, useUpdateFollowingMutation } from "../../app/userApi";
@@ -39,29 +39,29 @@ export default function SearchUsers() {
 
     return (
         <Layout >
-            <div className="parent-search">
-                <div className="search-container">
+            <div className={styles["parent-search"]}>
+                <div className={styles["search-container"]}>
                     {users.map(usr => (
-                        <div className="search-users-div" key={usr._id}>
+                        <div className={styles["search-users-div"]} key={usr._id}>
                             {
                                 <>
-                                    <div className="user-avatar">
+                                    <div className={styles["user-avatar"]}>
                                         {
                                             usr.bio && usr.bio.key ?
-                                                <img src={`${s3Url}/${usr.bio.key}`} alt="avatar" className="user-picture" />
+                                                <img src={`${s3Url}/${usr.bio.key}`} alt="avatar" className={styles["user-picture"]} />
                                                 :
-                                                <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className="user-picture" />
+                                                <img src={`${import.meta.env.VITE_PROFILE_IMAGE}`} alt="avatar" className={styles["user-picture"]} />
                                         }
                                         <Link to={`/profile/${usr._id}`}>
-                                            <p className="search-username">{`${usr.first_name} ${usr.last_name}`}</p>
+                                            <p className={styles["search-username"]}>{`${usr.first_name} ${usr.last_name}`}</p>
                                         </Link>
                                     </div>
-                                    <div className="btn-div">
+                                    <div className={styles["btn-div"]}>
                                         {
                                             usr.following_status ?
-                                                <button className="following-btn" disabled>Following</button>
+                                                <button className={styles["following-btn"]} disabled>Following</button>
                                                 :
-                                                <button className="add-friend-btn" onClick={() => handleClick(usr)}>{isFollowLoading ? <TailSpin
+                                                <button className={styles["add-friend-btn"]} onClick={() => handleClick(usr)}>{isFollowLoading ? <TailSpin
                                                     height="19px"
                                                     width="66px"
                                                     color="red"
@@ -80,4 +80,5 @@ export default function SearchUsers() {
             </div>
         </Layout>
     )
+
 }

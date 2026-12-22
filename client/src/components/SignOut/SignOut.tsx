@@ -1,4 +1,4 @@
-import './SignOut.css';
+import styles from './SignOut.module.css';
 import { useNavigate } from "react-router-dom";
 import { useLogoutUserMutation } from "../../app/userApi";
 import * as Sentry from "@sentry/react";
@@ -19,7 +19,7 @@ export default function SignOut() {
     }
 
     return (
-        <button onClick={handleSignOut} className="sign-out-btn">
+        <button onClick={handleSignOut} className={styles["sign-out-btn"]}>
             Sign Out
         </button>
     )

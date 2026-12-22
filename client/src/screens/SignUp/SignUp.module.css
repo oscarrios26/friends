@@ -1,10 +1,10 @@
 .sign-up-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: start;
   width: 100%;
   min-height: 100dvh;
-  padding: 16px;
+  padding-top: 100px;
   box-sizing: border-box;
   background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
 }
@@ -159,5 +159,36 @@ input[type="date"]:invalid {
 
   .sign-in-div {
     margin-top: 20px;
+  }
+}
+
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 850px) {
+  .sign-up-container {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    align-items: center;
+  }
+
+  .form-container {
+    min-height: 600px;
+    padding-bottom: 18px;
+  }
+
+  .sign-up-title {
+    font-size: 2.5rem;
+    margin-top: 16px;
+  }
+
+  .credentials-error {
+    min-height: 24px;
+    margin: 2px 0;
+  }
+
+  .form-sign-up {
+    gap: 10px;
+  }
+
+  .sign-in-div {
+    margin-top: 14px;
   }
 }

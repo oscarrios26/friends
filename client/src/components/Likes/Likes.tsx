@@ -1,3 +1,4 @@
+import styles from './Likes.module.css';
 import { useTriggerLikeMutation } from "../../app/userApi";
 import type { Post, User } from "../../app/userApi"
 import * as Sentry from "@sentry/react";
@@ -20,10 +21,11 @@ export default function Likes({ post, user }: LikeProps) {
     }
     return (
         <div>
-            <button className="like-div" onClick={() => handleLikes()}>
-                <i className="fa fa-thumbs-up"></i>
+            <button className={styles["like-div"]} onClick={() => handleLikes()}>
+                <i className={`fa fa-thumbs-up ${styles["fa-thumbs-up"]}`}></i>
                 {(post && post.likes?.length) ?? 0}
             </button>
         </div>
     );
+
 }

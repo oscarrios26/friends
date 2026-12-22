@@ -1,4 +1,4 @@
-import "./SignUp.css";
+import styles from './SignUp.module.css';
 import { useSignUpMutation } from "../../app/userApi"
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -92,18 +92,18 @@ export default function SignUp() {
 
 
     return (
-        <div className="sign-up-container">
-            <div className="form-container">
-                <span className="sign-up-title">Sign up</span>
-                <div className="credentials-error">
+        <div className={styles["sign-up-container"]}>
+            <div className={styles["form-container"]}>
+                <span className={styles["sign-up-title"]}>Sign up</span>
+                <div className={styles["credentials-error"]}>
                     {errorMsg.isError && <p>{errorMsg.message}</p>}
                 </div>
-                <form className="form-sign-up" onSubmit={onSignUp}>
+                <form className={styles["form-sign-up"]} onSubmit={onSignUp}>
                     <input
                         type="text"
                         placeholder="First Name"
                         aria-label="First Name"
-                        className="sign-up-text"
+                        className={styles["sign-up-text"]}
                         value={credentials.first_name}
                         name="first_name"
                         required
@@ -113,7 +113,7 @@ export default function SignUp() {
                         type="text"
                         placeholder="Last Name"
                         aria-label="Last Name"
-                        className="sign-up-text"
+                        className={styles["sign-up-text"]}
                         value={credentials.last_name}
                         name="last_name"
                         required
@@ -123,18 +123,18 @@ export default function SignUp() {
                         type="email"
                         placeholder="Email"
                         aria-label="Email"
-                        className="sign-up-text"
+                        className={styles["sign-up-text"]}
                         value={credentials.email}
                         name="email"
                         required
                         size={30}
                         onChange={handleChange}
                     />
-                    <div className="password-div">
+                    <div className={styles["password-div"]}>
                         <input
                             type={showPassword ? 'text' : 'password'}
                             placeholder="Password"
-                            className="sign-up-text"
+                            className={styles["sign-up-text"]}
                             aria-label="Password"
                             value={credentials.password}
                             name="password"
@@ -143,7 +143,7 @@ export default function SignUp() {
                             title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
                             onChange={handleChange}
                         />
-                        <span className="password-span"
+                        <span className={styles["password-span"]}
                             onClick={togglePasswordVisibility}
                         >
                             {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -152,7 +152,7 @@ export default function SignUp() {
                     <input
                         type={showPassword ? 'text' : 'password'}
                         placeholder="Confirm Password"
-                        className="sign-up-text"
+                        className={styles["sign-up-text"]}
                         aria-label="Confirm Password"
                         value={credentials.confirmPassword}
                         name="confirmPassword"
@@ -169,14 +169,14 @@ export default function SignUp() {
                         }}
                         placeholder="Birthday"
                         aria-label="Birthday"
-                        className="sign-up-text input-date"
+                        className={`${styles["sign-up-text"]} ${styles["input-date"]}`}
                         value={credentials.birthday}
                         name="birthday"
                         required
                         onChange={handleChange}
                     />
 
-                    <button className="sign-up-btn">{isLoading ? <TailSpin
+                    <button className={styles["sign-up-btn"]}>{isLoading ? <TailSpin
                         height="19px"
                         width="66px"
                         color="red"
@@ -187,11 +187,12 @@ export default function SignUp() {
                         : "Submit"}
                     </button>
                 </form>
-                <div className="sign-in-div">
-                    Already have an account? <Link to={"/"} className="log-in-link">Log in</Link>
+                <div className={styles["sign-in-div"]}>
+                    Already have an account? <Link to={"/"} className={styles["log-in-link"]}>Log in</Link>
                 </div>
             </div>
         </div>
     );
+
 }
 

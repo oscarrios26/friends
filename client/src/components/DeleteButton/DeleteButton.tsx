@@ -1,4 +1,4 @@
-import "./DeleteButton.css"
+import styles from './DeleteButton.module.css';
 import { useDeletePostMutation } from "../../app/userApi"
 import { s3 } from "../../config";
 import * as Sentry from "@sentry/react";
@@ -34,7 +34,8 @@ export default function DeleteButton({ postId, s3Img }: DeleteButtonProps) {
 
     return (
         <div>
-            <button className="delete-post-btn" onClick={handleClick}>X</button>
+            <button className={styles["delete-post-btn"]} onClick={handleClick}>X</button>
         </div>
     )
+
 }

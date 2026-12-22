@@ -55,13 +55,7 @@
   overflow-wrap: break-word;
 }
 
-.user-card {
-  display: flex;
-  align-items: center;
-  height: 60px;
-  margin-left: 20px;
-  margin-top: 10px;
-}
+
 
 .profile-pic {
   width: 50px;
@@ -70,14 +64,26 @@
   object-fit: cover;
 }
 
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  margin-left: 20px;
+  margin-top: 10px;
+  padding-right: 16px;
+}
+
 .flex-username {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 88%;
+  flex: 1;
+  min-width: 0;
   margin-top: 5px;
-  margin-left: 10px;
+  margin-left: 2px;
 }
+
 
 .flex-username p,
 .flex-username .username p {
@@ -102,7 +108,7 @@
 
 .post-msg-div {
   font-family: Arial, Helvetica, sans-serif;
-  padding: 0 15px 10px 20px;
+  padding: 10px;
   max-height: 60px;
   margin-bottom: 10px;
   overflow-y: auto;
@@ -214,6 +220,10 @@
 
   .rigth-aside {
     max-width: 680px;
+  }
+
+  .post-msg-div {
+    padding: 10px;
   }
 }
 

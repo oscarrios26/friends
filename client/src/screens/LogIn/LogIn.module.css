@@ -1,9 +1,9 @@
 .log-in-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100dvh;
-  padding: 16px;
+  padding-top: 100px;
   box-sizing: border-box;
   background: linear-gradient(180deg, rgba(0, 24, 89, 1) 0%, rgba(55, 61, 110, 0.94) 96%);
 }
@@ -106,7 +106,7 @@
   align-items: center;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
   position: absolute;
-  top: 50%;
+  top: 38%;
   left: 50%;
   transform: translate(-50%, -50%);
   outline: none;
@@ -139,8 +139,8 @@
 
 .email-text {
   height: 32px;
-  width: 100%;
-  padding: 4px 8px;
+  width: 230px;
+  padding: 4px 10px;
   font-size: 16px;
   margin-bottom: 12px;
   box-sizing: border-box;
@@ -150,10 +150,11 @@
   height: 32px;
   width: 110px;
   cursor: pointer;
-  padding: 4px 20px;
+  padding: 2px 20px;
   border-radius: 10px;
   border: none;
   margin: 0 auto;
+  font-size: 20px;
 }
 
 .password-div .sign-in-text {
@@ -197,6 +198,28 @@
   color: #333;
   font-size: 20px;
 }
+
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 850px) {
+
+  .log-in-container,
+  .sign-up-container {
+    min-height: 100dvh;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .flex-form-container {
+    margin: auto;
+    min-height: auto;
+    padding: 20px 24px;
+    gap: 10px;
+  }
+
+  .log-in-form {
+    gap: 10px;
+  }
+}
+
 
 @media (min-width: 480px) {
   .flex-form-container {

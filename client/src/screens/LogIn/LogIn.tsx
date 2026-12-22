@@ -1,4 +1,4 @@
-import "./LogIn.css";
+import styles from "./LogIn.module.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { TailSpin } from "react-loader-spinner";
@@ -93,39 +93,39 @@ export default function LogIn() {
 
 
   return (
-    <div className="log-in-container">
-      <div className="flex-form-container">
-        <span className="log-in-title">Log in</span>
-        {errorMsg && <span className="error-msg">{errorMsg}</span>}
-        <form className="log-in-form" onSubmit={onSignIn}>
+    <div className={styles["log-in-container"]}>
+      <div className={styles["flex-form-container"]}>
+        <span className={styles["log-in-title"]}>Log in</span>
+        {errorMsg && <span className={styles["error-msg"]}>{errorMsg}</span>}
+        <form className={styles["log-in-form"]} onSubmit={onSignIn}>
           <input
             type="email"
             placeholder="Email"
             aria-label="Email"
-            className="sign-in-text"
+            className={styles["sign-in-text"]}
             value={credentials.email}
             name="email"
             required
             onChange={handleChange}
           />
-          <div className="password-div">
+          <div className={styles["password-div"]}>
             <input
               type={showPassword ? 'text' : 'password'}
               placeholder="Password"
               aria-label="Password"
-              className="sign-in-text"
+              className={styles["sign-in-text"]}
               value={credentials.password}
               name="password"
               required
               onChange={handleChange}
             />
-            <span className="password-log-in"
+            <span className={styles["password-log-in"]}
               onClick={togglePasswordVisibility}
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
           </div>
-          <button className="log-in-btn">{isLoading ? <TailSpin
+          <button className={styles["log-in-btn"]}>{isLoading ? <TailSpin
             height="19px"
             width="66px"
             color="red"
@@ -136,26 +136,26 @@ export default function LogIn() {
             : "Log In"}
           </button>
         </form>
-        <div className="sign-up-div">
-          Don't have an account? <Link to={`/sign-up`} className="sign-up-link"> Sign up</Link>
+        <div className={styles["sign-up-div"]}>
+          Don't have an account? <Link to={`/sign-up`} className={styles["sign-up-link"]}> Sign up</Link>
         </div>
-        <p className="forgot-password" onClick={() => setModal((prev) => !prev)}>forgot password?</p>
+        <p className={styles["forgot-password"]} onClick={() => setModal((prev) => !prev)}>forgot password?</p>
       </div>
 
-      <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} className="password-modal" autoFocus={false}>
-        <p className="exit-reset-modal" onClick={() => closeModal()}>X</p>
-        <div className="error-msg-div">
-          <p className="reset-pass-p" style={errorMsg ? { color: "red", fontSize: "18px" } : undefined}>
+      <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} className={styles["password-modal"]} autoFocus={false}>
+        <p className={styles["exit-reset-modal"]} onClick={() => closeModal()}>X</p>
+        <div className={styles["error-msg-div"]}>
+          <p className={styles["reset-pass-p"]} style={errorMsg ? { color: "red", fontSize: "18px" } : undefined}>
             {isSending ? "Link Sent" : errorMsg || "Reset Password"}
           </p>
         </div>
 
         <form action="POST" onSubmit={(event) => handleSubmit(event)}>
-          <div className="reset-pass-div">
-            <input type="text" placeholder="email" className="email-text" aria-label="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="reset-pass-btn">{isSending ? <TailSpin
-              height="15px"
-              width="45px"
+          <div className={styles["reset-pass-div"]}>
+            <input type="text" placeholder="email" className={styles["email-text"]} aria-label="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <button className={styles["reset-pass-btn"]}>{isSending ? <TailSpin
+              height="20px"
+              width="85px"
               color="red"
               ariaLabel="tail-spin-loading"
               radius="0"
@@ -169,4 +169,5 @@ export default function LogIn() {
       </Modal>
     </div>
   );
+
 }

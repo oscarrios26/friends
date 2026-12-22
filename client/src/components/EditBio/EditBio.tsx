@@ -1,4 +1,4 @@
-import './EditBio.css'
+import styles from './EditBio.module.css';
 import { useEffect, useState, useId } from "react";
 import { useEditUserMutation, type User } from "../../app/userApi"
 import { s3 } from "../../config";
@@ -129,23 +129,23 @@ export default function EditBio({ mainUserData }: EditBioProps) {
 
     return (
         <div>
-            <button onClick={handleEdit} className='bio-btn'><i className="fa fa-edit edit-profile-bio"></i></button>
-            <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} disableAutoFocus="true" className="modal-container">
-                <div className="bio-modal-container">
-                    <div className="close-modal-div">
-                        <p className="close-bio-btn" onClick={() => setModal((prev) => !prev)}>X</p>
+            <button onClick={handleEdit} className={styles['bio-btn']}><i className={`fa fa-edit ${styles['edit-profile-bio']}`}></i></button>
+            <Modal isOpen={modal} onRequestClose={() => setModal((prev) => !prev)} disableAutoFocus="true" className={styles['modal-container']}>
+                <div className={styles['bio-modal-container']}>
+                    <div className={styles['close-modal-div']}>
+                        <p className={styles['close-bio-btn']} onClick={() => setModal((prev) => !prev)}>X</p>
                     </div>
                     <form onSubmit={handleSubmit}>
-                        <div className="form-div-bio">
+                        <div className={styles['form-div-bio']}>
                             <p>Bio</p>
-                            <select id="gender-select" className="edit-text" value={(userData?.bio?.gender) || ""} name="gender" onChange={(e) => handleChange(e)} >
+                            <select id="gender-select" className={styles['edit-text']} value={(userData?.bio?.gender) || ""} name="gender" onChange={(e) => handleChange(e)} >
                                 <option value="">--Gender--</option>
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
                                 <option value="non-binary">Non-Binary</option>
                                 <option value="other">Other</option>
                             </select>
-                            <select id="relationshipStatus-select" className="edit-text" value={(userData?.bio?.relationship_status) || ""} name="relationship_status" onChange={(e) => { handleChange(e) }}>
+                            <select id="relationshipStatus-select" className={styles['edit-text']} value={(userData?.bio?.relationship_status) || ""} name="relationship_status" onChange={(e) => { handleChange(e) }}>
                                 <option value="">--Relationship Status--</option>
                                 <option value="single">Single</option>
                                 <option value="In a relationship">In a relationship</option>
@@ -153,13 +153,13 @@ export default function EditBio({ mainUserData }: EditBioProps) {
                                 <option value="divorced">Divorced</option>
                                 <option value="separated">Separated</option>
                             </select>
-                            <input type="text" className="State edit-text" placeholder="State" aria-label="state" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
-                            <input type="text" className="City edit-text" placeholder="City" aria-label="city" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />
-                            <label htmlFor={fileInputId} className="profile-title edit-text">Profile Picture</label>
-                            <input id="files" type="file" accept="image/*" className="edit-text" name={(userData?.bio?.key) || ""} onChange={(e) => { handleFileChange(e) }} />
+                            <input type="text" className={`${styles.State} ${styles['edit-text']}`} placeholder="State" aria-label="state" value={(userData?.bio?.state) || ""} name="state" onChange={(e) => { handleChange(e) }} />
+                            <input type="text" className={`${styles.City} ${styles['edit-text']}`} placeholder="City" aria-label="city" value={(userData?.bio?.city) || ""} name="city" onChange={(e) => { handleChange(e) }} />
+                            <label htmlFor={fileInputId} className={`${styles['profile-title']} ${styles['edit-text']}`}>Profile Picture</label>
+                            <input id="files" type="file" accept="image/*" className={styles['edit-text']} name={(userData?.bio?.key) || ""} onChange={(e) => { handleFileChange(e) }} />
                             <button
                                 type="submit"
-                                className="bio-btn-submit"
+                                className={styles['bio-btn-submit']}
                                 disabled={isLoading || isConverting}
                             >
                                 {isLoading || isConverting ? (
