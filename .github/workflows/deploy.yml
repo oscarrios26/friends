@@ -2,7 +2,7 @@ name: CI/CD Full-Stack (Express + Vite React)
 
 on:
   push:
-    branches: [master, osc-dev]
+    branches: [osc-dev]
   pull_request:
     branches: [master]
 
