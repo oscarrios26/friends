@@ -19,7 +19,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **Account Creation & Full JWT Authentication:** Register a new account and sign in securely using JSON Web Tokens (access & refresh tokens) with automatic token refresh (`baseQueryWithReauth`) and protected routes.
 * **Profile Customization & Bio Management:** Edit personal bio details (location, relationship status, gender) and upload or update your profile picture.
 * **Cloud Photo Storage (`@aws-sdk/client-s3`):** Upload, save, and manage profile pictures and personal photo galleries directly in **Amazon S3** using AWS SDK v3 (`S3Client`, `PutObjectCommand`, and `DeleteObjectCommand`).
-* **Full Post CRUD:** Create new text and image posts, edit existing posts, and delete posts backed by **MongoDB** and **Express.js** REST APIs.
+* **Full CRUD Operations:** Create new text and image posts, edit existing posts, and delete posts backed by **MongoDB** and **Express.js** REST APIs.
 * **Social Engagement (Likes & Comments):** Like/unlike posts and leave comments to interact with friends' content in real time.
 * **Friends & User Discovery:** Search for registered users, view their profiles and photo galleries, and add or remove friends with automatic Redux cache invalidation.
 * **Error Tracking & Monitoring (Sentry):** Integrated **Sentry** SDK to capture unhandled runtime exceptions, API failures, and stack traces in real time for rapid debugging in production.
