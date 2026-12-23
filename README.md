@@ -1,6 +1,6 @@
 # Friends
 
-A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**. It features real-time error tracking and performance monitoring with **Sentry** and automated testing and deployment powered by a **GitHub Actions CI/CD pipeline**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
+A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **Redux-Toolkit** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**. It features real-time error tracking and performance monitoring with **Sentry** and automated testing and deployment powered by a **GitHub Actions CI/CD pipeline**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
 
 **** • ****
 
