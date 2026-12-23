@@ -1,4 +1,4 @@
-# Friends — Frontend
+# Friends 
 
 A full-featured social media web application built with **React**, **TypeScript**, **Vite**, and **React-Redux**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and upload and save photos to **Amazon S3** using `@aws-sdk/client-s3`.
 
