@@ -53,19 +53,22 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 ## Project Structure
 
 ```text
-├── .github/
-│   └── workflows/     # GitHub Actions CI/CD workflow definitions
-├── src/
-│   ├── app/           # Redux store configuration & RTK Query API slices
-│   ├── components/    # Reusable UI components (PostForm, EditBio, ProtectedRoute, etc.)
-│   ├── screens/       # Page views (Login, Signup, Home, Profile, Friends, Photos, SearchUsers)
-│   ├── utils/         # AWS S3 client setup & helper functions
-│   ├── App.tsx        # Client-side route definitions
-│   └── main.tsx       # React, Redux Provider & Sentry initialization
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
+├── .github/workflows/   # GitHub Actions CI/CD pipelines
+├── client/              # React + TypeScript + Vite Frontend
+│   ├── src/
+│   │   ├── app/         # Redux store & RTK Query API slice
+│   │   ├── components/  # Reusable UI components & CSS Modules
+│   │   ├── screens/     # Page views (Home, Profile, Friends, Photos, SearchUsers, Auth)
+│   │   └── config.ts    # AWS S3 & API configuration
+│   └── netlify.toml
+├── src/                 # Express.js + TypeScript + MongoDB Backend
+│   ├── controllers/     # Post & user route handlers
+│   ├── db/              # MongoDB connection
+│   ├── models/          # Mongoose schemas (User, Post)
+│   ├── routes/          # API routes & isLoggedIn JWT middleware
+│   └── server.ts        # Express entry point
+├── Procfile             # Heroku process file
+└── package.json
 ```
 
 ---
