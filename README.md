@@ -1,6 +1,6 @@
-# Friends 
+# Friends
 
-A full-featured social media web application built with **React**, **TypeScript**, **Vite**, and **React-Redux**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and upload and save photos to **Amazon S3** using `@aws-sdk/client-s3`.
+A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux**, and **`@aws-sdk/client-s3`** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
 
 **https://my-friends-react-app.netlify.app/** • **https://github.com/oscarrios26/friends.git**
 
@@ -16,10 +16,10 @@ A full-featured social media web application built with **React**, **TypeScript*
 
 ## Key Features
 
-* **Account Creation & JWT Authentication:** Register a new account and sign in securely using JSON Web Tokens with automatic token refresh (`baseQueryWithReauth`) and protected routes.
+* **Account Creation & Full JWT Authentication:** Register a new account and sign in securely using JSON Web Tokens (access & refresh tokens) with automatic token refresh (`baseQueryWithReauth`) and protected routes.
 * **Profile Customization & Bio Management:** Edit personal bio details (location, relationship status, gender) and upload or update your profile picture.
 * **Cloud Photo Storage (`@aws-sdk/client-s3`):** Upload, save, and manage profile pictures and personal photo galleries directly in **Amazon S3** using AWS SDK v3 (`S3Client`, `PutObjectCommand`, and `DeleteObjectCommand`).
-* **Full Post CRUD:** Create new text and image posts, edit existing posts, and delete posts with instant UI updates.
+* **Full Post CRUD:** Create new text and image posts, edit existing posts, and delete posts backed by **MongoDB** and **Express.js** REST APIs.
 * **Social Engagement (Likes & Comments):** Like/unlike posts and leave comments to interact with friends' content in real time.
 * **Friends & User Discovery:** Search for registered users, view their profiles and photo galleries, and add or remove friends with automatic Redux cache invalidation.
 * **Mobile-First Responsive Design:** Adaptive layouts built to work smoothly across mobile phones, tablets, and desktop screens.
@@ -28,11 +28,18 @@ A full-featured social media web application built with **React**, **TypeScript*
 
 ## Tech Stack
 
+**Frontend**
 * **Framework & Build Tool:** React.js, TypeScript, Vite
 * **State Management & Caching:** React-Redux, Redux Toolkit, RTK Query
 * **Cloud Storage:** AWS SDK for JavaScript v3 (`@aws-sdk/client-s3`)
 * **Routing & Styling:** React Router, CSS3 / SCSS
 * **Hosting & Deployment:** Netlify
+
+**Backend & Database**
+* **Runtime & Framework:** Node.js, Express.js
+* **Database & ODM:** MongoDB, Mongoose
+* **Authentication:** JSON Web Tokens (JWT), bcrypt
+* **Hosting & Deployment:** Heroku
 
 ---
 
@@ -53,7 +60,4 @@ A full-featured social media web application built with **React**, **TypeScript*
 ```
 
 ---
-
-
-
 
