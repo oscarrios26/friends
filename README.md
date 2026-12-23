@@ -1,8 +1,8 @@
 # Friends
 
-A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux**, and **`@aws-sdk/client-s3`** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
+A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux**, and **`@aws-sdk/client-s3`** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**, with automated testing and deployment powered by a **GitHub Actions CI/CD pipeline**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
 
-**https://my-friends-react-app.netlify.app/** • **https://github.com/oscarrios26/friends.git**
+**** • ****
 
 ---
 
@@ -22,6 +22,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **Full Post CRUD:** Create new text and image posts, edit existing posts, and delete posts backed by **MongoDB** and **Express.js** REST APIs.
 * **Social Engagement (Likes & Comments):** Like/unlike posts and leave comments to interact with friends' content in real time.
 * **Friends & User Discovery:** Search for registered users, view their profiles and photo galleries, and add or remove friends with automatic Redux cache invalidation.
+* **Automated CI/CD Pipeline:** Continuous integration and deployment via **GitHub Actions** automatically runs TypeScript checks and production builds on every push/pull request before deploying updates to **Netlify** and **Heroku**.
 * **Mobile-First Responsive Design:** Adaptive layouts built to work smoothly across mobile phones, tablets, and desktop screens.
 
 ---
@@ -33,19 +34,24 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **State Management & Caching:** React-Redux, Redux Toolkit, RTK Query
 * **Cloud Storage:** AWS SDK for JavaScript v3 (`@aws-sdk/client-s3`)
 * **Routing & Styling:** React Router, CSS3 / SCSS
-* **Hosting & Deployment:** Netlify
+* **Hosting:** Netlify
 
 **Backend & Database**
 * **Runtime & Framework:** Node.js, Express.js
 * **Database & ODM:** MongoDB, Mongoose
 * **Authentication:** JSON Web Tokens (JWT), bcrypt
-* **Hosting & Deployment:** Heroku
+* **Hosting:** Heroku
+
+**DevOps & CI/CD**
+* **Automation:** GitHub Actions (automated builds, type-checking, and continuous deployment)
 
 ---
 
 ## Project Structure
 
 ```text
+├── .github/
+│   └── workflows/     # GitHub Actions CI/CD workflow definitions
 ├── src/
 │   ├── app/           # Redux store configuration & RTK Query API slices
 │   ├── components/    # Reusable UI components (PostForm, EditBio, ProtectedRoute, etc.)
