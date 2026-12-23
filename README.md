@@ -1,6 +1,6 @@
 # Friends
 
-A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux**, and **`@aws-sdk/client-s3`** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**, with automated testing and deployment powered by a **GitHub Actions CI/CD pipeline**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
+A full-stack social media web application built with **React**, **TypeScript**, **Vite**, **React-Redux**, and **`@aws-sdk/client-s3`** on the frontend, paired with an **Express.js**, **MongoDB**, and **JSON Web Token (JWT)** backend deployed on **Heroku**. It features real-time error tracking and performance monitoring with **Sentry** and automated testing and deployment powered by a **GitHub Actions CI/CD pipeline**. Users can create an account, customize their bio and profile picture, add and search friends, create/edit/delete posts, like and comment on posts, and save photos to **Amazon S3**.
 
 **** • ****
 
@@ -22,6 +22,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **Full Post CRUD:** Create new text and image posts, edit existing posts, and delete posts backed by **MongoDB** and **Express.js** REST APIs.
 * **Social Engagement (Likes & Comments):** Like/unlike posts and leave comments to interact with friends' content in real time.
 * **Friends & User Discovery:** Search for registered users, view their profiles and photo galleries, and add or remove friends with automatic Redux cache invalidation.
+* **Error Tracking & Monitoring (Sentry):** Integrated **Sentry** SDK to capture unhandled runtime exceptions, API failures, and stack traces in real time for rapid debugging in production.
 * **Automated CI/CD Pipeline:** Continuous integration and deployment via **GitHub Actions** automatically runs TypeScript checks and production builds on every push/pull request before deploying updates to **Netlify** and **Heroku**.
 * **Mobile-First Responsive Design:** Adaptive layouts built to work smoothly across mobile phones, tablets, and desktop screens.
 
@@ -33,6 +34,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **Framework & Build Tool:** React.js, TypeScript, Vite
 * **State Management & Caching:** React-Redux, Redux Toolkit, RTK Query
 * **Cloud Storage:** AWS SDK for JavaScript v3 (`@aws-sdk/client-s3`)
+* **Error Monitoring:** Sentry (`@sentry/react`)
 * **Routing & Styling:** React Router, CSS3 / SCSS
 * **Hosting:** Netlify
 
@@ -40,6 +42,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 * **Runtime & Framework:** Node.js, Express.js
 * **Database & ODM:** MongoDB, Mongoose
 * **Authentication:** JSON Web Tokens (JWT), bcrypt
+* **Error Monitoring:** Sentry (`@sentry/node`)
 * **Hosting:** Heroku
 
 **DevOps & CI/CD**
@@ -58,7 +61,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 │   ├── screens/       # Page views (Login, Signup, Home, Profile, Friends, Photos, SearchUsers)
 │   ├── utils/         # AWS S3 client setup & helper functions
 │   ├── App.tsx        # Client-side route definitions
-│   └── main.tsx       # React & Redux Provider entry point
+│   └── main.tsx       # React, Redux Provider & Sentry initialization
 ├── index.html
 ├── package.json
 ├── tsconfig.json
