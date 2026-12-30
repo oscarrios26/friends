@@ -9,9 +9,9 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 
 ## Screenshots
 
-| Main Feed & Posts | User Profile & Bio | Friends & Search |
+| Main Feed & Posts | User Profile & Bio | Post & Comments Form's |
 | :---: | :---: | :---: |
-| <img width="250" alt="Friends Main Feed" src="PASTE_FEED_IMAGE_URL_HERE" /> | <img width="250" alt="User Profile Page" src="PASTE_PROFILE_IMAGE_URL_HERE" /> | <img width="250" alt="Friends List and Search" src="PASTE_FRIENDS_IMAGE_URL_HERE" /> |
+| | | |
 
 ---
 
