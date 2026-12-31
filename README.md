@@ -9,11 +9,12 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 
 ## Screenshots
 
-| Main Feed & Posts | User Profile & Bio | Post & Comments Form's |
-| :---: | :---: | :---: |
-| | | |
+| Main Feed & Posts | User Profile & Bio | Post & Comments Forms | Login & Sign Up |
+| :---: | :---: | :---: | :---: |
+| | | | |
 
 ---
+
 
 ## Key Features
 
