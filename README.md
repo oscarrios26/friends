@@ -11,7 +11,7 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 
 | Main Feed & Posts | User Profile & Bio | Post & Comments Forms | Login & Sign Up |
 | :---: | :---: | :---: | :---: |
-| | | | |
+|<img width="1284" height="2450" alt="IMG_3123" src="https://github.com/user-attachments/assets/959d254f-5362-4b28-8bfb-6a997e2c9293" /> | | | |
 
 ---
 
