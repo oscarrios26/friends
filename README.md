@@ -10,12 +10,12 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 ## Screenshots
 
 | Login & Sign Up | Main Feed & Posts | Post & Comments Forms |
-| :---: | :---: | :---: | :---: |
-|<img width="1284" height="2450" alt="IMG_3123" src="https://github.com/user-attachments/assets/959d254f-5362-4b28-8bfb-6a997e2c9293" /> <img width="642" height="1389" alt="IMG_3124" src="https://github.com/user-attachments/assets/85683fd4-c275-4261-9574-da5b148536ea" />| <img width="642" height="1389" alt="IMG_3126" src="https://github.com/user-attachments/assets/f34f0999-7d37-4f13-8681-110e597e1828" /><img width="642" height="1389" alt="IMG_3127" src="https://github.com/user-attachments/assets/1d039609-c864-4d19-8d45-58cffd6c564d" />
-| | <img width="642" height="1389" alt="IMG_3129" src="https://github.com/user-attachments/assets/a3964e6a-dda6-4971-851f-a0fad9ceb265" />
-
+| :---: | :---: | :---: |
+| <img width="250" alt="Login Screen" src="https://github.com" /> <br> <img width="250" alt="Sign Up Screen" src="https://github.com" /> | <img width="250" alt="Main Feed & Posts" src="https://github.com" /> | <img width="250" alt="Post & Comments Modal" src="https://github.com" /> |
 
 ---
+
+
 
 
 ## Key Features
