@@ -11,7 +11,16 @@ A full-stack social media web application built with **React**, **TypeScript**, 
 
 | Login & Sign Up | Main Feed & Posts | Post & Comments Forms |
 | :---: | :---: | :---: |
-| <img width="250" alt="Login Screen" src="https://github.com" /> <br> <img width="250" alt="Sign Up Screen" src="https://github.com" /> | <img width="250" alt="Main Feed & Posts" src="https://github.com" /> | <img width="250" alt="Post & Comments Modal" src="https://github.com" /> |
+| <img width="1284" height="2450" alt="IMG_3123" src="https://github.com/user-attachments/assets/19393449-9b14-409a-aaab-2070cc8abdcc" />
+<br> <img width="642" height="1389" alt="IMG_3124" src="https://github.com/user-attachments/assets/a6605eea-5bf0-45eb-98bf-cc477e2baba1" />
+ | <img width="642" height="1389" alt="IMG_3126" src="https://github.com/user-attachments/assets/8d72e188-3909-4a4a-bde6-1e5db00efd45" />
+ <br> <img width="642" height="1389" alt="IMG_3127" src="https://github.com/user-attachments/assets/e2fc9922-6a0f-4e93-9015-0ba0ded86ac2" />
+
+ | <img width="642" height="1389" alt="IMG_3128" src="https://github.com/user-attachments/assets/469d1d92-a800-43e8-9a5d-ce8c782cbb85" />
+ <br>
+ <img width="642" height="1389" alt="IMG_3129" src="https://github.com/user-attachments/assets/0d198875-44f6-47ee-98c2-496817fe7f3a" />
+
+|
 
 ---
 
